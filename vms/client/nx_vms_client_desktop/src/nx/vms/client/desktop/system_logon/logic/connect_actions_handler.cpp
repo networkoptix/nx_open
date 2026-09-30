@@ -80,7 +80,7 @@
 #include <nx/vms/common/pixelation/pixelation_settings.h>
 #include <nx/vms/common/showreel/showreel_manager.h>
 #include <nx/vms/common/system_settings.h>
-#include <nx/vms/discovery/manager.h>
+#include <nx/vms/discovery/abstract_manager.h>
 #include <nx/vms/ec2/crash_reporter.h>
 #include <nx_ec/abstract_ec_connection.h>
 #include <nx_ec/managers/abstract_misc_manager.h>

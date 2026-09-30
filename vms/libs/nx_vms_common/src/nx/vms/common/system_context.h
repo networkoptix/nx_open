@@ -31,7 +31,7 @@ class ResourceAccessSubjectHierarchy;
 } // namespace nx::core::access
 
 namespace nx::metric { struct Storage; }
-namespace nx::vms::discovery { class Manager; }
+namespace nx::vms::discovery { class AbstractManager; }
 namespace nx::vms::event { class RuleManager; }
 namespace nx::vms::rules { class Engine; }
 
@@ -127,13 +127,13 @@ public:
     /**
      * Start checking what VMS Server network interfaces are accessible.
      */
-    virtual void startModuleDiscovery(nx::vms::discovery::Manager* moduleDiscoveryManager);
+    virtual void startModuleDiscovery(nx::vms::discovery::AbstractManager* moduleDiscoveryManager);
 
     /**
      * Helper class to find the shortest route to the VMS Server. Can be null, e.g. in unit tests
      * or in the cross-System contexts.
      */
-    virtual nx::vms::discovery::Manager* moduleDiscoveryManager() const;
+    virtual nx::vms::discovery::AbstractManager* moduleDiscoveryManager() const;
 
     /**
      * Interface for the Message Bus connection.

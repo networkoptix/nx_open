@@ -45,7 +45,7 @@
 #include <nx/vms/client/desktop/system_logon/logic/connect_to_cloud_tool.h>
 #include <nx/vms/client/desktop/workbench/workbench.h>
 #include <nx/vms/common/network/server_compatibility_validator.h>
-#include <nx/vms/discovery/manager.h>
+#include <nx/vms/discovery/abstract_manager.h>
 #include <ui/common/palette.h>
 #include <ui/dialogs/common/message_box.h>
 #include <ui/models/systems_controller.h>

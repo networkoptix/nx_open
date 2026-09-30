@@ -100,7 +100,7 @@
 #include <nx/vms/client/desktop/webpage/web_page_data_cache.h>
 #include <nx/vms/client/desktop/window_context.h>
 #include <nx/vms/common/network/server_compatibility_validator.h>
-#include <nx/vms/discovery/manager.h>
+#include <nx/vms/discovery/abstract_manager.h>
 #include <platform/platform_abstraction.h>
 #include <ui/workaround/qtbug_workaround.h>
 #include <utils/math/color_transformations.h>

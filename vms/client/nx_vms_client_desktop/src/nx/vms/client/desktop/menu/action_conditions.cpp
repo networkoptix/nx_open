@@ -65,7 +65,7 @@
 #include <nx/vms/common/saas/saas_service_manager.h>
 #include <nx/vms/common/showreel/showreel_manager.h>
 #include <nx/vms/common/system_settings.h>
-#include <nx/vms/discovery/manager.h>
+#include <nx/vms/discovery/abstract_manager.h>
 #include <nx/vms/rules/engine.h>
 #include <nx/vms/utils/platform/autorun.h>
 #include <recording/time_period.h>

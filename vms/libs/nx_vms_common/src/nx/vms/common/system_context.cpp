@@ -112,12 +112,13 @@ AbstractCertificateVerifier* SystemContext::certificateVerifier() const
     return nullptr;
 }
 
-void SystemContext::startModuleDiscovery(nx::vms::discovery::Manager* moduleDiscoveryManager)
+void SystemContext::startModuleDiscovery(
+    nx::vms::discovery::AbstractManager* moduleDiscoveryManager)
 {
     d->moduleDiscoveryManager = moduleDiscoveryManager;
 }
 
-nx::vms::discovery::Manager* SystemContext::moduleDiscoveryManager() const
+nx::vms::discovery::AbstractManager* SystemContext::moduleDiscoveryManager() const
 {
     return d->moduleDiscoveryManager;
 }

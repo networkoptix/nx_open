@@ -14,7 +14,7 @@
 #include <nx/vms/client/core/ini.h>
 #include <nx/vms/client/core/settings/client_core_settings.h>
 #include <nx/vms/client/core/system_finder/system_finder.h>
-#include <nx/vms/discovery/manager.h>
+#include <nx/vms/discovery/abstract_manager.h>
 #include <nx_ec/abstract_ec_connection.h>
 
 namespace nx::vms::client::core {

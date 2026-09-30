@@ -8,7 +8,7 @@
 #include <nx/vms/api/data/peer_data.h>
 #include <nx/vms/common/application_context.h>
 #include <nx/vms/common/system_context.h>
-#include <nx/vms/discovery/manager.h>
+#include <nx/vms/discovery/abstract_manager.h>
 #include <nx_ec/abstract_ec_connection.h>
 
 using namespace nx::vms::common;

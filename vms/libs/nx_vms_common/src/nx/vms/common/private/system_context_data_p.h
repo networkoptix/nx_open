@@ -25,7 +25,7 @@
 #include <nx/vms/common/showreel/showreel_manager.h>
 #include <nx/vms/common/system_settings.h>
 #include <nx/vms/common/user_management/user_group_manager.h>
-#include <nx/vms/discovery/manager.h>
+#include <nx/vms/discovery/abstract_manager.h>
 #include <nx/vms/event/rule_manager.h>
 
 #include "../system_context.h"
@@ -66,7 +66,7 @@ struct SystemContext::Private
     std::unique_ptr<VideoWallLicenseUsageWatcher> videoWallLicenseUsageWatcher;
     std::unique_ptr<PixelationSettings> pixelationSettings;
 
-    QPointer<nx::vms::discovery::Manager> moduleDiscoveryManager;
+    QPointer<nx::vms::discovery::AbstractManager> moduleDiscoveryManager;
     nx::vms::rules::Engine* vmsRulesEngine = {};
 };
 

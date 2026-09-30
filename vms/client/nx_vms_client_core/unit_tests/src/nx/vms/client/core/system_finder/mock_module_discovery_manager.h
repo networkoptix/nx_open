@@ -20,7 +20,35 @@ public:
     {
     }
 
+    void start(QnResourcePool* /*resourcePool*/ = nullptr) override {}
+    void stop() override {}
+
     std::list<nx::vms::discovery::ModuleEndpoint> getAll() const override { return m_modules; }
+
+    std::optional<nx::network::SocketAddress> getEndpoint(const nx::Uuid& id) const override
+    {
+        if (const auto module = getModule(id))
+            return module->endpoint;
+        return std::nullopt;
+    }
+
+    std::optional<nx::vms::discovery::ModuleEndpoint> getModule(const nx::Uuid& id) const override
+    {
+        for (const auto& module: m_modules)
+        {
+            if (module.id == id)
+                return module;
+        }
+        return std::nullopt;
+    }
+
+    void forgetModule(const nx::Uuid& id) override
+    {
+        m_modules.remove_if([&id](const auto& m) { return m.id == id; });
+    }
+
+    void checkEndpoint(nx::network::SocketAddress, nx::Uuid) override {}
+    void checkEndpoint(const nx::Url&, nx::Uuid) override {}
 
     void emitFound(const nx::vms::discovery::ModuleEndpoint& module)
     {

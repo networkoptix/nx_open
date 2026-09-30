@@ -58,35 +58,24 @@ public:
     void setUpdateInterfacesInterval(std::chrono::milliseconds value);
     void setMulticastInterval(std::chrono::milliseconds value);
 
-    /**
-     * Start Servers search and listen for the urls changes for all servers in the provided Resource
-     * Pool.
-     */
-    void start(QnResourcePool* resourcePool = nullptr);
+    virtual void start(QnResourcePool* resourcePool = nullptr) override;
 
     /**
      * Start checking provided urls only.
      */
     void startModuleConnectorOnly();
 
-    void stop();
+    virtual void stop() override;
 
-    std::list<ModuleEndpoint> getAll() const override;
-    std::optional<nx::network::SocketAddress> getEndpoint(const nx::Uuid& id) const;
-    std::optional<ModuleEndpoint> getModule(const nx::Uuid& id) const;
-    void forgetModule(const nx::Uuid& id);
+    virtual std::list<ModuleEndpoint> getAll() const override;
+    virtual std::optional<nx::network::SocketAddress> getEndpoint(
+        const nx::Uuid& id) const override;
+    virtual std::optional<ModuleEndpoint> getModule(const nx::Uuid& id) const override;
+    virtual void forgetModule(const nx::Uuid& id) override;
 
-    /**
-     * Try to find module on the specified endpoint.
-     *
-     * @param endpoint Socket address to search for module information on.
-     * @param expectedId If the specified address is added to module's address list and the module
-     *     is already found on a different address, then this address will not be used until the
-     *     address in use is disconnected. If expectedId is not specified, the endpoint will be
-     *     pinged just once.
-     */
-    void checkEndpoint(nx::network::SocketAddress endpoint, nx::Uuid expectedId = nx::Uuid());
-    void checkEndpoint(const nx::Url &url, nx::Uuid expectedId = nx::Uuid());
+    virtual void checkEndpoint(
+        nx::network::SocketAddress endpoint, nx::Uuid expectedId = nx::Uuid()) override;
+    virtual void checkEndpoint(const nx::Url& url, nx::Uuid expectedId = nx::Uuid()) override;
 
 signals:
     /** Found the module with the same UUID as we are. */

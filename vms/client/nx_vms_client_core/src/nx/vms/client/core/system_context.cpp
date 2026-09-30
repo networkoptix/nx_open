@@ -360,7 +360,7 @@ void SystemContext::resetAccessController(AccessController* accessController)
 }
 
 void SystemContext::startModuleDiscovery(
-    nx::vms::discovery::Manager* moduleDiscoveryManager)
+    nx::vms::discovery::AbstractManager* moduleDiscoveryManager)
 {
     base_type::startModuleDiscovery(moduleDiscoveryManager);
     d->serverPrimaryInterfaceWatcher = std::make_unique<ServerPrimaryInterfaceWatcher>(this);

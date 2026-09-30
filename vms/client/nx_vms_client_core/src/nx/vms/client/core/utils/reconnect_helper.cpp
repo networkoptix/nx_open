@@ -6,7 +6,7 @@
 #include <core/resource_management/resource_pool.h>
 #include <nx/vms/client/core/application_context.h>
 #include <nx/vms/client/core/system_context.h>
-#include <nx/vms/discovery/manager.h>
+#include <nx/vms/discovery/abstract_manager.h>
 
 namespace nx::vms::client::core {
 

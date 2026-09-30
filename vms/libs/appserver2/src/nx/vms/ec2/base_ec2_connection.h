@@ -41,7 +41,7 @@ public:
     BaseEc2Connection(QueryProcessorType* queryProcessor);
     virtual ~BaseEc2Connection();
 
-    void init(nx::vms::discovery::Manager* discoveryManager);
+    void init(nx::vms::discovery::AbstractManager* discoveryManager);
 
     virtual AbstractResourceManagerPtr getResourceManager(const nx::network::rest::audit::Record& auditRecord) override;
     virtual AbstractMediaServerManagerPtr getMediaServerManager(const nx::network::rest::audit::Record& auditRecord) override;
@@ -145,7 +145,8 @@ BaseEc2Connection<QueryProcessorType>::~BaseEc2Connection()
 }
 
 template<class QueryProcessorType>
-void BaseEc2Connection<QueryProcessorType>::init(nx::vms::discovery::Manager* discoveryManager)
+void BaseEc2Connection<QueryProcessorType>::init(
+    nx::vms::discovery::AbstractManager* discoveryManager)
 {
     m_licenseNotificationManager = std::make_shared<QnLicenseNotificationManager>();
     m_resourceNotificationManager = std::make_shared<QnResourceNotificationManager>();

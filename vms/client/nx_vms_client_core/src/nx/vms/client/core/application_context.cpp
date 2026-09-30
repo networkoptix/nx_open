@@ -454,7 +454,7 @@ ApplicationWakeNotifier* ApplicationContext::applicationWakeNotifier() const
     return d->applicationWakeNotifier.get();
 }
 
-nx::vms::discovery::Manager* ApplicationContext::moduleDiscoveryManager() const
+nx::vms::discovery::AbstractManager* ApplicationContext::moduleDiscoveryManager() const
 {
     return d->moduleDiscoveryManager.get();
 }

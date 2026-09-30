@@ -6,8 +6,7 @@
 namespace ec2 {
 
 QnDiscoveryNotificationManager::QnDiscoveryNotificationManager(
-    nx::vms::discovery::Manager* discoveryManager)
-    :
+    nx::vms::discovery::AbstractManager* discoveryManager):
     m_discoveryManager(discoveryManager)
 {
 }

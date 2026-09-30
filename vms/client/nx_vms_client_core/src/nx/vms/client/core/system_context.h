@@ -188,7 +188,7 @@ public:
     AccessController* accessController() const;
 
     virtual void startModuleDiscovery(
-        nx::vms::discovery::Manager* moduleDiscoveryManager) override;
+        nx::vms::discovery::AbstractManager* moduleDiscoveryManager) override;
 
     VideoCache* videoCache() const;
 

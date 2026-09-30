@@ -7,7 +7,7 @@
 #include <core/resource/resource_fwd.h>
 #include <nx/utils/uuid.h>
 #include <nx/vms/client/core/system_context_aware.h>
-#include <nx/vms/discovery/manager.h>
+#include <nx/vms/discovery/abstract_manager.h>
 
 namespace nx::vms::client::core {
 

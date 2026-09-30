@@ -18,7 +18,7 @@ class QnClientCoreSettings;
 class QnResourcePool;
 
 namespace nx::i18n { class TranslationManager; }
-namespace nx::vms::discovery { class Manager; }
+namespace nx::vms::discovery { class AbstractManager; }
 
 namespace nx::vms::client::core {
 
@@ -126,7 +126,7 @@ public:
 
     ApplicationWakeNotifier* applicationWakeNotifier() const;
 
-    nx::vms::discovery::Manager* moduleDiscoveryManager() const;
+    nx::vms::discovery::AbstractManager* moduleDiscoveryManager() const;
 
     SystemFinder* systemFinder() const;
 

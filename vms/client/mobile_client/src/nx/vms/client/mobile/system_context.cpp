@@ -29,7 +29,7 @@
 #include <nx/vms/client/mobile/application_context.h>
 #include <nx/vms/client/mobile/event_search/utils/common_object_search_setup.h>
 #include <nx/vms/client/mobile/workarounds/user_rights_workaround.h>
-#include <nx/vms/discovery/manager.h>
+#include <nx/vms/discovery/abstract_manager.h>
 #include <ui/camera_thumbnail_provider.h>
 #include <watchers/available_cameras_watcher.h>
 

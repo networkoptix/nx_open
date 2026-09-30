@@ -101,9 +101,9 @@ struct CloudCrossSystemContext::Private
         if (appContext()->mode() == core::ApplicationContext::Mode::mobileClient
             && ini().mobileUseModuleDiscoveryForCrossSite)
         {
-            systemContext->startModuleDiscovery(
-                new nx::vms::discovery::Manager(systemContext.get()));
-            systemContext->moduleDiscoveryManager()->startModuleConnectorOnly();
+            const auto manager = new nx::vms::discovery::Manager(systemContext.get());
+            systemContext->startModuleDiscovery(manager);
+            manager->startModuleConnectorOnly();
         }
         systemContext->resourceDataPool()->setExternalSource(
             appContext()->currentSystemContext()->resourceDataPool());

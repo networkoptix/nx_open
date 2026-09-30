@@ -7,7 +7,7 @@
 #include <nx_ec/managers/abstract_discovery_manager.h>
 #include <transaction/transaction.h>
 
-namespace nx::vms::discovery { class Manager; }
+namespace nx::vms::discovery { class AbstractManager; }
 
 namespace ec2 {
 
@@ -15,7 +15,7 @@ class QnDiscoveryNotificationManager:
     public AbstractDiscoveryNotificationManager
 {
 public:
-    QnDiscoveryNotificationManager(nx::vms::discovery::Manager* discoveryManager);
+    QnDiscoveryNotificationManager(nx::vms::discovery::AbstractManager* discoveryManager);
 
     void triggerNotification(
         const QnTransaction<nx::vms::api::DiscoverPeerData>& transaction, NotificationSource source);
@@ -31,7 +31,7 @@ public:
         const QnTransaction<nx::vms::api::DiscoveredServerDataList>& tran, NotificationSource source);
 
 private:
-    nx::vms::discovery::Manager* const m_discoveryManager;
+    nx::vms::discovery::AbstractManager* const m_discoveryManager;
 };
 
 using QnDiscoveryNotificationManagerPtr = std::shared_ptr<QnDiscoveryNotificationManager>;
