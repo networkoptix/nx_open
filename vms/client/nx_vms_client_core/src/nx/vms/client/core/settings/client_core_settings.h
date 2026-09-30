@@ -139,9 +139,8 @@ public:
     Property<bool> clientMessageBus{this,
         "clientMessageBus",
         false,
-        "Receive the Site's changes through the client-only transaction bus. It needs a Server "
-        "that accepts WebSocket connections; the default bus also falls back to HTTP. Applies "
-        "from the next connection."};
+        "Receive the Site's changes through the client-only transaction bus. Applies from the "
+        "next connection."};
 
     void storeRecentConnection(
         const nx::Uuid& localSystemId,

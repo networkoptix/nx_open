@@ -19,8 +19,9 @@
 namespace nx::p2p::client {
 
 /**
- * One WebSocket connection to a Server's transaction bus, as a client needs it: an upgrade
- * request that carries the peer's identity, then whole messages in both directions.
+ * One connection to a Server's transaction bus, as a client needs it: a handshake request that
+ * carries the peer's identity, then whole messages in both directions. The request URL's path
+ * says whether a WebSocket upgrade is asked for.
  *
  * Every handler is called on the thread of the context object given to open(). Destroyed on
  * that thread, while the context object lives, the transport closes the connection and calls
@@ -44,8 +45,11 @@ public:
         nx::network::http::HttpHeaders headers;
         nx::Buffer body;
 
-        /** The Server agreed to the WebSocket upgrade; messages may follow. */
-        bool upgraded = false;
+        /**
+         * Messages may follow: the connection was upgraded to WebSocket, or a transport that
+         * can do so has opened a long-polling HTTP stream in its place.
+         */
+        bool connected = false;
     };
 
     struct Handlers

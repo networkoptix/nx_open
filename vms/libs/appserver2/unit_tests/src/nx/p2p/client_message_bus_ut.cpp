@@ -12,6 +12,7 @@
 #include <nx/utils/test_support/sync_queue.h>
 #include <nx/vms/api/protocol_version.h>
 #include <nx/vms/common/system_context.h>
+#include <nx/vms/common/system_settings.h>
 #include <transaction/json_transaction_serializer.h>
 #include <transaction/ubjson_transaction_serializer.h>
 
@@ -147,7 +148,7 @@ protected:
 
         ClientBusTransport::Response response;
         response.statusCode = nx::network::http::StatusCode::switchingProtocols;
-        response.upgraded = true;
+        response.connected = true;
         serializePeerData(response.headers, server, Qn::SerializationFormat::json);
         return response;
     }
@@ -200,7 +201,7 @@ TEST_F(ClientMessageBusTest, handshake_carries_the_peer_identity)
         nx::network::http::getHeaderValue(request.headers, Qn::EC2_PING_ENABLED_HEADER_NAME));
 }
 
-TEST_F(ClientMessageBusTest, server_is_found_when_upgraded_and_lost_when_closed)
+TEST_F(ClientMessageBusTest, server_is_found_when_connected_and_lost_when_closed)
 {
     connect();
     answer(Failure::none, upgradeFrom(m_serverId, nx::vms::api::protocolVersion()));
@@ -214,6 +215,23 @@ TEST_F(ClientMessageBusTest, server_is_found_when_upgraded_and_lost_when_closed)
 
     // The connection is made again.
     m_log->opened.pop();
+}
+
+TEST_F(ClientMessageBusTest, site_without_websocket_gets_the_http_handshake)
+{
+    m_context.globalSettings()->setWebSocketEnabled(false);
+    const auto request = connect();
+    EXPECT_EQ(ConnectionBase::kHttpHandshakeUrlPath, request.url.path());
+}
+
+TEST_F(ClientMessageBusTest, a_transport_that_cannot_carry_messages_is_an_error)
+{
+    connect();
+    auto response = upgradeFrom(m_serverId, nx::vms::api::protocolVersion());
+    response.connected = false;
+    answer(Failure::none, std::move(response));
+    EXPECT_EQ(m_serverId, m_errors.pop());
+    EXPECT_TRUE(m_found.isEmpty());
 }
 
 TEST_F(ClientMessageBusTest, another_server_answering_is_an_error)

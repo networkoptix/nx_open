@@ -23,7 +23,7 @@
 #include <transaction/transaction_message_bus_priv.h>
 #include <transaction/ubjson_transaction_serializer.h>
 
-#include "websocket_client_bus_transport.h"
+#include "nx_network_client_bus_transport.h"
 
 namespace nx::p2p::client {
 
@@ -183,7 +183,11 @@ void ClientMessageBus::addOutgoingConnectionToPeer(const nx::Uuid& id,
     Remote remote;
     remote.id = id;
     remote.url = url;
-    remote.url.setPath(ConnectionBase::kWebsocketUrlPath);
+    // Follows MessageBus. The Server's answer decides the mode: on a Site with WebSocket turned
+    // off it does not upgrade on either path.
+    remote.url.setPath(globalSettings()->isWebSocketEnabled()
+            ? ConnectionBase::kWebsocketUrlPath
+            : ConnectionBase::kHttpHandshakeUrlPath);
     remote.credentials = std::move(credentials);
     remote.adapterFunc = std::move(adapterFunc);
 
@@ -346,7 +350,7 @@ void ClientMessageBus::connectToRemote()
     const auto& factory = transportFactory();
     m_transport = factory
         ? factory(std::move(adapterFunc))
-        : std::make_unique<WebSocketClientBusTransport>(std::move(adapterFunc));
+        : std::make_unique<NxNetworkClientBusTransport>(std::move(adapterFunc));
     m_transport->open(std::move(request),
         this,
         {
@@ -411,10 +415,9 @@ void ClientMessageBus::onOpened(
         return;
     }
 
-    if (!response.upgraded)
+    if (!response.connected)
     {
-        // nx::p2p::MessageBus falls back to long-polling HTTP here; this bus does not do it yet.
-        closeConnection(Outcome::error, "The Server did not upgrade the connection to WebSocket");
+        closeConnection(Outcome::error, "The transport could not carry messages");
         return;
     }
 
