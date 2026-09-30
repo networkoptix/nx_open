@@ -245,8 +245,8 @@ void RemoteConnection::initializeMessageBusConnection()
 
     NX_CRITICAL(systemContext());
 
-    d->timeSynchronizationManager =
-        std::make_shared<TimeSyncManager>(systemContext(), d->moduleInformation.id, d->certificateCache.get());
+    d->timeSynchronizationManager = std::shared_ptr<TimeSyncManager>(
+        new TimeSyncManager(systemContext()), nx::utils::ThreadAffinityDeleter{});
     d->messageBus = std::make_unique<ThreadsafeMessageBusAdapter>(
         systemContext(),
         d->jsonTranSerializer.get(),

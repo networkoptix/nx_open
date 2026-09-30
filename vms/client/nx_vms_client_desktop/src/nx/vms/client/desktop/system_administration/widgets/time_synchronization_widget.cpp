@@ -20,8 +20,8 @@
 #include <nx/vms/client/desktop/style/helper.h>
 #include <nx/vms/client/desktop/system_context.h>
 #include <nx/vms/common/system_settings.h>
+#include <nx/vms/time/abstract_time_sync_manager.h>
 #include <nx/vms/time/formatter.h>
-#include <nx/vms/time_sync/time_sync_manager.h>
 #include <nx_ec/abstract_ec_connection.h>
 #include <ui/common/read_only.h>
 #include <utils/common/synctime.h>
@@ -160,9 +160,8 @@ TimeSynchronizationWidget::TimeSynchronizationWidget(
     connect(timer, &QTimer::timeout, this, updateTime);
     timer->start();
 
-    connect(
-        connection()->timeSynchronizationManager().get(),
-        &nx::vms::time::TimeSyncManager::timeChanged,
+    connect(connection()->timeSynchronizationManager().get(),
+        &nx::vms::common::AbstractTimeSyncManager::timeChanged,
         m_timeWatcher,
         &TimeSynchronizationServerTimeWatcher::forceUpdate);
 
