@@ -166,6 +166,11 @@ QnAdvancedSettingsWidget::QnAdvancedSettingsWidget(QWidget *parent) :
     connect(ui->allowMtDecodingCheckbox, &QCheckBox::toggled, this,
         &QnAbstractPreferencesWidget::hasChangesChanged);
 
+    connect(ui->clientMessageBusCheckbox,
+        &QCheckBox::toggled,
+        this,
+        &QnAbstractPreferencesWidget::hasChangesChanged);
+
     connect(ui->maxHardwareDecodingStreamsSpinBox, QnSpinboxIntValueChanged, this,
         &QnAbstractPreferencesWidget::hasChangesChanged);
 
@@ -275,6 +280,7 @@ QnAdvancedSettingsWidget::QnAdvancedSettingsWidget(QWidget *parent) :
         this, &QnAdvancedSettingsWidget::updateBannerVisibility);
 
     ui->doubleBufferingWidget->setVisible(nx::build_info::isWindows() || ini().developerMode);
+    ui->clientMessageBusCheckbox->setVisible(ini().developerMode);
     setPaletteColor(
         ui->horizontalLine, QPalette::Shadow, nx::vms::client::core::colorTheme()->color("dark12"));
     ui->alertLabel->setType(AlertLabel::Type::warning);
@@ -297,6 +303,7 @@ void QnAdvancedSettingsWidget::applyChanges()
     appContext()->localSettings()->hardwareDecodingEnabledProperty = isHardwareDecodingEnabled();
     appContext()->localSettings()->allowMtDecoding = isAllowMtDecodingEnabled();
     appContext()->localSettings()->maxHardwareDecodingStreams = maxHardwareDecodingStreams();
+    appContext()->coreSettings()->clientMessageBus = ui->clientMessageBusCheckbox->isChecked();
 
     const auto oldCertificateValidationLevel =
         appContext()->coreSettings()->certificateValidationLevel();
@@ -403,6 +410,7 @@ void QnAdvancedSettingsWidget::loadDataToUi()
     setHardwareDecodingEnabled(appContext()->localSettings()->hardwareDecodingEnabled());
     setAllowMtDecodingEnabled(appContext()->localSettings()->allowMtDecoding());
     setMaxHardwareDecodingStreams(appContext()->localSettings()->maxHardwareDecodingStreams());
+    ui->clientMessageBusCheckbox->setChecked(appContext()->coreSettings()->clientMessageBus());
     setCertificateValidationLevel(appContext()->coreSettings()->certificateValidationLevel());
     updateCertificateValidationLevelDescription();
 }
@@ -416,9 +424,12 @@ bool QnAdvancedSettingsWidget::hasChanges() const
         || appContext()->localSettings()->glBlurEnabled() != isBlurEnabled()
         || appContext()->localSettings()->hardwareDecodingEnabled() != isHardwareDecodingEnabled()
         || appContext()->localSettings()->allowMtDecoding() != isAllowMtDecodingEnabled()
-        || appContext()->localSettings()->maxHardwareDecodingStreams() != maxHardwareDecodingStreams()
+        || appContext()->localSettings()->maxHardwareDecodingStreams()
+        != maxHardwareDecodingStreams()
+        || appContext()->coreSettings()->clientMessageBus()
+        != ui->clientMessageBusCheckbox->isChecked()
         || appContext()->coreSettings()->certificateValidationLevel()
-            != certificateValidationLevel();
+        != certificateValidationLevel();
 }
 
 bool QnAdvancedSettingsWidget::isRestartRequired() const

@@ -228,6 +228,17 @@ BaseSettingsPage
 
         LabeledSwitch
         {
+            id: clientMessageBusSwitch
+
+            width: parent.width
+            text: "Client message bus (next connection)"
+            checkState: appContext.settings.clientMessageBus ? Qt.Checked : Qt.Unchecked
+            onCheckStateChanged:
+                appContext.settings.clientMessageBus = checkState != Qt.Unchecked
+        }
+
+        LabeledSwitch
+        {
             id: showObjectBoxesSwitch
 
             width: parent.width

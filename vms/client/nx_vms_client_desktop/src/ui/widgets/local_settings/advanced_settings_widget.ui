@@ -292,6 +292,16 @@
       </layout>
      </item>
      <item>
+      <widget class="QCheckBox" name="clientMessageBusCheckbox">
+       <property name="toolTip">
+        <string notr="true">Applies from the next connection.</string>
+       </property>
+       <property name="text">
+        <string notr="true">Client message bus</string>
+       </property>
+      </widget>
+     </item>
+     <item>
       <layout class="QVBoxLayout" name="certificateLayout">
        <item>
         <widget class="QLabel" name="certificateValidationLabel">

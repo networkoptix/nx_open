@@ -5,10 +5,12 @@
 #include <api/runtime_info_manager.h>
 #include <api/server_rest_connection.h>
 #include <nx/network/url/url_builder.h>
+#include <nx/p2p/client/client_message_bus.h>
 #include <nx/p2p/p2p_message_bus.h>
 #include <nx/utils/thread/mutex.h>
 #include <nx/utils/thread_affinity_deleter.h>
 #include <nx/vms/client/core/application_context.h>
+#include <nx/vms/client/core/settings/client_core_settings.h>
 #include <nx/vms/client/core/system_context.h>
 #include <nx/vms/ec2/base_ec2_connection.h>
 #include <transaction/json_transaction_serializer.h>
@@ -62,7 +64,10 @@ public:
             .setEndpoint(address)
             .toUrl();
 
-        m_messageBus->init<nx::p2p::MessageBus>(m_peerType, systemContext());
+        if (appContext()->coreSettings()->clientMessageBus())
+            m_messageBus->init<nx::p2p::client::ClientMessageBus>(m_peerType, systemContext());
+        else
+            m_messageBus->init<nx::p2p::MessageBus>(m_peerType, systemContext());
         m_messageBus->setHandler(notificationManager());
 
         NX_VERBOSE(this, "Start receiving notifications from %1 (%2)",
