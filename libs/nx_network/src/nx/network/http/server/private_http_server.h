@@ -55,7 +55,10 @@ public:
 
     PrivateHttpServer(nx::prometheus::Registry* registry, const SocketAddress& endpoint);
 
-    /** NOTE: listen() starts the monitor, so its setup has to be done before that call. */
+    /**
+     * NOTE: listen() starts the monitor, so its readiness probes and its check period have to be
+     * set before that call. The liveness target may be set after it.
+     */
     HealthMonitor& healthMonitor();
 
     bool listen();

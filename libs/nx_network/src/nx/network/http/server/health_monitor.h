@@ -29,8 +29,8 @@ namespace nx::network::http::server {
  * Liveness is a self-request to the application HTTP listener: any response proves its accept
  * loop, its parser and its request pipeline end to end, an error status included (an
  * unregistered path is expected to answer 403 or 404 - it is the response that matters, not its
- * code). Only a transport-level failure counts as dead. Until the first check completes,
- * liveness is reported as alive.
+ * code). Only a transport-level failure counts as dead. Until the application listener is set
+ * and the first check of it completes, liveness is reported as alive.
  *
  * Readiness is the set of probes registered by the service; a dependency that has not been
  * checked yet is reported as not ready. With no probes registered the service is always ready,
@@ -88,9 +88,10 @@ public:
     void registerReadinessProbe(std::string name, Probe probe);
 
     /**
-     * The application listener the liveness self-request is sent to.
-     * NOTE: Required, and must be called before start(): without a target there is nothing for
-     * liveness to report but the process being up,.
+     * The application listener the liveness self-request is sent to. May be called before or
+     * after start(), so that a service can serve its health endpoints while it is still
+     * initializing, before its application listener exists. Until it is called there is nothing
+     * for liveness to report but the process being up, so liveness is reported as alive.
      */
     void setLivenessTarget(const SocketAddress& endpoint, bool isSecure);
 
@@ -129,6 +130,7 @@ private:
     struct State
     {
         mutable nx::Mutex mutex;
+        nx::Url livenessUrl;
         std::optional<CheckResult> liveness;
         bool livenessCheckInFlight = false;
         std::map<std::string, CheckResult> readiness;
@@ -169,7 +171,6 @@ private:
     const std::shared_ptr<State> m_state = std::make_shared<State>();
     std::chrono::milliseconds m_checkPeriod = kDefaultCheckPeriod;
     std::map<std::string, Probe> m_probes;
-    nx::Url m_livenessUrl;
     bool m_isStarted = false;
     aio::Timer m_timer;
     std::unique_ptr<AsyncClient> m_livenessClient;

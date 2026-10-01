@@ -238,11 +238,16 @@ protected:
 
     void whenStartPrivateServer()
     {
-        // A liveness target is required before the start; the tests that do not care which
-        // listener answers get this one.
+        // The tests that do not care which listener answers the liveness self-request get this
+        // one.
         if (!m_applicationServer)
             givenApplicationServer();
 
+        whenStartPrivateServerWithNoLivenessTarget();
+    }
+
+    void whenStartPrivateServerWithNoLivenessTarget()
+    {
         m_privateServer.healthMonitor().setCheckPeriod(kCheckPeriod);
         ASSERT_TRUE(m_privateServer.listen());
     }
@@ -415,6 +420,35 @@ TEST_F(PrivateHttpServerHealthTest, liveness_follows_the_application_listener)
     const auto reply = thenHealthIs(
         PrivateHttpServer::kLivenessPath, StatusCode::serviceUnavailable);
     EXPECT_EQ(HealthReply::Status::unavailable, reply.status);
+    ASSERT_TRUE(reply.failed.has_value()) << "the reply names no failing check";
+    EXPECT_TRUE(reply.failed->contains(HealthMonitor::kLivenessCheckName));
+}
+
+TEST_F(PrivateHttpServerHealthTest, health_is_served_before_the_application_listener_exists)
+{
+    // A service starts its private listener while still initializing, to report why it is not
+    // ready yet, before it has an application listener to point liveness at.
+    givenReadinessProbe();
+    whenProbeReports("initializing");
+    whenStartPrivateServerWithNoLivenessTarget();
+
+    EXPECT_EQ("initializing",
+        failureReason(
+            thenHealthIs(PrivateHttpServer::kReadinessPath, StatusCode::serviceUnavailable),
+            kProbeName));
+    // There is no listener to check yet, and the process is up.
+    thenHealthIs(PrivateHttpServer::kLivenessPath, StatusCode::ok);
+
+    // The application listener appears once the initialization is done, and liveness follows it
+    // from then on.
+    givenApplicationServer();
+    whenApplicationListenerAnswered();
+    thenHealthIs(PrivateHttpServer::kLivenessPath, StatusCode::ok);
+
+    stopApplicationServer();
+
+    const auto reply =
+        thenHealthIs(PrivateHttpServer::kLivenessPath, StatusCode::serviceUnavailable);
     ASSERT_TRUE(reply.failed.has_value()) << "the reply names no failing check";
     EXPECT_TRUE(reply.failed->contains(HealthMonitor::kLivenessCheckName));
 }

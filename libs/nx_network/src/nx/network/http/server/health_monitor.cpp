@@ -51,9 +51,6 @@ void HealthMonitor::registerReadinessProbe(std::string name, Probe probe)
 
 void HealthMonitor::setLivenessTarget(const SocketAddress& endpoint, bool isSecure)
 {
-    if (!NX_ASSERT(!m_isStarted, "The liveness target is set after the start"))
-        return;
-
     // A wildcard listen address is not connectable; the loopback interface of the same port
     // reaches the same listener.
     auto target = endpoint;
@@ -63,10 +60,13 @@ void HealthMonitor::setLivenessTarget(const SocketAddress& endpoint, bool isSecu
             target.address.isPureIpV6() ? AF_INET6 : AF_INET);
     }
 
-    m_livenessUrl = url::Builder()
-        .setScheme(isSecure ? kSecureUrlSchemeName : kUrlSchemeName)
-        .setEndpoint(target)
-        .setPath(kLivenessSelfRequestPath);
+    nx::Url livenessUrl = url::Builder()
+                              .setScheme(isSecure ? kSecureUrlSchemeName : kUrlSchemeName)
+                              .setEndpoint(target)
+                              .setPath(kLivenessSelfRequestPath);
+
+    NX_MUTEX_LOCKER lock(&m_state->mutex);
+    m_state->livenessUrl = std::move(livenessUrl);
 }
 
 void HealthMonitor::setCheckPeriod(std::chrono::milliseconds period)
@@ -91,11 +91,6 @@ void HealthMonitor::start()
 
     m_isStarted = true;
 
-    // Without one, /livez would answer ok whatever happened to the service, which is worse than
-    // not serving it at all.
-    if (!NX_ASSERT(!m_livenessUrl.isEmpty(), "No liveness target is set"))
-        return;
-
     m_timer.post([this]() { runChecks(); });
 }
 
@@ -113,10 +108,10 @@ void HealthMonitor::stop()
 
 HealthMonitor::Status HealthMonitor::liveness() const
 {
-    if (m_livenessUrl.isEmpty())
-        return {};
-
     NX_MUTEX_LOCKER lock(&m_state->mutex);
+
+    if (m_state->livenessUrl.isEmpty())
+        return {};
 
     // Never report a process as dead before its first check has had the chance to complete: a
     // restart is the response to a liveness failure.
@@ -161,14 +156,13 @@ void HealthMonitor::runChecks()
 
 void HealthMonitor::checkLiveness()
 {
-    if (m_livenessUrl.isEmpty())
-        return;
-
+    nx::Url livenessUrl;
     {
         NX_MUTEX_LOCKER lock(&m_state->mutex);
-        if (m_state->livenessCheckInFlight)
+        if (m_state->livenessUrl.isEmpty() || m_state->livenessCheckInFlight)
             return;
         m_state->livenessCheckInFlight = true;
+        livenessUrl = m_state->livenessUrl;
     }
 
     // A new client for every check: it must prove a fresh accept rather than that a pooled
@@ -183,7 +177,7 @@ void HealthMonitor::checkLiveness()
     // mean no timeout at all for the client.
     m_livenessClient->setAllTimeouts(m_checkPeriod / 2);
 
-    m_livenessClient->doGet(m_livenessUrl,
+    m_livenessClient->doGet(livenessUrl,
         [this]()
         {
             // The client is stopped before this object is destroyed, so `this` is alive here.
