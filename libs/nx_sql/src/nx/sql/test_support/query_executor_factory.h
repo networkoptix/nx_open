@@ -8,8 +8,9 @@
 
 namespace nx::sql {
 
-using QueryExecutorFactoryFunction =
-    std::unique_ptr<AsyncSqlQueryExecutor>(const nx::sql::ConnectionOptions& dbConnectionOptions);
+using QueryExecutorFactoryFunction = std::unique_ptr<AsyncSqlQueryExecutor>(
+    const nx::sql::ConnectionOptions& dbConnectionOptions,
+    nx::prometheus::Registry* metricsRegistry);
 
 class NX_SQL_API QueryExecutorProviderFactory:
     public nx::utils::BasicFactory<QueryExecutorFactoryFunction>

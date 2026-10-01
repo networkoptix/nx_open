@@ -5,9 +5,9 @@
 namespace nx::sql {
 
 QueryExecutorProviderFactory::QueryExecutorProviderFactory():
-    base_type([](const nx::sql::ConnectionOptions& dbConnectionOptions) {
-        return std::make_unique<AsyncSqlQueryExecutor>(dbConnectionOptions);
-    })
+    base_type([](const nx::sql::ConnectionOptions& dbConnectionOptions,
+                  nx::prometheus::Registry* metricsRegistry)
+        { return std::make_unique<AsyncSqlQueryExecutor>(dbConnectionOptions, metricsRegistry); })
 {
 }
 

@@ -15,9 +15,11 @@ namespace nx::sql {
 
 static const std::string kCdbStructureName = "cdb_BF58C070-B0E6-4327-BB2E-417A68AAA53D";
 
-InstanceController::InstanceController(const ConnectionOptions& dbConnectionOptions):
+InstanceController::InstanceController(
+    const ConnectionOptions& dbConnectionOptions, nx::prometheus::Registry* metricsRegistry):
     m_dbConnectionOptions(dbConnectionOptions),
-    m_queryExecutor(QueryExecutorProviderFactory::instance().create(dbConnectionOptions)),
+    m_queryExecutor(
+        QueryExecutorProviderFactory::instance().create(dbConnectionOptions, metricsRegistry)),
     m_dbStructureUpdater(kCdbStructureName, m_queryExecutor.get())
 {
 }

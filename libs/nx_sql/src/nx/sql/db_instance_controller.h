@@ -14,7 +14,12 @@ namespace nx::sql {
 class NX_SQL_API InstanceController
 {
 public:
-    InstanceController(const ConnectionOptions& dbConnectionOptions);
+    /**
+     * If metricsRegistry is not null, Prometheus series about query execution are emitted
+     * into it (see AsyncSqlQueryExecutor).
+     */
+    InstanceController(const ConnectionOptions& dbConnectionOptions,
+        nx::prometheus::Registry* metricsRegistry = nullptr);
 
     AbstractAsyncSqlQueryExecutor& queryExecutor();
     const AbstractAsyncSqlQueryExecutor& queryExecutor() const;
