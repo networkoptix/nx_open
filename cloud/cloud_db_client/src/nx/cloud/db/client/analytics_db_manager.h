@@ -60,6 +60,9 @@ public:
 
     static void setCustomUrl(const QString& url);
 
+    /** Binds the custom-URL executor, if any; the shared executor is bound by its owner. */
+    void bindToAioThread(nx::network::aio::AbstractAioThread* aioThread);
+
 private:
     ApiRequestsExecutor* requestExecutor();
 private:

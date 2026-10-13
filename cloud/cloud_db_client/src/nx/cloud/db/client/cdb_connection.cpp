@@ -91,6 +91,8 @@ void Connection::bindToAioThread(
     nx::network::aio::AbstractAioThread* aioThread)
 {
     m_requestExecutor.bindToAioThread(aioThread);
+    m_motionDbManager.bindToAioThread(aioThread);
+    m_analyticsDbManager.bindToAioThread(aioThread);
 }
 
 void Connection::setCredentials(nx::network::http::Credentials credentials)

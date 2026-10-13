@@ -44,6 +44,12 @@ AnalyticsDbManager::AnalyticsDbManager(
     }
 }
 
+void AnalyticsDbManager::bindToAioThread(nx::network::aio::AbstractAioThread* aioThread)
+{
+    if (m_customRequestExecutor)
+        m_customRequestExecutor->bindToAioThread(aioThread);
+}
+
 ApiRequestsExecutor* AnalyticsDbManager::requestExecutor()
 {
     if (m_customRequestExecutor)
