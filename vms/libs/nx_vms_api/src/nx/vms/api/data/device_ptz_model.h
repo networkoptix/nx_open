@@ -4,18 +4,11 @@
 
 #include <nx/fusion/model_functions_fwd.h>
 #include <nx/reflect/enum_instrument.h>
+#include <nx/vms/api/types/ptz_api_type.h>
 
 #include "id_data.h"
 
 namespace nx::vms::api {
-
-NX_REFLECTION_ENUM_CLASS(PtzApiType,
-    /**%apidoc[unused] */
-    none,
-
-    operational, //< Standard runtime PTZ control.
-    configurational, //< Alternative PTZ control mode (may have different coordinate ranges).
-    any);
 
 NX_REFLECTION_ENUM_CLASS(PtzPositionType,
 
@@ -49,10 +42,13 @@ struct NX_VMS_API PtzPositionFilter
     /**%apidoc[opt] Type of the position to be returned. */
     PtzPositionType type = PtzPositionType::absolute;
 
-    /**%apidoc[opt] API type to use. Defaults to "operational" when omitted.
-     * %example operational
+    /**%apidoc[opt] PTZ control modes to use. Defaults to "operational" when omitted.
+     * When both modes are requested, operational has priority regardless of their order.
+     * A failed operation is not retried using the other mode.
+     * %example operational|configurational
+     * %value operational|configurational Select either supported mode.
      */
-    PtzApiType api = PtzApiType::operational;
+    PtzApiTypes api = PtzApiType::operational;
 
     const PtzPositionFilter& getId() const { return *this; }
     bool operator==(const PtzPositionFilter&) const = default;
@@ -215,10 +211,13 @@ struct NX_VMS_API PtzViewportMove
      */
     float speed = 1.f;
 
-    /**%apidoc[opt] API type to use. Defaults to "operational" when omitted.
-     * %example operational
+    /**%apidoc[opt] PTZ control modes to use. Defaults to "operational" when omitted.
+     * When both modes are requested, operational has priority regardless of their order.
+     * A failed operation is not retried using the other mode.
+     * %example operational|configurational
+     * %value operational|configurational Select either supported mode.
      */
-    PtzApiType api = PtzApiType::operational;
+    PtzApiTypes api = PtzApiType::operational;
 };
 #define PtzViewportMove_Fields (deviceId)(viewportLeft)(viewportTop)(viewportRight)\
     (viewportBottom)(aspectRatio)(speed)(api)
@@ -350,10 +349,13 @@ struct NX_VMS_API PtzAuxiliaryCommand
     /**%apidoc[opt] Command data (trait-specific). */
     QString data;
 
-    /**%apidoc[opt] API type to use. Defaults to "operational" when omitted.
-     * %example operational
+    /**%apidoc[opt] PTZ control modes to use. Defaults to "operational" when omitted.
+     * When both modes are requested, operational has priority regardless of their order.
+     * A failed operation is not retried using the other mode.
+     * %example operational|configurational
+     * %value operational|configurational Select either supported mode.
      */
-    PtzApiType api = PtzApiType::operational;
+    PtzApiTypes api = PtzApiType::operational;
 };
 #define PtzAuxiliaryCommand_Fields (deviceId)(trait)(data)(api)
 QN_FUSION_DECLARE_FUNCTIONS(PtzAuxiliaryCommand, (json), NX_VMS_API)

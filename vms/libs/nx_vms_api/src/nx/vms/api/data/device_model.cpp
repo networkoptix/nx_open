@@ -267,6 +267,18 @@ void extractParametersToFields(DeviceModelV4* m)
         m->ptz->capabilities = capsFromProperty(*param);
     if (auto param = m->takeParameter(device_properties::kConfigurationalPtzCapabilities))
         m->ptz->configCapabilities = capsFromPropertyOpt(*param);
+    if (auto param = m->takeParameter(device_properties::kPtzControlTypes))
+    {
+        PtzApiTypes types;
+        if (::fromString(param->toString().toStdString(), &types))
+        {
+            if (const auto available =
+                    types & (PtzApiType::operational | PtzApiType::configurational))
+            {
+                m->ptz->availableApis = available;
+            }
+        }
+    }
     if (auto param = m->takeParameter(device_properties::kPtzCapabilitiesUserIsAllowedToModify))
         m->ptz->userModifiableCapabilities = capsFromPropertyOpt(*param);
     if (auto param = m->takeParameter(device_properties::kPtzCapabilitiesAddedByUser))

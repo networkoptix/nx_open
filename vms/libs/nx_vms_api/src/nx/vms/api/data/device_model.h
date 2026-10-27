@@ -12,14 +12,15 @@
 #include <nx/reflect/instrument.h>
 #include <nx/utils/uuid.h>
 #include <nx/vms/api/analytics/device_agent_manifest.h>
-#include <nx/vms/api/data/device_media_stream_info.h>
-#include <nx/vms/api/data/media_stream_capability.h>
 #include <nx/vms/api/data/camera_attributes_data.h>
-#include <nx/vms/api/types/device_type.h>
-#include <nx/vms/api/types/ptz_types.h>
 #include <nx/vms/api/data/camera_data.h>
 #include <nx/vms/api/data/credentials.h>
+#include <nx/vms/api/data/device_media_stream_info.h>
 #include <nx/vms/api/data/device_profile.h>
+#include <nx/vms/api/data/media_stream_capability.h>
+#include <nx/vms/api/types/device_type.h>
+#include <nx/vms/api/types/ptz_api_type.h>
+#include <nx/vms/api/types/ptz_types.h>
 
 namespace nx::vms::api {
 
@@ -423,6 +424,14 @@ NX_REFLECTION_INSTRUMENT(PanTiltSensitivity, PanTiltSensitivity_Fields);
 
 struct NX_VMS_API DevicePtzOptions
 {
+    /**%apidoc[opt][readonly]
+     * Available concrete PTZ control modes. A device reports "operational", "configurational",
+     * or "operational|configurational" when it supports both modes.
+     * Omitted when the device reports no available mode.
+     * %example operational|configurational
+     */
+    std::optional<PtzApiTypes> availableApis;
+
     /**%apidoc
      * Ptz uniform pan and tilt sensitivity or separate sensitivities. Values are between 0.1 and 1.0.
      * %example 1.0
@@ -443,8 +452,9 @@ struct NX_VMS_API DevicePtzOptions
 
     std::optional<nx::vms::api::ptz::Capabilities> userAddedCapabilities;
 };
-#define DevicePtzOptions_Fields (panTiltSensitivity)(presetType)(capabilities) \
-    (configCapabilities)(userModifiableCapabilities)(userAddedCapabilities)
+#define DevicePtzOptions_Fields \
+    (availableApis)(panTiltSensitivity)( \
+        presetType) (capabilities) (configCapabilities) (userModifiableCapabilities) (userAddedCapabilities)
 QN_FUSION_DECLARE_FUNCTIONS(DevicePtzOptions, (json), NX_VMS_API)
 NX_REFLECTION_INSTRUMENT(DevicePtzOptions, DevicePtzOptions_Fields);
 

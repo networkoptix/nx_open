@@ -13,8 +13,10 @@ TEST(RemotePtzController, supportedTypesFollowCameraCapabilities)
     const CameraResourceStubPtr camera(new CameraResourceStub());
     const RemotePtzController controller(camera);
 
-    for (const Types types:
-        {Types{}, Types(Type::operational), Types(Type::configurational), Types(Type::any)})
+    for (const Types types: {Types{},
+             Types(Type::operational),
+             Types(Type::configurational),
+             Types(Type::operational | Type::configurational)})
     {
         for (const auto type: kAllTypes)
         {

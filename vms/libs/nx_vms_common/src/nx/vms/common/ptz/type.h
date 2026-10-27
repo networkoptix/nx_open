@@ -4,36 +4,13 @@
 
 #include <array>
 
+#include <nx/vms/api/types/ptz_api_type.h>
+
 namespace nx::vms::common {
 namespace ptz {
 
-enum class Type
-{
-    /**%apidoc[unused] */
-    none = 0,
-
-    /**%apidoc Standard runtime PTZ control. */
-    operational = 1 << 0,
-
-    /**%apidoc Alternative PTZ control mode (may have different coordinate ranges). */
-    configurational = 1 << 1,
-
-    /**%apidoc[unused] */
-    any = operational | configurational,
-};
-
-template<typename Visitor>
-constexpr auto nxReflectVisitAllEnumItems(Type*, Visitor&& visitor)
-{
-    using Item = nx::reflect::enumeration::Item<Type>;
-    return visitor(
-        Item{Type::operational, "operational"},
-        Item{Type::configurational, "configurational"}
-    );
-}
-
-Q_DECLARE_FLAGS(Types, Type)
-Q_DECLARE_OPERATORS_FOR_FLAGS(Types)
+using Type = nx::vms::api::PtzApiType;
+using Types = nx::vms::api::PtzApiTypes;
 
 static const std::array<Type, 2> kAllTypes = {Type::operational, Type::configurational};
 

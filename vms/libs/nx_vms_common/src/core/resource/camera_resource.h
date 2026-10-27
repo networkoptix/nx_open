@@ -180,7 +180,7 @@ public:
     bool hasAnyOfPtzCapabilities(
         Ptz::Capabilities capabilities,
         nx::vms::common::ptz::Type ptzType = nx::vms::common::ptz::Type::operational) const;
-    void setPtzCapabilities(Ptz::Capabilities capabilities,
+    bool setPtzCapabilities(Ptz::Capabilities capabilities,
         nx::vms::common::ptz::Type ptzType = nx::vms::common::ptz::Type::operational);
 
     /**

@@ -1239,29 +1239,25 @@ bool QnVirtualCameraResource::hasAnyOfPtzCapabilities(
     return getPtzCapabilities(ptzType) & capabilities;
 }
 
-void QnVirtualCameraResource::setPtzCapabilities(
-    Ptz::Capabilities capabilities,
-    ptz::Type ptzType)
+bool QnVirtualCameraResource::setPtzCapabilities(Ptz::Capabilities capabilities, ptz::Type ptzType)
 {
     // After discussions we decided to keep those properties as numbers
     // to be backward compatible and reduce property size.
-    const auto capsToProperty =
-        [this, capabilities](const QString& propName)
-        {
-            setProperty(propName, QString::number(static_cast<int>(capabilities)));
-        };
+    const auto capsToProperty = [this, capabilities](const QString& propName)
+    {
+        return setProperty(propName, QString::number(static_cast<int>(capabilities)));
+    };
     switch (ptzType)
     {
         case ptz::Type::operational:
-            capsToProperty(nx::vms::api::device_properties::kPtzCapabilities);
-            return;
+            return capsToProperty(nx::vms::api::device_properties::kPtzCapabilities);
         case ptz::Type::configurational:
-            capsToProperty(nx::vms::api::device_properties::kConfigurationalPtzCapabilities);
-            return;
+            return capsToProperty(
+                nx::vms::api::device_properties::kConfigurationalPtzCapabilities);
         default:
             NX_ASSERT(false, "Wrong ptz type, we should never be here");
     }
-    NX_ASSERT(false, "Wrong ptz type, we should never be here");
+    return false;
 }
 
 bool QnVirtualCameraResource::isAudioSupported() const
@@ -2381,7 +2377,8 @@ void QnVirtualCameraResource::emitPropertyChanged(
         emit motionTypeChanged(::toSharedPointer(this));
         emit compatibleObjectTypesMaybeChanged(toSharedPointer(this));
     }
-    else if (key == nx::vms::api::device_properties::kPtzCapabilities)
+    else if (key == nx::vms::api::device_properties::kPtzCapabilities
+        || key == nx::vms::api::device_properties::kConfigurationalPtzCapabilities)
     {
         emit ptzCapabilitiesChanged(::toSharedPointer(this));
     }

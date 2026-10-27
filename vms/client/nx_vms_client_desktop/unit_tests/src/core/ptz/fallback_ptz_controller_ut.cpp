@@ -57,7 +57,7 @@ public:
 
 private:
     Types m_types;
-    Types m_capableTypes = Type::any;
+    Types m_capableTypes = Type::operational | Type::configurational;
 };
 
 /** Sends a move and returns the only controller that received it with the given type. */
@@ -95,10 +95,10 @@ TEST(FallbackPtzController, reportsTypesFromBothControllers)
         const QnPtzControllerPtr main(new ModePtzController(resource, mainType));
         const QnPtzControllerPtr fallback(new ModePtzController(resource, fallbackType));
         const QnFallbackPtzController controller(main, fallback);
-        EXPECT_EQ(controller.getSupportedPtzTypes(), Types(Type::any));
+        EXPECT_EQ(
+            controller.getSupportedPtzTypes(), Types(Type::operational | Type::configurational));
         EXPECT_TRUE(controller.supportsPtzType(mainType));
         EXPECT_TRUE(controller.supportsPtzType(fallbackType));
-        EXPECT_FALSE(controller.supportsPtzType(Type::any));
     }
 }
 
@@ -114,18 +114,21 @@ TEST(FallbackPtzController, preservesSingleModeAndEmptyDeclarations)
     EXPECT_EQ(QnFallbackPtzController(empty, empty).getSupportedPtzTypes(), Types{});
 }
 
-TEST(FallbackPtzController, selectsMainForAnyAvailableRequestedTypeAndRefreshes)
+TEST(FallbackPtzController, selectsMainForAvailableRequestedType)
 {
     const QnResourcePtr resource(new QnResource());
     const QSharedPointer<ModePtzController> main(new ModePtzController(resource, {}));
-    const QSharedPointer<ModePtzController> fallback(new ModePtzController(resource, Type::any));
+    const QSharedPointer<ModePtzController> fallback(
+        new ModePtzController(resource, Type::operational | Type::configurational));
     QnFallbackPtzController controller(main, fallback);
 
-    for (const Types mainTypes:
-        {Types{}, Types(Type::operational), Types(Type::configurational), Types(Type::any)})
+    for (const Types mainTypes: {Types{},
+             Types(Type::operational),
+             Types(Type::configurational),
+             Types(Type::operational | Type::configurational)})
     {
         main->setSupportedTypes(mainTypes);
-        for (const auto requestedType: {Type::operational, Type::configurational, Type::any})
+        for (const auto requestedType: kAllTypes)
         {
             main->lastMoveType.reset();
             fallback->lastMoveType.reset();
@@ -136,13 +139,6 @@ TEST(FallbackPtzController, selectsMainForAnyAvailableRequestedTypeAndRefreshes)
             EXPECT_EQ((useMain ? main : fallback)->lastMoveType, requestedType);
         }
     }
-
-    main->setSupportedTypes({});
-    main->lastMoveType.reset();
-    fallback->lastMoveType.reset();
-    ASSERT_TRUE(controller.continuousMove({}, {Type::any}));
-    EXPECT_FALSE(main->lastMoveType.has_value());
-    EXPECT_EQ(fallback->lastMoveType, Type::any);
 }
 
 TEST(FallbackPtzController, followsMainCapabilityChanges)
@@ -177,14 +173,15 @@ TEST(FallbackPtzController, followsMainCapabilityChanges)
 TEST(FallbackPtzController, routesByCapabilitiesPerType)
 {
     const QnResourcePtr resource(new QnResource());
-    const QSharedPointer<ModePtzController> main(new ModePtzController(resource, Type::any));
-    const QSharedPointer<ModePtzController> fallback(new ModePtzController(resource, Type::any));
+    const QSharedPointer<ModePtzController> main(
+        new ModePtzController(resource, Type::operational | Type::configurational));
+    const QSharedPointer<ModePtzController> fallback(
+        new ModePtzController(resource, Type::operational | Type::configurational));
     main->setCapableTypes(Type::configurational);
     QnFallbackPtzController controller(main, fallback);
 
     EXPECT_EQ(moveTarget(controller, *main, *fallback, Type::operational), fallback.get());
     EXPECT_EQ(moveTarget(controller, *main, *fallback, Type::configurational), main.get());
-    EXPECT_EQ(moveTarget(controller, *main, *fallback, Type::any), main.get());
 }
 
 TEST(FallbackPtzController, reportsTypesSupportedByRoutedController)
@@ -195,7 +192,7 @@ TEST(FallbackPtzController, reportsTypesSupportedByRoutedController)
     const QSharedPointer<ModePtzController> fallback(
         new ModePtzController(resource, Type::configurational));
     QnFallbackPtzController controller(main, fallback);
-    EXPECT_EQ(controller.getSupportedPtzTypes(), Types(Type::any));
+    EXPECT_EQ(controller.getSupportedPtzTypes(), Types(Type::operational | Type::configurational));
 
     main->setCapableTypes({});
     EXPECT_EQ(controller.getSupportedPtzTypes(), Types(Type::configurational));

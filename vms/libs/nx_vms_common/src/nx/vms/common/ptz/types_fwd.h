@@ -2,6 +2,8 @@
 
 #pragma once
 
+namespace nx::vms::api { enum class PtzApiType; }
+
 namespace nx::vms::common {
 namespace ptz {
 
@@ -9,7 +11,7 @@ enum class Command;
 enum class Component;
 enum class DataField;
 enum class LimitsType;
-enum class Type;
+using Type = nx::vms::api::PtzApiType;
 
 struct Options;
 struct Override;

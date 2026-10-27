@@ -71,7 +71,7 @@ public:
 public slots: //< Class is exposed to QML. All functions in section below are invokable
     /**
      * @returns Concrete PTZ API modes implemented by this controller. Individual operations still
-     * depend on getCapabilities(). Type::any is a selector, not a separate supported mode.
+     * depend on getCapabilities(). Combined flags are not a separate supported mode.
      */
     virtual Types getSupportedPtzTypes() const = 0;
 

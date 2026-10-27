@@ -73,6 +73,7 @@ inline const QString kMediaStreams = "mediaStreams";
 inline const QString kPtzCapabilities = "ptzCapabilities";
 inline const QString kPtzCapabilitiesAddedByUser = "ptzCapabilitiesAddedByUser";
 inline const QString kPtzCapabilitiesUserIsAllowedToModify = "ptzCapabilitiesUserIsAllowedToModify";
+inline const QString kPtzControlTypes = "ptzControlTypes";
 inline const QString kPtzPanTiltSensitivity = "ptzPanTiltSensitivity";
 inline const QString kStreamUrls = "streamUrls";
 inline const QString kUserEnabledAnalyticsEngines = "userEnabledAnalyticsEngines";
