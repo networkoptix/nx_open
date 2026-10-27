@@ -17,11 +17,6 @@ QnAvailableCamerasWatcher* SystemContextAware::availableCamerasWatcher() const
     return systemContext()->availableCamerasWatcher();
 }
 
-QnResourceDiscoveryManager* SystemContextAware::resourceDiscoveryManager() const
-{
-    return systemContext()->resourceDiscoveryManager();
-}
-
 QnCameraThumbnailCache* SystemContextAware::cameraThumbnailCache() const
 {
     return systemContext()->cameraThumbnailCache();

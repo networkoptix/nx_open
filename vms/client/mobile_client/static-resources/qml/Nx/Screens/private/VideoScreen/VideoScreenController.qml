@@ -287,11 +287,6 @@ NxObject
         }
     }
 
-    NetworkInterfaceWatcher
-    {
-        onInterfacesChanged: mediaPlayer.invalidateServer()
-    }
-
     Timer
     {
         id: tryPlayTimer

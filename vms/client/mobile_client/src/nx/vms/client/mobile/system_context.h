@@ -12,7 +12,6 @@ Q_MOC_INCLUDE("nx/vms/client/core/event_search/utils/analytics_search_setup.h")
 
 class QnAvailableCamerasWatcher;
 class QnCameraThumbnailCache;
-class QnResourceDiscoveryManager;
 
 namespace nx::client::mobile { class EventRulesWatcher; }
 
@@ -56,8 +55,6 @@ public:
         QObject* parent = nullptr);
 
     virtual ~SystemContext() override;
-
-    QnResourceDiscoveryManager* resourceDiscoveryManager() const;
 
     core::TwoWayAudioController* twoWayAudioController() const;
 

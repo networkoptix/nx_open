@@ -52,7 +52,6 @@
 #include <utils/mobile_app_info.h>
 #include <watchers/available_cameras_watcher.h>
 #include <watchers/cloud_system_information_watcher.h>
-#include <watchers/network_interface_watcher.h>
 
 namespace nx::vms::client::mobile {
 
@@ -97,9 +96,6 @@ void registerQmlTypes()
     qmlRegisterType<nx::client::mobile::PtzPresetModel>("Nx.Mobile", 1, 0, "PtzPresetModel");
     qmlRegisterUncreatableMetaObject(nx::vms::api::ptz::staticMetaObject, "nx.vms.api", 1, 0,
         "PtzAPI", "PtzAPI is a namespace");
-
-    qmlRegisterType<NetworkInterfaceWatcher>(
-        "nx.vms.client.mobile", 1, 0, "NetworkInterfaceWatcher");
 
     qmlRegisterType<nx::vms::client::mobile::ResourceTreeModel>(
         "nx.vms.client.mobile", 1, 0, "ResourceTreeModel");

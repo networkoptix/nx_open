@@ -7,7 +7,6 @@
 #include <api/runtime_info_manager.h>
 #include <camera/camera_thumbnail_cache.h>
 #include <core/resource/media_server_resource.h>
-#include <core/resource_management/resource_discovery_manager.h>
 #include <core/resource_management/resource_pool.h>
 #include <mobile_client/mobile_client_message_processor.h>
 #include <mobile_client/mobile_client_settings.h>
@@ -22,8 +21,6 @@
 #include <nx/vms/client/core/event_search/utils/analytics_search_setup.h>
 #include <nx/vms/client/core/event_search/utils/bookmark_search_setup.h>
 #include <nx/vms/client/core/qml/qml_ownership.h>
-#include <nx/vms/client/core/resource/resource_processor.h>
-#include <nx/vms/client/core/resource/screen_recording/desktop_resource_searcher.h>
 #include <nx/vms/client/core/two_way_audio/two_way_audio_controller.h>
 #include <nx/vms/client/core/watchers/server_time_watcher.h>
 #include <nx/vms/client/mobile/application_context.h>
@@ -44,9 +41,6 @@ static const nx::utils::SoftwareVersion kObjectSearchMinimalSupportVersion(5, 0)
 struct SystemContext::Private
 {
     std::unique_ptr<QnAvailableCamerasWatcher> availableCamerasWatcher;
-    std::unique_ptr<QnResourceDiscoveryManager> resourceDiscoveryManager;
-    std::unique_ptr<core::ResourceProcessor> resourceProcessor;
-    std::unique_ptr<core::DesktopResourceSearcher> desktopResourceSearcher;
     std::unique_ptr<nx::client::mobile::ServerAudioConnectionWatcher> serverAudioConnectionWatcher;
     std::unique_ptr<core::TwoWayAudioController> twoWayAudioController;
     std::unique_ptr<nx::client::mobile::EventRulesWatcher> eventRulesWatcher;
@@ -139,12 +133,6 @@ SystemContext::SystemContext(Mode mode,
     connect(qApp, &QGuiApplication::applicationStateChanged, this, updateDiscoveryState);
 
     d->availableCamerasWatcher = std::make_unique<QnAvailableCamerasWatcher>(this);
-    d->resourceDiscoveryManager = std::make_unique<QnResourceDiscoveryManager>(this);
-    d->resourceProcessor = std::make_unique<core::ResourceProcessor>(this);
-    d->resourceProcessor->moveToThread(d->resourceDiscoveryManager.get());
-    d->resourceDiscoveryManager->setResourceProcessor(d->resourceProcessor.get());
-    d->resourceDiscoveryManager->setReady(true);
-    d->resourceDiscoveryManager->start();
 
     d->serverAudioConnectionWatcher =
         std::make_unique<nx::client::mobile::ServerAudioConnectionWatcher>(this);
@@ -202,11 +190,6 @@ SystemContext::~SystemContext()
 QnAvailableCamerasWatcher* SystemContext::availableCamerasWatcher() const
 {
     return core::withCppOwnership(d->availableCamerasWatcher.get());
-}
-
-QnResourceDiscoveryManager* SystemContext::resourceDiscoveryManager() const
-{
-    return d->resourceDiscoveryManager.get();
 }
 
 core::TwoWayAudioController* SystemContext::twoWayAudioController() const

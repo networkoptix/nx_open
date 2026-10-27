@@ -1713,19 +1713,6 @@ void Player::setAllowHardwareAcceleration(bool value)
     emit allowHardwareAccelerationChanged();
 }
 
-void Player::invalidateServer()
-{
-    if (!d->archiveReader)
-        return;
-
-    auto delegate = dynamic_cast<QnRtspClientArchiveDelegate*>(
-        d->archiveReader->getArchiveDelegate());
-
-    if (!delegate)
-        return;
-    delegate->invalidateServer();
-}
-
 bool Player::allowSoftwareDecoderFallback() const
 {
     return d->allowSoftwareDecoderFallback;

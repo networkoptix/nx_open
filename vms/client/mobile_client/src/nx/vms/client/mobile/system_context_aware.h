@@ -6,7 +6,6 @@
 
 class QnAvailableCamerasWatcher;
 class QnCameraThumbnailCache;
-class QnResourceDiscoveryManager;
 
 namespace nx::vms::client::mobile {
 
@@ -23,8 +22,6 @@ public:
     SystemContext* systemContext() const;
 
     QnAvailableCamerasWatcher* availableCamerasWatcher() const;
-
-    QnResourceDiscoveryManager* resourceDiscoveryManager() const;
 
     QnCameraThumbnailCache* cameraThumbnailCache() const;
 };

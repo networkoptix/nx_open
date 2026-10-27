@@ -218,11 +218,6 @@ void QnRtspClientArchiveDelegate::setCamera(const QnVirtualCameraResourcePtr& ca
     }
 }
 
-void QnRtspClientArchiveDelegate::invalidateServer()
-{
-    m_currentServerUpToDate.clear();
-}
-
 QnRtspClientArchiveDelegate::~QnRtspClientArchiveDelegate()
 {
     close();

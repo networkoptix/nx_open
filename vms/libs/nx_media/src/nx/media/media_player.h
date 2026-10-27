@@ -297,8 +297,6 @@ public:
     QString tag() const;
     void setTag(const QString& value);
 
-    Q_INVOKABLE void invalidateServer();
-
     void setAllowSoftwareDecoderFallback(bool value);
     bool allowSoftwareDecoderFallback() const;
 
