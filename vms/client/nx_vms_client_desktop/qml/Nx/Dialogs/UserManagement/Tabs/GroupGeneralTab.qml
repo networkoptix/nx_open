@@ -6,8 +6,6 @@ import QtQuick.Layouts
 import QtQuick.Shapes
 import QtQuick.Window
 
-import Qt5Compat.GraphicalEffects
-
 import Nx.Core
 import Nx.Core.Controls
 import Nx.Controls
