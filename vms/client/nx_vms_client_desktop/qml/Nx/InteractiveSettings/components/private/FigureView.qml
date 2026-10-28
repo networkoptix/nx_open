@@ -1,10 +1,10 @@
 // Copyright 2018-present Network Optix, Inc. Licensed under MPL 2.0: www.mozilla.org/MPL/2.0/
 
 import QtQuick
-import Qt5Compat.GraphicalEffects
 
 import Nx.Core
 import Nx.Controls
+import Nx.Core.Effects
 import Nx.Core.Items
 import Nx.Items
 
@@ -65,9 +65,9 @@ Item
         videoRotation: thumbnailSource ? thumbnailSource.rotationQuadrants * 90.0 : 0
 
         layer.enabled: true
-        layer.effect: OpacityMask
+        layer.effect: MaskEffect
         {
-            maskSource: Rectangle
+            mask: Rectangle
             {
                 parent: background
                 radius: background.radius

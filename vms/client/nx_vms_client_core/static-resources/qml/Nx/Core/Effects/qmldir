@@ -1,3 +1,4 @@
 module Nx.Core.Effects
 
 EdgeOpacityGradient 1.0 EdgeOpacityGradient.qml
+MaskEffect 1.0 MaskEffect.qml

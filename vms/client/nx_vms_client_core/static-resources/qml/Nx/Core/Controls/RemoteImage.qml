@@ -1,9 +1,9 @@
 // Copyright 2018-present Network Optix, Inc. Licensed under MPL 2.0: www.mozilla.org/MPL/2.0/
 
-import Qt5Compat.GraphicalEffects
 import QtQuick
 
 import Nx.Core
+import Nx.Core.Effects
 
 Item
 {
@@ -85,13 +85,13 @@ Item
     }
 
     // A mask to round corners of the image.
-    OpacityMask
+    MaskEffect
     {
         id: maskedImage
 
         anchors.fill: remoteImage
         source: imageHolder
-        maskSource: background
+        mask: background
 
         opacity: imageHolder.hasImage ? 1.0 : 0.0
         visible: opacity > 0.0

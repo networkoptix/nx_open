@@ -5,9 +5,8 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 import Nx.Core
+import Nx.Core.Effects
 import Nx.Mobile.Controls
-
-import Qt5Compat.GraphicalEffects
 
 Control
 {
@@ -86,9 +85,9 @@ Control
     }
 
     layer.enabled: true
-    layer.effect: OpacityMask
+    layer.effect: MaskEffect
     {
-        maskSource: Rectangle
+        mask: Rectangle
         {
             width: control.width
             height: control.height

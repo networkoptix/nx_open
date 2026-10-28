@@ -1,7 +1,8 @@
 // Copyright 2018-present Network Optix, Inc. Licensed under MPL 2.0: www.mozilla.org/MPL/2.0/
 
 import QtQuick 2.0
-import Qt5Compat.GraphicalEffects
+
+import Nx.Core.Effects
 
 Item
 {
@@ -18,9 +19,9 @@ Item
     property Ripple _currentRipple: null
 
     layer.enabled: radius > 0
-    layer.effect: OpacityMask
+    layer.effect: MaskEffect
     {
-        maskSource: Rectangle
+        mask: Rectangle
         {
             width: materialEffect.width
             height: materialEffect.height

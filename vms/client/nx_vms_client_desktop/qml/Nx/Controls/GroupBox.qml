@@ -2,9 +2,9 @@
 
 import QtQuick
 import QtQuick.Controls
-import Qt5Compat.GraphicalEffects
 
 import Nx.Core
+import Nx.Core.Effects
 import nx.vms.client.core
 import nx.vms.client.desktop
 
@@ -62,11 +62,11 @@ GroupBox
             visible: false
         }
 
-        OpacityMask
+        MaskEffect
         {
             anchors.fill: borderRect
             source: borderRect
-            maskSource: borderMask
+            mask: borderMask
         }
     }
 

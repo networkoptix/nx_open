@@ -2,11 +2,11 @@
 
 import QtQuick
 import QtQuick.Controls
-import Qt5Compat.GraphicalEffects
 
 import Nx.Controls 1.0
 import Nx.Core 1.0
 import Nx.Core.Controls 1.0
+import Nx.Core.Effects 1.0
 import Nx.Core.Items 1.0
 import Nx.Items 1.0
 
@@ -63,9 +63,9 @@ Control
             visible: !!source.toString()
 
             layer.enabled: radius > 0
-            layer.effect: OpacityMask
+            layer.effect: MaskEffect
             {
-                maskSource: Rectangle
+                mask: Rectangle
                 {
                     width: preview.width
                     height: preview.height

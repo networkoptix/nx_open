@@ -3,10 +3,10 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Qt5Compat.GraphicalEffects
 
 import Nx.Core
 import Nx.Core.Controls
+import Nx.Core.Effects
 import Nx.Mobile
 import Nx.Ui
 
@@ -215,9 +215,9 @@ Control
                 fillMode: Image.PreserveAspectCrop
 
                 layer.enabled: true
-                layer.effect: OpacityMask
+                layer.effect: MaskEffect
                 {
-                    maskSource: Rectangle
+                    mask: Rectangle
                     {
                         width: image.paintedWidth || image.width
                         height: image.paintedHeight || image.height
