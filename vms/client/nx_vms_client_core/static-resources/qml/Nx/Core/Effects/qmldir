@@ -1,4 +1,6 @@
 module Nx.Core.Effects
 
+DropShadow 1.0 DropShadow.qml
 EdgeOpacityGradient 1.0 EdgeOpacityGradient.qml
+internal GaussianBlurPass GaussianBlurPass.qml
 MaskEffect 1.0 MaskEffect.qml

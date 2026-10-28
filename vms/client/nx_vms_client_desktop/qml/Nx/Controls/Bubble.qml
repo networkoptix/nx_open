@@ -3,9 +3,9 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Shapes
-import Qt5Compat.GraphicalEffects
 
 import Nx.Core
+import Nx.Core.Effects
 
 import nx.vms.client.core
 
