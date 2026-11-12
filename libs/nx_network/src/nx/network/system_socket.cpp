@@ -31,8 +31,7 @@
 
 #ifdef _WIN32
 /* Check that the typedef in AbstractSocket is correct. */
-static_assert(
-    std::is_same_v<nx::network::AbstractSocket::SOCKET_HANDLE, SOCKET>,
+static_assert(std::is_same_v<nx::network::AbstractSocket::SOCKET_HANDLE, SOCKET>,
     "Invalid socket type is used in AbstractSocket.");
 typedef char raw_type; // Type used for raw data on this platform
 #else
@@ -1232,6 +1231,9 @@ bool TCPSocket::getConnectionStatistics([[maybe_unused]] StreamSocketInfo* info)
     if (getsockopt(handle(), SOL_TCP, TCP_INFO, (void *)&tcpinfo, &tcp_info_length) != 0)
         return false;
     info->rttVar = tcpinfo.tcpi_rttvar / USEC_PER_MSEC;
+    info->retransmits = tcpinfo.tcpi_retransmits;
+    info->sinceLastAckReceived = std::chrono::milliseconds(tcpinfo.tcpi_last_ack_recv);
+    info->unacknowledgedSegments = (int) tcpinfo.tcpi_unacked;
     return true;
 #else
     return false;
@@ -1364,6 +1366,33 @@ bool TCPSocket::getKeepAlive(std::optional< KeepAliveOptions >* result) const
 #endif
 
     return true;
+}
+
+bool TCPSocket::setUserTimeout([[maybe_unused]] std::chrono::milliseconds timeout)
+{
+#if defined(__linux__)
+    const unsigned int timeoutMs = intDuration<std::chrono::milliseconds>(timeout);
+    return setsockopt(handle(), IPPROTO_TCP, TCP_USER_TIMEOUT, &timeoutMs, sizeof(timeoutMs)) == 0;
+#else
+    SystemError::setLastErrorCode(SystemError::notImplemented);
+    return false;
+#endif
+}
+
+bool TCPSocket::getUserTimeout([[maybe_unused]] std::chrono::milliseconds* timeout) const
+{
+#if defined(__linux__)
+    unsigned int timeoutMs = 0;
+    socklen_t length = sizeof(timeoutMs);
+    if (getsockopt(handle(), IPPROTO_TCP, TCP_USER_TIMEOUT, &timeoutMs, &length) != 0)
+        return false;
+
+    *timeout = std::chrono::milliseconds(timeoutMs);
+    return true;
+#else
+    SystemError::setLastErrorCode(SystemError::notImplemented);
+    return false;
+#endif
 }
 
 //-------------------------------------------------------------------------------------------------

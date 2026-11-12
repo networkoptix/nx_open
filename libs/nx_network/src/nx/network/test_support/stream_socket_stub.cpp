@@ -85,6 +85,33 @@ bool StreamSocketStub::getKeepAlive(std::optional<KeepAliveOptions>* result) con
     return true;
 }
 
+bool StreamSocketStub::setUserTimeout(std::chrono::milliseconds timeout)
+{
+    NX_MUTEX_LOCKER lock(&m_mutex);
+    m_userTimeout = timeout;
+    return true;
+}
+
+bool StreamSocketStub::getUserTimeout(std::chrono::milliseconds* timeout) const
+{
+    NX_MUTEX_LOCKER lock(&m_mutex);
+    *timeout = m_userTimeout;
+    return true;
+}
+
+bool StreamSocketStub::getConnectionStatistics(StreamSocketInfo* info)
+{
+    NX_MUTEX_LOCKER lock(&m_mutex);
+    if (!m_connectionStatistics)
+    {
+        SystemError::setLastErrorCode(SystemError::notImplemented);
+        return false;
+    }
+
+    *info = *m_connectionStatistics;
+    return true;
+}
+
 void StreamSocketStub::cancelIoInAioThread(nx::network::aio::EventType eventType)
 {
     if (eventType & nx::network::aio::EventType::etRead)
@@ -124,6 +151,12 @@ void StreamSocketStub::setPostDelay(std::optional<std::chrono::milliseconds> pos
 void StreamSocketStub::setSendCompletesAfterConnectionClosure(bool value)
 {
     m_sendCompletesAfterConnectionClosure = value;
+}
+
+void StreamSocketStub::setConnectionStatistics(std::optional<StreamSocketInfo> info)
+{
+    NX_MUTEX_LOCKER lock(&m_mutex);
+    m_connectionStatistics = std::move(info);
 }
 
 void StreamSocketStub::reportConnectionClosure()

@@ -8,6 +8,7 @@
 #include <nx/network/socket_delegate.h>
 #include <nx/network/system_socket.h>
 #include <nx/utils/byte_stream/pipeline.h>
+#include <nx/utils/thread/mutex.h>
 
 namespace nx::network::test {
 
@@ -35,6 +36,9 @@ public:
 
     virtual bool setKeepAlive(std::optional<KeepAliveOptions> info) override;
     virtual bool getKeepAlive(std::optional<KeepAliveOptions>* result) const override;
+    virtual bool setUserTimeout(std::chrono::milliseconds timeout) override;
+    virtual bool getUserTimeout(std::chrono::milliseconds* timeout) const override;
+    virtual bool getConnectionStatistics(StreamSocketInfo* info) override;
 
     nx::Buffer read();
     void setConnectionToClosedState();
@@ -42,6 +46,12 @@ public:
 
     void setPostDelay(std::optional<std::chrono::milliseconds> postDelay);
     void setSendCompletesAfterConnectionClosure(bool value);
+
+    /**
+     * Sets the value reported by getConnectionStatistics. By default, getConnectionStatistics
+     * reports an error.
+     */
+    void setConnectionStatistics(std::optional<StreamSocketInfo> info);
 
 protected:
     virtual void cancelIoInAioThread(nx::network::aio::EventType eventType) override;
@@ -53,6 +63,9 @@ private:
     nx::utils::bstream::Pipe m_reflectingPipeline;
     SocketAddress m_foreignAddress;
     std::optional<KeepAliveOptions> m_keepAliveOptions;
+    std::chrono::milliseconds m_userTimeout = std::chrono::milliseconds::zero();
+    mutable nx::Mutex m_mutex;
+    std::optional<StreamSocketInfo> m_connectionStatistics;
     std::optional<std::chrono::milliseconds> m_postDelay;
     network::aio::Timer m_timer;
     bool m_connectionClosed = false;

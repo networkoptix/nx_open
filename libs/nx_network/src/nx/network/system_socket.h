@@ -10,9 +10,9 @@
 #include <type_traits>
 
 #ifndef _WIN32
-    #include <netinet/in.h>
     #include <sys/socket.h>
     #include <sys/types.h>
+    #include <netinet/in.h>
 #endif
 
 #include <nx/utils/access_tracker.h>
@@ -222,6 +222,8 @@ public:
     virtual bool getConnectionStatistics(StreamSocketInfo* info) override;
     virtual bool setKeepAlive(std::optional< KeepAliveOptions > info) override;
     virtual bool getKeepAlive(std::optional< KeepAliveOptions >* result) const override;
+    virtual bool setUserTimeout(std::chrono::milliseconds timeout) override;
+    virtual bool getUserTimeout(std::chrono::milliseconds* timeout) const override;
 
     bool reopen();
 

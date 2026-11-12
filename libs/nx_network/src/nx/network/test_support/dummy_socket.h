@@ -55,6 +55,8 @@ public:
     virtual bool getConnectionStatistics( StreamSocketInfo* info ) override;
     virtual bool setKeepAlive( std::optional< KeepAliveOptions > info ) override;
     virtual bool getKeepAlive( std::optional< KeepAliveOptions >* result ) const override;
+    virtual bool setUserTimeout(std::chrono::milliseconds timeout) override;
+    virtual bool getUserTimeout(std::chrono::milliseconds* timeout) const override;
 
     virtual void post( nx::MoveOnlyFunc<void()> handler ) override;
     virtual void dispatch(nx::MoveOnlyFunc<void()> handler ) override;

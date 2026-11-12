@@ -325,6 +325,16 @@ public:
     {
         return this->m_target->getKeepAlive(result);
     }
+
+    virtual bool setUserTimeout(std::chrono::milliseconds timeout) override
+    {
+        return this->m_target->setUserTimeout(timeout);
+    }
+
+    virtual bool getUserTimeout(std::chrono::milliseconds* timeout) const override
+    {
+        return this->m_target->getUserTimeout(timeout);
+    }
 };
 
 class NX_NETWORK_API StreamSocketDelegate:

@@ -6,6 +6,7 @@
 #include <cstdint> /* For std::uintptr_t. */
 #include <functional>
 #include <memory>
+#include <optional>
 #include <string>
 
 #include <nx/network/async_stoppable.h>
@@ -452,6 +453,19 @@ struct NX_NETWORK_API StreamSocketInfo
 {
     /** Round-trip time smoothed variation, millis. */
     unsigned int rttVar = 0;
+
+    /**
+     * The number of consecutive retransmissions of the oldest unacknowledged data. It is reset
+     * as soon as the peer acknowledges new data, so it is non-zero only while the data is
+     * being retransmitted. Linux only.
+     */
+    std::optional<int> retransmits;
+
+    /** Time since the last ACK was received from the peer. Linux only. */
+    std::optional<std::chrono::milliseconds> sinceLastAckReceived;
+
+    /** The number of sent but not yet acknowledged segments. Linux only. */
+    std::optional<int> unacknowledgedSegments;
 };
 
 /**
@@ -511,6 +525,21 @@ public:
      * NOTE: due to some OS limitations some values might be = 0 (meaning system defaults).
      */
     virtual bool getKeepAlive(std::optional<KeepAliveOptions>* result) const = 0;
+
+    /**
+     * Sets the maximum time that transmitted data may remain unacknowledged before the
+     * connection is closed with SystemError::timedOut (TCP_USER_TIMEOUT).
+     * @param timeout Zero means the system default.
+     * @return false on error. Only Linux is supported, other platforms report
+     *   SystemError::notImplemented.
+     */
+    virtual bool setUserTimeout(std::chrono::milliseconds timeout) = 0;
+
+    /**
+     * Reads the value set by AbstractStreamSocket::setUserTimeout.
+     * @return false on error.
+     */
+    virtual bool getUserTimeout(std::chrono::milliseconds* timeout) const = 0;
 
     void setBeforeDestroyCallback(nx::MoveOnlyFunc<void()> callback);
 

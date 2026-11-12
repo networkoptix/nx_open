@@ -764,6 +764,18 @@ bool UdtStreamSocket::getKeepAlive(std::optional< KeepAliveOptions >* result) co
     return true;
 }
 
+bool UdtStreamSocket::setUserTimeout(std::chrono::milliseconds /*timeout*/)
+{
+    SystemError::setLastErrorCode(SystemError::notImplemented);
+    return false;
+}
+
+bool UdtStreamSocket::getUserTimeout(std::chrono::milliseconds* /*timeout*/) const
+{
+    SystemError::setLastErrorCode(SystemError::notImplemented);
+    return false;
+}
+
 void UdtStreamSocket::connectAsync(
     const SocketAddress& addr,
     nx::MoveOnlyFunc<void(SystemError::ErrorCode)> handler)

@@ -174,6 +174,16 @@ bool DummySocket::getKeepAlive(std::optional< KeepAliveOptions >* /*result*/) co
     return false;
 }
 
+bool DummySocket::setUserTimeout(std::chrono::milliseconds /*timeout*/)
+{
+    return true;
+}
+
+bool DummySocket::getUserTimeout(std::chrono::milliseconds* /*timeout*/) const
+{
+    return false;
+}
+
 void DummySocket::post(nx::MoveOnlyFunc<void()> handler)
 {
     m_basicPollable.post(std::move(handler));

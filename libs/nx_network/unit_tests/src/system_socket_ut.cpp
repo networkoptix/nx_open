@@ -198,6 +198,29 @@ TEST_F(TcpSocket, KeepAliveOptions )
     ASSERT_FALSE( static_cast< bool >( result ) );
 }
 
+#if defined(__linux__)
+
+TEST_F(TcpSocket, user_timeout)
+{
+    if (SocketFactory::isStreamSocketTypeEnforced())
+        return;
+
+    using namespace std::chrono;
+
+    const auto socket = std::make_unique<TCPSocket>(AF_INET);
+    milliseconds userTimeout{};
+
+    ASSERT_TRUE(socket->setUserTimeout(seconds(30)));
+    ASSERT_TRUE(socket->getUserTimeout(&userTimeout));
+    ASSERT_EQ(seconds(30), userTimeout);
+
+    ASSERT_TRUE(socket->setUserTimeout(milliseconds::zero()));
+    ASSERT_TRUE(socket->getUserTimeout(&userTimeout));
+    ASSERT_EQ(milliseconds::zero(), userTimeout);
+}
+
+#endif // defined(__linux__)
+
 TEST_F(TcpSocket, DISABLED_KeepAliveOptionsDefaults)
 {
     const auto socket = std::make_unique< TCPSocket >( AF_INET );

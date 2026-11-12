@@ -312,13 +312,14 @@ class StreamSocketAttributes:
 public:
     std::optional<bool> noDelay;
     std::optional<std::optional<KeepAliveOptions>> keepAlive;
+    std::optional<std::chrono::milliseconds> userTimeout;
 
     bool applyTo(AbstractStreamSocket* const socket) const
     {
-        return
-            SocketAttributes::applyTo(socket) &&
-            apply(socket, &AbstractStreamSocket::setNoDelay, noDelay) &&
-            apply(socket, &AbstractStreamSocket::setKeepAlive, keepAlive);
+        return SocketAttributes::applyTo(socket)
+            && apply(socket, &AbstractStreamSocket::setNoDelay, noDelay)
+            && apply(socket, &AbstractStreamSocket::setKeepAlive, keepAlive)
+            && apply(socket, &AbstractStreamSocket::setUserTimeout, userTimeout);
     }
 };
 
@@ -377,6 +378,18 @@ public:
             this->m_socketAttributes.keepAlive,
             &AbstractStreamSocket::getKeepAlive,
             decltype(this->m_socketAttributes.keepAlive)(),
+            val);
+    }
+    virtual bool setUserTimeout(std::chrono::milliseconds val) override
+    {
+        return this->setAttributeValue(
+            &this->m_socketAttributes.userTimeout, &AbstractStreamSocket::setUserTimeout, val);
+    }
+    virtual bool getUserTimeout(std::chrono::milliseconds* val) const override
+    {
+        return this->getAttributeValue(this->m_socketAttributes.userTimeout,
+            &AbstractStreamSocket::getUserTimeout,
+            decltype(this->m_socketAttributes.userTimeout)(std::chrono::milliseconds::zero()),
             val);
     }
     virtual void registerTimer(
