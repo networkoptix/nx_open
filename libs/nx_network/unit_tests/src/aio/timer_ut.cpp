@@ -1,8 +1,14 @@
 // Copyright 2018-present Network Optix, Inc. Licensed under MPL 2.0: www.mozilla.org/MPL/2.0/
 
+#include <atomic>
+#include <chrono>
+#include <memory>
+#include <thread>
+
 #include <gtest/gtest.h>
 
 #include <nx/network/aio/timer.h>
+#include <nx/network/test_support/probed_handler.h>
 #include <nx/utils/scope_guard.h>
 #include <nx/utils/thread/sync_queue.h>
 
@@ -132,6 +138,33 @@ TEST_F(AioTimer, cancelled_timer_is_not_raised)
         });
 
     assertTimerEventNotRaised(timeout*10);
+}
+
+TEST(AioTimerCompletionGuarantee, cancelled_handler_is_destroyed_and_never_called)
+{
+    Timer timer;
+    const auto probe = std::make_shared<nx::network::test::HandlerProbe>();
+
+    int destroyedByCancel = 0;
+    timer.executeInAioThreadSync(
+        [&]()
+        {
+            timer.start(std::chrono::milliseconds(1), nx::network::test::ProbedHandler<>(probe));
+            timer.cancelSync();
+            destroyedByCancel = probe->destroyedUncalled.load();
+        });
+
+    // A timer registered after the cancelled one fires later: the cancelled one did not.
+    std::atomic<bool> fired = false;
+    timer.start(std::chrono::milliseconds(5), [&fired]() { fired = true; });
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+    while (!fired && std::chrono::steady_clock::now() < deadline)
+        std::this_thread::yield();
+    ASSERT_TRUE(fired);
+    timer.pleaseStopSync();
+
+    EXPECT_EQ(0, probe->calls.load());
+    EXPECT_EQ(1, destroyedByCancel);
 }
 
 } // namespace nx::network::aio::test

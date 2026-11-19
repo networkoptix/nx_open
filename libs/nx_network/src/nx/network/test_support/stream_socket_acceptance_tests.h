@@ -8,6 +8,11 @@
 
 #pragma once
 
+#include <atomic>
+#include <chrono>
+#include <future>
+#include <iostream>
+#include <memory>
 #include <thread>
 
 #include <gtest/gtest.h>
@@ -23,6 +28,7 @@
 #include <nx/utils/test_support/test_pipeline.h>
 #include <nx/utils/thread/sync_queue.h>
 
+#include "probed_handler.h"
 #include "synchronous_tcp_server.h"
 
 namespace nx::network::test {
@@ -36,6 +42,28 @@ constexpr int kConcurrentConnections = 11;
 constexpr int kTotalConnections = 37;
 
 } // namespace
+
+namespace completion_guarantee {
+
+using IoHandler = ProbedHandler<SystemError::ErrorCode, std::size_t>;
+
+constexpr std::chrono::seconds kTimeout(10);
+
+/** Runs `func` in the socket's AIO thread and waits for it. */
+template<typename Func>
+void runInAioThread(AbstractSocket* socket, Func func)
+{
+    std::promise<void> done;
+    socket->post(
+        [&]()
+        {
+            func();
+            done.set_value();
+        });
+    done.get_future().wait();
+}
+
+} // namespace completion_guarantee
 
 /**
  * Adapted group of old socket tests.
@@ -1453,6 +1481,40 @@ protected:
         return m_connection.get();
     }
 
+    /** Reads once asynchronously and waits for the result. */
+    std::tuple<SystemError::ErrorCode, std::size_t> readOnce(nx::Buffer* buffer)
+    {
+        std::promise<std::tuple<SystemError::ErrorCode, std::size_t>> result;
+        m_connection->readSomeAsync(buffer,
+            [&result](SystemError::ErrorCode errorCode, std::size_t bytesRead)
+            { result.set_value({errorCode, bytesRead}); });
+
+        auto future = result.get_future();
+        if (future.wait_for(completion_guarantee::kTimeout) != std::future_status::ready)
+        {
+            m_connection->cancelIOSync(aio::etRead); //< The handler uses `result` and `buffer`.
+            return {SystemError::timedOut, 0};
+        }
+        return future.get();
+    }
+
+    /** Sends asynchronously and waits for the result. */
+    SystemError::ErrorCode sendOnce(const nx::Buffer& data)
+    {
+        std::promise<SystemError::ErrorCode> result;
+        m_connection->sendAsync(&data,
+            [&result](SystemError::ErrorCode errorCode, std::size_t)
+            { result.set_value(errorCode); });
+
+        auto future = result.get_future();
+        if (future.wait_for(completion_guarantee::kTimeout) != std::future_status::ready)
+        {
+            m_connection->cancelIOSync(aio::etWrite); //< The send uses `result` and `data`.
+            return SystemError::timedOut;
+        }
+        return future.get();
+    }
+
     std::unique_ptr<typename SocketTypeSet::ClientSocket> takeConnection()
     {
         return std::exchange(m_connection, {});
@@ -2374,6 +2436,233 @@ TYPED_TEST_P(StreamSocketAcceptance, timer_can_be_rescheduled)
 }
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(StreamSocketAcceptance);
+//---------------------------------------------------------------------------------------------
+// Completion guarantees relied on by code that wraps these operations (e.g. std::execution
+// senders): a handler is called at most once; once cancelIOSync() has returned in the socket's
+// AIO thread, it is never called; a handler that is not called is destroyed.
+//
+// After cancelling, each test waits for a later operation on the same socket to complete, or
+// stops the socket. A late call of the cancelled handler would have come first.
+
+TYPED_TEST_P(StreamSocketAcceptance, read_cancelled_in_aio_thread_is_never_completed)
+{
+    using namespace completion_guarantee;
+
+    this->givenPingPongServer(); //< Sends nothing until it receives the ping.
+    this->givenConnectedSocket();
+    ASSERT_TRUE(this->connection()->setNonBlockingMode(true));
+
+    auto probe = std::make_shared<HandlerProbe>();
+    nx::Buffer buffer;
+    buffer.reserve(1024);
+    runInAioThread(this->connection(),
+        [&]()
+        {
+            this->connection()->readSomeAsync(&buffer, IoHandler(probe));
+            this->connection()->cancelIOSync(aio::etRead);
+        });
+
+    ASSERT_EQ(SystemError::noError, this->sendOnce(this->clientMessage()));
+    nx::Buffer response;
+    response.reserve(1024);
+    const auto [errorCode, bytesRead] = this->readOnce(&response);
+    ASSERT_EQ(SystemError::noError, errorCode);
+    ASSERT_GT(bytesRead, 0U);
+
+    EXPECT_EQ(0, probe->calls.load());
+    EXPECT_EQ(1, probe->destroyedUncalled.load());
+}
+
+TYPED_TEST_P(
+    StreamSocketAcceptance, read_with_buffered_data_cancelled_in_aio_thread_is_never_completed)
+{
+    using namespace completion_guarantee;
+
+    this->givenPingPongServer();
+    this->givenConnectedSocket();
+    this->whenClientSentPing();
+
+    // Wait for the response by reading its first byte. The server sends it in one write, so the
+    // rest normally arrives with it and the read below finds data already buffered.
+    char firstByte = 0;
+    ASSERT_EQ(1, this->connection()->recv(&firstByte, 1, 0));
+    ASSERT_TRUE(this->connection()->setNonBlockingMode(true));
+
+    auto probe = std::make_shared<HandlerProbe>();
+    nx::Buffer buffer;
+    buffer.reserve(1024);
+    runInAioThread(this->connection(),
+        [&]()
+        {
+            this->connection()->readSomeAsync(&buffer, IoHandler(probe));
+            this->connection()->cancelIOSync(aio::etRead);
+        });
+
+    nx::Buffer rest;
+    rest.reserve(1024);
+    const auto [errorCode, bytesRead] = this->readOnce(&rest);
+    ASSERT_EQ(SystemError::noError, errorCode);
+    ASSERT_GT(bytesRead, 0U);
+
+    EXPECT_EQ(0, probe->calls.load());
+    EXPECT_EQ(1, probe->destroyedUncalled.load());
+}
+
+TYPED_TEST_P(StreamSocketAcceptance, send_cancelled_in_aio_thread_is_never_completed)
+{
+    using namespace completion_guarantee;
+
+    this->givenAcceptingServerSocket();
+    this->givenConnectedSocket();
+    ASSERT_TRUE(this->connection()->setNonBlockingMode(true));
+
+    auto probe = std::make_shared<HandlerProbe>();
+    const nx::Buffer data("data");
+    runInAioThread(this->connection(),
+        [&]()
+        {
+            this->connection()->sendAsync(&data, IoHandler(probe));
+            this->connection()->cancelIOSync(aio::etWrite);
+        });
+
+    ASSERT_EQ(SystemError::noError, this->sendOnce(data));
+
+    EXPECT_EQ(0, probe->calls.load());
+    EXPECT_EQ(1, probe->destroyedUncalled.load());
+}
+
+TYPED_TEST_P(StreamSocketAcceptance, accept_cancelled_in_aio_thread_is_never_completed)
+{
+    using namespace completion_guarantee;
+
+    this->givenListeningServerSocket();
+    ASSERT_TRUE(this->serverSocket()->setNonBlockingMode(true));
+
+    auto probe = std::make_shared<HandlerProbe>();
+    runInAioThread(this->serverSocket(),
+        [&]()
+        {
+            this->serverSocket()->acceptAsync(
+                ProbedHandler<SystemError::ErrorCode, std::unique_ptr<AbstractStreamSocket>>(
+                    probe));
+            this->serverSocket()->cancelIOSync();
+        });
+
+    // The connection is accepted by a new accept, not by the cancelled one. The client sends
+    // data: a server auto-detecting encryption returns a connection only after receiving some.
+    std::promise<std::unique_ptr<AbstractStreamSocket>> accepted;
+    this->serverSocket()->acceptAsync(
+        [&accepted](SystemError::ErrorCode, std::unique_ptr<AbstractStreamSocket> connection)
+        { accepted.set_value(std::move(connection)); });
+    this->whenEstablishMultipleConnectionsAsync(1);
+    auto future = accepted.get_future();
+    ASSERT_EQ(std::future_status::ready, future.wait_for(kTimeout));
+    auto connection = future.get();
+    ASSERT_NE(nullptr, connection);
+    connection->pleaseStopSync();
+    EXPECT_EQ(0, probe->calls.load());
+
+    if (probe->destroyedUncalled.load() == 0)
+        std::cout << "[   NOTE   ] Accept handler not destroyed by cancelIOSync()\n";
+    this->serverSocket()->pleaseStopSync();
+    this->freeServerSocket();
+    EXPECT_EQ(1, probe->destroyedUncalled.load());
+}
+
+TYPED_TEST_P(StreamSocketAcceptance, connect_cancelled_in_aio_thread_is_never_completed)
+{
+    using namespace completion_guarantee;
+
+    this->givenAcceptingServerSocket();
+    this->givenClientSocket();
+    ASSERT_TRUE(this->connection()->setNonBlockingMode(true));
+
+    auto probe = std::make_shared<HandlerProbe>();
+    runInAioThread(this->connection(),
+        [&]()
+        {
+            this->connection()->connectAsync(
+                this->serverEndpoint(), ProbedHandler<SystemError::ErrorCode>(probe));
+            this->connection()->cancelIOSync(aio::etWrite);
+        });
+
+    // No later operation can follow a cancelled connect on this socket, so stopping it is the
+    // barrier: a handler still pending would be called or destroyed by now.
+    this->connection()->pleaseStopSync();
+
+    EXPECT_EQ(0, probe->calls.load());
+    EXPECT_EQ(1, probe->destroyedUncalled.load());
+}
+
+TYPED_TEST_P(StreamSocketAcceptance, read_handler_is_called_or_destroyed_exactly_once)
+{
+    using namespace completion_guarantee;
+
+    enum class Action
+    {
+        complete,
+        cancelInAioThread,
+        cancelInOtherThread,
+        pleaseStopSync,
+        destroySocket,
+    };
+
+    this->givenPingPongServer();
+    for (const auto action: {Action::complete,
+             Action::cancelInAioThread,
+             Action::cancelInOtherThread,
+             Action::pleaseStopSync,
+             Action::destroySocket})
+    {
+        SCOPED_TRACE(static_cast<int>(action));
+
+        this->givenConnectedSocket();
+        ASSERT_TRUE(this->connection()->setNonBlockingMode(true));
+
+        auto probe = std::make_shared<HandlerProbe>();
+        nx::Buffer buffer;
+        buffer.reserve(1024);
+        this->connection()->readSomeAsync(&buffer, IoHandler(probe));
+
+        switch (action)
+        {
+            case Action::complete:
+            {
+                ASSERT_EQ(SystemError::noError, this->sendOnce(this->clientMessage()));
+                const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(10);
+                while (probe->calls.load() == 0 && probe->destroyedUncalled.load() == 0)
+                {
+                    ASSERT_LT(std::chrono::steady_clock::now(), deadline);
+                    std::this_thread::yield();
+                }
+                runInAioThread(this->connection(), []() {});
+                break;
+            }
+            case Action::cancelInAioThread:
+                runInAioThread(this->connection(),
+                    [this]() { this->connection()->cancelIOSync(aio::etRead); });
+                break;
+            case Action::cancelInOtherThread:
+                this->connection()->cancelIOSync(aio::etRead);
+                break;
+            case Action::pleaseStopSync:
+                this->connection()->pleaseStopSync();
+                if (probe->destroyedUncalled.load() == 0)
+                    std::cout << "[   NOTE   ] Handler not destroyed by pleaseStopSync()\n";
+                this->whenClientConnectionIsClosed();
+                break;
+            case Action::destroySocket:
+                // A socket may be destroyed in its AIO thread at any time.
+                runInAioThread(
+                    this->connection(), [this]() { this->whenClientConnectionIsClosed(); });
+                break;
+        }
+
+        EXPECT_EQ(1, probe->calls.load() + probe->destroyedUncalled.load());
+        EXPECT_EQ(action == Action::complete ? 1 : 0, probe->calls.load());
+    }
+}
+
 REGISTER_TYPED_TEST_SUITE_P(StreamSocketAcceptance,
     DISABLED_receiveDelay,
     sendDelay,
@@ -2458,7 +2747,15 @@ REGISTER_TYPED_TEST_SUITE_P(StreamSocketAcceptance,
     timer_works,
     timer_can_be_cancelled,
     timer_can_be_rescheduled,
-    existing_timer_can_be_changed
-);
+    existing_timer_can_be_changed,
+
+    //---------------------------------------------------------------------------------------------
+    // Completion guarantees.
+    read_cancelled_in_aio_thread_is_never_completed,
+    read_with_buffered_data_cancelled_in_aio_thread_is_never_completed,
+    send_cancelled_in_aio_thread_is_never_completed,
+    accept_cancelled_in_aio_thread_is_never_completed,
+    connect_cancelled_in_aio_thread_is_never_completed,
+    read_handler_is_called_or_destroyed_exactly_once);
 
 } // namespace nx::network::test
