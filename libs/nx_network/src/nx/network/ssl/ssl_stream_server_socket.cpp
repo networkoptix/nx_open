@@ -2,6 +2,8 @@
 
 #include "ssl_stream_server_socket.h"
 
+#include <nx/utils/scope_guard.h>
+
 #include "encryption_detecting_stream_socket.h"
 #include "ssl_stream_socket.h"
 
@@ -144,11 +146,8 @@ void StreamServerSocket::acceptAsync(AcceptCompletionHandler handler)
 {
     if (!m_nonBlockingModeEnabled)
     {
-        return post(
-            [handler = std::move(handler)]()
-            {
-                handler(SystemError::notSupported, nullptr);
-            });
+        return dispatch([this, handler = std::move(handler)]() mutable
+            { postAcceptFailure(std::move(handler), SystemError::notSupported); });
     }
 
     acceptAsyncInternal(std::move(handler));
@@ -168,10 +167,12 @@ std::unique_ptr<AbstractStreamSocket> StreamServerSocket::accept()
 
 void StreamServerSocket::cancelIoInAioThread()
 {
-    base_type::cancelIoInAioThread();
-
+    // Not base_type::cancelIoInAioThread(): it would cancel the accept that m_acceptor restarts
+    // only on completion, and nothing would be accepted anymore.
     m_acceptor.cancelIOSync();
     m_timer.cancelSync();
+    m_userHandler = nullptr;
+    m_failedAccepts.clear();
 }
 
 std::unique_ptr<detail::AbstractAcceptedSslStreamSocketWrapper>
@@ -212,11 +213,15 @@ std::unique_ptr<AbstractStreamSocket> StreamServerSocket::acceptBlocking()
         std::unique_ptr<AbstractStreamSocket>>
         > accepted;
 
+    // A cancel or a stop destroys the handler uncalled: the accept then ends as interrupted.
     acceptAsyncInternal(
-        [&accepted](
+        [&accepted,
+            interrupted = nx::utils::makeScopeGuard([&accepted]()
+                { accepted.set_value(std::make_tuple(SystemError::interrupted, nullptr)); })](
             SystemError::ErrorCode systemErrorCode,
-            std::unique_ptr<AbstractStreamSocket> connection)
+            std::unique_ptr<AbstractStreamSocket> connection) mutable
         {
+            interrupted.disarm();
             accepted.set_value(std::make_tuple(systemErrorCode, std::move(connection)));
         });
 
@@ -241,14 +246,7 @@ void StreamServerSocket::acceptAsyncInternal(AcceptCompletionHandler handler)
         {
             unsigned int timeout = 0;
             if (!getRecvTimeout(&timeout))
-            {
-                return post(
-                    [handler = std::move(handler),
-                        errorCode = SystemError::getLastOSErrorCode()]()
-                    {
-                        handler(errorCode, nullptr);
-                    });
-            }
+                return postAcceptFailure(std::move(handler), SystemError::getLastOSErrorCode());
 
             m_userHandler = std::move(handler);
 
@@ -259,6 +257,20 @@ void StreamServerSocket::acceptAsyncInternal(AcceptCompletionHandler handler)
 
             m_acceptor.acceptAsync(
                 [this](auto&&... args) { onAccepted(std::move(args)...); });
+        });
+}
+
+void StreamServerSocket::postAcceptFailure(
+    AcceptCompletionHandler handler, SystemError::ErrorCode errorCode)
+{
+    // Kept apart from m_userHandler, which may belong to an accept in progress.
+    const uint64_t id = ++m_lastFailedAcceptId;
+    m_failedAccepts.emplace(id, std::move(handler));
+    post(
+        [this, id, errorCode]()
+        {
+            if (auto failed = m_failedAccepts.extract(id))
+                failed.mapped()(errorCode, nullptr);
         });
 }
 
@@ -285,6 +297,8 @@ void StreamServerSocket::stopWhileInAioThread()
 {
     m_acceptor.pleaseStopSync();
     m_timer.pleaseStopSync();
+    m_userHandler = nullptr;
+    m_failedAccepts.clear();
 }
 
 } // namespace nx::network::ssl

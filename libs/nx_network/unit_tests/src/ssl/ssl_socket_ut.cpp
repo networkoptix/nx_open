@@ -2,6 +2,8 @@
 
 #include "ssl_socket_ut.h"
 
+#include <future>
+#include <memory>
 #include <thread>
 
 #include <gtest/gtest.h>
@@ -1485,6 +1487,184 @@ NX_NETWORK_BOTH_SOCKET_TEST_CASE(
             std::make_unique<TCPSocket>(AF_INET),
             kAcceptAnyCertificateCallback);
     });
+
+//-------------------------------------------------------------------------------------------------
+
+TEST(SslServerSocket, accepts_after_a_cancelled_accept)
+{
+    using namespace std::chrono_literals;
+    constexpr auto kTimeout = 10s;
+
+    std::promise<std::unique_ptr<AbstractStreamSocket>> accepted;
+    EnforcedSslOverTcpServerSocket server;
+    ASSERT_TRUE(server.bind(SocketAddress::anyPrivateAddress));
+    ASSERT_TRUE(server.listen());
+    ASSERT_TRUE(server.setNonBlockingMode(true));
+
+    auto cancelledHandlerProbe = std::make_shared<bool>();
+    const std::weak_ptr<bool> cancelledHandler = cancelledHandlerProbe;
+    server.acceptAsync([probe = std::move(cancelledHandlerProbe)](auto&&...)
+        { ADD_FAILURE() << "The cancelled accept has completed"; });
+    server.cancelIOSync();
+    EXPECT_TRUE(cancelledHandler.expired()) << "The cancelled handler is still stored";
+
+    server.acceptAsync(
+        [&accepted](SystemError::ErrorCode, std::unique_ptr<AbstractStreamSocket> connection)
+        { accepted.set_value(std::move(connection)); });
+
+    SslOverTcpStreamSocket client;
+    ASSERT_TRUE(client.connect(server.getLocalAddress(), kTimeout));
+
+    auto future = accepted.get_future();
+    ASSERT_EQ(std::future_status::ready, future.wait_for(kTimeout));
+    const auto connection = future.get();
+    ASSERT_NE(nullptr, connection);
+    connection->pleaseStopSync();
+    server.pleaseStopSync();
+}
+
+namespace {
+
+/** Runs `func` on the socket's AIO thread and waits for it. */
+template<typename Func>
+void runInAioThread(EnforcedSslOverTcpServerSocket* server, Func func)
+{
+    std::promise<void> done;
+    server->post(
+        [&func, &done]()
+        {
+            func();
+            done.set_value();
+        });
+    done.get_future().wait();
+}
+
+} // namespace
+
+TEST(SslServerSocket, cancel_drops_a_failed_accept)
+{
+    EnforcedSslOverTcpServerSocket server; //< Blocking: acceptAsync() fails.
+    ASSERT_TRUE(server.bind(SocketAddress::anyPrivateAddress));
+    ASSERT_TRUE(server.listen());
+
+    auto cancelledHandlerProbe = std::make_shared<bool>();
+    const std::weak_ptr<bool> cancelledHandler = cancelledHandlerProbe;
+    runInAioThread(&server,
+        [&server, &cancelledHandlerProbe]()
+        {
+            server.acceptAsync([probe = std::move(cancelledHandlerProbe)](auto&&...)
+                { ADD_FAILURE() << "The cancelled accept has completed"; });
+            server.cancelIOSync();
+        });
+    EXPECT_TRUE(cancelledHandler.expired()) << "The cancelled handler is still stored";
+
+    runInAioThread(&server, []() {}); //< After the failure that acceptAsync() posted.
+    server.pleaseStopSync();
+}
+
+TEST(SslServerSocket, failure_of_a_cancelled_accept_does_not_complete_the_next_accept)
+{
+    EnforcedSslOverTcpServerSocket server; //< Blocking: the first acceptAsync() fails.
+    ASSERT_TRUE(server.bind(SocketAddress::anyPrivateAddress));
+    ASSERT_TRUE(server.listen());
+
+    std::promise<SystemError::ErrorCode> nextAccept;
+    runInAioThread(&server,
+        [&server, &nextAccept]()
+        {
+            server.acceptAsync(
+                [](auto&&...) { ADD_FAILURE() << "The cancelled accept has completed"; });
+            server.cancelIOSync();
+
+            ASSERT_TRUE(server.setNonBlockingMode(true));
+            server.acceptAsync( //< Nobody connects: pending until the socket is stopped.
+                [&nextAccept](SystemError::ErrorCode code, std::unique_ptr<AbstractStreamSocket>)
+                { nextAccept.set_value(code); });
+        });
+
+    runInAioThread(&server, []() {}); //< After the failure that the first acceptAsync() posted.
+    EXPECT_EQ(
+        std::future_status::timeout, nextAccept.get_future().wait_for(std::chrono::seconds(0)))
+        << "The next accept got the failure of the cancelled one";
+    server.pleaseStopSync();
+}
+
+TEST(SslServerSocket, failed_accept_leaves_the_accept_in_progress_alone)
+{
+    using namespace std::chrono_literals;
+    constexpr auto kTimeout = 10s;
+
+    EnforcedSslOverTcpServerSocket server;
+    ASSERT_TRUE(server.bind(SocketAddress::anyPrivateAddress));
+    ASSERT_TRUE(server.listen());
+
+    std::promise<std::unique_ptr<AbstractStreamSocket>> accepted;
+    std::promise<SystemError::ErrorCode> failed;
+    runInAioThread(&server,
+        [&server, &accepted, &failed]()
+        {
+            ASSERT_TRUE(server.setNonBlockingMode(true));
+            server.acceptAsync(
+                [&accepted](
+                    SystemError::ErrorCode, std::unique_ptr<AbstractStreamSocket> connection)
+                { accepted.set_value(std::move(connection)); });
+
+            // E.g. the blocking accept() is in progress when acceptAsync() is called.
+            ASSERT_TRUE(server.setNonBlockingMode(false));
+            server.acceptAsync(
+                [&failed](SystemError::ErrorCode code, std::unique_ptr<AbstractStreamSocket>)
+                { failed.set_value(code); });
+        });
+    EXPECT_EQ(SystemError::notSupported, failed.get_future().get());
+
+    SslOverTcpStreamSocket client;
+    ASSERT_TRUE(client.connect(server.getLocalAddress(), kTimeout));
+
+    auto future = accepted.get_future();
+    ASSERT_EQ(std::future_status::ready, future.wait_for(kTimeout));
+    const auto connection = future.get();
+    ASSERT_NE(nullptr, connection);
+    connection->pleaseStopSync();
+    server.pleaseStopSync();
+}
+
+TEST(SslServerSocket, cancel_interrupts_a_blocking_accept)
+{
+    using namespace std::chrono;
+    constexpr auto kTimeout = 10s;
+
+    // Shared with the acceptor, which outlives the test if the accept is never interrupted.
+    const auto server = std::make_shared<EnforcedSslOverTcpServerSocket>(); //< Blocking.
+    ASSERT_TRUE(server->bind(SocketAddress::anyPrivateAddress));
+    ASSERT_TRUE(server->listen());
+
+    const auto accepted =
+        std::make_shared<std::promise<std::pair<bool, SystemError::ErrorCode>>>();
+    std::thread acceptor(
+        [server, accepted]()
+        {
+            const bool hasConnection = server->accept() != nullptr;
+            accepted->set_value({hasConnection, SystemError::getLastOSErrorCode()});
+        });
+
+    // The accept may not have reached the AIO thread yet: cancel until it is interrupted.
+    auto result = accepted->get_future();
+    const auto deadline = steady_clock::now() + kTimeout;
+    while (result.wait_for(1ms) != std::future_status::ready && steady_clock::now() < deadline)
+        server->cancelIOSync();
+
+    if (result.wait_for(0s) != std::future_status::ready)
+    {
+        acceptor.detach();
+        FAIL() << "The blocking accept was not interrupted";
+    }
+    acceptor.join();
+
+    const auto [hasConnection, errorCode] = result.get();
+    EXPECT_FALSE(hasConnection);
+    EXPECT_EQ(SystemError::interrupted, errorCode);
+    server->pleaseStopSync();
+}
 
 } // namespace ssl::test
 } // namespace nx::network

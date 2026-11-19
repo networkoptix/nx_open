@@ -2,6 +2,9 @@
 
 #pragma once
 
+#include <cstdint>
+#include <map>
+
 #include <nx/network/aio/timer.h>
 
 #include "../custom_handshake_connection_acceptor.h"
@@ -81,6 +84,8 @@ private:
     aio::Timer m_timer;
     EncryptionUse m_encryptionUse;
     AcceptCompletionHandler m_userHandler;
+    std::map<uint64_t, AcceptCompletionHandler> m_failedAccepts; //< Their failure is posted.
+    uint64_t m_lastFailedAcceptId = 0;
     bool m_nonBlockingModeEnabled = false;
 
     std::unique_ptr<detail::AbstractAcceptedSslStreamSocketWrapper> createSocketWrapper(
@@ -90,6 +95,9 @@ private:
     std::unique_ptr<AbstractStreamSocket> acceptBlocking();
 
     void acceptAsyncInternal(AcceptCompletionHandler handler);
+
+    /** In the AIO thread. Cancelling the I/O before the failure is delivered drops it. */
+    void postAcceptFailure(AcceptCompletionHandler handler, SystemError::ErrorCode errorCode);
 
     void startTimer(std::chrono::milliseconds timeout);
 
