@@ -16,12 +16,18 @@ nx::coro::Task<RequestRerunner::RefreshResult> RequestRerunner::getNewToken(
 
     if (!hasRequestsToRerun())
     {
-        // TODO: Guard against RequestsRerunner destruction.
+        // The rerunner may be closed or destroyed, on any thread, before the call runs, or
+        // destroyed while refreshSession() runs a nested event loop (e.g. a password dialog): the
+        // call holds the waiting requests, not the rerunner.
         QMetaObject::invokeMethod(
             qApp,
-            [this, helper]()
+            [weakRequests = std::weak_ptr<WaitingRequests>(m_waitingRequests), helper]()
             {
-                rerunRequests(helper->refreshSession());
+                const auto waitingRequests = weakRequests.lock();
+                if (!waitingRequests || waitingRequests->closed)
+                    return;
+
+                waitingRequests->rerun(helper->refreshSession());
             },
             Qt::QueuedConnection);
     }

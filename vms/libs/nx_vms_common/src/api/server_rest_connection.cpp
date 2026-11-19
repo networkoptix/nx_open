@@ -365,6 +365,9 @@ ServerConnection::~ServerConnection()
     for (const auto handle: handles)
         d->httpClientPool->terminate(handle);
 
+    // Private may outlive this object, kept by a task still finishing: no password dialog then.
+    d->rerunner.close();
+
     // A request waiting for a session refresh, or about to be re-sent after one, ends with the
     // expired session, and its callback is called. Private lives until the tasks are done: a
     // callback whose reply an AIO thread is delivering may still be called after this returns.
