@@ -257,6 +257,7 @@ class NxOpenConan(ConanFile):
         self.requires("qt/6.11.1" "#1f8a7ac54f152cf828b69e1c1ae97e8c")
         self.requires("rapidjson/cci.20230929" "#9d79a3f161df66fa32001bb500c0898d")
         self.requires("zlib/1.3.1" "#a5b1285cce3a94ea5d51b5d60c1a1fbe")
+        self.requires("stdexec/cci.20261024" "#b6223d8c4fadebf0ad9e8db5d65982f9")
 
         # Qt dependency.
         self.requires("icu/74.2" "#315644e74c8c74b8bea95ed5611673a5")

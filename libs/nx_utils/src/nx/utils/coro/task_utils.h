@@ -2,85 +2,133 @@
 
 #pragma once
 
+#include <functional>
+#include <memory>
+
+#include <QtCore/QByteArray>
+#include <QtCore/QCoreApplication>
+#include <QtCore/QMetaMethod>
+#include <QtCore/QMetaObject>
+#include <QtCore/QMetaProperty>
 #include <QtCore/QPointer>
 #include <QtCore/QTimer>
 #include <QtCore/QVariant>
 
-#include <nx/utils/move_only_func.h>
-#include <nx/utils/scope_guard.h>
+#include <nx/utils/async_handler_executor.h>
+#include <nx/utils/log/assert.h>
 
 #include "task.h"
 
 namespace nx::coro {
 
-namespace detail {
-
-class ListenHelper: public QObject
+/**
+ * Completes with the property value once `condition` holds, or set_stopped if the object is null
+ * or destroyed first. `condition` runs on the object's thread.
+ */
+[[nodiscard]] inline auto whenProperty(
+    QObject* object, const char* propertyName, std::function<bool(const QVariant&)> condition)
 {
-    Q_OBJECT
-
-    using base_type = QObject;
-
-public:
-    explicit ListenHelper(QObject* parent = nullptr): base_type(parent) {}
-
-    void setCallback(nx::MoveOnlyFunc<void()> callback)
+    // Context of the connections; a child of the watched object, removed when the wait ends.
+    auto listener = std::make_shared<QPointer<QObject>>();
+    const auto stopListening = [listener]()
     {
-        m_callback = std::move(callback);
-    }
+        if (QObject* context = *listener)
+        {
+            if (QObject* watched = context->parent())
+                watched->disconnect(context);
+            context->setParent(nullptr);
+            context->deleteLater(); //< Not `delete`: this may run in one of its slots.
+        }
+    };
 
-public slots:
-    void execute() { m_callback(); }
+    // Without an object, the inline executor lets `initiate` complete with set_stopped.
+    return makeCallbackSender<QVariant>(
+        object ? nx::utils::AsyncHandlerExecutor(object) : nx::utils::AsyncHandlerExecutor(),
+        [object = QPointer(object),
+            propertyName = QByteArray(propertyName), //< `initiate` may run after this returns.
+            condition = std::move(condition),
+            listener,
+            stopListening](const auto& completer)
+        {
+            if (!object)
+                return completer.setStopped();
 
-private:
-    nx::MoveOnlyFunc<void()> m_callback;
-};
+            const int index = object->metaObject()->indexOfProperty(propertyName.constData());
+            if (!NX_ASSERT(index >= 0, "Property \"%1\" not found", propertyName))
+                return completer.setStopped();
 
-} // namespace detail
+            const auto property = object->metaObject()->property(index);
+            if (!NX_ASSERT(property.hasNotifySignal(),
+                    "Property \"%1\" must have notify signal",
+                    propertyName))
+            {
+                return completer.setStopped();
+            }
 
-NX_UTILS_API nx::coro::Task<QVariant> whenProperty(
-    QObject* object,
-    const char* propertyName,
-    std::function<bool(const QVariant&)> condition);
+            if (auto value = property.read(object); condition(value))
+                return completer(std::move(value));
 
-[[nodiscard]] static inline auto guard(QPointer<QObject> object)
-{
-    return cancelIf([object]() { return !object; });
+            *listener = new QObject(object);
+
+            QMetaObject::connect(object,
+                property.notifySignal(),
+                *listener,
+                [object = object.get(), property, condition, completer, stopListening]()
+                {
+                    auto value = property.read(object);
+                    if (!condition(value))
+                        return;
+
+                    stopListening();
+                    completer(std::move(value));
+                });
+
+            QObject::connect(
+                object, &QObject::destroyed, *listener, [completer]() { completer.setStopped(); });
+        },
+        [stopListening](const auto& completer) noexcept
+        {
+            stopListening();
+            completer.setStopped();
+        });
 }
 
+/**
+ * Completes after `duration` on the application's thread, whose event loop runs the timer; a
+ * non-positive duration completes at once, on the calling thread. Without an application, it
+ * asserts and completes with set_stopped. On stop, completes with set_stopped at once on the
+ * stopping thread; the Qt timer still fires later and does nothing.
+ */
 template<typename Duration>
 [[nodiscard]] auto qtTimer(Duration duration)
 {
-    struct Awaiter
+    return makeCallbackSender<>(
+        [duration](const auto& completer)
+        {
+            if (duration.count() <= 0)
+                return completer();
+
+            if (!NX_ASSERT(qApp, "qtTimer() needs a QCoreApplication"))
+                return completer.setStopped();
+
+            QTimer::singleShot(duration, qApp, [completer]() { completer(); });
+        });
+}
+
+/**
+ * Continues the coroutine on the executor's thread, after the calls already queued there. One
+ * stopped before it gets there unwinds on the thread requesting the stop, without waiting for the
+ * executor's thread. Completes with set_stopped if the executor's target is gone.
+ */
+[[nodiscard]] inline Task<> resumeOn(nx::utils::AsyncHandlerExecutor executor)
+{
+    // The hop has no executor: a completion racing `initiate` or a stop is delivered on their
+    // thread. It then hops again, which a stop requested meanwhile ends.
+    do
     {
-        Awaiter(Duration duration): m_duration(duration) {}
-
-        bool await_ready() const { return m_duration.count() <= 0; }
-
-        void await_suspend(std::coroutine_handle<> h)
-        {
-            auto g = nx::utils::ScopeGuard([this, h] { m_cancelled = true; h.resume(); });
-            QTimer::singleShot(
-                m_duration,
-                [this, h, g = std::move(g)]() mutable
-                {
-                    m_cancelled = isCancelRequested(h);
-                    g.disarm();
-                    h.resume();
-                });
-        }
-
-        void await_resume()
-        {
-            if (m_cancelled)
-                throw nx::coro::TaskCancelException();
-        }
-
-        bool m_cancelled = false;
-        Duration m_duration;
-    };
-
-    return Awaiter(duration);
+        co_await makeCallbackSender<>([executor](const auto& completer)
+            { executor.submit([completer]() { completer(); }); });
+    } while (!executor.isInExecutorThread());
 }
 
 } // namespace nx::coro

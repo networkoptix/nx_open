@@ -2,7 +2,6 @@
 
 #pragma once
 
-#include <coroutine>
 #include <memory>
 #include <tuple>
 #include <utility>
@@ -75,7 +74,8 @@ public:
     /**
      * Handlers submitted to an instance constructed with this constructor or its copies
      * will be called from the thread associated with object. Destroying the object is allowed,
-     * submitted handlers will not be called in that case.
+     * submitted handlers will not be called in that case. The object must not move to another
+     * thread: dispatch() and isInExecutorThread() use the thread it has now.
      */
     AsyncHandlerExecutor(QObject* object);
 
@@ -116,6 +116,15 @@ public:
     }
 
     /**
+     * Like submit(), but called on the executor's thread, runs the handler inline. If the object
+     * is gone, the handler is destroyed uncalled.
+     */
+    void dispatch(MoveOnlyFunc<void()> handler) const;
+
+    /** Whether this is the executor's thread; any thread is, for a default-constructed one. */
+    bool isInExecutorThread() const;
+
+    /**
      * Bind handler to be invoked in appropriate thread.
      *
      * @param handler Handler to wrap. Must be movable.
@@ -132,18 +141,6 @@ public:
                 submit(std::move(handler), std::forward<decltype(args)>(args)...);
             };
     }
-
-    struct NX_UTILS_API Awaiter
-    {
-        Awaiter(std::shared_ptr<Impl> impl): m_impl(std::move(impl)) {}
-        bool await_ready() const noexcept;
-        void await_suspend(std::coroutine_handle<> h);
-        void await_resume() const;
-    private:
-        std::shared_ptr<Impl> m_impl;
-    };
-
-    auto operator co_await() const noexcept { return Awaiter(this->m_impl); }
 
 private:
     void submitImpl(MoveOnlyFunc<void()>&& handler) const;

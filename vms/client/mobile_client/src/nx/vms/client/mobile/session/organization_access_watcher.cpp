@@ -5,8 +5,7 @@
 #include <QtCore/QPointer>
 #include <QtCore/QTimer>
 
-#include <nx/utils/coro/task_utils.h>
-#include <nx/utils/coro/when_all.h>
+#include <nx/utils/coro/task.h>
 #include <nx/utils/log/log.h>
 #include <nx/utils/url_query.h>
 #include <nx/vms/client/core/access/organization_access.h>
@@ -83,22 +82,20 @@ struct OrganizationAccessWatcher::Private
     }
 
     /** Checks the access by the Channel Partners and the Organizations of the User. */
-    nx::coro::FireAndForget requestCloudAccess(
-        QPointer<core::CloudStatusWatcher> cloudStatusWatcher)
+    nx::coro::Task<> requestCloudAccess(QPointer<core::CloudStatusWatcher> cloudStatusWatcher)
     {
-        // The watcher may be destroyed before the result is received.
-        co_await nx::coro::guard(q);
-        co_await nx::coro::guard(cloudStatusWatcher.data());
+        if (!cloudStatusWatcher)
+        {
+            handleAccess(std::nullopt);
+            co_return;
+        }
 
-        // The requests keep references to their parameters.
-        nx::UrlQuery organizationsQuery;
-        organizationsQuery.addQueryItem("includeChildOrgs", "true");
-
-        auto [channelPartners, organizations] = co_await nx::coro::whenAll(
+        auto [channelPartners, organizations] = co_await stdexec::when_all(
             core::cloudGet<core::ChannelPartnerList>(
                 cloudStatusWatcher, core::kChannelPartnersPath),
-            core::cloudGet<core::OrganizationList>(
-                cloudStatusWatcher, core::kOrganizationsPath, organizationsQuery));
+            core::cloudGet<core::OrganizationList>(cloudStatusWatcher,
+                core::kOrganizationsPath,
+                nx::UrlQuery().addQueryItem("includeChildOrgs", "true")));
 
         // The lists are not received when the Cloud is not online or a request fails.
         if (!channelPartners || !organizations)
@@ -110,6 +107,9 @@ struct OrganizationAccessWatcher::Private
         handleAccess(
             core::canLogInToOrganization(organizationId, *channelPartners, *organizations));
     }
+
+    // Destroyed first, with the watcher: stops the check before the members it uses go.
+    nx::coro::TaskScope taskScope;
 };
 
 OrganizationAccessWatcher::OrganizationAccessWatcher(nx::Uuid organizationId, QObject* parent):
@@ -141,7 +141,7 @@ void OrganizationAccessWatcher::stop()
 
 void OrganizationAccessWatcher::requestAccess()
 {
-    d->requestCloudAccess(appContext()->cloudStatusWatcher());
+    d->taskScope.spawn(d->requestCloudAccess(appContext()->cloudStatusWatcher()));
 }
 
 void OrganizationAccessWatcher::handleAccess(std::optional<bool> canLogIn)

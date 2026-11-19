@@ -2,9 +2,9 @@
 
 #include "async_handler_executor.h"
 
-#include <nx/utils/coro/task.h>
-#include <nx/utils/coro/task_utils.h>
-#include <nx/utils/scope_guard.h>
+#include <QtCore/QPointer>
+#include <QtCore/QThread>
+
 #include <nx/utils/thread_affinity_deleter.h>
 
 #include "async_handler_executor_detail.h"
@@ -19,6 +19,23 @@ void async_handler_executor_detail::DeferredImpl::submit(MoveOnlyFunc<void()>&& 
     });
 }
 
+void async_handler_executor_detail::DeferredImpl::dispatch(MoveOnlyFunc<void()>&& handler)
+{
+    if (QThread::currentThread() == thread())
+    {
+        if (isTargetAlive())
+            handler();
+        return;
+    }
+
+    submit(std::move(handler));
+}
+
+bool async_handler_executor_detail::DeferredImpl::isInExecutorThread() const
+{
+    return QThread::currentThread() == thread();
+}
+
 namespace {
 
 class ImmediateImpl:
@@ -29,22 +46,31 @@ public:
     {
         handler();
     }
+
+    void dispatch(MoveOnlyFunc<void()>&& handler) override { handler(); }
+    bool isInExecutorThread() const override { return true; }
 };
 
 class ObjectImpl:
     public async_handler_executor_detail::DeferredImpl
 {
 public:
-    explicit ObjectImpl(QObject* object)
+    explicit ObjectImpl(QObject* object): m_object(object)
     {
         moveToThread(object->thread());
-        connect(this, &DeferredImpl::execute, object,
-            [](auto arg)
-            {
-                (*arg.handler)();
-            },
-            Qt::QueuedConnection); //< Avoid resuming in await_suspend when on the same thread.
+        connect(
+            this,
+            &DeferredImpl::execute,
+            object,
+            [](auto arg) { (*arg.handler)(); },
+            Qt::QueuedConnection); //< Even on the same thread: submit() never runs it inline.
     }
+
+protected:
+    virtual bool isTargetAlive() const override { return !m_object.isNull(); }
+
+private:
+    QPointer<QObject> m_object;
 };
 
 class ThreadImpl:
@@ -54,12 +80,12 @@ public:
     explicit ThreadImpl(QThread* thread)
     {
         moveToThread(thread);
-        connect(this, &DeferredImpl::execute, this,
-            [](auto arg)
-            {
-                (*arg.handler)();
-            },
-            Qt::QueuedConnection); //< Avoid resuming in await_suspend when on the same thread.
+        connect(
+            this,
+            &DeferredImpl::execute,
+            this,
+            [](auto arg) { (*arg.handler)(); },
+            Qt::QueuedConnection); //< Even on the same thread: submit() never runs it inline.
     }
 };
 
@@ -85,37 +111,14 @@ void AsyncHandlerExecutor::submitImpl(MoveOnlyFunc<void()>&& handler) const
     m_impl->submit(std::move(handler));
 }
 
-bool AsyncHandlerExecutor::Awaiter::await_ready() const noexcept
+void AsyncHandlerExecutor::dispatch(MoveOnlyFunc<void()> handler) const
 {
-    return dynamic_cast<ImmediateImpl*>(m_impl.get());
+    m_impl->dispatch(std::move(handler));
 }
 
-void AsyncHandlerExecutor::Awaiter::await_suspend(std::coroutine_handle<> h)
+bool AsyncHandlerExecutor::isInExecutorThread() const
 {
-    auto guard = nx::utils::makeScopeGuard(
-        [h, this]() mutable
-        {
-            m_impl.reset();
-            h.resume();
-        });
-
-    m_impl->submit(
-        [h = std::move(h), guard = std::move(guard)]() mutable
-        {
-            if (nx::coro::isCancelRequested(h))
-            {
-                guard.fire();
-                return;
-            }
-            guard.disarm();
-            h.resume();
-        });
-}
-
-void AsyncHandlerExecutor::Awaiter::await_resume() const
-{
-    if (!m_impl)
-        throw nx::coro::TaskCancelException();
+    return m_impl->isInExecutorThread();
 }
 
 } // namespace nx::utils

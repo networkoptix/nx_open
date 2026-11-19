@@ -121,6 +121,15 @@ bool canLogInToOrg(Organization org, const std::optional<ChannelPartner>& partne
     return model.indexFromNodeId(org.id).data(OrganizationsModel::CanLogInToOrgRole).toBool();
 }
 
+// Reports Online without any cloud connection: setStatusWatcher() then starts polling
+// synchronously, the first cloudGet fails inline (no connection) and the poll loop settles
+// suspended on the retry timer - a stable state for testing restart/teardown behavior.
+class OnlineCloudStatusWatcher: public CloudStatusWatcher
+{
+public:
+    Status status() const override { return Online; }
+};
+
 } // namespace
 
 // ------------------------------------------------------------------------------------------------
@@ -890,6 +899,70 @@ void OrganizationsModelTest::thenSortedTreeIs(const QStringList& tree)
 
 // ------------------------------------------------------------------------------------------------
 // OrganizationsModel tests
+
+TEST_F(OrganizationsModelTest, pollingRestartKeepsUiState)
+{
+    // CloudStatusWatcher requires the application context.
+    const ApplicationContext appContext(
+        ApplicationContext::Mode::unitTests,
+        Qn::SerializationFormat::json,
+        nx::vms::api::PeerType::desktopClient);
+
+    OnlineCloudStatusWatcher watcher;
+
+    model.setStatusWatcher(&watcher);
+
+    // Polling started and settled suspended on the retry timer.
+    ASSERT_TRUE(model.topLevelLoading());
+    ASSERT_FALSE(model.firstLoadAttemptFinished());
+
+    int firstLoadChanges = 0;
+    int loadingChanges = 0;
+    const QObject counterContext; //< Disconnects the counters before they go out of scope.
+    QObject::connect(&model, &OrganizationsModel::firstLoadAttemptFinishedChanged,
+        &counterContext, [&firstLoadChanges]() { ++firstLoadChanges; });
+    QObject::connect(&model, &OrganizationsModel::topLevelLoadingChanged,
+        &counterContext, [&loadingChanges]() { ++loadingChanges; });
+
+    // Re-evaluating a QML binding sets the watcher to null and back, which restarts polling
+    // while the previous loop is still loading. The old loop unwinds inline here, before the
+    // state is reset; its unwind must emit no firstLoadAttemptFinished or loading-state signals.
+    model.setStatusWatcher(nullptr);
+    model.setStatusWatcher(&watcher);
+
+    EXPECT_FALSE(model.firstLoadAttemptFinished());
+    EXPECT_TRUE(model.topLevelLoading());
+    EXPECT_EQ(0, firstLoadChanges);
+    EXPECT_EQ(0, loadingChanges);
+}
+
+TEST_F(OrganizationsModelTest, destructionEmitsNoSignals)
+{
+    // CloudStatusWatcher requires the application context.
+    const ApplicationContext appContext(
+        ApplicationContext::Mode::unitTests,
+        Qn::SerializationFormat::json,
+        nx::vms::api::PeerType::desktopClient);
+
+    OnlineCloudStatusWatcher watcher;
+
+    int signalCount = 0;
+
+    {
+        OrganizationsModel localModel;
+        localModel.setStatusWatcher(&watcher);
+
+        ASSERT_TRUE(localModel.topLevelLoading());
+
+        QObject::connect(&localModel, &OrganizationsModel::firstLoadAttemptFinishedChanged,
+            [&signalCount]() { ++signalCount; });
+        QObject::connect(&localModel, &OrganizationsModel::topLevelLoadingChanged,
+            [&signalCount]() { ++signalCount; });
+    } //< The suspended poll loop unwinds during destruction.
+
+    // A dying model must not emit UI signals from its unwinding coroutines.
+    EXPECT_EQ(0, signalCount);
+}
 
 TEST_F(OrganizationsModelTest, removal)
 {

@@ -12,6 +12,8 @@ class AsyncHandlerExecutor::Impl
 {
 public:
     virtual void submit(MoveOnlyFunc<void()>&& handler) = 0;
+    virtual void dispatch(MoveOnlyFunc<void()>&& handler) = 0;
+    virtual bool isInExecutorThread() const = 0;
 
 protected:
     virtual ~Impl() = default;
@@ -36,6 +38,12 @@ class DeferredImpl:
 
 public:
     void submit(MoveOnlyFunc<void()>&& handler) override;
+    void dispatch(MoveOnlyFunc<void()>&& handler) override;
+    bool isInExecutorThread() const override;
+
+protected:
+    /** Called in this object's thread. */
+    virtual bool isTargetAlive() const { return true; }
 
 signals:
     void execute(

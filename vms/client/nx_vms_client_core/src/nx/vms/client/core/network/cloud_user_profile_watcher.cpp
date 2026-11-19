@@ -57,7 +57,7 @@ QString getInitials(const QString& fullName)
 CloudUserProfileWatcher::CloudUserProfileWatcher(QObject* parent):
     base_type(parent)
 {
-    run();
+    m_taskScope.spawn(run());
 }
 
 CloudUserProfileWatcher::~CloudUserProfileWatcher()
@@ -111,9 +111,8 @@ QUrl CloudUserProfileWatcher::avatarUrl() const
 
 using namespace std::chrono_literals;
 
-nx::coro::FireAndForget CloudUserProfileWatcher::run()
+nx::coro::Task<> CloudUserProfileWatcher::run()
 {
-    co_await nx::coro::guard(this);
     co_await nx::coro::whenProperty(
         this,
         "statusWatcher",
@@ -144,12 +143,19 @@ void CloudUserProfileWatcher::resetProfile()
     emit accountBelongsToOrganizationChanged();
 }
 
-nx::coro::FireAndForget CloudUserProfileWatcher::startPolling()
+void CloudUserProfileWatcher::startPolling()
 {
-    const auto revision = ++m_revision;
-    co_await nx::coro::cancelIf(
-        [self = QPointer(this), revision] { return !self || revision != self->m_revision; });
+    // Stop the previous polling coroutine first. It unwinds inside request_stop(), or with a reply
+    // queued to this thread already, when that runs; it runs no more of its code either way.
+    if (m_pollStopSource)
+        m_pollStopSource->request_stop();
+    m_pollStopSource = std::make_shared<coro::StopSource>();
 
+    m_taskScope.spawn(pollLoop(), m_pollStopSource);
+}
+
+nx::coro::Task<> CloudUserProfileWatcher::pollLoop()
+{
     for (;;)
     {
         co_await nx::coro::whenProperty(

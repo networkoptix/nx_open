@@ -6,13 +6,14 @@
 #include <QtCore/QUrl>
 #include <QtCore/QUrlQuery>
 
-#include <nx/cloud/db/client/data/system_data.h>
 #include <nx/cloud/db/client/cdb_connection.h>
+#include <nx/cloud/db/client/data/system_data.h>
 #include <nx/network/deprecated/asynchttpclient.h>
 #include <nx/network/url/url_builder.h>
 #include <nx/utils/coro/task.h>
 #include <nx/utils/coro/task_utils.h>
 #include <nx/utils/random.h>
+#include <nx/utils/scope_guard.h>
 #include <nx/vms/client/core/application_context.h>
 #include <nx/vms/client/core/network/cloud_connection_factory.h>
 #include <nx/vms/client/core/network/cloud_status_watcher.h>
@@ -154,71 +155,40 @@ concept Paginated = requires(T t) {
     { t.results } -> std::ranges::range;
 };
 
+// A single GET request to the cloud API, completing on the main thread.
+template<typename T>
+auto cloudGetSender(nx::cloud::db::client::Connection* connection,
+    const std::string& path,
+    const nx::UrlQuery& query)
+{
+    return nx::coro::makeCallbackSender<CloudResult<T>>(nx::utils::AsyncHandlerExecutor(qApp),
+        [connection, path, query](const auto& completer)
+        {
+            // A dropped callback reports an error.
+            auto dropGuard = nx::utils::makeScopeGuard([completer]()
+                { completer(std::unexpected(nx::cloud::db::api::ResultCode::unknownError)); });
+
+            connection->requestsExecutor()->makeAsyncCall<T>(nx::network::http::Method::get,
+                path,
+                query,
+                [completer, guard = std::move(dropGuard)](
+                    nx::cloud::db::api::ResultCode code, auto data) mutable
+                {
+                    guard.disarm();
+
+                    if (code != nx::cloud::db::api::ResultCode::ok)
+                        completer(std::unexpected(code));
+                    else
+                        completer(std::move(data));
+                });
+        });
+}
+
 // Makes a single GET request to the cloud API. Resumes on the main thread.
 template<typename T>
 nx::coro::Task<CloudResult<T>> cloudGetSinglePage(
-    CloudStatusWatcher* statusWatcher,
-    const std::string& path,
-    const nx::UrlQuery& query = {})
+    CloudStatusWatcher* statusWatcher, std::string path, nx::UrlQuery query = {})
 {
-    struct Awaiter
-    {
-        Awaiter(
-            nx::cloud::db::client::Connection* connection,
-            const std::string& path,
-            const nx::UrlQuery& query)
-            :
-            m_connection(connection),
-            m_path(path),
-            m_query(query)
-        {
-        }
-
-        bool await_ready() const { return false; }
-
-        void await_suspend(std::coroutine_handle<> h)
-        {
-            auto g = nx::utils::ScopeGuard(
-                [h]()
-                {
-                    QMetaObject::invokeMethod(
-                        qApp,
-                        [h]() mutable { h.resume(); },
-                        Qt::QueuedConnection);
-                });
-
-            m_connection->requestsExecutor()->makeAsyncCall<T>(
-                nx::network::http::Method::get,
-                m_path,
-                m_query,
-                [this, g = std::move(g)](nx::cloud::db::api::ResultCode code, auto data) mutable
-                {
-                    if (code != nx::cloud::db::api::ResultCode::ok)
-                        m_result = std::unexpected(code);
-                    else
-                        m_result = std::move(data);
-
-                    // Resume the coroutine at the exit of the current scope.
-                    auto runAtScopeExit = std::move(g);
-                });
-        }
-
-        CloudResult<T> await_resume()
-        {
-            if (!m_result)
-                return std::unexpected(nx::cloud::db::api::ResultCode::unknownError);
-
-            auto result = std::move(*m_result);
-
-            return result;
-        }
-
-        nx::cloud::db::client::Connection* const m_connection;
-        std::string m_path;
-        nx::UrlQuery m_query;
-        std::optional<CloudResult<T>> m_result;
-    };
-
     size_t retries = 3;
 
     using namespace std::chrono;
@@ -233,7 +203,7 @@ nx::coro::Task<CloudResult<T>> cloudGetSinglePage(
             co_return std::unexpected(nx::cloud::db::api::ResultCode::networkError);
         }
 
-        auto result = co_await Awaiter(statusWatcher->cloudConnection(), path, query);
+        auto result = co_await cloudGetSender<T>(statusWatcher->cloudConnection(), path, query);
         if (!result
             && result.error() == nx::cloud::db::api::ResultCode::tooManyRequests
             && retries > 0)
@@ -255,11 +225,10 @@ nx::coro::Task<CloudResult<T>> cloudGetSinglePage(
 
 // Makes a GET request to the cloud API. Resumes on the main thread. For non-paginated types,
 // returns the result directly.
-template<typename T> requires (!Paginated<T>)
+template<typename T>
+    requires(!Paginated<T>)
 nx::coro::Task<CloudResult<T>> cloudGet(
-    CloudStatusWatcher* statusWatcher,
-    const std::string& path,
-    const nx::UrlQuery& query = {})
+    CloudStatusWatcher* statusWatcher, std::string path, nx::UrlQuery query = {})
 {
     co_return co_await cloudGetSinglePage<T>(statusWatcher, path, query);
 }
@@ -268,9 +237,7 @@ nx::coro::Task<CloudResult<T>> cloudGet(
 // merges results.
 template<Paginated T>
 nx::coro::Task<CloudResult<T>> cloudGet(
-    CloudStatusWatcher* statusWatcher,
-    const std::string& path,
-    const nx::UrlQuery& query = {})
+    CloudStatusWatcher* statusWatcher, std::string path, nx::UrlQuery query = {})
 {
     auto firstPage = co_await cloudGetSinglePage<T>(statusWatcher, path, query);
     if (!firstPage)

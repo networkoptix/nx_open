@@ -6,9 +6,10 @@
 #include <ranges>
 
 #include <network/system_helpers.h>
+#include <nx/utils/coro/run_all.h>
 #include <nx/utils/coro/task_utils.h>
-#include <nx/utils/coro/when_all.h>
 #include <nx/utils/guarded_callback.h>
+#include <nx/utils/scope_guard.h>
 #include <nx/utils/scoped_connections.h>
 #include <nx/utils/std/algorithm.h>
 #include <nx/utils/string.h>
@@ -261,7 +262,6 @@ struct OrganizationsModel::Private
     QSet<nx::Uuid> accessibleOrgs;
     bool topLevelLoading = false;
     bool firstLoadAttemptFinished = false;
-    uint64_t updateGeneration = 0;
 
     nx::utils::ScopedConnection statusConnection;
     CloudStatusWatcher::Status prevStatus = CloudStatusWatcher::LoggedOut;
@@ -845,7 +845,8 @@ struct OrganizationsModel::Private
     void setHasChannelPartners(bool value);
     void setHasOrganizations(bool value);
 
-    coro::FireAndForget startPolling();
+    void startPolling();
+    coro::Task<> pollLoop();
     coro::Task<bool> loadOrgAsync(struct Organization org);
     coro::Task<bool> loadOrgListAsync(std::vector<struct Organization> orgList);
 
@@ -954,6 +955,12 @@ struct OrganizationsModel::Private
                 updateNodeAccess(node, accessible);
         }
     }
+
+    // Stops the polling coroutine on restart; the coroutine keeps it alive.
+    std::shared_ptr<coro::StopSource> pollStopSource;
+
+    // Last member: destroyed first, while the members the coroutines use are alive.
+    coro::TaskScope taskScope;
 };
 
 OrganizationsModel::OrganizationsModel(QObject* parent):
@@ -1385,12 +1392,9 @@ coro::Task<bool> OrganizationsModel::Private::loadOrgAsync(struct Organization o
         "/partners/api/v3/organizations/%1/cloud_systems/user_systems/",
         org.id.toSimpleStdString()).toStdString();
 
-    auto [groupStructure, systems] = co_await nx::coro::whenAll(
-        cloudGet<std::vector<GroupStructure>>(
-            statusWatcher,
-            groupsPath),
-        cloudGet<SystemList>(
-            statusWatcher,
+    auto [groupStructure, systems] = co_await stdexec::when_all(
+        cloudGet<std::vector<GroupStructure>>(statusWatcher, groupsPath),
+        cloudGet<SystemList>(statusWatcher,
             systemsPath,
             nx::UrlQuery()
                 .addQueryItem("rootOnly", "false")
@@ -1546,32 +1550,43 @@ std::vector<struct Organization> OrganizationsModel::Private::setChannelPartners
     return organizationsForLoad;
 }
 
-coro::FireAndForget OrganizationsModel::Private::startPolling()
+void OrganizationsModel::Private::startPolling()
 {
-    setFirstLoadAttemptFinished(false);
-    ++updateGeneration;
+    // The old coroutine unwinds inside request_stop(), or with a reply queued to this thread
+    // already, when that runs; seeing the stop, its cleanup leaves the state to the new one.
+    if (pollStopSource)
+        pollStopSource->request_stop();
+    pollStopSource = std::make_shared<coro::StopSource>();
 
-    co_await nx::coro::cancelIf(
-        [thisGeneration = updateGeneration, self = QPointer(q)]()
-        {
-            NX_ASSERT(qApp->thread() == QThread::currentThread());
-            return !self || thisGeneration != self->d->updateGeneration;
-        });
+    setFirstLoadAttemptFinished(false);
+
+    taskScope.spawn(pollLoop(), pollStopSource);
+}
+
+coro::Task<> OrganizationsModel::Private::pollLoop()
+{
+    // Triggered both by a restart (pollStopSource) and by closing taskScope.
+    const auto stopToken = co_await coro::currentStopToken();
 
     setTopLevelLoading(statusWatcher->status() != CloudStatusWatcher::LoggedOut);
-    const auto guard = nx::utils::ScopeGuard(
-        nx::utils::guarded(
-            q,
-            [this, thisGeneration = updateGeneration]()
-            {
-                if (thisGeneration == updateGeneration)
-                    setTopLevelLoading(false);
-            }));
+
+    // Not on cancellation: on restart startPolling() sets the state, and during destruction the
+    // model must not emit signals, which guarded() cannot prevent inside ~Private.
+    const auto guard = nx::utils::ScopeGuard(nx::utils::guarded(q,
+        [this, stopToken]()
+        {
+            if (!stopToken.stop_requested())
+                setTopLevelLoading(false);
+        }));
 
     for (;;)
     {
-        const auto firstLoadAttemptFinishedGuard = nx::utils::ScopeGuard(
-            nx::utils::guarded(q, [this]() { setFirstLoadAttemptFinished(true);}));
+        const auto firstLoadAttemptFinishedGuard = nx::utils::ScopeGuard(nx::utils::guarded(q,
+            [this, stopToken]()
+            {
+                if (!stopToken.stop_requested())
+                    setFirstLoadAttemptFinished(true);
+            }));
 
         if (!NX_ASSERT(statusWatcher))
             co_return;
@@ -1582,7 +1597,7 @@ coro::FireAndForget OrganizationsModel::Private::startPolling()
             [](auto value) { return value == CloudStatusWatcher::Online; });
 
         // Load Partners/Organizations.
-        auto [channelPartnerList, orgList] = co_await coro::whenAll(
+        auto [channelPartnerList, orgList] = co_await stdexec::when_all(
             cloudGet<ChannelPartnerList>(statusWatcher, kChannelPartnersPath),
             cloudGet<OrganizationList>(statusWatcher,
                 kOrganizationsPath,

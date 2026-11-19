@@ -1,5 +1,7 @@
 // Copyright 2018-present Network Optix, Inc. Licensed under MPL 2.0: www.mozilla.org/MPL/2.0/
 
+#pragma once
+
 #include <nx/network/http/auth_tools.h>
 #include <nx/utils/coro/task.h>
 #include <nx/utils/move_only_func.h>
@@ -34,37 +36,12 @@ private:
 
     auto receiveToken()
     {
-        struct TokenAwaiter
-        {
-            TokenAwaiter(RequestRerunner* rerunner): m_rerunner(rerunner)
+        return nx::coro::makeCallbackSender<RefreshResult>(
+            [this](const auto& completer)
             {
-            }
-
-            bool await_ready() const { return false; }
-
-            void await_suspend(std::coroutine_handle<> h)
-            {
-                auto guard = nx::utils::makeScopeGuard([h]() mutable { h(); });
-                m_rerunner->m_resumableRequests.push_back(
-                    [h = std::move(h), guard = std::move(guard), this](
-                        RefreshResult result) mutable
-                    {
-                        guard.disarm();
-                        m_result = std::move(result);
-                        h();
-                    });
-            }
-
-            RefreshResult await_resume() noexcept
-            {
-                return std::move(m_result);
-            }
-
-            RequestRerunner* const m_rerunner;
-            RefreshResult m_result{std::unexpected(RefreshError::internalError)};
-        };
-
-        return TokenAwaiter{this};
+                m_resumableRequests.push_back(
+                    [completer](RefreshResult result) { completer(std::move(result)); });
+            });
     }
 
     bool hasRequestsToRerun() const { return !m_resumableRequests.empty(); }

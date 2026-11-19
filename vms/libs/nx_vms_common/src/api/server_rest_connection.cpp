@@ -26,6 +26,7 @@
 #include <nx/network/http/custom_headers.h>
 #include <nx/network/http/http_types.h>
 #include <nx/network/rest/result.h>
+#include <nx/network/socket_global.h>
 #include <nx/network/ssl/helpers.h>
 #include <nx/network/url/url_builder.h>
 #include <nx/reflect/json.h>
@@ -34,12 +35,14 @@
 #include <nx/reflect/urlencoded/serializer.h>
 #include <nx/utils/buffer.h>
 #include <nx/utils/coro/task_utils.h>
+#include <nx/utils/elapsed_timer.h>
 #include <nx/utils/guarded_callback.h>
 #include <nx/utils/i18n/translation_manager.h>
 #include <nx/utils/json/qjson.h>
 #include <nx/utils/json/qt_containers_reflect.h>
 #include <nx/utils/log/log.h>
 #include <nx/utils/random.h>
+#include <nx/utils/scope_guard.h>
 #include <nx/vms/api/analytics/device_agent_active_setting_changed_request.h>
 #include <nx/vms/api/analytics/device_agent_settings_request.h>
 #include <nx/vms/api/data/device_actions.h>
@@ -152,109 +155,56 @@ struct ServerConnection::Private
 {
     using ContextPtr = nx::network::http::ClientPool::ContextPtr;
 
-    ~Private()
-    {
-        decltype(pendingRequests) handles;
-        {
-            NX_MUTEX_LOCKER lock(&mutex);
-            std::swap(handles, pendingRequests);
-        }
-        for (const auto handle: handles)
-            httpClientPool->terminate(handle);
-    }
-
-    auto executeRequestAwaitable(
-        nx::network::http::ClientPool::Request request,
+    // Completes with the reply context on the thread delivering it: the AIO thread, the thread
+    // calling cancelRequest() or destroying the connection, or for a reply arriving before
+    // sendRequest() returns, the starting thread. The coroutine must call removePending(). The
+    // reply callback may outlive this object, so it uses only its own copies.
+    auto makeRequestSender(nx::network::http::ClientPool::Request request,
         std::optional<nx::network::http::AsyncClient::Timeouts> timeouts,
-        HandleCallback onSuspend,
-        const nx::log::Tag& logTag)
+        HandleCallback onSuspend)
     {
-        struct RequestAwaiter
-        {
-            RequestAwaiter(
-                rest::ServerConnection* connection,
-                nx::network::http::ClientPool::Request request,
-                std::optional<nx::network::http::AsyncClient::Timeouts> timeouts,
-                HandleCallback onSuspend,
-                const nx::log::Tag& logTag)
-                :
-                m_connection(connection),
-                m_request(std::move(request)),
-                m_timeouts(timeouts),
-                m_onSuspend(std::move(onSuspend)),
-                m_logTag(logTag)
+        return nx::coro::makeCallbackSender<nx::network::http::ClientPool::ContextPtr>(
+            [this, request = std::move(request), timeouts, onSuspend = std::move(onSuspend)](
+                const auto& completer) mutable
             {
-            }
-
-            bool await_ready() const { return false; }
-
-            void await_suspend(std::coroutine_handle<> h)
-            {
-                auto guard = nx::utils::ScopeGuard(
-                    [this, h]()
-                    {
-                        m_context.reset();
-                        h();
-                    });
-
-                auto connection = m_connection;
-
-                auto removePending = nx::utils::AsyncHandlerExecutor(connection).bind(
-                    [connection](Handle handle)
-                    {
-                        connection->d->removePending(handle);
-                    });
-
-                auto onSuspend = std::move(m_onSuspend);
-
-                auto context = connection->d->prepareContext(
-                    m_request,
-                    [this, h = std::move(h), guard = std::move(guard),
-                        removePending = std::move(removePending)](
-                        nx::network::http::ClientPool::ContextPtr context) mutable
-                    {
-                        // Executes in asio thread.
-                        const auto osErrorCode = context->systemError;
-
-                        NX_VERBOSE(m_logTag, "<%1> Reply %2 %3 Error: %4, Status: %5",
-                            context->handle, context->request.method, context->request.url,
-                            osErrorCode, context->getStatusLine().statusCode);
-
-                        m_context = std::move(context);
-                        guard.disarm();
-                        removePending(m_context->handle);
-
-                        h();
-                    },
-                    m_timeouts);
-
-                auto handle = connection->d->sendRequest(context);
-                // If we resumed from sendRequest() immediately, `this` is already destroyed!
-                if (handle != 0)
+                // Uses objects this one does not own: none starts once the connection is being
+                // destroyed, and its destructor waits for one in progress, which does not block.
                 {
-                    connection->d->addPending(handle);
-                    onSuspend(handle);
+                    NX_MUTEX_LOCKER lock(&mutex);
+                    if (closing)
+                        return completer.setStopped();
+                    ++sending;
                 }
-            }
 
-            nx::network::http::ClientPool::ContextPtr await_resume() const
-            {
-                if (!m_context)
-                    throw TaskCancelException();
-                return m_context;
-            }
+                auto context = prepareContext(
+                    request,
+                    [completer, logTag = logTag](nx::network::http::ClientPool::ContextPtr context)
+                    {
+                        NX_VERBOSE(logTag,
+                            "<%1> Reply %2 %3 Error: %4, Status: %5",
+                            context->handle,
+                            context->request.method,
+                            context->request.url,
+                            context->systemError,
+                            context->getStatusLine().statusCode);
 
-            QPointer<rest::ServerConnection> m_connection;
-            nx::network::http::ClientPool::Request m_request;
-            std::optional<nx::network::http::AsyncClient::Timeouts> m_timeouts;
-            HandleCallback m_onSuspend;
-            nx::log::Tag m_logTag;
+                        completer(std::move(context));
+                    },
+                    timeouts);
 
-            nx::network::http::ClientPool::ContextPtr m_context;
-        };
+                // A reply arriving meanwhile is delivered after this returns, once it is pending.
+                auto handle = sendRequest(context);
+                {
+                    NX_MUTEX_LOCKER lock(&mutex);
+                    if (handle != 0)
+                        pendingRequests.insert(handle);
+                    --sending;
+                }
+                sendingDone.wakeAll();
 
-        return RequestAwaiter{
-            this->q, std::move(request), std::move(timeouts), std::move(onSuspend), logTag};
+                if (handle != 0)
+                    onSuspend(handle);
+            });
     }
 
     Handle executeRequest(
@@ -265,8 +215,10 @@ struct ServerConnection::Private
         nx::utils::AsyncHandlerExecutor executor,
         std::optional<Timeouts> timeouts = std::nullopt);
 
-    // Coroutine-based request execution, resumes the coroutine on ASIO thread!
-    // Reports rest::Handle from HttpClientPool via onSuspend callback.
+    // Coroutine-based request execution. Completes on the thread of the last reply (see
+    // makeRequestSender()), on the GUI thread if the session could not be refreshed, or on the
+    // thread destroying the connection if that stopped the refresh. Reports rest::Handle from
+    // HttpClientPool via onSuspend callback.
     nx::coro::Task<
         std::tuple<
             std::unique_ptr<BaseResultContext>,
@@ -286,11 +238,20 @@ struct ServerConnection::Private
         nx::MoveOnlyFunc<void (ContextPtr)> callback,
         std::optional<Timeouts> timeouts);
 
-    void addPending(rest::Handle handle)
-    {
-        NX_MUTEX_LOCKER lock(&mutex);
-        pendingRequests.insert(handle);
-    }
+    // On the GUI thread: the token that replaced `usedToken` meanwhile, or a new one from a
+    // session refresh.
+    nx::coro::Task<std::optional<nx::network::http::AuthToken>> refreshToken(
+        nx::network::http::AuthToken usedToken,
+        nx::vms::common::SessionTokenHelperPtr helper,
+        BaseResultContext* requestContext);
+
+    // executeRequestAsync() with the reply logged.
+    using RequestResult = std::tuple<std::unique_ptr<BaseResultContext>, rest::Handle>;
+    nx::coro::Task<RequestResult> executeLogged(nx::network::http::ClientPool::Request request,
+        std::unique_ptr<BaseResultContext> requestContext,
+        std::optional<Timeouts> timeouts,
+        nx::vms::common::SessionTokenHelperPtr helper,
+        HandleCallback onHandle);
 
     void removePending(rest::Handle handle)
     {
@@ -298,7 +259,6 @@ struct ServerConnection::Private
         pendingRequests.erase(handle);
     }
 
-    ServerConnection* const q;
     const nx::vms::common::SystemContext* systemContext = nullptr;
     nx::network::http::ClientPool* const httpClientPool;
     const nx::Uuid auditId;
@@ -329,16 +289,17 @@ struct ServerConnection::Private
 
     std::map<Handle, Handle> substitutions;
     std::set<Handle> pendingRequests;
+    bool closing = false;
+    int sending = 0; //< Requests being sent.
+    nx::WaitCondition sendingDone;
+
+    // Kept alive by its own close() in ~ServerConnection until its tasks are done.
+    nx::coro::TaskScope taskScope;
 };
 
 ServerConnection::ServerConnection(
-    nx::vms::common::SystemContext* systemContext,
-    nx::Uuid serverId,
-    nx::Uuid userId)
-    :
-    d(new Private{
-        .q = this,
-        .systemContext = systemContext,
+    nx::vms::common::SystemContext* systemContext, nx::Uuid serverId, nx::Uuid userId):
+    d(new Private{.systemContext = systemContext,
         .httpClientPool = systemContext->httpClientPool(),
         .auditId = systemContext->auditId(),
         .serverId = serverId,
@@ -352,24 +313,19 @@ ServerConnection::ServerConnection(
     NX_VERBOSE(d->logTag, "Create");
 }
 
-ServerConnection::ServerConnection(
-    nx::network::http::ClientPool* httpClientPool,
+ServerConnection::ServerConnection(nx::network::http::ClientPool* httpClientPool,
     const nx::Uuid& serverId,
     const nx::Uuid& auditId,
     nx::vms::common::AbstractCertificateVerifier* certificateVerifier,
     nx::network::SocketAddress address,
-    nx::network::http::Credentials credentials)
-    :
+    nx::network::http::Credentials credentials):
     QObject(),
-    d(new Private{
-        .q = this,
-        .systemContext = nullptr,
+    d(new Private{.systemContext = nullptr,
         .httpClientPool = httpClientPool,
         .auditId = auditId,
         .serverId = serverId,
         .logTag = makeLogTag(this, serverId, "D"),
-        .directConnect{Private::DirectConnect{
-            .certificateVerifier = certificateVerifier,
+        .directConnect{Private::DirectConnect{.certificateVerifier = certificateVerifier,
             .address = std::move(address),
             .credentials = std::move(credentials)}}})
 {
@@ -394,6 +350,29 @@ ServerConnection::~ServerConnection()
         NX_ASSERT(d->directConnect->certificateVerifier,
             "%1: Certificate verifier already destroyed", d->logTag);
     }
+
+    // Terminated first: each request still awaiting its reply completes as cancelled, and its
+    // callback is called. One whose reply an AIO thread is delivering right now may be stopped
+    // by the close below instead; its callback is then not called.
+    decltype(d->pendingRequests) handles;
+    {
+        NX_MUTEX_LOCKER lock(&d->mutex);
+        d->closing = true;
+        while (d->sending > 0)
+            d->sendingDone.wait(&d->mutex);
+        std::swap(handles, d->pendingRequests);
+    }
+    for (const auto handle: handles)
+        d->httpClientPool->terminate(handle);
+
+    // A request waiting for a session refresh, or about to be re-sent after one, ends with the
+    // expired session, and its callback is called. Private lives until the tasks are done: a
+    // callback whose reply an AIO thread is delivering may still be called after this returns.
+    // HTTP callbacks arriving later do nothing. Stopped before the close, so that the callbacks
+    // called here run while `d` is still set.
+    d->taskScope.requestStop();
+    auto& taskScope = d->taskScope;
+    taskScope.close(std::move(d));
 }
 
 void ServerConnection::updateAddress(nx::network::SocketAddress address)
@@ -2531,19 +2510,23 @@ Handle ServerConnection::getExtendedPluginInformation(
     Callback<nx::vms::api::ExtendedPluginInfoByServer>&& callback,
     nx::utils::AsyncHandlerExecutor executor)
 {
-    return executeGet(
-        "/ec2/pluginInfo",
+    return executeGet("/ec2/pluginInfo",
         {},
         JsonResultCallback(
-            [funcName = __func__, callback = std::move(callback), this](
+            [funcName = __func__,
+                callback = std::move(callback),
+                logTag = d->logTag,
+                serverId = d->serverId](
                 bool success, Handle requestId, const nx::network::rest::JsonResult& result)
             {
                 nx::vms::api::ExtendedPluginInfoByServer pluginInfo;
                 if (!QJson::deserialize(result.reply, &pluginInfo))
                 {
-                    NX_DEBUG(d->logTag,
+                    NX_DEBUG(logTag,
                         "%1: Unable to deserialize the response from the Server %2, %3",
-                        funcName, d->serverId, QJson::serialize(result.reply));
+                        funcName,
+                        serverId,
+                        QJson::serialize(result.reply));
                 }
 
                 callback(
@@ -2750,17 +2733,10 @@ ServerConnection::Private::executeRequestAsync(
     nx::vms::common::SessionTokenHelperPtr helper,
     HandleCallback onSuspend)
 {
-    co_await guard(q);
-
-    auto context = co_await executeRequestAwaitable(
-        request,
-        timeouts,
-        std::move(onSuspend),
-        logTag);
+    auto context = co_await makeRequestSender(request, timeouts, std::move(onSuspend));
+    removePending(context->handle);
 
     rest::Handle originalHandle = context->handle;
-
-    // Asio thread.
 
     requestContext->parse(
         serializationFormat(context->response.headers),
@@ -2774,66 +2750,51 @@ ServerConnection::Private::executeRequestAsync(
     // provided.
     if (requestContext->isSessionExpired() && helper)
     {
-        co_await nx::utils::AsyncHandlerExecutor(qApp);
-
-        std::optional<nx::network::http::AuthToken> updatedToken;
-        {
-            NX_MUTEX_LOCKER lock(&mutex);
-            // Check if the token was updated while the request was in flight.
-            if (request.credentials->authToken != directConnect->credentials.authToken)
-                updatedToken = directConnect->credentials.authToken;
-        }
-
-        if (!updatedToken)
-        {
-            auto refreshResult = co_await rerunner.getNewToken(helper);
-            if (refreshResult.has_value())
-            {
-                updatedToken = refreshResult.value();
-
-                NX_MUTEX_LOCKER lock(&mutex);
-                directConnect->credentials.authToken = *updatedToken;
-            }
-            else if (refreshResult.error()
-                == AbstractSessionTokenHelper::RefreshError::userCancelled)
-            {
-                requestContext->setUserCancelled();
-            }
-        }
+        // Stopped by ~ServerConnection, e.g. on a reconnect while the password dialog is open, the
+        // request ends with the expired session: callers release what they hold in the callback.
+        const auto updatedToken =
+            (co_await stdexec::stopped_as_optional(
+                 refreshToken(request.credentials->authToken, helper, requestContext.get())))
+                .value_or(std::nullopt);
 
         if (updatedToken)
         {
-            // GUI or ASIO thread.
+            // GUI thread.
             auto fixedRequest = requestContext->fixup(request);
             fixedRequest.credentials->authToken = *updatedToken;
 
-            // Remove substitution even if the task is cancelled.
+            // Also when the task unwinds: on stop by ~ServerConnection, or when the HTTP client
+            // pool drops the reply callback uncalled. The task scope keeps this object alive until
+            // then.
             auto removeSubstitution = nx::utils::makeScopeGuard(
-                nx::utils::AsyncHandlerExecutor(qApp).bind(
-                    [this, originalHandle]
-                    {
-                        NX_MUTEX_LOCKER lock(&mutex);
-                        substitutions.erase(originalHandle);
-                    }));
+                [this, originalHandle]
+                {
+                    NX_MUTEX_LOCKER lock(&mutex);
+                    substitutions.erase(originalHandle);
+                });
 
-            context = co_await executeRequestAwaitable(
-                fixedRequest, timeouts,
+            // Stopped by ~ServerConnection, the request ends with the expired session as well.
+            auto resent = co_await stdexec::stopped_as_optional(makeRequestSender(fixedRequest,
+                timeouts,
                 [originalHandle, this](rest::Handle handle)
                 {
                     NX_MUTEX_LOCKER lock(&mutex);
                     substitutions[originalHandle] = handle;
-                },
-                logTag);
+                }));
+            if (resent)
+                removePending((*resent)->handle);
 
             removeSubstitution.fire(); //< Remove substitution early.
 
-            // Asio thread.
-            requestContext->parse(
-                serializationFormat(context->response.headers),
-                context->response.messageBody.toRawByteArray(),
-                context->systemError,
-                context->getStatusLine(),
-                context->response.headers);
+            if (resent)
+            {
+                context = std::move(*resent);
+                requestContext->parse(serializationFormat(context->response.headers),
+                    context->response.messageBody.toRawByteArray(),
+                    context->systemError,
+                    context->getStatusLine(),
+                    context->response.headers);
+            }
         }
     }
 
@@ -2857,47 +2818,87 @@ Handle ServerConnection::Private::executeRequest(
         return {};
     }
 
-    [this](
-        const nx::network::http::ClientPool::Request& request,
-        std::unique_ptr<BaseResultContext> requestContext,
-        RequestCallback callback,
-        std::optional<Timeouts> timeouts,
-        nx::vms::common::SessionTokenHelperPtr helper,
-        HandleCallback onHandle) -> FireAndForget
-    {
-        co_await guard(q);
-
-        const auto tag = this->logTag; //< Store this data on coroutine frame.
-
-        QElapsedTimer timer;
-        timer.start();
-
-        auto [context, handle] = co_await executeRequestAsync(
-            request,
+    // spawn() runs the coroutine up to its first suspension, so `handle` is set when it returns.
+    // It is the last use of `this`: the callback may destroy this connection, even inside it.
+    // A reply arriving before sendRequest() returns finishes the task inside spawn(); its
+    // callback is then posted to an AIO thread, so that it does not run inline on the calling
+    // thread.
+    const auto spawning = std::make_shared<std::atomic<bool>>(true);
+    taskScope.spawn(
+        executeLogged(request,
             std::move(requestContext),
-            timeouts,
+            std::move(timeouts),
             helper,
-            std::move(onHandle));
+            [this, &handle, method = request.method, url = request.url](rest::Handle h)
+            {
+                handle = h;
+                NX_VERBOSE(logTag, "<%1> %2 %3", handle, method, url);
+            }),
+        [callback = RequestCallback(executor.bind(std::move(callback))), spawning](
+            auto result) mutable noexcept
+        {
+            auto deliverReply =
+                [callback = std::move(callback), result = std::move(result)]() mutable
+            {
+                auto& [context, requestHandle] = result;
+                if (callback)
+                    callback(std::move(context), requestHandle);
+            };
 
-        const auto elapsedMs = timer.elapsed();
-        if (context->isSuccess())
-            NX_VERBOSE(tag, "<%1>: Reply success for %2ms", handle, elapsedMs);
-        else
-            NX_VERBOSE(tag, "<%1>: Reply failed for %2ms", handle, elapsedMs);
-
-        if (callback)
-            callback(std::move(context), handle);
-
-    }(
-        request,
-        std::move(requestContext),
-        executor.bind(std::move(callback)),
-        std::move(timeouts),
-        helper,
-        [&handle](rest::Handle h) { handle = h; });
-
-    NX_VERBOSE(logTag, "<%1> %2 %3", handle, request.method, request.url);
+            if (spawning->load())
+                nx::network::SocketGlobals::aioService().post(std::move(deliverReply));
+            else
+                deliverReply();
+        });
+    spawning->store(false);
     return handle;
+}
+
+nx::coro::Task<std::optional<nx::network::http::AuthToken>> ServerConnection::Private::
+    refreshToken(nx::network::http::AuthToken usedToken,
+        nx::vms::common::SessionTokenHelperPtr helper,
+        BaseResultContext* requestContext)
+{
+    co_await nx::coro::resumeOn(nx::utils::AsyncHandlerExecutor(qApp));
+
+    {
+        NX_MUTEX_LOCKER lock(&mutex);
+        if (usedToken != directConnect->credentials.authToken) //< Updated while in flight.
+            co_return directConnect->credentials.authToken;
+    }
+
+    auto refreshResult = co_await rerunner.getNewToken(helper);
+    if (refreshResult.has_value())
+    {
+        NX_MUTEX_LOCKER lock(&mutex);
+        directConnect->credentials.authToken = *refreshResult;
+        co_return *refreshResult;
+    }
+
+    if (refreshResult.error() == AbstractSessionTokenHelper::RefreshError::userCancelled)
+        requestContext->setUserCancelled();
+    co_return std::nullopt;
+}
+
+nx::coro::Task<ServerConnection::Private::RequestResult> ServerConnection::Private::executeLogged(
+    nx::network::http::ClientPool::Request request,
+    std::unique_ptr<BaseResultContext> requestContext,
+    std::optional<Timeouts> timeouts,
+    nx::vms::common::SessionTokenHelperPtr helper,
+    HandleCallback onHandle)
+{
+    const nx::utils::ElapsedTimer timer(nx::utils::ElapsedTimerState::started);
+
+    auto [context, handle] = co_await executeRequestAsync(
+        std::move(request), std::move(requestContext), timeouts, helper, std::move(onHandle));
+
+    const auto elapsedMs = timer.elapsed().count();
+    if (context->isSuccess())
+        NX_VERBOSE(logTag, "<%1>: Reply success for %2ms", handle, elapsedMs);
+    else
+        NX_VERBOSE(logTag, "<%1>: Reply failed for %2ms", handle, elapsedMs);
+
+    co_return {std::move(context), handle};
 }
 
 void ServerConnection::cancelRequest(Handle requestId)

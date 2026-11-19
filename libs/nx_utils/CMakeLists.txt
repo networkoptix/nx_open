@@ -6,6 +6,14 @@ if(NOT EMSCRIPTEN)
     find_package(CPPTRACE REQUIRED)
 endif()
 
+find_package(stdexec REQUIRED)
+# Function marked as __forceinline not inlined: stdexec's __coroutine_resume_nothrow and
+# __coroutine_destroy_nothrow wrap a builtin in try/catch, which the MSVC inliner cannot inline, so
+# the warning fires in every optimized build. The back end emits it (C47xx), which /external:W0
+# does not cover. Only the targets using stdexec turn it off.
+target_compile_options(stdexec::stdexec INTERFACE
+    $<$<AND:$<CXX_COMPILER_ID:MSVC>,$<COMPILE_LANGUAGE:CXX>>:/wd4714>)
+
 if(IOS)
     set(ios_sources "src/nx/utils/log/log_ios.mm")
 endif()
@@ -18,6 +26,7 @@ set(libs
     OpenSSL::OpenSSL
     Qt6::Core Qt6::Xml
     quazip
+    stdexec::stdexec
     nx_branding
     nx_build_info
     nx_kit
@@ -47,7 +56,6 @@ set(mocableFiles
     ${CMAKE_CURRENT_SOURCE_DIR}/src/nx/utils/thread/long_runnable.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/nx/utils/thread/thread.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/nx/utils/async_handler_executor_detail.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/nx/utils/coro/task_utils.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/nx/utils/property_storage/property.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/nx/utils/property_storage/storage.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/nx/utils/test_support/item_model_signal_log.h

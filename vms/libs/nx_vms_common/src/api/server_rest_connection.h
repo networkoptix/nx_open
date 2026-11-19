@@ -79,6 +79,7 @@ namespace rest {
  * This class can be used either for client and server side.
  * Class calls callback methods from IO thread, if the AsyncHandlerExecutor is not provided.
  * Client MUST NOT make requests in callbacks processed in IO thread as it will cause a deadlock.
+ * Client MUST NOT block an IO thread waiting for a callback: it may be delivered on that thread.
  * This class limits number of underlying requests using HTTP client pool provided in constructor.
  */
 class NX_VMS_COMMON_API ServerConnection: public QObject
@@ -117,6 +118,12 @@ public:
         nx::network::SocketAddress address,
         nx::network::http::Credentials credentials);
 
+    /**
+     * Does not wait for the requests in flight. A callback whose reply is being delivered may
+     * still be called after this returns, or not called at all. A callback must use only state
+     * that outlives the request: pass the QObject owning that state as the executor, or capture
+     * the state by shared/weak pointer.
+     */
     virtual ~ServerConnection();
 
     /**
@@ -135,10 +142,12 @@ public:
     nx::Uuid serverId() const;
 
     /**
-     * Cancel running request by known requestId. If request is canceled, callback isn't called.
-     * If target thread has been used then callback may be called after 'cancelRequest' in case of
-     * data already received and queued to a target thread.
-     * If ServerConnection is destroyed all running requests are canceled, no callbacks called.
+     * Cancels the HTTP request in flight for requestId. Its callback is still called, with a
+     * failure, unless the target of its executor is gone, and possibly after this returns. A
+     * request waiting for a session refresh is not cancelled. On destruction of the
+     * ServerConnection, a request waiting for a session refresh, or about to be re-sent after one,
+     * fails with the expired session; one whose reply is being delivered may end without its
+     * callback, or have it called after the destructor returns.
      *
      * Note that this effectively means that YOU ARE NEVER SAFE, even if you've cancelled all your
      * requests in your destructor. Better bulletproof your callbacks with `guarded`.
@@ -958,7 +967,7 @@ private:
 
 private:
     struct Private;
-    nx::utils::ImplPtr<Private> d;
+    std::unique_ptr<Private> d; //< Released by the destructor when its tasks are done.
 
 private: // Generic requests, instantiated in cpp only.
     template<typename ResultType> Handle executeGet(

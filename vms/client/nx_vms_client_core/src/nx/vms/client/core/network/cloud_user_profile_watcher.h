@@ -2,6 +2,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include <QtCore/QObject>
 #include <QtCore/QPointer>
 
@@ -37,10 +39,11 @@ public:
     bool accountBelongsToOrganization() const;
 
 protected:
-    coro::FireAndForget run();
+    coro::Task<> run();
 
 private:
-    coro::FireAndForget startPolling();
+    void startPolling();
+    coro::Task<> pollLoop();
     void resetProfile();
 
 signals:
@@ -52,9 +55,14 @@ signals:
 
 private:
     QPointer<CloudStatusWatcher> m_statusWatcher;
-    uint64_t m_revision = 0;
     QString m_fullName;
     bool m_accountBelongsToOrganization = false;
+
+    // Stops the polling coroutine on restart; the coroutine keeps it alive.
+    std::shared_ptr<coro::StopSource> m_pollStopSource;
+
+    // Last member: destroyed first, while the members the coroutines use are alive.
+    coro::TaskScope m_taskScope;
 };
 
 } // namespace nx::vms::client::core
