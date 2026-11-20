@@ -13,6 +13,11 @@
 #include <type_traits>
 #include <utility>
 #include <variant>
+#include <vector>
+
+#include <QtCore/QObject>
+#include <QtCore/QPointer>
+#include <QtCore/QThread>
 
 #include <nx/utils/log/log.h>
 #include <nx/utils/move_only_func.h>
@@ -562,6 +567,39 @@ struct CallbackSender
 
 namespace detail {
 
+template<typename... Args>
+struct ArgList
+{
+};
+
+template<typename Method>
+struct IsConstCallOperator: std::false_type
+{
+};
+
+// MSVC deduces no `noexcept(bool)` in a partial specialization, so both cases are spelled out.
+template<typename R, typename C, typename... Args>
+struct IsConstCallOperator<R (C::*)(Args...) const>: std::true_type
+{
+    using Parameters = ArgList<Args...>;
+};
+
+template<typename R, typename C, typename... Args>
+struct IsConstCallOperator<R (C::*)(Args...) const noexcept>: std::true_type
+{
+    using Parameters = ArgList<Args...>;
+};
+
+/** A lambda neither generic nor mutable: its parameters can be read from its call operator. */
+template<typename Fn>
+consteval bool isPlainLambda()
+{
+    if constexpr (requires { &Fn::operator(); })
+        return IsConstCallOperator<decltype(&Fn::operator())>::value;
+    else
+        return false;
+}
+
 struct DefaultOnStop
 {
     template<typename Completer>
@@ -738,6 +776,50 @@ public:
             m_core.get(), std::move(task), std::move(onDone), std::move(association));
     }
 
+    /**
+     * Connects `signal` of `sender` to a slot spawning the coroutine lambda `fn` into this scope,
+     * and returns the connection:
+     * <pre><code>
+     * m_taskScope.connect(m_button, &QPushButton::clicked, this,
+     *     [this]() -> nx::coro::Task<>
+     *     {
+     *         m_button->setEnabled(false);
+     *         co_await nx::coro::qtTimer(1s); //< Continues on the application's thread.
+     *         m_button->setEnabled(true); //< `this` is alive: the scope stops the task first.
+     *     });
+     * </code></pre>
+     * As with QObject::connect(), the slot runs on the thread of `context`, queued there from
+     * another thread, and not once `context` is destroyed. So the coroutine starts on that
+     * thread: destroy the scope there, e.g. as a member of `context`. close() disconnects the
+     * slot. `fn` must be neither generic nor mutable, and take signal arguments by value; all
+     * three are checked at compile time.
+     */
+    template<typename Sender, typename Signal, typename Fn>
+    QMetaObject::Connection connect(
+        const Sender* sender, Signal signal, const QObject* context, Fn fn)
+    {
+        static_assert(detail::isPlainLambda<Fn>(),
+            "connect() needs a lambda with explicitly typed parameters that is not mutable");
+
+        NX_ASSERT(context, "connect() needs a context: the thread its slot runs on");
+        auto connection = QObject::connect(sender,
+            signal,
+            context,
+            makeSlot(std::move(fn),
+                typename detail::IsConstCallOperator<decltype(&Fn::operator())>::Parameters{}));
+
+        const std::lock_guard lock(m_mutex);
+        if (m_core->closed)
+        {
+            QObject::disconnect(connection); //< close() has taken the list already.
+            return connection;
+        }
+
+        std::erase_if(m_connections, [](const auto& c) { return !c.connection; }); //< Gone.
+        m_connections.push_back({connection, context});
+        return connection;
+    }
+
     /** Requests cancellation of all spawned tasks, also of those spawned afterwards. */
     void requestStop() noexcept { m_core->scope.request_stop(); }
 
@@ -760,6 +842,26 @@ public:
 
         if (!core->closed.exchange(true))
         {
+            // A slot that has not taken its association yet starts no task afterwards.
+            {
+                const std::lock_guard lock(m_slotTarget->mutex);
+                m_slotTarget->core = nullptr;
+            }
+            decltype(m_connections) connections;
+            {
+                const std::lock_guard lock(m_mutex);
+                std::swap(connections, m_connections);
+            }
+            for (const auto& [connection, context]: connections)
+            {
+                // Elsewhere, a slot could start a coroutine there while the owner is destroyed. A
+                // thread that has finished runs no slot.
+                NX_ASSERT(!connection || !context || context->thread() == QThread::currentThread()
+                        || !context->thread() || !context->thread()->isRunning(),
+                    "A TaskScope is closed on another thread than a connect() context's");
+                QObject::disconnect(connection);
+            }
+
             core->scope.close(); //< Also a spawn() racing this one adds no task.
             core->scope.request_stop();
         }
@@ -889,6 +991,61 @@ private:
 
     const std::shared_ptr<Core> m_core = std::make_shared<Core>();
 
+    /** What the slots of connect() start tasks in, until close() clears it. */
+    struct SlotTarget
+    {
+        explicit SlotTarget(Core* core): core(core) {}
+
+        std::mutex mutex;
+        Core* core;
+    };
+
+    // A slot with the lambda's parameters, so that Qt matches it against the signal. Each
+    // coroutine shares ownership of `fn`, whose captures it reads: the connection holding the slot
+    // may be removed while the coroutine runs.
+    template<typename Fn, typename... Args>
+    auto makeSlot(Fn fn, detail::ArgList<Args...>)
+    {
+        static_assert((!std::is_reference_v<Args> && ...),
+            "connect() lambdas take signal arguments by value: "
+            "the coroutine outlives the emission");
+
+        return
+            [target = m_slotTarget, fn = std::make_shared<const Fn>(std::move(fn))](Args... args)
+        {
+            // close() clears the target under the lock. Under it the slot only takes an
+            // association, which keeps the scope's state alive; the task starts once the lock is
+            // released, so no user code runs under it.
+            std::unique_lock lock(target->mutex);
+            Core* const core = target->core;
+            if (!core)
+                return;
+
+            auto association = core->scope.get_token().try_associate();
+            lock.unlock();
+            if (!association)
+                return;
+
+            Core::startAssociated(
+                core,
+                [](std::shared_ptr<const Fn> fn, Args... args) -> Task<>
+                {
+                    co_await (*fn)(std::move(args)...);
+                }(fn, std::move(args)...),
+                []() noexcept {},
+                std::move(association));
+        };
+    }
+
+    const std::shared_ptr<SlotTarget> m_slotTarget = std::make_shared<SlotTarget>(m_core.get());
+
+    mutable std::mutex m_mutex;
+    struct Connected
+    {
+        QMetaObject::Connection connection;
+        QPointer<const QObject> context;
+    };
+    std::vector<Connected> m_connections; //< Of connect().
 };
 
 } // namespace nx::coro

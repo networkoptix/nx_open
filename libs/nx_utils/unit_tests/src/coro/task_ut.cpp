@@ -1142,6 +1142,127 @@ TEST_F(TaskTest, spawnAfterCloseIsNoOp)
     EXPECT_TRUE(m_messages.empty());
 }
 
+TEST_F(TaskTest, connectAcceptsANoexceptLambda)
+{
+    QObject sender;
+    int calls = 0;
+
+    TaskScope scope;
+    scope.connect(&sender,
+        &QObject::objectNameChanged,
+        &sender,
+        [&calls](QString /*name*/) noexcept -> Task<>
+        {
+            ++calls;
+            co_return;
+        });
+    sender.setObjectName("a");
+
+    ASSERT_EQ(1, calls);
+}
+
+TEST_F(TaskTest, connectSpawnsACoroutinePerEmission)
+{
+    QObject sender;
+
+    TaskScope scope;
+
+    // Capturing `this` is safe: the scope stops the coroutine on destruction, on this thread.
+    scope.connect(&sender,
+        &QObject::objectNameChanged,
+        &sender,
+        [this](QString name) -> Task<> //< Signal arguments are taken by value.
+        {
+            Scope s{"slot " + name.toStdString(), this};
+
+            m_messages.push_back(co_await wrapAsyncCall(name.toStdString()));
+        });
+
+    sender.setObjectName("a");
+
+    static const Messages kFirstSuspended{
+        "scope begin slot a",
+        "suspend a",
+    };
+    ASSERT_EQ(kFirstSuspended, m_messages);
+
+    // A second emission while the first coroutine is still suspended runs concurrently.
+    sender.setObjectName("b");
+
+    static const Messages kBothSuspended{
+        "scope begin slot a",
+        "suspend a",
+        "scope begin slot b",
+        "suspend b",
+    };
+    ASSERT_EQ(kBothSuspended, m_messages);
+
+    triggerAsyncCall();
+    triggerAsyncCall();
+
+    static const Messages kFull{
+        "scope begin slot a",
+        "suspend a",
+        "scope begin slot b",
+        "suspend b",
+        "callback a",
+        "result from a",
+        "scope end slot a",
+        "callback b",
+        "result from b",
+        "scope end slot b",
+    };
+    ASSERT_EQ(kFull, m_messages);
+}
+
+TEST_F(TaskTest, connectedCoroutineOutlivesItsConnection)
+{
+    QObject sender;
+    TaskScope scope;
+
+    const auto connection = scope.connect(&sender,
+        &QObject::objectNameChanged,
+        &sender,
+        [this, label = std::string("slot")](QString name) -> Task<>
+        {
+            const auto result = co_await wrapAsyncCall(name.toStdString());
+            m_messages.push_back(label + " " + result);
+        });
+
+    sender.setObjectName("a");
+    QObject::disconnect(connection); //< Destroys the slot held by the connection.
+    triggerAsyncCall();
+
+    static const Messages kFull{
+        "suspend a",
+        "callback a",
+        "slot result from a",
+    };
+    ASSERT_EQ(kFull, m_messages);
+}
+
+TEST_F(TaskTest, connectionEndsWithTheScope)
+{
+    QObject sender; //< Outlives the scope.
+    QMetaObject::Connection connection;
+    {
+        TaskScope scope;
+        connection = scope.connect(&sender,
+            &QObject::objectNameChanged,
+            &sender,
+            [this](QString name) -> Task<>
+            {
+                m_messages.push_back(name.toStdString());
+                co_return;
+            });
+    }
+
+    sender.setObjectName("a");
+
+    ASSERT_TRUE(m_messages.empty());
+    ASSERT_FALSE(QObject::disconnect(connection)); //< Disconnected already.
+}
+
 TEST_F(TaskTest, scopeTracksPendingTasks)
 {
     const auto test = [&]() -> Task<>
@@ -1288,6 +1409,121 @@ TEST_F(TaskTest, closeKeepsItsArgumentAliveUntilTheTasksFinish)
     ASSERT_FALSE(releasedBeforeTheTaskFinished);
     ASSERT_TRUE(released);
     ASSERT_TRUE(taskFinishedFirst);
+}
+
+TEST_F(TaskTest, slotEmittedOnAnotherThreadRunsOnTheContextThread)
+{
+    QObject sender;
+    QObject context;
+    std::thread::id startedOn;
+    TaskScope scope;
+    scope.connect(&sender,
+        &QObject::objectNameChanged,
+        &context,
+        [&startedOn](QString /*name*/) -> Task<>
+        {
+            startedOn = std::this_thread::get_id();
+            co_return;
+        });
+
+    std::thread([&sender]() { sender.setObjectName("a"); }).join();
+    QCoreApplication::processEvents();
+
+    ASSERT_EQ(std::this_thread::get_id(), startedOn);
+}
+
+TEST_F(TaskTest, closingAScopeOffTheThreadOfAConnectContextAsserts)
+{
+    nx::kit::IniConfig::Tweaks iniTweaks;
+    iniTweaks.set(&nx::utils::ini().assertCrash, true);
+
+    EXPECT_DEATH_IF_SUPPORTED(
+        {
+            QObject sender;
+            QObject context;
+            auto scope = std::make_unique<TaskScope>();
+            scope->connect(&sender,
+                &QObject::objectNameChanged,
+                &context,
+                [](QString /*name*/) -> Task<> { co_return; });
+            std::thread([&scope]() { scope.reset(); }).join();
+        },
+        "closed on another thread than a connect\\(\\) context");
+}
+
+TEST_F(TaskTest, scopeClosesAfterTheThreadOfItsConnectContextHasFinished)
+{
+    // No slot runs once the thread of the context has finished, so close() may run elsewhere.
+    nx::kit::IniConfig::Tweaks iniTweaks;
+    iniTweaks.set(&nx::utils::ini().assertCrash, true);
+
+    EXPECT_EXIT(
+        {
+            QObject sender;
+            auto context = std::make_unique<QObject>();
+            auto scope = std::make_unique<TaskScope>();
+
+            QThread thread;
+            context->moveToThread(&thread);
+            thread.start();
+            scope->connect(&sender,
+                &QObject::objectNameChanged,
+                context.get(),
+                [](QString /*name*/) -> Task<> { co_return; });
+            thread.quit();
+            thread.wait();
+
+            scope.reset();
+            std::_Exit(0);
+        },
+        ::testing::ExitedWithCode(0),
+        "");
+}
+
+TEST_F(TaskTest, slotQueuedBeforeCloseStartsNoTaskAfterIt)
+{
+    QObject sender;
+    QObject context;
+    bool started = false;
+    auto scope = std::make_unique<TaskScope>();
+    scope->connect(&sender,
+        &QObject::objectNameChanged,
+        &context,
+        [&started](QString /*name*/) -> Task<>
+        {
+            started = true;
+            co_return;
+        });
+
+    std::thread([&sender]() { sender.setObjectName("a"); }).join(); //< Queued to this thread.
+    scope.reset(); //< No task: the scope's state is freed at once.
+    QCoreApplication::processEvents();
+
+    ASSERT_FALSE(started);
+}
+
+TEST_F(TaskTest, slotQueuedFromAnotherThreadDoesNotRunOnceItsOwnerIsGone)
+{
+    struct Owner: QObject
+    {
+        int value = 0;
+        TaskScope scope;
+    };
+
+    QObject sender;
+    auto owner = std::make_unique<Owner>();
+    owner->scope.connect(&sender,
+        &QObject::objectNameChanged,
+        owner.get(),
+        [owner = owner.get()](QString /*name*/) -> Task<>
+        {
+            owner->value = 42; //< A heap-use-after-free under ASan if it ran.
+            co_return;
+        });
+
+    std::thread([&sender]() { sender.setObjectName("a"); }).join(); //< Queued to this thread.
+    owner.reset();
+    QCoreApplication::processEvents();
 }
 
 TEST_F(TaskTest, closeTwiceThenTheLastTaskEndsOnAnotherThread)
