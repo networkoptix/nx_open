@@ -84,12 +84,6 @@ struct OrganizationAccessWatcher::Private
     /** Checks the access by the Channel Partners and the Organizations of the User. */
     nx::coro::Task<> requestCloudAccess(QPointer<core::CloudStatusWatcher> cloudStatusWatcher)
     {
-        if (!cloudStatusWatcher)
-        {
-            handleAccess(std::nullopt);
-            co_return;
-        }
-
         auto [channelPartners, organizations] = co_await stdexec::when_all(
             core::cloudGet<core::ChannelPartnerList>(
                 cloudStatusWatcher, core::kChannelPartnersPath),

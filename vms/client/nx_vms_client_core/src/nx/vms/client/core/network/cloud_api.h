@@ -3,6 +3,7 @@
 #pragma once
 
 #include <QtCore/QCoreApplication>
+#include <QtCore/QPointer>
 #include <QtCore/QUrl>
 #include <QtCore/QUrlQuery>
 
@@ -184,10 +185,12 @@ auto cloudGetSender(nx::cloud::db::client::Connection* connection,
         });
 }
 
-// Makes a single GET request to the cloud API. Resumes on the main thread.
+// Makes a single GET request to the cloud API. Resumes on the main thread. Fails with networkError
+// if the status watcher is gone before a request or a retry. A request in flight when it goes
+// fails with the connection's error, or unknownError if its callback is dropped.
 template<typename T>
 nx::coro::Task<CloudResult<T>> cloudGetSinglePage(
-    CloudStatusWatcher* statusWatcher, std::string path, nx::UrlQuery query = {})
+    QPointer<CloudStatusWatcher> statusWatcher, std::string path, nx::UrlQuery query = {})
 {
     size_t retries = 3;
 
@@ -197,7 +200,7 @@ nx::coro::Task<CloudResult<T>> cloudGetSinglePage(
 
     for (;;)
     {
-        if (!statusWatcher->cloudConnection()
+        if (!statusWatcher || !statusWatcher->cloudConnection()
             || statusWatcher->status() != CloudStatusWatcher::Online)
         {
             co_return std::unexpected(nx::cloud::db::api::ResultCode::networkError);
@@ -228,7 +231,7 @@ nx::coro::Task<CloudResult<T>> cloudGetSinglePage(
 template<typename T>
     requires(!Paginated<T>)
 nx::coro::Task<CloudResult<T>> cloudGet(
-    CloudStatusWatcher* statusWatcher, std::string path, nx::UrlQuery query = {})
+    QPointer<CloudStatusWatcher> statusWatcher, std::string path, nx::UrlQuery query = {})
 {
     co_return co_await cloudGetSinglePage<T>(statusWatcher, path, query);
 }
@@ -237,7 +240,7 @@ nx::coro::Task<CloudResult<T>> cloudGet(
 // merges results.
 template<Paginated T>
 nx::coro::Task<CloudResult<T>> cloudGet(
-    CloudStatusWatcher* statusWatcher, std::string path, nx::UrlQuery query = {})
+    QPointer<CloudStatusWatcher> statusWatcher, std::string path, nx::UrlQuery query = {})
 {
     auto firstPage = co_await cloudGetSinglePage<T>(statusWatcher, path, query);
     if (!firstPage)
