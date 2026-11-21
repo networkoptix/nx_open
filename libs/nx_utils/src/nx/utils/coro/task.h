@@ -19,6 +19,7 @@
 #include <QtCore/QPointer>
 #include <QtCore/QThread>
 
+#include <nx/utils/coro/unfinished_scopes.h>
 #include <nx/utils/log/log.h>
 #include <nx/utils/move_only_func.h>
 
@@ -707,7 +708,8 @@ template<typename... Values, typename Initiate, typename OnStop = detail::Defaul
  * whatever they use must be kept alive by the scope, see close(keepAlive). An owner whose tasks
  * run only on the thread that destroys it needs nothing more. Only a task whose result is already
  * queued on that thread finishes later, after the owner is gone: its local variables must not
- * touch the owner when they are destroyed.
+ * touch the owner when they are destroyed. A closed scope whose tasks never finish is counted by
+ * unfinishedTaskScopeCount().
  *
  * An exception escaping a spawned task terminates the process.
  */
@@ -842,6 +844,8 @@ public:
 
         if (!core->closed.exchange(true))
         {
+            detail::taskScopeClosed();
+
             // A slot that has not taken its association yet starts no task afterwards.
             {
                 const std::lock_guard lock(m_slotTarget->mutex);
@@ -873,6 +877,8 @@ public:
                     keepAlive = std::optional<KeepAlive>(std::move(keepAlive))]() mutable noexcept
                 {
                     keepAlive.reset();
+                    if (!core->finished.exchange(true))
+                        detail::closedTaskScopeFinished();
                     core.reset();
                 }));
     }
@@ -897,6 +903,7 @@ private:
     {
         stdexec::counting_scope scope;
         std::atomic<bool> closed = false;
+        std::atomic<bool> finished = false; //< Closed, and its tasks have finished.
 
         std::atomic<size_t> pendingTasks = 0;
 

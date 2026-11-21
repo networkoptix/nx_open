@@ -33,6 +33,7 @@
 #include <nx/utils/coro/task_utils.h>
 #include <nx/utils/nx_utils_ini.h>
 #include <nx/utils/scope_guard.h>
+#include <nx/utils/test_support/run_test.h>
 #include <nx/utils/thread/thread.h>
 
 #include "failing_allocation.h"
@@ -1765,6 +1766,91 @@ TEST_F(TaskTest, qtTimerStartedOnAThreadWithoutAnEventLoopFiresOnTheApplicationT
 
     ASSERT_TRUE(fired);
     ASSERT_EQ(std::this_thread::get_id(), firedOn);
+}
+
+TEST_F(TaskTest, unfinishedTaskScopeCountCountsAClosedScopeUntilItsTasksFinish)
+{
+    const size_t before = unfinishedTaskScopeCount();
+    std::function<void()> heldByTheApi;
+    {
+        TaskScope scope;
+        scope.spawn(
+            [](std::function<void()>* heldByTheApi) -> Task<>
+            {
+                co_await makeCallbackSender<>(
+                    [heldByTheApi](const auto& completer)
+                    {
+                        *heldByTheApi = [completer]()
+                        {
+                            completer();
+                        };
+                    },
+                    [](const auto&) noexcept {}); //< Ignores the stop: the API completes it.
+            }(&heldByTheApi));
+        scope.close();
+        scope.close();
+        ASSERT_EQ(before + 1, unfinishedTaskScopeCount()); //< Counted once.
+    }
+    ASSERT_EQ(before + 1, unfinishedTaskScopeCount());
+
+    heldByTheApi();
+
+    ASSERT_EQ(before, unfinishedTaskScopeCount());
+}
+
+// Checks the count OnTestEnd() fails a test on: an expected gtest failure would still trap under
+// --gtest_break_on_failure.
+TEST_F(TaskTest, runTestListenerCountsAClosedScopeLeftUnfinished)
+{
+    const auto& info = *::testing::UnitTest::GetInstance()->current_test_info();
+    std::function<void()> heldByTheApi;
+
+    // A completion queued to this thread: the listener runs it while it waits.
+    {
+        nx::utils::test::UnfinishedTaskScopeListener listener(5s);
+        listener.OnTestStart(info);
+        std::function<void()> complete;
+        {
+            TaskScope scope;
+            scope.spawn(
+                [](std::function<void()>* complete) -> Task<>
+                {
+                    co_await makeCallbackSender<int>(nx::utils::AsyncHandlerExecutor(qApp),
+                        [complete](const auto& completer)
+                        {
+                            *complete = [completer]()
+                            {
+                                completer(1);
+                            };
+                        });
+                }(&complete));
+            std::thread([&complete]() { complete(); }).join(); //< Queued to this thread.
+        }
+        EXPECT_EQ(0U, listener.waitForClosedScopes());
+    }
+
+    // A task that never finishes.
+    nx::utils::test::UnfinishedTaskScopeListener listener(50ms);
+    listener.OnTestStart(info);
+    {
+        TaskScope scope;
+        scope.spawn(
+            [](std::function<void()>* heldByTheApi) -> Task<>
+            {
+                co_await makeCallbackSender<>(
+                    [heldByTheApi](const auto& completer)
+                    {
+                        *heldByTheApi = [completer]()
+                        {
+                            completer();
+                        };
+                    },
+                    [](const auto&) noexcept {}); //< Ignores the stop: the API completes it.
+            }(&heldByTheApi));
+    }
+    EXPECT_EQ(1U, listener.waitForClosedScopes());
+
+    heldByTheApi(); //< Finishes it, so that this test leaves nothing behind.
 }
 
 namespace {
