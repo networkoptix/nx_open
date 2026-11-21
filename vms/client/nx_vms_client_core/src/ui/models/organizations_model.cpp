@@ -959,6 +959,8 @@ struct OrganizationsModel::Private
     // Stops the polling coroutine on restart; the coroutine keeps it alive.
     std::shared_ptr<coro::StopSource> pollStopSource;
 
+    std::chrono::milliseconds errorRetryDelay = kErrorRetryDelay;
+
     // Last member: destroyed first, while the members the coroutines use are alive.
     coro::TaskScope taskScope;
 };
@@ -1333,6 +1335,10 @@ void OrganizationsModel::setStatusWatcher(CloudStatusWatcher* statusWatcher)
     if (d->statusWatcher == statusWatcher)
         return;
 
+    // The poll loop uses the watcher: stop it before replacing the watcher. The loading state is
+    // left to the next watcher, so that a QML binding passing through null does not flicker it.
+    if (d->pollStopSource)
+        d->pollStopSource->request_stop();
     d->statusConnection.reset();
     d->statusWatcher = statusWatcher;
     emit statusWatcherChanged();
@@ -1341,9 +1347,15 @@ void OrganizationsModel::setStatusWatcher(CloudStatusWatcher* statusWatcher)
         return;
 
     // Set topLevelLoading = true when status changes from LoggedOut to any other status.
-    d->statusConnection.reset(connect(d->statusWatcher, &CloudStatusWatcher::statusChanged, this,
+    d->statusConnection.reset(connect(
+        d->statusWatcher,
+        &CloudStatusWatcher::statusChanged,
+        this,
         [this]()
         {
+            if (!d->statusWatcher) //< Cleared or destroyed after this call was queued.
+                return;
+
             auto newStatus = d->statusWatcher->status();
             if (d->prevStatus == CloudStatusWatcher::LoggedOut
                 && newStatus != CloudStatusWatcher::LoggedOut)
@@ -1363,9 +1375,19 @@ void OrganizationsModel::setStatusWatcher(CloudStatusWatcher* statusWatcher)
     d->prevStatus = d->statusWatcher->status();
 
     if (d->prevStatus != CloudStatusWatcher::LoggedOut)
+    {
         d->startPolling();
+    }
     else
+    {
+        d->setTopLevelLoading(false);
         d->setFirstLoadAttemptFinished(true);
+    }
+}
+
+void OrganizationsModel::setErrorRetryDelay(std::chrono::milliseconds delay)
+{
+    d->errorRetryDelay = delay;
 }
 
 QAbstractItemModel* OrganizationsModel::systemsModel() const
@@ -1570,8 +1592,8 @@ coro::Task<> OrganizationsModel::Private::pollLoop()
 
     setTopLevelLoading(statusWatcher->status() != CloudStatusWatcher::LoggedOut);
 
-    // Not on cancellation: on restart startPolling() sets the state, and during destruction the
-    // model must not emit signals, which guarded() cannot prevent inside ~Private.
+    // Not on cancellation: a stopped loop leaves the state to its successor, and during
+    // destruction the model must not emit signals, which guarded() cannot prevent inside ~Private.
     const auto guard = nx::utils::ScopeGuard(nx::utils::guarded(q,
         [this, stopToken]()
         {
@@ -1588,7 +1610,7 @@ coro::Task<> OrganizationsModel::Private::pollLoop()
                     setFirstLoadAttemptFinished(true);
             }));
 
-        if (!NX_ASSERT(statusWatcher))
+        if (!statusWatcher) //< Destroyed meanwhile.
             co_return;
 
         co_await coro::whenProperty(
@@ -1608,7 +1630,7 @@ coro::Task<> OrganizationsModel::Private::pollLoop()
             NX_WARNING(this,
                 "Error getting channel partners: %1",
                 cloud::db::api::toString(channelPartnerList.error()));
-            co_await coro::qtTimer(kErrorRetryDelay);
+            co_await coro::qtTimer(errorRetryDelay);
             continue;
         }
 
@@ -1617,7 +1639,7 @@ coro::Task<> OrganizationsModel::Private::pollLoop()
             NX_WARNING(this,
                 "Error getting organizations: %1",
                 cloud::db::api::toString(orgList.error()));
-            co_await coro::qtTimer(kErrorRetryDelay);
+            co_await coro::qtTimer(errorRetryDelay);
             continue;
         }
 

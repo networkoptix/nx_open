@@ -1,9 +1,12 @@
 // Copyright 2018-present Network Optix, Inc. Licensed under MPL 2.0: www.mozilla.org/MPL/2.0/
 
+#include <chrono>
 #include <optional>
 
 #include <gtest/gtest.h>
 
+#include <QtCore/QCoreApplication>
+#include <QtCore/QTimer>
 #include <QtTest/QAbstractItemModelTester>
 #include <QtTest/QSignalSpy>
 
@@ -129,6 +132,9 @@ class OnlineCloudStatusWatcher: public CloudStatusWatcher
 public:
     Status status() const override { return Online; }
 };
+
+constexpr std::chrono::milliseconds kShortRetryDelay(1);
+constexpr std::chrono::seconds kSignalWaitLimit(10); //< Only a hang reaches it.
 
 } // namespace
 
@@ -934,6 +940,73 @@ TEST_F(OrganizationsModelTest, pollingRestartKeepsUiState)
     EXPECT_TRUE(model.topLevelLoading());
     EXPECT_EQ(0, firstLoadChanges);
     EXPECT_EQ(0, loadingChanges);
+}
+
+TEST_F(OrganizationsModelTest, destroyedWatcherEndsPolling)
+{
+    // CloudStatusWatcher requires the application context.
+    const ApplicationContext appContext(
+        ApplicationContext::Mode::unitTests,
+        Qn::SerializationFormat::json,
+        nx::vms::api::PeerType::desktopClient);
+
+    auto watcher = std::make_unique<OnlineCloudStatusWatcher>();
+    model.setErrorRetryDelay(kShortRetryDelay);
+    model.setStatusWatcher(watcher.get());
+    ASSERT_TRUE(model.topLevelLoading());
+
+    QSignalSpy loadingChanges(&model, &OrganizationsModel::topLevelLoadingChanged);
+    watcher.reset(); //< While the poll loop waits to retry.
+
+    // The loop ends when it retries.
+    ASSERT_TRUE(loadingChanges.wait(kSignalWaitLimit));
+    EXPECT_FALSE(model.topLevelLoading());
+    EXPECT_TRUE(model.firstLoadAttemptFinished());
+}
+
+TEST_F(OrganizationsModelTest, clearedWatcherStopsPolling)
+{
+    // CloudStatusWatcher requires the application context.
+    const ApplicationContext appContext(
+        ApplicationContext::Mode::unitTests,
+        Qn::SerializationFormat::json,
+        nx::vms::api::PeerType::desktopClient);
+
+    OnlineCloudStatusWatcher watcher;
+    model.setErrorRetryDelay(kShortRetryDelay);
+    model.setStatusWatcher(&watcher);
+    ASSERT_TRUE(model.topLevelLoading());
+
+    QSignalSpy firstLoadChanges(&model, &OrganizationsModel::firstLoadAttemptFinishedChanged);
+    QSignalSpy loadingChanges(&model, &OrganizationsModel::topLevelLoadingChanged);
+    model.setStatusWatcher(nullptr);
+
+    // Started after the loop's retry timer, with the same delay: fires after it.
+    QTimer later;
+    later.setSingleShot(true);
+    later.setTimerType(Qt::PreciseTimer);
+    QSignalSpy laterFired(&later, &QTimer::timeout);
+    later.start(kShortRetryDelay);
+    ASSERT_TRUE(laterFired.wait(kSignalWaitLimit));
+    EXPECT_EQ(0, firstLoadChanges.count());
+    EXPECT_EQ(0, loadingChanges.count());
+}
+
+TEST_F(OrganizationsModelTest, statusChangeQueuedForAClearedWatcherIsIgnored)
+{
+    // CloudStatusWatcher requires the application context.
+    const ApplicationContext appContext(
+        ApplicationContext::Mode::unitTests,
+        Qn::SerializationFormat::json,
+        nx::vms::api::PeerType::desktopClient);
+
+    OnlineCloudStatusWatcher watcher;
+    model.setStatusWatcher(&watcher);
+
+    emit watcher.statusChanged(CloudStatusWatcher::Online); //< Queued to the model.
+    model.setStatusWatcher(nullptr);
+
+    QCoreApplication::processEvents();
 }
 
 TEST_F(OrganizationsModelTest, destructionEmitsNoSignals)

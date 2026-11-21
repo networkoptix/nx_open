@@ -2,6 +2,8 @@
 
 #pragma once
 
+#include <chrono>
+
 #include <QtCore/QAbstractItemModel>
 #include <QtCore/QAbstractProxyModel>
 #include <QtCore/QCollator>
@@ -129,6 +131,9 @@ public:
 
     CloudStatusWatcher* statusWatcher() const;
     void setStatusWatcher(CloudStatusWatcher* statusWatcher);
+
+    /** How long polling waits before retrying a failed load. Used from the next wait on. */
+    void setErrorRetryDelay(std::chrono::milliseconds delay);
 
     QAbstractItemModel* systemsModel() const;
     void setSystemsModel(QAbstractItemModel* systemsModel);
