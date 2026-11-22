@@ -66,7 +66,7 @@ CloudUserProfileWatcher::~CloudUserProfileWatcher()
 
 QString CloudUserProfileWatcher::fullName() const
 {
-    return m_statusWatcher->status() == CloudStatusWatcher::Offline
+    return m_statusWatcher && m_statusWatcher->status() == CloudStatusWatcher::Offline
         ? appContext()->coreSettings()->lastCloudFullName()
         : m_fullName;
 }

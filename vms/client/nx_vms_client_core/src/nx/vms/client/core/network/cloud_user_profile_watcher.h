@@ -15,7 +15,7 @@
 namespace nx::vms::client::core {
 
 // Provides access to the current user profile data loaded from the cloud.
-class CloudUserProfileWatcher: public QObject
+class NX_VMS_CLIENT_CORE_API CloudUserProfileWatcher: public QObject
 {
     Q_OBJECT
 
