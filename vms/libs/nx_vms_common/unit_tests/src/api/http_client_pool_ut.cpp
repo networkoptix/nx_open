@@ -2,6 +2,7 @@
 
 #include <chrono>
 #include <condition_variable>
+#include <future>
 #include <memory>
 #include <mutex>
 #include <thread>
@@ -13,6 +14,7 @@
 #include <QtCore/QEventLoop>
 
 #include <api/http_client_pool.h>
+#include <nx/network/aio/basic_pollable.h>
 #include <nx/network/http/http_types.h>
 #include <nx/network/http/test_http_server.h>
 #include <nx/network/socket_global.h>
@@ -297,6 +299,54 @@ TEST_F(HttpClientPoolTest, terminateTest)
 
         ASSERT_EQ(requestsCompleted + requestsCanceled, kRequests);
     }
+}
+
+TEST_F(HttpClientPoolTest, terminateInAnotherAioThread)
+{
+    const auto aioThreads = SocketGlobals::aioService().getAllAioThreads();
+    if (aioThreads.size() < 2)
+        GTEST_SKIP() << "Needs two AIO threads";
+
+    struct Unanswered
+    {
+        std::unique_ptr<aio::BasicPollable> thread;
+        RequestProcessedHandler handler;
+    };
+    std::promise<Unanswered> received;
+    ASSERT_TRUE(testHttpServer()->registerRequestProcessorFunc("/test",
+        [&received](RequestContext, RequestProcessedHandler handler)
+        {
+            received.set_value(
+                {std::make_unique<aio::BasicPollable>(
+                     SocketGlobals::aioService().getCurrentAioThread()),
+                    std::move(handler)});
+        }));
+    ASSERT_TRUE(testHttpServer()->bindAndListen());
+    const nx::Url url(lit("http://127.0.0.1:%1/test").arg(testHttpServer()->serverAddress().port));
+
+    ClientPool pool;
+    std::promise<bool> canceled;
+    int handle = 0;
+    aio::BasicPollable clientThread(aioThreads[0]); //< The client binds to the sending thread.
+    clientThread.executeInAioThreadSync(
+        [&]()
+        {
+            handle = doGet(&pool,
+                url,
+                [&canceled](ClientPool::ContextPtr context)
+                { canceled.set_value(context->isCanceled()); });
+        });
+
+    auto request = received.get_future().get();
+
+    aio::BasicPollable otherThread(aioThreads[1]);
+    otherThread.executeInAioThreadSync([&]() { EXPECT_TRUE(pool.terminate(handle)); });
+    EXPECT_TRUE(canceled.get_future().get());
+
+    request.thread->executeInAioThreadSync([&request]() { request.handler(StatusCode::ok); });
+    request.thread->pleaseStopSync();
+    clientThread.pleaseStopSync();
+    otherThread.pleaseStopSync();
 }
 
 } // namespace nx::network::http

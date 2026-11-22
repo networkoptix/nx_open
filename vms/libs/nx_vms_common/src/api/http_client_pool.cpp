@@ -579,11 +579,14 @@ bool ClientPool::terminate(int handle)
         }
     } // end of d->mutex lock
 
-    // pleaseStopAsync should be safe to be called unguarded. Calling it inside d->mutex will
-    // cause a deadlock, since it happen just when ClientPool::onHttpClientDone is called
-    // from exactly the same client.
+    // Stopped asynchronously: terminate() may be called in the AIO thread of another client, e.g.
+    // from the completion of another request. Its late onHttpClientDone() finds no connection.
     if (client)
-        client->pleaseStopSync();
+    {
+        auto stopper = std::make_unique<AsyncClientStopper>(std::move(client));
+        NX_MUTEX_LOCKER lock(&d->mutex);
+        d->stoppingClients.push_back(std::move(stopper));
+    }
 
     if (!context)
         return false;
@@ -600,6 +603,7 @@ bool ClientPool::terminate(int handle)
         d->sendNextRequestUnsafe();
         d->cleanupDisconnectedUnsafe();
     }
+    d->deleteStoppedClients();
     return true;
 }
 
