@@ -146,7 +146,10 @@ bool Engine::addEventConnector(EventConnector *eventConnector)
         static_cast<void (EventConnector::*)(const nx::vms::rules::EventPtr &event)>(
             &EventConnector::event),
         this, &Engine::processEvent);
-    connect(eventConnector, &EventConnector::analyticsEvents, this, &Engine::processAnalyticsEvents);
+    connect(eventConnector,
+        &EventConnector::analyticsEvents,
+        this,
+        [this](const AnalyticsEventBatch& batch) { processAnalyticsEvents(*batch); });
     m_connectors.push_back(eventConnector);
 
     return true;

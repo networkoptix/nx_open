@@ -21,7 +21,7 @@ class TestEventConnector: public nx::vms::rules::EventConnector
 public:
     void sendEventBatch(std::vector<nx::vms::rules::EventPtr> events)
     {
-        emit analyticsEvents(events);
+        emit analyticsEvents(std::make_shared<const std::vector<EventPtr>>(std::move(events)));
     }
 
     void sendEvent(nx::vms::rules::EventPtr event)

@@ -2,6 +2,7 @@
 
 #pragma once
 
+#include <memory>
 #include <vector>
 
 #include <QtCore/QObject>
@@ -10,6 +11,8 @@
 #include "rules_fwd.h"
 
 namespace nx::vms::rules {
+
+using AnalyticsEventBatch = std::shared_ptr<const std::vector<EventPtr>>;
 
 /**
  * Event connectors are used to transform different events that occur in the whole system
@@ -26,7 +29,7 @@ signals:
     void event(const nx::vms::rules::EventPtr &event);
 
     // TODO: #amalov Think of more general interface.
-    void analyticsEvents(const std::vector<nx::vms::rules::EventPtr>& events);
+    void analyticsEvents(const nx::vms::rules::AnalyticsEventBatch& events);
 };
 
 } // namespace nx::vms::rules

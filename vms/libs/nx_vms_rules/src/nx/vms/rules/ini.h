@@ -19,6 +19,13 @@ struct NX_VMS_RULES_API Ini: public nx::kit::IniConfig
     NX_INI_INT(5, analyticsEventInactivityS,
         "Timeout in seconds for analytics events to auto generate Stop event.");
 
+    NX_INI_INT(40'000,
+        maxPendingAnalyticsObjectEvents,
+        "Per-server limit on analytics object updates waiting for the rules engine. The same\n"
+        "limit applies independently to active tracks plus their pending stop events.\n"
+        "For example, 200 cameras reporting 100 new objects each use 20,000 of each limit.\n"
+        "These are counts at one time. The minimum is 1. Restart the server to apply.");
+
     NX_INI_FLAG(false, integrationActions, "Enable Integration Actions.");
 
     NX_INI_INT(5000, aggregationLimit,
