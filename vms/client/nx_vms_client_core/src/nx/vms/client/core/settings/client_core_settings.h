@@ -67,6 +67,7 @@ public:
         this, "cloudCredentials"};
 
     SecureProperty<QString> lastCloudFullName{this, "lastCloudFullName"};
+    SecureProperty<QString> lastCloudShortName{this, "lastCloudShortName"};
 
     struct PreferredCloudServer;
     using PreferredCloudServers = QList<PreferredCloudServer>;

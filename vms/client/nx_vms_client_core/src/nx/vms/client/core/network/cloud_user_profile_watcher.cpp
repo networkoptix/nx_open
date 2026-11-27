@@ -52,6 +52,15 @@ QString getInitials(const QString& fullName)
     return initials;
 }
 
+QString makeShortName(const QString& firstName, const QString& lastName)
+{
+    if (firstName.isEmpty() || lastName.isEmpty())
+        return firstName.isEmpty() ? lastName : firstName;
+
+    const int initialLength = lastName.at(0).isHighSurrogate() ? 2 : 1;
+    return firstName + ' ' + lastName.left(initialLength) + '.';
+}
+
 } // namespace
 
 CloudUserProfileWatcher::CloudUserProfileWatcher(QObject* parent):
@@ -69,6 +78,13 @@ QString CloudUserProfileWatcher::fullName() const
     return m_statusWatcher && m_statusWatcher->status() == CloudStatusWatcher::Offline
         ? appContext()->coreSettings()->lastCloudFullName()
         : m_fullName;
+}
+
+QString CloudUserProfileWatcher::shortName() const
+{
+    return m_statusWatcher->status() == CloudStatusWatcher::Offline
+        ? appContext()->coreSettings()->lastCloudShortName()
+        : m_shortName;
 }
 
 bool CloudUserProfileWatcher::accountBelongsToOrganization() const
@@ -136,9 +152,11 @@ nx::coro::Task<> CloudUserProfileWatcher::run()
 void CloudUserProfileWatcher::resetProfile()
 {
     m_fullName.clear();
+    m_shortName.clear();
     m_accountBelongsToOrganization = false;
 
     emit fullNameChanged();
+    emit shortNameChanged();
     emit avatarUrlChanged();
     emit accountBelongsToOrganizationChanged();
 }
@@ -182,6 +200,16 @@ nx::coro::Task<> CloudUserProfileWatcher::pollLoop()
             appContext()->coreSettings()->lastCloudFullName = m_fullName;
             emit fullNameChanged();
             emit avatarUrlChanged();
+        }
+
+        const QString shortName = makeShortName(QString::fromStdString(accountData->firstName),
+            QString::fromStdString(accountData->lastName));
+
+        if (m_shortName != shortName)
+        {
+            m_shortName = shortName;
+            appContext()->coreSettings()->lastCloudShortName = m_shortName;
+            emit shortNameChanged();
         }
 
         if (accountData->accountBelongsToOrganization

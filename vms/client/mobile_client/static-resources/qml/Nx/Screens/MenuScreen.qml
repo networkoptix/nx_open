@@ -28,42 +28,40 @@ Page
         spacing: 6
         verticalLayoutDirection: ListView.BottomToTop
 
-        model: [
-            {
-                "iconSource": "image://skin/24x24/Outline/logout.svg",
-                "text": windowContext.sessionManager.systemName,
-                "initialize": (item) => item.customAreaComponent = disconnectButtonCustomArea,
-                "action": () => windowContext.sessionManager.stopSessionByUser()
-            },
-            {
-                "iconSource": "image://skin/24x24/Outline/settings.svg",
-                "text": qsTr("App Settings"),
-                "action": () => Workflow.openSettingsScreen(/*push*/ false)
-            },
-            {
-                "iconSource": "image://skin/24x24/Outline/qr.svg",
-                "text": qsTr("Add Server"),
-                "action":
-                    () => windowContext.mainSystemContext.deploymentManager.deployNewServer(),
-                "visible": windowContext.mainSystemContext.featureAccess.canUseDeployByQrFeature
-            },
-        ]
-
-        delegate: MenuButtonItem
+        model: ObjectModel
         {
-            width: (parent && parent.width) ?? 0
-
-            text: modelData.text
-            textItem.font.pixelSize: 18
-            onClicked: modelData.action()
-            icon.source: modelData.iconSource
-            icon.width: 24
-            icon.height: 24
-            visible: modelData?.visible ?? true
-            Component.onCompleted:
+            MenuButtonItem
             {
-                if (modelData.initialize)
-                    modelData.initialize(this)
+                id: disconnectButton
+
+                icon.source: "image://skin/24x24/Outline/logout.svg"
+                text: d.organizationMode
+                    ? windowContext.organizationSessionManager.organizationName
+                    : windowContext.sessionManager.systemName
+                customAreaComponent: disconnectButtonCustomArea
+
+                onClicked: Workflow.disconnect()
+            }
+
+            MenuButtonItem
+            {
+                id: settingsButton
+
+                icon.source: "image://skin/24x24/Outline/settings.svg"
+                text: qsTr("App Settings")
+                onClicked: Workflow.openSettingsScreen(/*push*/ false)
+            }
+
+            MenuButtonItem
+            {
+                id: addServerButton
+
+                icon.source: "image://skin/24x24/Outline/qr.svg"
+                text: qsTr("Add Server")
+                visible: !d.organizationMode
+                    && windowContext.mainSystemContext.featureAccess.canUseDeployByQrFeature
+                height: visible ? implicitHeight : 0
+                onClicked: windowContext.mainSystemContext.deploymentManager.deployNewServer()
             }
         }
     }
@@ -85,10 +83,7 @@ Page
                 width: parent.width
                 elide: Text.ElideRight
 
-                text: qsTr("Logged in as %1", "%1 is a user name")
-                    .arg(windowContext.sessionManager.isCloudSession
-                        ? cloudUserProfileWatcher.fullName
-                        : (windowContext.mainSystemContext?.userWatcher.userFullName ?? ""))
+                text: qsTr("Logged in as %1", "%1 is a user name").arg(d.userName)
                 font.pixelSize: 14
                 font.weight: 400
                 color: ColorTheme.colors.light14
@@ -108,6 +103,23 @@ Page
                 color: ColorTheme.colors.red
                 verticalAlignment: Text.AlignVCenter
             }
+        }
+    }
+
+    QtObject
+    {
+        id: d
+
+        readonly property bool organizationMode: windowContext.organizationSessionManager.active
+
+        readonly property string userName:
+        {
+            if (organizationMode)
+                return cloudUserProfileWatcher.shortName
+
+            return windowContext.sessionManager.isCloudSession
+                ? cloudUserProfileWatcher.fullName
+                : (windowContext.mainSystemContext?.userWatcher.userFullName ?? "")
         }
     }
 }

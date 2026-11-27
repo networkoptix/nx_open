@@ -10,12 +10,14 @@ AbstractButton
 {
     id: control
 
-    property alias textItem: textItem
     property alias customAreaComponent: customArea.sourceComponent
 
     property alias foregroundColor: coloredIcon.primaryColor
 
     implicitWidth: (parent && parent.width) ?? 0
+
+    icon.width: 24
+    icon.height: 24
 
     background: Rectangle
     {
@@ -73,7 +75,7 @@ AbstractButton
 
                 text: control.text
                 color: coloredIcon.primaryColor
-                font.pixelSize: 16
+                font.pixelSize: 18
                 elide: Text.ElideRight
             }
         }

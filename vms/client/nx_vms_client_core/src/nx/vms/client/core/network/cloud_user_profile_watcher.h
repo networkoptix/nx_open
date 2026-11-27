@@ -24,6 +24,8 @@ class NX_VMS_CLIENT_CORE_API CloudUserProfileWatcher: public QObject
     Q_PROPERTY(CloudStatusWatcher* statusWatcher MEMBER m_statusWatcher NOTIFY statusWatcherChanged);
 
     Q_PROPERTY(QString fullName READ fullName NOTIFY fullNameChanged)
+    /** "<FirstName> <LastNameInitial>.", or the name the user has when one of them is empty. */
+    Q_PROPERTY(QString shortName READ shortName NOTIFY shortNameChanged)
     Q_PROPERTY(QUrl avatarUrl READ avatarUrl NOTIFY avatarUrlChanged)
     Q_PROPERTY(bool accountBelongsToOrganization
         READ accountBelongsToOrganization
@@ -34,6 +36,7 @@ public:
     virtual ~CloudUserProfileWatcher() override;
 
     QString fullName() const;
+    QString shortName() const;
     QUrl avatarUrl() const;
 
     bool accountBelongsToOrganization() const;
@@ -48,6 +51,7 @@ private:
 
 signals:
     void fullNameChanged();
+    void shortNameChanged();
     void avatarUrlChanged();
     void accountBelongsToOrganizationChanged();
 
@@ -56,6 +60,7 @@ signals:
 private:
     QPointer<CloudStatusWatcher> m_statusWatcher;
     QString m_fullName;
+    QString m_shortName;
     bool m_accountBelongsToOrganization = false;
 
     // Stops the polling coroutine on restart; the coroutine keeps it alive.

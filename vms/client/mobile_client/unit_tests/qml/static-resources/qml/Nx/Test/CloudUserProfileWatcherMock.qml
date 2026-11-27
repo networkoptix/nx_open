@@ -13,9 +13,11 @@ import QtQml
 QtObject
 {
     property string fullName
+    property string shortName
 
     function reset()
     {
         fullName = ""
+        shortName = ""
     }
 }

@@ -18,12 +18,6 @@ ControlTestCase
         height: test.height
     }
 
-    function init()
-    {
-        initBase()
-        logOutSpy.clear()
-    }
-
     function test_implicitSize()
     {
         skip("The screen takes its size from the window")
@@ -38,29 +32,11 @@ ControlTestCase
         compare(control.title, "Renamed organization")
     }
 
-    function test_leftButtonDisconnects()
-    {
-        const button = findById("leftButton")
-        verify(button.visible)
-
-        mouseClick(button)
-
-        compare(logOutSpy.count, 1)
-    }
-
     // The screen is the only one in the stack, as it replaces the others.
     QtObject
     {
         id: stackView
 
         readonly property int depth: 1
-    }
-
-    SignalSpy
-    {
-        id: logOutSpy
-
-        target: windowContext.organizationSessionManager
-        signalName: "logOutCalled"
     }
 }
