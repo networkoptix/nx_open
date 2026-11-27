@@ -4,7 +4,6 @@ import QtQuick
 import QtQuick.Layouts
 
 import Nx.Mobile.Controls
-import Nx.Mobile.Ui
 import Nx.Core
 
 import "."

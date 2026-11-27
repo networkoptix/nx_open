@@ -7,7 +7,7 @@ import QtQuick.Layouts
 import Nx.Controls as NxControls
 import Nx.Core
 import Nx.Items
-import Nx.Mobile.Ui
+import Nx.Mobile.Controls
 import Nx.Ui
 
 Page
