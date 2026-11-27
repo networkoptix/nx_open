@@ -147,6 +147,10 @@ public:
     // A single active organization, which is not under a channel partner.
     void givenStandaloneOrganization(const std::vector<nx::Uuid>& roles);
 
+    // Org1 under ChannelPartner1 with the given access level, which is also the user's own role.
+    void givenOrganizationOfChannelPartnerUser(
+        const std::vector<nx::Uuid>& partnerRoles, const nx::Uuid& accessLevel);
+
     void givenSystemsModel();
     void givenSystemInSystemsModel(const SystemInOrganization& system, bool isPending);
     QString givenLocalSite(const QString& name = "Local system 1");
@@ -189,6 +193,7 @@ public:
     void thenSystemIds(nx::Uuid systemId, nx::Uuid orgId);
     void thenIsFromSites(nx::Uuid id, bool isFromSites);
     void thenCanLogInToOrg(nx::Uuid id, bool canLogIn);
+    void thenIsAccessDenied(nx::Uuid id, bool isAccessDenied);
     void thenOrgSystemIsShown(const SystemInOrganization& system, bool isShown);
     void thenOrgSystemCount(nx::Uuid orgId, int count);
     void thenSitesNodeIsFirst();
@@ -541,6 +546,43 @@ void OrganizationsModelTest::givenStandaloneOrganization(const std::vector<nx::U
     model.setOrganizations(orgsList, /*parentId*/ {});
 }
 
+void OrganizationsModelTest::givenOrganizationOfChannelPartnerUser(
+    const std::vector<nx::Uuid>& partnerRoles, const nx::Uuid& accessLevel)
+{
+    std::vector<nx::Uuid> orgRoles;
+    if (!accessLevel.isNull())
+        orgRoles.push_back(accessLevel);
+
+    partnerList = {
+        .count = 1,
+        .results = {
+            {
+                .id = cp1Id,
+                .name = "ChannelPartner1",
+                .effectiveState = SaasState::active,
+                .ownRolesIds = partnerRoles,
+            }
+        }
+    };
+
+    orgsList = {
+        .count = 1,
+        .results = {
+            {
+                .id = org1Id,
+                .name = "Org1",
+                .channelPartner = cp1Id,
+                .effectiveState = SaasState::active,
+                .channelPartnerAccessLevel =
+                    accessLevel.isNull() ? "" : accessLevel.toSimpleStdString(),
+                .ownRolesIds = orgRoles,
+            }
+        }
+    };
+
+    model.setChannelPartnersAndOrganizations(partnerList, orgsList);
+}
+
 void OrganizationsModelTest::givenSystemsModel()
 {
     controller.reset(new TestSystemsController());
@@ -709,6 +751,13 @@ void OrganizationsModelTest::thenCanLogInToOrg(nx::Uuid id, bool canLogIn)
     const auto index = model.indexFromNodeId(id);
     ASSERT_TRUE(index.isValid());
     EXPECT_EQ(canLogIn, index.data(OrganizationsModel::CanLogInToOrgRole).toBool());
+}
+
+void OrganizationsModelTest::thenIsAccessDenied(nx::Uuid id, bool isAccessDenied)
+{
+    const auto index = model.indexFromNodeId(id);
+    ASSERT_TRUE(index.isValid());
+    EXPECT_EQ(isAccessDenied, index.data(OrganizationsModel::IsAccessDeniedRole).toBool());
 }
 
 void OrganizationsModelTest::thenHasChildren(nx::Uuid id, bool hasChildren)
@@ -1750,6 +1799,37 @@ TEST_F(OrganizationsModelTest, canLogInToOrgFollowsOrganizationRoles)
     whenOrganizationsUpdated(orgsList, /*parentId*/ {});
     thenDataChangedOnce(org1Id);
     thenCanLogInToOrg(org1Id, true);
+}
+
+// ------------------------------------------------------------------------------------------------
+// Access to channel partners and organizations
+
+TEST_F(OrganizationsModelTest, accessDeniedFollowsChannelPartnerAccessLevel)
+{
+    for (const auto& partnerRole: {kChannelPartnerAdministratorId, kChannelPartnerManagerId})
+    {
+        SCOPED_TRACE(partnerRole.toSimpleStdString());
+
+        givenOrganizationOfChannelPartnerUser({partnerRole}, kOrganizationAdministratorId);
+        thenIsAccessDenied(org1Id, false);
+
+        givenOrganizationOfChannelPartnerUser({partnerRole}, kOrganizationSystemHealthViewerId);
+        thenIsAccessDenied(org1Id, false);
+
+        // Service Subscription Manager.
+        givenOrganizationOfChannelPartnerUser({partnerRole}, /*accessLevel*/ {});
+        thenParentIs(org1Id, cp1Id);
+        thenIsAccessDenied(org1Id, true);
+    }
+}
+
+TEST_F(OrganizationsModelTest, reportsViewerOrganizationIsHidden)
+{
+    givenOrganizationOfChannelPartnerUser({kChannelPartnerReportsViewerId}, /*accessLevel*/ {});
+    thenNodeIsInModel(cp1Id, false);
+    thenNodeIsInModel(org1Id, false);
+    thenHasChannelPartners(false, /*changeCount*/ 0);
+    thenHasOrganizations(false, /*changeCount*/ 0);
 }
 
 // ------------------------------------------------------------------------------------------------

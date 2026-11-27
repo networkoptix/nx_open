@@ -861,6 +861,9 @@ struct OrganizationsModel::Private
     coro::Task<bool> loadOrgAsync(struct Organization org);
     coro::Task<bool> loadOrgListAsync(std::vector<struct Organization> orgList);
 
+    std::vector<struct Organization> setChannelPartnersAndOrganizations(
+        ChannelPartnerList channelPartnerList, const OrganizationList& orgList);
+
     void removeInactiveSystems(std::vector<struct SystemInOrganization>& systems)
     {
         const auto isActivatedOrPending =
@@ -1460,6 +1463,101 @@ coro::Task<bool> OrganizationsModel::Private::loadOrgListAsync(
     co_return true;
 }
 
+std::vector<struct Organization> OrganizationsModel::Private::setChannelPartnersAndOrganizations(
+    ChannelPartnerList channelPartnerList, const OrganizationList& orgList)
+{
+    // Fill caches with structs containing ownRolesIds/channelPartnerAccessLevel.
+    QHash<nx::Uuid, struct ChannelPartner> channelPartnersCache;
+    QHash<nx::Uuid, std::vector<struct Organization>> organizationsByPartner;
+    std::vector<struct Organization> organizationsForLoad;
+    organizationsForLoad.reserve(orgList.results.size());
+
+    // List of ChP must be cached before removing inaccessible ChP to correctly check
+    // organization access.
+    for (const auto& partner: channelPartnerList.results)
+        channelPartnersCache.insert(partner.id, partner);
+
+    // Hide inaccessible channel partners.
+    removeInaccessibleItems(&channelPartnerList.results);
+    setChannelPartners(channelPartnerList);
+
+    // Fill in organizations access cache.
+    const auto isAccessible = [&channelPartnersCache](const struct Organization& org)
+    {
+        auto it = channelPartnersCache.find(org.channelPartner);
+        return it != channelPartnersCache.end() ? canAccess(org, it.value()) : canAccess(org);
+    };
+
+    const auto fillOrganizationsByPartner =
+        [&organizationsByPartner, &channelPartnersCache, rootId = root->id](
+            const struct Organization& org) -> void
+    {
+        const auto it = channelPartnersCache.find(org.channelPartner);
+
+        if (it != channelPartnersCache.end())
+            organizationsByPartner[org.channelPartner].push_back(org);
+        else
+            organizationsByPartner[rootId].push_back(org);
+    };
+
+    accessibleOrgs.clear();
+    for (const auto& org: orgList.results)
+    {
+        if (isAccessible(org))
+        {
+            accessibleOrgs.insert(org.id);
+            organizationsForLoad.push_back(org);
+        }
+
+        // Show inaccessible organizations but don't load them.
+        fillOrganizationsByPartner(org);
+    }
+
+    notifyNodeUpdate(root.get(),
+        {OrganizationsModel::IsAccessibleThroughOrgRole},
+        /*recursively*/ true);
+
+    // Sites node items are not tree nodes, so notifyNodeUpdate doesn't cover them.
+    // Explicitly notify the filter model so it re-evaluates IsAccessibleThroughOrgRole
+    // for sites model items and correctly hides org-accessible systems from the Sites tab.
+    if (sitesModelRowCount > 0)
+    {
+        const auto sitesRootIdx = sitesRoot();
+        emit q->dataChanged(q->index(0, 0, sitesRootIdx),
+            q->index(sitesModelRowCount - 1, 0, sitesRootIdx),
+            {OrganizationsModel::IsAccessibleThroughOrgRole});
+    }
+
+    setOrganizations(organizationsByPartner[root->id], root->id);
+    updateItemsAccess(organizationsByPartner[root->id]);
+
+    // At this point we know all accessible channel partners and organizations and can show the
+    // tab bar.
+    setTopLevelLoading(false);
+
+    // Set organizations for each channel partner.
+    for (const auto& partner: channelPartnerList.results)
+    {
+        if (partner.id.isNull())
+            continue;
+
+        setOrganizations(organizationsByPartner[partner.id], partner.id);
+
+        auto it = channelPartnersCache.find(partner.id);
+
+        if (it != channelPartnersCache.end())
+            updateItemsAccess(organizationsByPartner[partner.id], it.value());
+
+        if (auto node = nodes.find(partner.id); node && node->loading)
+        {
+            node->loading = false;
+            notifyNodeUpdate(node, {OrganizationsModel::IsLoadingRole});
+        }
+    }
+
+    return organizationsForLoad;
+}
+
 coro::FireAndForget OrganizationsModel::Private::startPolling()
 {
     setFirstLoadAttemptFinished(false);
@@ -1525,99 +1623,8 @@ coro::FireAndForget OrganizationsModel::Private::startPolling()
             continue;
         }
 
-        // Fill caches with structs containing ownRolesIds/channelPartnerAccessLevel.
-        QHash<nx::Uuid, struct ChannelPartner> channelPartnersCache;
-        QHash<nx::Uuid, std::vector<struct Organization>> organizationsByPartner;
-        std::vector<struct Organization> organizationsForLoad;
-        organizationsForLoad.reserve(orgList->results.size());
-
-        // List of ChP must be cached before removing inaccessible ChP to correctly check
-        // organization access.
-        for (const auto& partner: channelPartnerList->results)
-            channelPartnersCache.insert(partner.id, partner);
-
-        // Hide inaccessible channel partners.
-        removeInaccessibleItems(&channelPartnerList->results);
-        setChannelPartners(*channelPartnerList);
-
-        // Fill in organizations access cache.
-        const auto isAccessible =
-            [&channelPartnersCache](const struct Organization& org)
-            {
-                auto it = channelPartnersCache.find(org.channelPartner);
-                return it != channelPartnersCache.end()
-                    ? canAccess(org, it.value())
-                    : canAccess(org);
-            };
-
-        const auto fillOrganizationsByPartner =
-            [&organizationsByPartner, &channelPartnersCache, rootId = root->id](
-                const struct Organization& org) -> void
-            {
-                const auto it = channelPartnersCache.find(org.channelPartner);
-
-                if (it != channelPartnersCache.end())
-                    organizationsByPartner[org.channelPartner].push_back(org);
-                else
-                    organizationsByPartner[rootId].push_back(org);
-            };
-
-        accessibleOrgs.clear();
-        for (const auto& org: orgList->results)
-        {
-            if (isAccessible(org))
-            {
-                accessibleOrgs.insert(org.id);
-                organizationsForLoad.push_back(org);
-            }
-
-            // Show inaccessible organizations but don't load them.
-            fillOrganizationsByPartner(org);
-        }
-
-        notifyNodeUpdate(
-            root.get(),
-            {OrganizationsModel::IsAccessibleThroughOrgRole},
-            /*recursively*/ true);
-
-        // Sites node items are not tree nodes, so notifyNodeUpdate doesn't cover them.
-        // Explicitly notify the filter model so it re-evaluates IsAccessibleThroughOrgRole
-        // for sites model items and correctly hides org-accessible systems from the Sites tab.
-        if (sitesModelRowCount > 0)
-        {
-            const auto sitesRootIdx = sitesRoot();
-            emit q->dataChanged(
-                q->index(0, 0, sitesRootIdx),
-                q->index(sitesModelRowCount - 1, 0, sitesRootIdx),
-                {OrganizationsModel::IsAccessibleThroughOrgRole});
-        }
-
-        setOrganizations(organizationsByPartner[root->id], root->id);
-        updateItemsAccess(organizationsByPartner[root->id]);
-
-        // At this point we know all accessible channel partners and organizations and can show the
-        // tab bar.
-        setTopLevelLoading(false);
-
-        // Set organizations for each channel partner.
-        for (const auto& partner: channelPartnerList->results)
-        {
-            if (partner.id.isNull())
-                continue;
-
-            setOrganizations(organizationsByPartner[partner.id], partner.id);
-
-            auto it = channelPartnersCache.find(partner.id);
-
-            if (it != channelPartnersCache.end())
-                updateItemsAccess(organizationsByPartner[partner.id], it.value());
-
-            if (auto node = nodes.find(partner.id); node && node->loading)
-            {
-                node->loading = false;
-                notifyNodeUpdate(node, {OrganizationsModel::IsLoadingRole});
-            }
-        }
+        auto organizationsForLoad =
+            setChannelPartnersAndOrganizations(std::move(*channelPartnerList), *orgList);
 
         co_await loadOrgListAsync(std::move(organizationsForLoad));
 
@@ -1680,6 +1687,12 @@ void OrganizationsModel::setChannelPartners(const ChannelPartnerList& data)
 void OrganizationsModel::setOrganizations(const OrganizationList& data, nx::Uuid parentId)
 {
     d->setOrganizations(data.results, parentId);
+}
+
+void OrganizationsModel::setChannelPartnersAndOrganizations(
+    const ChannelPartnerList& channelPartners, const OrganizationList& organizations)
+{
+    d->setChannelPartnersAndOrganizations(channelPartners, organizations);
 }
 
 void OrganizationsModel::setOrgStructure(nx::Uuid orgId, const std::vector<GroupStructure>& data)

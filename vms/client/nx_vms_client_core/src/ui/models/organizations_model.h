@@ -142,6 +142,9 @@ public:
 
     void setChannelPartners(const ChannelPartnerList& data);
     void setOrganizations(const OrganizationList& data, nx::Uuid parentId);
+    void setChannelPartnersAndOrganizations(
+        const ChannelPartnerList& channelPartners, const OrganizationList& organizations);
+
     void setOrgStructure(nx::Uuid orgId, const std::vector<GroupStructure>& data);
 
     /**
