@@ -35,8 +35,7 @@ QVector<QnResourcePtr> FilteredResourceProxySource::getResources()
         return resources;
 
     QVector<QnResourcePtr> result;
-    std::copy_if(std::cbegin(resources), std::cend(resources),
-        std::back_inserter(result), m_resourceFilter);
+    std::ranges::copy_if(resources, std::back_inserter(result), m_resourceFilter);
 
     return result;
 }

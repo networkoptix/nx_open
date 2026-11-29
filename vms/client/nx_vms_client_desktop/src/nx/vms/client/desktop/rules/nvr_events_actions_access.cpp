@@ -35,7 +35,8 @@ QList<EventType> NvrEventsActionsAccess::removeInacessibleNvrEvents(
 
     QList<EventType> result;
 
-    std::copy_if(events.cbegin(), events.cend(), std::back_inserter(result),
+    std::ranges::copy_if(events,
+        std::back_inserter(result),
         [&servers](nx::vms::api::EventType eventType)
         {
             return !flagsRequiredForEvent.contains(eventType)
@@ -56,7 +57,8 @@ QList<ActionType> NvrEventsActionsAccess::removeInacessibleNvrActions(
 
     QList<ActionType> result;
 
-    std::copy_if(actions.cbegin(), actions.cend(), std::back_inserter(result),
+    std::ranges::copy_if(actions,
+        std::back_inserter(result),
         [&servers](nx::vms::api::ActionType actionType)
         {
             return !flagsRequiredForAction.contains(actionType)

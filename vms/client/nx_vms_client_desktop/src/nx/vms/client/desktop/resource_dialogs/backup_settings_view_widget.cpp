@@ -48,7 +48,8 @@ static constexpr auto kCloudStorageInfoUpdateInterval = 1min;
 QModelIndexList filterSelectedIndexes(const QModelIndexList& selectedIndexes)
 {
     QModelIndexList result;
-    std::copy_if(selectedIndexes.cbegin(), selectedIndexes.cend(), std::back_inserter(result),
+    std::ranges::copy_if(selectedIndexes,
+        std::back_inserter(result),
         [](const QModelIndex& index)
         {
             return index.column() == backup_settings_view::ResourceColumn
@@ -216,13 +217,9 @@ BackupSettingsViewWidget::BackupSettingsViewWidget(
                 filterSelectedIndexes(resourceViewWidget()->selectedIndexes());
 
             QModelIndexList restoreIndexes;
-            std::copy_if(selectedIndexes.cbegin(),
-                selectedIndexes.cend(),
+            std::ranges::copy_if(selectedIndexes,
                 std::back_inserter(restoreIndexes),
-                [](const QModelIndex& index)
-                {
-                    return !index.data(BackupEnabledRole).toBool();
-                });
+                [](const QModelIndex& index) { return !index.data(BackupEnabledRole).toBool(); });
 
             m_backupSettingsDecoratorModel->setBackupEnabled(selectedIndexes, enabled);
 

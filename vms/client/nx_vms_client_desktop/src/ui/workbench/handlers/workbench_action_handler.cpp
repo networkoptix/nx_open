@@ -1548,9 +1548,7 @@ void ActionHandler::moveResourcesToServer(
         bool hasVirtualCameras = false;
         bool hasUsbCameras = false;
 
-        std::copy_if(
-            camerasToMove.cbegin(),
-            camerasToMove.cend(),
+        std::ranges::copy_if(camerasToMove,
             std::back_inserter(nonMovableCameras),
             [&isVirtual, &isUsb, &hasVirtualCameras, &hasUsbCameras](
                 const QnVirtualCameraResourcePtr& camera)
@@ -1561,8 +1559,7 @@ void ActionHandler::moveResourcesToServer(
                 hasVirtualCameras |= cameraIsVirtual;
                 hasUsbCameras |= cameraIsUsb;
 
-                return cameraIsVirtual
-                    || cameraIsUsb
+                return cameraIsVirtual || cameraIsUsb
                     || camera->hasCameraCapabilities(
                         nx::vms::api::DeviceCapability::boundToServer);
             });

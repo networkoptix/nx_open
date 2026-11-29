@@ -62,7 +62,8 @@ QString WidgetProfiler::getWidgetHierarchy(const QWidget* parent /*= nullptr*/)
 {
     const auto allWidgets = QApplication::allWidgets();
     QWidgetList listedWidgets;
-    std::copy_if(allWidgets.cbegin(), allWidgets.cend(), std::back_inserter(listedWidgets),
+    std::ranges::copy_if(allWidgets,
+        std::back_inserter(listedWidgets),
         [parent](const QWidget* widget) { return widget->parentWidget() == parent; });
 
     QString result;

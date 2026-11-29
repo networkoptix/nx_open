@@ -886,7 +886,8 @@ void BackupSettingsDecoratorModel::fixBackupContentTypesForCloudStorage()
 
     const auto leafIndexes = core::item_model::getLeafIndexes(this);
     QModelIndexList camerasIndexes;
-    std::copy_if(leafIndexes.cbegin(), leafIndexes.cend(), std::back_inserter(camerasIndexes),
+    std::ranges::copy_if(leafIndexes,
+        std::back_inserter(camerasIndexes),
         [this](const QModelIndex& index)
         {
             if (const auto camera = cameraResource(index); camera && isBackupSupported(camera))

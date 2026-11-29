@@ -99,11 +99,10 @@ QString BackupSettingsPickerWidget::backupQualityPlaceholderText()
 void BackupSettingsPickerWidget::setupFromSelection(const QModelIndexList& indexes)
 {
     QModelIndexList camerasIndexes;
-    std::copy_if(std::cbegin(indexes), std::cend(indexes), std::back_inserter(camerasIndexes),
+    std::ranges::copy_if(indexes,
+        std::back_inserter(camerasIndexes),
         [](const QModelIndex& index)
-        {
-            return index.column() == ResourceColumn && isBackupSupported(index);
-        });
+        { return index.column() == ResourceColumn && isBackupSupported(index); });
 
     if (camerasIndexes.size() > 1)
         ui->stackedWidget->setCurrentWidget(ui->pickerPage);

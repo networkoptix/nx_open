@@ -769,8 +769,7 @@ void QnWorkbenchVideoWallHandler::switchToVideoWallMode(const QnVideoWallResourc
 {
     QList<QnVideoWallItem> items;
     const auto& values = videoWall->items()->getItems().values();
-    std::copy_if(values.begin(), values.end(), std::back_inserter(items),
-        offlineItemOnThisPc());
+    std::ranges::copy_if(values, std::back_inserter(items), offlineItemOnThisPc());
 
     NX_ASSERT(!items.isEmpty(), "Action condition must not allow us to get here.");
     if (items.isEmpty())

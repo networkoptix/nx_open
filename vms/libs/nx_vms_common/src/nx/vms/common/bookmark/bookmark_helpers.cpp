@@ -38,7 +38,7 @@ QnCameraBookmarkList bookmarksAtPosition(
         };
 
     QnCameraBookmarkList result;
-    std::copy_if(bookmarks.cbegin(), bookmarks.cend(), std::back_inserter(result), predicate);
+    std::ranges::copy_if(bookmarks, std::back_inserter(result), predicate);
     return result;
 };
 

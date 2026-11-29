@@ -8,15 +8,12 @@ std::optional<nx::vms::api::StorageSpaceData> selectOne(
     const nx::vms::api::StorageSpaceDataList& candidates, int64_t minTotalSpaceGb)
 {
     nx::vms::api::StorageSpaceDataList filtered;
-    std::copy_if(
-        candidates.cbegin(), candidates.cend(), std::back_inserter(filtered),
+    std::ranges::copy_if(candidates,
+        std::back_inserter(filtered),
         [minTotalSpaceGb](const nx::vms::api::StorageSpaceData& data)
         {
-            return
-                data.isWritable
-                && data.freeSpace > data.reservedSpace * 0.9
-                && data.totalSpace > minTotalSpaceGb * 1024LL * 1024 * 1024
-                && !data.isExternal;
+            return data.isWritable && data.freeSpace > data.reservedSpace * 0.9
+                && data.totalSpace > minTotalSpaceGb * 1024LL * 1024 * 1024 && !data.isExternal;
         });
 
     std::ranges::sort(

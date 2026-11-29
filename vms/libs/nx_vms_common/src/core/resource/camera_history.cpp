@@ -447,9 +447,7 @@ nx::vms::api::CameraHistoryItemDataList QnCameraHistoryPool::filterOnlineServers
     const nx::vms::api::CameraHistoryItemDataList& dataList) const
 {
     nx::vms::api::CameraHistoryItemDataList result;
-    std::copy_if(
-        dataList.cbegin(),
-        dataList.cend(),
+    std::ranges::copy_if(dataList,
         std::back_inserter(result),
         [this](const auto& data)
         {

@@ -375,7 +375,7 @@ QnLegacyAuditRecordRefList QnAuditLogDialog::filterChildDataBySessions(const QnL
         else
             return selectedSessions.contains(record->authSession.id);
     };
-    std::copy_if(m_filteredData.begin(), m_filteredData.end(), std::back_inserter(result), filter);
+    std::ranges::copy_if(m_filteredData, std::back_inserter(result), filter);
     return result;
 }
 
@@ -401,7 +401,7 @@ QnLegacyAuditRecordRefList QnAuditLogDialog::filterChildDataByCameras(const QnLe
             }
             return false;
         };
-    std::copy_if(m_filteredData.begin(), m_filteredData.end(), std::back_inserter(result), filter);
+    std::ranges::copy_if(m_filteredData, std::back_inserter(result), filter);
     return result;
 }
 

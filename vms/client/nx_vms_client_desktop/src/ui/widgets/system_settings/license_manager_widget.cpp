@@ -483,11 +483,10 @@ void LicenseManagerWidget::showDeactivationErrorsDialog(
         if (deactivateOther)
         {
             QnLicenseList filtered;
-            std::copy_if(licenses.begin(), licenses.end(), std::back_inserter(filtered),
+            std::ranges::copy_if(licenses,
+                std::back_inserter(filtered),
                 [errors](const QnLicensePtr& license)
-                {
-                    return !errors.contains(license->key());
-                });
+                { return !errors.contains(license->key()); });
             deactivateLicenses(filtered);
         }
     }

@@ -479,7 +479,8 @@ void setCameraHotspots(
     const auto resourcePool = camera->resourcePool();
 
     nx::vms::common::CameraHotspotDataList validHotspots;
-    std::copy_if(cameraHotspots.begin(), cameraHotspots.end(), std::back_inserter(validHotspots),
+    std::ranges::copy_if(cameraHotspots,
+        std::back_inserter(validHotspots),
         [resourcePool](const nx::vms::common::CameraHotspotData& cameraHotspot)
         {
             if (!cameraHotspot.isValid())

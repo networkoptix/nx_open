@@ -84,7 +84,8 @@ QList<EventType> filterEventsBySubtype(const QList<EventType>& events, EventSubt
 {
     QList<EventType> result;
 
-    std::copy_if(events.cbegin(), events.cend(), std::back_inserter(result),
+    std::ranges::copy_if(events,
+        std::back_inserter(result),
         [subtype](EventType eventType) { return eventSubtype(eventType) == subtype; });
 
     return result;
@@ -94,7 +95,8 @@ QList<ActionType> filterActionsBySubtype(const QList<ActionType>& events, Action
 {
     QList<ActionType> result;
 
-    std::copy_if(events.cbegin(), events.cend(), std::back_inserter(result),
+    std::ranges::copy_if(events,
+        std::back_inserter(result),
         [subtype](ActionType actionType) { return actionSubtype(actionType) == subtype; });
 
     return result;

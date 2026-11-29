@@ -235,7 +235,6 @@ nx::vms::api::StreamIndex analyzedStreamIndexInternal(
 
 } // namespace
 
-
 const QString QnVirtualCameraResource::kAnalyzedStreamIndexes(
     "analyzedStreamIndexes");
 
@@ -2151,7 +2150,8 @@ void QnVirtualCameraResource::setCameraHotspots(
 {
     nx::vms::common::CameraHotspotDataList savedHotspots;
 
-    std::copy_if(hotspots.cbegin(), hotspots.cend(), std::back_inserter(savedHotspots),
+    std::ranges::copy_if(hotspots,
+        std::back_inserter(savedHotspots),
         [](const auto& hotspot) { return hotspot.isValid(); });
 
     for (auto& hotspot: savedHotspots)
