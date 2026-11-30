@@ -138,8 +138,12 @@ void registerRuleHandlers(
      * %param[ref] _strict,_ticket
      * %permissions Generate events global permission.
      */
-    reg("rest/v{4-}/events/generic", GlobalPermission::generateEvents,
-        std::make_unique<GenericEventHandler>(serverModule->systemContext()));
+    reg("rest/v{4-}/events/generic",
+        GlobalPermission::generateEvents,
+        std::make_unique<GenericEventHandler>(serverModule->peerId(),
+            engine,
+            serverModule->resourcePool(),
+            serverModule->resourceAccessManager()));
 
     /**%apidoc GET /rest/v{4-}/events/triggers
      * Retrieves soft triggers available to the given user.
@@ -239,9 +243,10 @@ void registerRuleHandlers(
      * %param[ref] _strict,_ticket
      * %permissions Power User.
      */
-    reg("rest/v{4-}/events/rules/:id?", GlobalPermission::powerUser,
+    reg("rest/v{4-}/events/rules/:id?",
+        GlobalPermission::powerUser,
         std::make_unique<SimpleRuleHandler<QueryProcessor>>(
-            serverModule->directConnection()->queryProcessor(), serverModule->systemContext()));
+            serverModule->directConnection()->queryProcessor(), engine));
 
     /**%apidoc POST /rest/v{4-}/events/rules/%2A/reset
      * %caption Reset all Event Rules
@@ -249,8 +254,10 @@ void registerRuleHandlers(
      * %param[ref] _strict,_ticket
      * %permissions Power User.
      */
-    reg("rest/v{4-}/events/rules/*/reset", GlobalPermission::powerUser,
-        std::make_unique<ResetRulesHandler>(serverModule->systemContext()));
+    reg("rest/v{4-}/events/rules/*/reset",
+        GlobalPermission::powerUser,
+        std::make_unique<ResetRulesHandler>(
+            engine, [serverModule] { return serverModule->directConnection(); }));
 
     /**%apidoc[proprietary] POST /rest/v{4-}/events/create
      * <b>ATTENTION:</b> For the debug use only.
@@ -259,6 +266,10 @@ void registerRuleHandlers(
      * %param[ref] _strict,_ticket
      * %permissions Generate events global permission.
      */
-    reg("rest/v{4-}/events/create", GlobalPermission::generateEvents,
-        std::make_unique<TestEventHandler>(serverModule->systemContext()));
+    reg("rest/v{4-}/events/create",
+        GlobalPermission::generateEvents,
+        std::make_unique<TestEventHandler>(serverModule->peerId(),
+            engine,
+            serverModule->resourcePool(),
+            serverModule->resourceAccessManager()));
 }
