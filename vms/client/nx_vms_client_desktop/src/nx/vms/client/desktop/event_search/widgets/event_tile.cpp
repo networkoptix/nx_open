@@ -7,8 +7,6 @@
 #include <functional>
 
 #include <QtCore/QScopedPointer>
-#include <QtCore/QUrl>
-#include <QtGui/QDesktopServices>
 #include <QtGui/QPainter>
 
 #include <client/client_globals.h>
@@ -26,6 +24,7 @@
 #include <nx/vms/client/desktop/skin/font_config.h>
 #include <nx/vms/client/desktop/style/helper.h>
 #include <nx/vms/client/desktop/system_context.h>
+#include <nx/vms/client/desktop/ui/messages/external_link_messages.h>
 #include <nx/vms/client/desktop/utils/widget_utils.h>
 #include <nx/vms/client/desktop/workbench/extensions/local_notifications_manager.h>
 #include <nx/vms/common/html/html.h>
@@ -169,6 +168,7 @@ EventTile::EventTile(QWidget* parent):
     ui->attributeTable->setMaximumNumberOfRows(kMaxNumberOfDisplayedAttributes);
     ui->footerLabel->setFont(font);
     ui->footerLabel->setProperty(style::Properties::kDontPolishFontProperty, true);
+    ui->footerLabel->setOpenExternalLinks(false);
 
     ui->busyIndicator->setContentsMargins(
         style::Metrics::kStandardPadding,
@@ -217,17 +217,17 @@ EventTile::EventTile(QWidget* parent):
     connect(ui->closeButton, &QAbstractButton::clicked, d.get(), &Private::closeRequested);
     connect(ui->progressCloseButton, &QAbstractButton::clicked, d.get(), &Private::closeRequested);
 
-    const auto activateLink =
-        [this](const QString& link)
-        {
-            if (link.contains(lit("://")))
-                QDesktopServices::openUrl(link);
-            else
-                emit linkActivated(link);
-        };
+    const auto activateLink = [this](const QString& link)
+    {
+        if (ui::messages::ExternalLinks::isExternal(link))
+            ui::messages::ExternalLinks::openWithConfirmation(window(), link);
+        else
+            emit linkActivated(link);
+    };
 
     connect(ui->nameLabel, &QLabel::linkActivated, this, activateLink);
     connect(ui->descriptionLabel, &QLabel::linkActivated, this, activateLink);
+    connect(ui->footerLabel, &QLabel::linkActivated, this, activateLink);
 
     ui->nameLabel->installEventFilter(this);
     ui->resourceListLabel->installEventFilter(this);

@@ -10,7 +10,6 @@
 #include <QtCore/QSet>
 #include <QtCore/QTimer>
 #include <QtGui/QAction>
-#include <QtGui/QDesktopServices>
 #include <QtQml/QtQml>
 
 #include <client/desktop_client_message_processor.h>
@@ -66,6 +65,7 @@
 #include <nx/vms/client/desktop/menu/action_manager.h>
 #include <nx/vms/client/desktop/resource_dialogs/camera_selection_dialog.h>
 #include <nx/vms/client/desktop/system_context.h>
+#include <nx/vms/client/desktop/ui/messages/external_link_messages.h>
 #include <nx/vms/client/desktop/window_context.h>
 #include <nx/vms/client/desktop/workbench/extensions/local_notifications_manager.h>
 #include <nx/vms/client/desktop/workbench/workbench.h>
@@ -498,8 +498,8 @@ void RightPanelModelsAdapter::startDrag(int row, const QPoint& pos, const QSize&
 
 void RightPanelModelsAdapter::activateLink(int row, const QString& link)
 {
-    if (link.contains("://"))
-        QDesktopServices::openUrl(link);
+    if (ui::messages::ExternalLinks::isExternal(link))
+        ui::messages::ExternalLinks::openWithConfirmation(context()->mainWindowWidget(), link);
     else
         emit linkActivated(index(row, 0), link);
 }
