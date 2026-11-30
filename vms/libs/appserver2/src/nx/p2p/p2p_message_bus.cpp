@@ -1562,12 +1562,8 @@ ConnectionInfos MessageBus::connectionInfos() const
             result.connections.push_back(info);
         }
 
-        remoteUrls.erase(std::remove_if(remoteUrls.begin(), remoteUrls.end(),
-            [&](const RemoteConnection& data)
-            {
-                return connections.contains(data.peerId);
-            }),
-            remoteUrls.end());
+        std::erase_if(remoteUrls,
+            [&](const RemoteConnection& data) { return connections.contains(data.peerId); });
     };
 
     addDataToResult(m_connections);

@@ -2923,27 +2923,17 @@ struct FilterListByAccess
     void operator()(
         SystemContext* systemContext, const nx::network::rest::UserAccessData& accessData, ParamContainer& outList)
     {
-        outList.erase(std::remove_if(
-            outList.begin(),
-            outList.end(),
+        std::erase_if(outList,
             [&accessData, systemContext](auto& param) -> bool
-            {
-                return !SingleAccess()(systemContext, accessData, param);
-            }),
-            outList.end());
+            { return !SingleAccess()(systemContext, accessData, param); });
     }
 
     void operator()(
         SystemContext* systemContext, const nx::network::rest::UserAccessData& accessData, api::MediaServerDataExList& outList)
     {
-        outList.erase(std::remove_if(
-            outList.begin(),
-            outList.end(),
+        std::erase_if(outList,
             [&accessData, systemContext](const auto& param) -> bool
-            {
-                return !SingleAccess()(systemContext, accessData, param);
-            }),
-            outList.end());
+            { return !SingleAccess()(systemContext, accessData, param); });
 
         for (auto& i: outList)
             FilterListByAccess()(systemContext, accessData, i.storages);
@@ -2960,14 +2950,9 @@ struct FilterListByAccess<ModifyResourceAccess>
     void operator()(
         SystemContext* systemContext, const nx::network::rest::UserAccessData& accessData, ParamContainer& outList)
     {
-        outList.erase(std::remove_if(
-            outList.begin(),
-            outList.end(),
+        std::erase_if(outList,
             [&accessData, systemContext](const auto& param) -> bool
-            {
-                return !ModifyResourceAccess()(systemContext, accessData, param);
-            }),
-            outList.end());
+            { return !ModifyResourceAccess()(systemContext, accessData, param); });
     }
 };
 
@@ -2981,14 +2966,9 @@ struct FilterListByAccess<ModifyResourceParamAccess>
         const nx::network::rest::UserAccessData& accessData,
         nx::vms::api::ResourceParamWithRefDataList& outList)
     {
-        outList.erase(std::remove_if(
-            outList.begin(),
-            outList.end(),
+        std::erase_if(outList,
             [&accessData, systemContext, this](const auto& param) -> bool
-            {
-                return !ModifyResourceParamAccess(isRemove)(systemContext, accessData, param);
-            }),
-            outList.end());
+            { return !ModifyResourceParamAccess(isRemove)(systemContext, accessData, param); });
     }
 
     bool isRemove;

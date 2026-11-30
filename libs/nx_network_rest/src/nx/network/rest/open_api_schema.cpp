@@ -875,7 +875,7 @@ void OpenApiSchema::validateOrThrow(const QJsonObject& path,
             {
                 const auto paramObject = asObject(param);
                 const auto name = getString(paramObject, "name");
-                unused.erase(std::remove(unused.begin(), unused.end(), name), unused.end());
+                std::erase(unused, name);
             }
 
             if (unused.empty())

@@ -503,15 +503,14 @@ bool QnRtspClient::parseSDP(const QByteArray& response)
         track.secureAlternative = std::move(stream.secureAlternative);
     }
 
-    m_sdpTracks.erase(std::remove_if(
-        m_sdpTracks.begin(), m_sdpTracks.end(),
+    std::erase_if(m_sdpTracks,
         [this](const QnRtspClient::SDPTrackInfo& track)
         {
-            if (m_config.backChannelAudioOnly && track.sdpMedia.mediaType != nx::rtp::Sdp::MediaType::Audio)
+            if (m_config.backChannelAudioOnly
+                && track.sdpMedia.mediaType != nx::rtp::Sdp::MediaType::Audio)
                 return true; //< Remove non audio tracks for back audio channel.
             return m_config.backChannelAudioOnly != track.sdpMedia.sendOnly;
-        }),
-        m_sdpTracks.end());
+        });
 
     if (m_sdpTracks.size() <= 0)
     {
