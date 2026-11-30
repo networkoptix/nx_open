@@ -238,7 +238,7 @@
     </message>
     <message>
       <source>Unexpected field &quot;%1&quot;</source>
-      <translation type="unfinished">Unexpected field &quot;%1&quot;</translation>
+      <translation>Uventet felt &quot;%1&quot;</translation>
     </message>
     <message>
       <source>Event: %1 is not registered</source>
