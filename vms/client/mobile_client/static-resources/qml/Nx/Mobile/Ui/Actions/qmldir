@@ -1,0 +1,4 @@
+module Nx.Mobile.Ui.Actions
+
+DownloadMediaAction 1.0 DownloadMediaAction.qml
+ShareAction 1.0 ShareAction.qml

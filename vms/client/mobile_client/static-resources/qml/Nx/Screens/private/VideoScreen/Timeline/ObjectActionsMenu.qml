@@ -5,7 +5,7 @@ import QtQuick.Controls
 
 import Nx.Controls
 import Nx.Core
-import Nx.Items
+import Nx.Mobile.Ui.Actions
 import Nx.Ui
 
 import nx.vms.client.mobile.timeline as Timeline

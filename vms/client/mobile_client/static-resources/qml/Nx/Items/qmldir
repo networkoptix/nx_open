@@ -3,7 +3,6 @@ module Nx.Items
 AdaptiveScreen 1.0 AdaptiveScreen.qml
 ArchiveCalendar 1.0 ArchiveCalendar.qml
 Breadcrumb 1.0 Breadcrumb.qml
-DownloadMediaAction 1.0 DownloadMediaAction.qml
 DummyMessage 1.0 DummyMessage.qml
 GradientShadow 1.0 GradientShadow.qml
 HorizontalSlide 1.0 HorizontalSlide.qml
@@ -15,10 +14,8 @@ Panel 1.0 Panel.qml
 Placeholder 1.0 Placeholder.qml
 Preview 1.0 Preview.qml
 ProxyItem 1.0 ProxyItem.qml
-ResourceTreeItem 1.0 ResourceTreeItem.qml
 SessionCredentialsEditor 1.0 SessionCredentialsEditor.qml
 SessionItem 1.0 SessionItem.qml
-ShareAction 1.0 ShareAction.qml
 SiteList 1.0 SiteList.qml
 SiteListItem 1.0 SiteListItem.qml
 Skeleton 1.0 Skeleton.qml

@@ -65,7 +65,7 @@ Also known as: Camera Grid, Devices Grid, Camera List
 
 - Cameras grid -> `private/ResourcesScreen/CamerasGrid.qml`
 - Camera tile -> `private/ResourcesScreen/CameraItem.qml`
-- Resource tree -> `Items/ResourceTreeItem.qml`
+- Resource tree -> `Mobile/Ui/ResourceTreeItem.qml`
 
 ### Video Screen -- `Screens/VideoScreen.qml`
 
