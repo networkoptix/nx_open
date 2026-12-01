@@ -4,6 +4,7 @@
 
 #include <chrono>
 #include <cstdint>
+#include <expected>
 #include <memory>
 #include <optional>
 #include <vector>
@@ -279,7 +280,7 @@ public:
     float getScale() const;
     void setScale(float value);
 
-    bool sendSetup();
+    CameraDiagnostics::Result sendSetup();
     bool sendPlay(qint64 startPos, qint64 endPos, double scale);
     bool sendPause();
     bool sendSetParameter(const QByteArray& paramName, const QByteArray& paramValue);
@@ -414,7 +415,8 @@ private:
         int trackIndex,
         const nx::streaming::rtsp::MikeyData* mikey,
         nx::vms::api::RtpTransportType transport);
-    std::optional<SetupResult> sendSetupWithTransport(const nx::Url& setupUrl,
+    std::expected<SetupResult, CameraDiagnostics::Result> sendSetupWithTransport(
+        const nx::Url& setupUrl,
         SDPTrackInfo& track,
         int trackIndex,
         nx::vms::api::RtpTransportType transport);

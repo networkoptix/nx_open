@@ -262,6 +262,21 @@ public:
                 errorMessageParts << tr("Internal server error. %1").arg(p1);
                 break;
             }
+            case encryptedConnectionFailed:
+            {
+                if (const QString url = errorParams.value(0); !url.isEmpty())
+                    errorMessageParts
+                        << tr("Cannot establish an encrypted connection to %1.").arg(url);
+                else
+                    errorMessageParts
+                        << tr("Cannot establish an encrypted connection to the device.");
+                if (const QString details = errorParams.value(1); !details.isEmpty())
+                    errorMessageParts << tr("Details: \"%1\".").arg(details);
+                errorMessageParts << tr(
+                    "Make sure encrypted connections are enabled on the device, "
+                    "or allow insecure device connections in the Site settings.");
+                break;
+            }
             default:
             {
                 QStringList nonEmptyParams = errorParams;

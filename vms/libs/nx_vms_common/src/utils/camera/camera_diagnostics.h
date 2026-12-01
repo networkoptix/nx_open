@@ -84,6 +84,8 @@ enum Value
     pluginIsUnavailable,
     internalServerError,
     canNotDecryptMedia,
+    //! params: URL, details
+    encryptedConnectionFailed,
     unknown
 };
 
@@ -327,6 +329,16 @@ public:
         const QString& osErrorMessage)
         :
         Result(ErrorCode::ioError, osErrorMessage)
+    {
+    }
+};
+
+class EncryptedConnectionFailedResult: public Result
+{
+public:
+    /** @param url Empty if the Device provides no URL for a secure protocol. */
+    EncryptedConnectionFailedResult(const nx::Url& url, const QString& details):
+        Result(ErrorCode::encryptedConnectionFailed, urlToStr(url), details)
     {
     }
 };

@@ -1053,11 +1053,11 @@ std::optional<QnRtspClient::SetupRequest> QnRtspClient::createSetupRequest(const
     return result;
 }
 
-std::optional<QnRtspClient::SetupResult> QnRtspClient::sendSetupWithTransport(
-    const nx::Url& setupUrl,
-    SDPTrackInfo& track,
-    int trackIndex,
-    nx::vms::api::RtpTransportType transport)
+std::expected<QnRtspClient::SetupResult, CameraDiagnostics::Result> QnRtspClient::
+    sendSetupWithTransport(const nx::Url& setupUrl,
+        SDPTrackInfo& track,
+        int trackIndex,
+        nx::vms::api::RtpTransportType transport)
 {
     const auto mikeyPayload =
         nx::streaming::rtsp::getMikeyPayload(track.sdpMedia, m_sdp.sdpAttributes);
@@ -1096,7 +1096,8 @@ std::optional<QnRtspClient::SetupResult> QnRtspClient::sendSetupWithTransport(
             if (!mikey) // Unsupported crypto policy.
             {
                 NX_WARNING(this, "Failed to create MIKEY data for SDP track %1", trackIndex);
-                return std::nullopt;
+                return std::unexpected(CameraDiagnostics::CameraInvalidParams(
+                    "Unsupported SRTP crypto policy in SDP"));
             }
         }
         else
@@ -1117,7 +1118,7 @@ std::optional<QnRtspClient::SetupResult> QnRtspClient::sendSetupWithTransport(
         NX_VERBOSE(this, "Standard MIKEY SETUP failed with 463, retry client-managed MIKEY");
         mikey = nx::streaming::rtsp::makeClientManagedMikey(setupUrl, *standardCryptoPolicy);
         if (!mikey)
-            return std::nullopt;
+            return std::unexpected(setupResult);
         setupResult = sendSetupRequest(mikey);
     }
 
@@ -1129,20 +1130,21 @@ std::optional<QnRtspClient::SetupResult> QnRtspClient::sendSetupWithTransport(
         NX_VERBOSE(this, "Client-managed MIKEY SETUP failed with 463, retry AES-128-GCM");
         mikey = nx::streaming::rtsp::makeClientManagedMikey(setupUrl, kAes128GcmPolicy);
         if (!mikey)
-            return std::nullopt;
+            return std::unexpected(setupResult);
         setupResult = sendSetupRequest(mikey);
     }
 
     if (!setupResult)
-        return std::nullopt;
+        return std::unexpected(setupResult);
 
     return result;
 }
 
-bool QnRtspClient::sendSetup()
+CameraDiagnostics::Result QnRtspClient::sendSetup()
 {
     if (!m_tcpSock)
-        return false;
+        return CameraDiagnostics::ConnectionClosedUnexpectedlyResult(
+            m_url.host(), m_url.port(nx::network::rtsp::DEFAULT_RTSP_PORT));
     const nx::String localAddress = m_tcpSock->getLocalAddress().address.toString();
 
     using namespace nx::streaming;
@@ -1150,7 +1152,7 @@ bool QnRtspClient::sendSetup()
     if (m_sdpTracks.empty())
     {
         NX_WARNING(this, "Failed to start rtsp session, empty SDP");
-        return false;
+        return CameraDiagnostics::NoMediaTrackResult(m_url);
     }
     m_keepAliveTimeOut = std::chrono::seconds(60);
     int audioNum = 0;
@@ -1230,13 +1232,14 @@ bool QnRtspClient::sendSetup()
         }
 
         if (!setupResult)
-            return false;
+            return setupResult.error();
 
         track.srtpDecryptor = std::move(setupResult->srtpDecryptor);
         track.srtpEncryptor = std::move(setupResult->srtpEncryptor);
         track.ioDevice->setSrtpSessions(track.srtpDecryptor, track.srtpEncryptor);
         if (!parseSetupResponse(setupResult->response, &track, i))
-            return false;
+            return CameraDiagnostics::RequestFailedResult(
+                setupUrl.toString(), "Can't open RTSP stream: SETUP request has been failed");
         m_actualTransport = setupTransport;
         track.setupSuccess = true;
 
@@ -1249,7 +1252,9 @@ bool QnRtspClient::sendSetup()
             track.ioDevice->sendDummy(); //< NAT traversal.
     }
 
-    return m_actualTransport.has_value();
+    if (!m_actualTransport)
+        return CameraDiagnostics::NoMediaTrackResult(m_url);
+    return CameraDiagnostics::NoErrorResult();
 }
 
 bool QnRtspClient::parseSetupResponse(const QString& response, SDPTrackInfo* track, int trackIndex)

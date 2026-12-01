@@ -891,15 +891,19 @@ CameraDiagnostics::Result RtspStreamProvider::openStream()
         m_RtpSession.setAdditionalSupportedCodecs(std::move(additionalSupportedCodecs));
     }
 
-    if (!m_RtpSession.isPlayNowMode() && !m_RtpSession.sendSetup())
+    if (!m_RtpSession.isPlayNowMode())
     {
-        NX_WARNING(this, "Can't open RTSP stream [%1], SETUP request has been failed",
-            m_url);
+        if (auto result = m_RtpSession.sendSetup(); !result)
+        {
+            NX_WARNING(this,
+                "Can't open RTSP stream [%1], SETUP request has been failed: %2",
+                m_url,
+                result.toString(nullptr));
 
-        closeStream();
-        m_openStreamResult = CameraDiagnostics::RequestFailedResult(m_url.toString(),
-            "Can't open RTSP stream: SETUP request has been failed");
-        return m_openStreamResult;
+            closeStream();
+            m_openStreamResult = std::move(result);
+            return m_openStreamResult;
+        }
     }
 
     if (const auto result = registerMulticastAddressesIfNeeded(); !result)
