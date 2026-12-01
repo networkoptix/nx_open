@@ -48,7 +48,6 @@ Pane
             placeholderText: qsTr("Host: Port")
             showError: displayAddressError
             onTextChanged: credentialsEditor.changed()
-            selectionAllowed: false
             inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
             activeFocusOnTab: true
             onAccepted: nextItemInFocusChain(true).forceActiveFocus()
@@ -92,7 +91,6 @@ Pane
             placeholderText: qsTr("Login")
             showError: displayLoginError
             onTextChanged: credentialsEditor.changed()
-            selectionAllowed: false
             inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase | Qt.ImhSensitiveData
             activeFocusOnTab: true
             rightPadding: chooseUserButton.visible ? chooseUserButton.width : 8
@@ -146,7 +144,6 @@ Pane
                 echoMode: TextInput.Password
                 passwordMaskDelay: 1500
                 onTextChanged: credentialsEditor.changed()
-                selectionAllowed: false
                 inputMethodHints: Qt.ImhSensitiveData | Qt.ImhPreferLatin
                 activeFocusOnTab: true
                 onAccepted: credentialsEditor.accepted()

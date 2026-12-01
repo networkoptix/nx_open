@@ -37,7 +37,6 @@ Column
 
             echoMode: TextInput.Password
             passwordMaskDelay: 1500
-            selectionAllowed: false
             inputMethodHints: Qt.ImhSensitiveData | Qt.ImhPreferLatin
                 | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
             activeFocusOnTab: true

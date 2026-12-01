@@ -272,7 +272,7 @@ Page
 
     function cancelScreen()
     {
-        Workflow.popCurrentScreen()
+        Workflow.openDefaultScreen()
         finishOperation(false)
     }
 
@@ -284,9 +284,15 @@ Page
         windowContext.deprecatedUiController.operationManager.finishOperation(operationId, success)
         operationId = ""
     }
-    onVisibleChanged:
-        windowContext.deprecatedUiController.avoidHandlingConnectionStuff = visible
-    Component.onDestruction:
-        windowContext.deprecatedUiController.avoidHandlingConnectionStuff = false
 
+    function setAvoidHandlingConnectionStuff(value)
+    {
+        windowContext.deprecatedUiController.avoidHandlingConnectionStuff = value
+    }
+
+    onVisibleChanged: setAvoidHandlingConnectionStuff(visible)
+
+    Component.onCompleted: setAvoidHandlingConnectionStuff(visible)
+
+    Component.onDestruction: setAvoidHandlingConnectionStuff(false)
 }
