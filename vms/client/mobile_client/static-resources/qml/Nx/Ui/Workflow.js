@@ -107,7 +107,7 @@ function openConnectToServerScreen(host, user, password, operationId)
         {
             "address": host,
             "login": user,
-            "passowrd": password,
+            "password": password,
             "operationId": operationId
         })
 
