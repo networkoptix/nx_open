@@ -14,10 +14,10 @@
 #include <nx/utils/log/log.h>
 #include <nx/utils/metatypes.h>
 #include <nx/vms/client/core/access/access_controller.h>
+#include <nx/vms/client/core/camera/camera_data_manager.h>
 #include <nx/vms/client/core/event_search/models/fetched_data.h>
 #include <nx/vms/client/core/event_search/utils/event_search_item_helper.h>
 #include <nx/vms/client/core/ini.h>
-#include <nx/vms/client/core/camera/camera_data_manager.h>
 #include <nx/vms/client/core/resource/data_loaders/caching_camera_data_loader.h>
 #include <nx/vms/client/core/skin/skin.h>
 #include <nx/vms/client/core/watchers/server_time_watcher.h>
@@ -346,9 +346,24 @@ bool SimpleMotionSearchListModel::requestFetch(
         std::reverse(boundedPeriods.begin(), boundedPeriods.end());
     }
 
+    NX_VERBOSE(this,
+        "requestFetch(): direction=%1, centralPoint=%2, liveUpdate=%3, "
+        "current rowCount=%4, fetched count=%5",
+        request.direction,
+        nx::utils::timestampToDebugString(request.centralPointUs.count() / 1000),
+        request.liveUpdate,
+        d->data.size(),
+        boundedPeriods.size());
+
     auto fetchedData = makeFetchedData<Facade>(d->data, boundedPeriods, request);
     emit fetchCommitStarted(request);
-    updateEventSearchData<Facade>(this, d->data, fetchedData, request.direction);
+
+    // Merge the whole window so a mid-list live update doesn't reset the scroll position.
+    updateEventSearchData<Facade>(this,
+        d->data,
+        fetchedData,
+        request.direction,
+        /*dynamicUpdate*/ request.liveUpdate);
     completionHandler(EventSearch::FetchResult::complete, fetchedData.ranges,
         core::timeWindow<Facade>(d->data));
     return true;
