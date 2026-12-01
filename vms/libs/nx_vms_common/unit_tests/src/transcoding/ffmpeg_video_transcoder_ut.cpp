@@ -1,11 +1,16 @@
 // Copyright 2018-present Network Optix, Inc. Licensed under MPL 2.0: www.mozilla.org/MPL/2.0/
 
 #include <algorithm>
+#include <bit>
 #include <chrono>
 #include <cstdlib>
 #include <ctime>
 
 #include <gtest/gtest.h>
+
+#if defined(_WIN32)
+    #include <windows.h>
+#endif
 
 extern "C" {
 #include <libavutil/hwcontext.h>
@@ -14,12 +19,14 @@ extern "C" {
 #include <core/resource/camera_media_stream_info.h>
 #include <core/resource/resource.h>
 #include <core/resource/resource_property_key.h>
+#include <decoders/video/ffmpeg_video_decoder.h>
 #include <nx/fusion/model_functions.h>
 #include <nx/kit/ini_config.h>
 #include <nx/media/ffmpeg/demuxer.h>
 #include <nx/streaming/abstract_stream_data_provider.h>
 #include <nx/vms/common/nx_vms_common_ini.h>
 #include <transcoding/ffmpeg_video_transcoder.h>
+#include <transcoding/transcoding_utils.h>
 #include <transcoding/video_processor.h>
 
 QnWritableCompressedVideoDataPtr getVideoData()
@@ -210,26 +217,39 @@ TEST(FfmpegVideoTranscoder, FlushBFrames)
 
 namespace {
 
-std::shared_ptr<AVBufferRef> vaapiDevice()
+// The device hwTranscodingDevice selects, so that the tests run on another GPU with that set.
+std::shared_ptr<AVBufferRef> hwDevice()
 {
-    AVBufferRef* device = nullptr;
-    if (av_hwdevice_ctx_create(&device, AV_HWDEVICE_TYPE_VAAPI, nullptr, nullptr, 0) < 0)
+    AVBufferRef* device = nx::transcoding::createHwDevice();
+    if (!device)
         return nullptr;
     return std::shared_ptr<AVBufferRef>(device, [](AVBufferRef* d) { av_buffer_unref(&d); });
 }
 
-bool hasVaapi()
+bool hasHwDevice()
 {
-    static const bool result = (bool) vaapiDevice();
+    static const bool result = (bool) hwDevice();
     return result;
+}
+
+// The test video is 128x128; NVIDIA encodes nothing under about 145 pixels across.
+const QSize kEncoderSize(160, 160);
+
+nx::core::transcoding::Settings resizedTo(const QSize& size)
+{
+    nx::core::transcoding::Settings settings;
+    settings.resolution = size;
+    return settings;
 }
 
 struct TranscodeResult
 {
     int inputFrames = 0;
     int outputFrames = 0;
+    int decodedFrames = 0; //< Output frames decoded back in software.
     QSize outputSize;
     AVPixelFormat encoderFormat = AV_PIX_FMT_NONE;
+    int extradataSize = 0;
 };
 
 // With twoChannels, channel 0 gets only the first frame and channel 1 the whole stream, so on
@@ -245,6 +265,14 @@ TranscodeResult transcode(const QByteArray& media,
         return result;
 
     std::unique_ptr<QnFfmpegVideoTranscoder> transcoder;
+    std::unique_ptr<QnFfmpegVideoDecoder> decoder;
+    const auto decode = [&](const QnConstCompressedVideoDataPtr& video)
+    {
+        CLVideoDecoderOutputPtr frame(new CLVideoDecoderOutput());
+        const bool decoded = decoder->decode(video, &frame);
+        result.decodedFrames += decoded;
+        return decoded;
+    };
     const auto count = [&](const QnAbstractMediaDataPtr& packet)
     {
         if (!packet || packet->dataSize() == 0)
@@ -252,6 +280,9 @@ TranscodeResult transcode(const QByteArray& media,
         const auto video = std::dynamic_pointer_cast<QnCompressedVideoData>(packet);
         result.outputSize = QSize(video->width, video->height);
         ++result.outputFrames;
+        if (!decoder)
+            decoder = std::make_unique<QnFfmpegVideoDecoder>(DecoderConfig(), nullptr, video);
+        decode(video);
         return true;
     };
     const auto feed = [&](const QnConstCompressedVideoDataPtr& video)
@@ -275,6 +306,7 @@ TranscodeResult transcode(const QByteArray& media,
             if (!transcoder->open(video))
                 return result;
             result.encoderFormat = transcoder->getCodecContext()->pix_fmt;
+            result.extradataSize = transcoder->getCodecContext()->extradata_size;
         }
         if (twoChannels)
         {
@@ -290,6 +322,9 @@ TranscodeResult transcode(const QByteArray& media,
         QnAbstractMediaDataPtr packet;
         transcoder->transcodePacket(QnAbstractMediaDataPtr(), &packet);
         flushed = count(packet);
+    }
+    while (decoder && decode(nullptr))
+    {
     }
     return result;
 }
@@ -345,10 +380,16 @@ double meanLumaDifference(const CLVideoDecoderOutputPtr& a, const CLVideoDecoder
     return double(sum) / (a->width * a->height);
 }
 
-// Process CPU time on POSIX, wall time on Windows, where VAAPI doesn't exist anyway.
 std::chrono::milliseconds cpuTime()
 {
+#if defined(_WIN32)
+    FILETIME creation, exit, kernel, user;
+    GetProcessTimes(GetCurrentProcess(), &creation, &exit, &kernel, &user);
+    return std::chrono::milliseconds( //< In 100 ns units.
+        (std::bit_cast<uint64_t>(kernel) + std::bit_cast<uint64_t>(user)) / 10'000);
+#else
     return std::chrono::milliseconds(std::clock() * 1000 / CLOCKS_PER_SEC);
+#endif
 }
 
 // A frames context on the device, as each channel's hardware decoder has one of its own.
@@ -359,7 +400,7 @@ std::shared_ptr<AVBufferRef> deviceFrames(AVBufferRef* device, const QSize& size
     if (!result)
         return nullptr;
     auto context = (AVHWFramesContext*) result->data;
-    context->format = AV_PIX_FMT_VAAPI;
+    context->format = nx::transcoding::kHwPixelFormat;
     context->sw_format = AV_PIX_FMT_NV12;
     context->width = size.width();
     context->height = size.height();
@@ -380,30 +421,36 @@ CLVideoDecoderOutputPtr upload(AVBufferRef* frames, const CLVideoDecoderOutputPt
 
 } // namespace
 
-TEST(FfmpegVideoTranscoder, Vaapi)
+TEST(FfmpegVideoTranscoder, Hardware)
 {
-    if (!hasVaapi())
-        GTEST_SKIP() << "No VAAPI device";
+    if (!hasHwDevice())
+        GTEST_SKIP() << "No hardware device";
 
     nx::kit::IniConfig::Tweaks tweaks;
     tweaks.set(&nx::vms::common::ini().enableHwTranscoding, true);
 
-    QnFfmpegVideoTranscoder::Config config;
-    config.targetCodecId = AV_CODEC_ID_H264;
-    config.outputResolutionLimit = QSize(0, 64);
-    const auto result = transcode(readFile(":/test_b_frames.mkv"), config);
+    for (const AVCodecID codec: {AV_CODEC_ID_H264, AV_CODEC_ID_HEVC})
+    {
+        SCOPED_TRACE(avcodec_get_name(codec));
+        QnFfmpegVideoTranscoder::Config config;
+        config.targetCodecId = codec;
+        const auto result =
+            transcode(readFile(":/test_b_frames.mkv"), config, resizedTo(kEncoderSize));
 
-    ASSERT_EQ(result.encoderFormat, AV_PIX_FMT_VAAPI);
-    ASSERT_GT(result.inputFrames, 0);
-    ASSERT_EQ(result.outputFrames, result.inputFrames);
-    ASSERT_EQ(result.outputSize, QSize(64, 64));
+        ASSERT_EQ(result.encoderFormat, nx::transcoding::kHwPixelFormat);
+        EXPECT_GT(result.extradataSize, 0); //< The muxer takes the parameter sets from there.
+        ASSERT_GT(result.inputFrames, 0);
+        ASSERT_EQ(result.outputFrames, result.inputFrames);
+        ASSERT_EQ(result.decodedFrames, result.outputFrames);
+        ASSERT_EQ(result.outputSize, kEncoderSize);
+    }
 }
 
 TEST(VideoProcessor, DeviceMatchesSoftware)
 {
-    const auto device = vaapiDevice();
+    const auto device = hwDevice();
     if (!device)
-        GTEST_SKIP() << "No VAAPI device";
+        GTEST_SKIP() << "No hardware device";
 
     const QSize sourceSize(640, 360);
     nx::core::transcoding::Settings scale;
@@ -441,9 +488,9 @@ TEST(VideoProcessor, DeviceMatchesSoftware)
 
 TEST(VideoProcessor, SoftwareOnlyFiltersStayInSoftware)
 {
-    const auto device = vaapiDevice();
+    const auto device = hwDevice();
     if (!device)
-        GTEST_SKIP() << "No VAAPI device";
+        GTEST_SKIP() << "No hardware device";
 
     nx::core::transcoding::Settings settings;
     settings.enhancement.enabled = true;
@@ -459,9 +506,9 @@ TEST(VideoProcessor, SoftwareOnlyFiltersStayInSoftware)
 // give its output a new frames context.
 TEST(VideoProcessor, ChannelsKeepTheirGraphs)
 {
-    const auto device = vaapiDevice();
+    const auto device = hwDevice();
     if (!device)
-        GTEST_SKIP() << "No VAAPI device";
+        GTEST_SKIP() << "No hardware device";
 
     nx::core::transcoding::Settings settings;
     settings.resolution = QSize(320, 180);
@@ -495,32 +542,32 @@ TEST(VideoProcessor, ChannelsKeepTheirGraphs)
 }
 
 // Software filters feed the hardware encoder through an upload.
-TEST(FfmpegVideoTranscoder, VaapiEncodesAfterSoftwareFilters)
+TEST(FfmpegVideoTranscoder, HardwareEncodesAfterSoftwareFilters)
 {
-    if (!hasVaapi())
-        GTEST_SKIP() << "No VAAPI device";
+    if (!hasHwDevice())
+        GTEST_SKIP() << "No hardware device";
 
     nx::kit::IniConfig::Tweaks tweaks;
     tweaks.set(&nx::vms::common::ini().enableHwTranscoding, true);
 
     QnFfmpegVideoTranscoder::Config config;
     config.targetCodecId = AV_CODEC_ID_H264;
-    config.outputResolutionLimit = QSize(0, 64);
-    nx::core::transcoding::Settings settings;
+    auto settings = resizedTo(kEncoderSize);
     settings.enhancement.enabled = true;
     const auto result = transcode(readFile(":/test_b_frames.mkv"), config, settings);
 
-    ASSERT_EQ(result.encoderFormat, AV_PIX_FMT_VAAPI);
+    ASSERT_EQ(result.encoderFormat, nx::transcoding::kHwPixelFormat);
     ASSERT_GT(result.inputFrames, 0);
     ASSERT_EQ(result.outputFrames, result.inputFrames);
-    ASSERT_EQ(result.outputSize, QSize(64, 64));
+    ASSERT_EQ(result.decodedFrames, result.outputFrames);
+    ASSERT_EQ(result.outputSize, kEncoderSize);
 }
 
 // Hardware filters feed a software encoder through a download.
-TEST(FfmpegVideoTranscoder, VaapiFiltersBeforeSoftwareEncoder)
+TEST(FfmpegVideoTranscoder, HardwareFiltersBeforeSoftwareEncoder)
 {
-    if (!hasVaapi())
-        GTEST_SKIP() << "No VAAPI device";
+    if (!hasHwDevice())
+        GTEST_SKIP() << "No hardware device";
 
     nx::kit::IniConfig::Tweaks tweaks;
     tweaks.set(&nx::vms::common::ini().enableHwTranscoding, true);
@@ -538,16 +585,16 @@ TEST(FfmpegVideoTranscoder, VaapiFiltersBeforeSoftwareEncoder)
 
 TEST(FfmpegVideoTranscoder, FlushTwoChannels)
 {
-    for (const bool vaapi: {false, hasVaapi()})
+    for (const bool hardware: {false, hasHwDevice()})
     {
-        SCOPED_TRACE(vaapi ? "VAAPI" : "software");
+        SCOPED_TRACE(hardware ? "hardware" : "software");
         nx::kit::IniConfig::Tweaks tweaks;
-        tweaks.set(&nx::vms::common::ini().enableHwTranscoding, vaapi);
+        tweaks.set(&nx::vms::common::ini().enableHwTranscoding, hardware);
 
         QnFfmpegVideoTranscoder::Config config;
         config.targetCodecId = AV_CODEC_ID_H264;
-        config.outputResolutionLimit = QSize(0, 64);
-        const auto result = transcode(readFile(":/test_b_frames.mkv"), config, {}, true);
+        const auto result =
+            transcode(readFile(":/test_b_frames.mkv"), config, resizedTo(kEncoderSize), true);
 
         ASSERT_GT(result.inputFrames, 2);
         EXPECT_EQ(result.outputFrames, result.inputFrames);
@@ -559,8 +606,8 @@ TEST(FfmpegVideoTranscoder, FlushTwoChannels)
 // frames of this B-frame stream out of order.
 TEST(FfmpegVideoTranscoder, FlushPastDroppedFrame)
 {
-    if (!hasVaapi())
-        GTEST_SKIP() << "No VAAPI device";
+    if (!hasHwDevice())
+        GTEST_SKIP() << "No hardware device";
 
     nx::kit::IniConfig::Tweaks tweaks;
     tweaks.set(&nx::vms::common::ini().enableHwTranscoding, true);
@@ -568,13 +615,12 @@ TEST(FfmpegVideoTranscoder, FlushPastDroppedFrame)
     const QByteArray media = readFile(":/test_b_frames.mkv");
     QnFfmpegVideoTranscoder::Config config;
     config.targetCodecId = AV_CODEC_ID_H264;
-    config.outputResolutionLimit = QSize(0, 64);
     config.startTimeUs = lastFrameTime(media);
-    ASSERT_EQ(transcode(media, config).outputFrames, 1);
+    ASSERT_EQ(transcode(media, config, resizedTo(kEncoderSize)).outputFrames, 1);
 }
 
-// HEVC has only hardware encoders: without VAAPI, open() fails instead of trying one.
-TEST(FfmpegVideoTranscoder, HevcWithoutVaapiFails)
+// HEVC has only hardware encoders: without a device, open() fails instead of trying one.
+TEST(FfmpegVideoTranscoder, HevcWithoutHardwareFails)
 {
     QnFfmpegVideoTranscoder::Config config;
     config.targetCodecId = AV_CODEC_ID_HEVC;
@@ -584,7 +630,7 @@ TEST(FfmpegVideoTranscoder, HevcWithoutVaapiFails)
 }
 
 // Run manually: NX_TRANSCODING_BENCHMARK_FILE=<h264 file> --gtest_also_run_disabled_tests.
-TEST(FfmpegVideoTranscoder, DISABLED_VaapiBenchmark)
+TEST(FfmpegVideoTranscoder, DISABLED_HardwareBenchmark)
 {
     const char* const fileName = std::getenv("NX_TRANSCODING_BENCHMARK_FILE");
     if (!fileName)
@@ -598,16 +644,16 @@ TEST(FfmpegVideoTranscoder, DISABLED_VaapiBenchmark)
     config.useMultiThreadEncode = true;
     config.decoderConfig.mtDecodePolicy = MultiThreadDecodePolicy::enabled;
 
-    for (const bool vaapi: {false, hasVaapi()})
+    for (const bool hardware: {false, hasHwDevice()})
     {
         nx::kit::IniConfig::Tweaks tweaks;
-        tweaks.set(&nx::vms::common::ini().enableHwTranscoding, vaapi);
+        tweaks.set(&nx::vms::common::ini().enableHwTranscoding, hardware);
         const auto cpuStart = cpuTime();
         const auto wallStart = std::chrono::steady_clock::now();
         const auto result = transcode(media, config);
         const auto wall = std::chrono::duration_cast<std::chrono::milliseconds>(
             std::chrono::steady_clock::now() - wallStart);
-        std::cout << (vaapi ? "VAAPI   " : "software") << ": " << result.inputFrames << " -> "
+        std::cout << (hardware ? "hardware" : "software") << ": " << result.inputFrames << " -> "
                   << result.outputFrames << " frames, " << result.outputSize.width() << "x"
                   << result.outputSize.height() << ", wall " << wall.count() << " ms, CPU "
                   << (cpuTime() - cpuStart).count() << " ms" << std::endl;

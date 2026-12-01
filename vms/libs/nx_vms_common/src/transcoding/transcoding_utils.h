@@ -13,9 +13,23 @@
 
 extern "C" {
 #include <libavformat/avio.h>
+#include <libavutil/hwcontext.h>
 }
 
 namespace nx::transcoding {
+
+#if defined(_WIN32)
+constexpr AVHWDeviceType kHwDeviceType = AV_HWDEVICE_TYPE_D3D12VA;
+constexpr AVPixelFormat kHwPixelFormat = AV_PIX_FMT_D3D12;
+constexpr char kHwScaler[] = "scale_d3d12";
+#else
+constexpr AVHWDeviceType kHwDeviceType = AV_HWDEVICE_TYPE_VAAPI;
+constexpr AVPixelFormat kHwPixelFormat = AV_PIX_FMT_VAAPI;
+constexpr char kHwScaler[] = "scale_vaapi";
+#endif
+
+// The device `hwTranscodingDevice` selects, or null if it doesn't open.
+NX_VMS_COMMON_API AVBufferRef* createHwDevice();
 
 enum class Error
 {

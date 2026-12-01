@@ -37,6 +37,9 @@ public:
     bool open(AVCodecID codec, const QSize& size, AVBufferRef* device, const Configure& configure);
     void close();
 
+    // Whether the device opens an H.264 encoder; some drivers only decode.
+    static bool canEncode(AVBufferRef* device);
+
     AVCodecContext* context() const { return m_context; }
     bool isHardware() const { return m_context && m_context->hw_frames_ctx; }
 

@@ -84,7 +84,7 @@ class NxOpenConan(ConanFile):
         "mobile_user_manual/*:format": "pdf",
     }
 
-    ffmpeg_version_and_revision = "8.1.3#bb04c06fcaa22081f7944c25e1f3ef19"
+    ffmpeg_version_and_revision = "8.1.3#1de0a2606e482fbaf466a3236a4fd075"
 
     python_requires = (
         "os_deps_from_deb_based_distro/0.5" "#c83f3455d0891b9d63f29ac19e54c238",
@@ -284,7 +284,7 @@ class NxOpenConan(ConanFile):
 
         if self.isLinux:
             if self.settings.arch == "x86_64":
-                self.requires("libva/2.22.0" "#c3156ed8aeb0461f978b086681a2aa18")
+                self.requires("libva/2.22.0" "#f320e810a007994e059f69b1e263af8c")
                 self.requires("libmysqlclient/8.1.0" "#e762100664bad1c018ad71ecf702ea5e")
 
             if not self.isArm32:

@@ -167,16 +167,7 @@ bool QnFfmpegVideoTranscoder::open(const QnConstCompressedVideoDataPtr& video)
         return false;
 
     if (nx::vms::common::ini().enableHwTranscoding)
-    {
-        if (const int status =
-                av_hwdevice_ctx_create(&m_hwDevice, AV_HWDEVICE_TYPE_VAAPI, nullptr, nullptr, 0);
-            status < 0)
-        {
-            NX_WARNING(this,
-                "Unable to open a VAAPI device: %1, transcoding in software",
-                nx::media::ffmpeg::avErrorToString(status));
-        }
-    }
+        m_hwDevice = nx::transcoding::createHwDevice();
 
     m_processor = std::make_unique<nx::transcoding::VideoProcessor>(
         *m_filters, m_sourceResolution, m_targetResolution, m_hwDevice);
@@ -297,7 +288,7 @@ std::pair<uint32_t, QnAbstractVideoDecoder*> QnFfmpegVideoTranscoder::getDecoder
         if (!decoder && m_hwDevice)
         {
             auto hwDecoder = std::make_unique<nx::media::ffmpeg::HwVideoDecoder>(
-                AV_HWDEVICE_TYPE_VAAPI, m_metrics);
+                nx::transcoding::kHwDeviceType, m_metrics);
             hwDecoder->setHwDeviceContext(m_hwDevice);
             hwDecoder->setMultiThreadDecodePolicy(m_config.decoderConfig.mtDecodePolicy);
             decoder = std::move(hwDecoder);

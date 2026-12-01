@@ -19,6 +19,7 @@ extern "C" {
 #include <nx/media/ffmpeg/ffmpeg_utils.h>
 #include <nx/utils/log/log.h>
 #include <transcoding/filters/scale_image_filter.h>
+#include <transcoding/transcoding_utils.h>
 
 namespace nx::transcoding {
 
@@ -29,13 +30,13 @@ using Filter = std::pair<std::string, std::string>;
 
 Filter scale(const QSize& size)
 {
-    return {"scale_vaapi",
-        nx::format("w=%1:h=%2:format=nv12", size.width(), size.height()).toStdString()};
+    return {
+        kHwScaler, nx::format("w=%1:h=%2:format=nv12", size.width(), size.height()).toStdString()};
 }
 
-// The chain as VAAPI filters on frames of `size`, or nothing if a filter has no VAAPI counterpart.
+// The chain as device filters on frames of `size`, or nothing if one has no device counterpart.
 // TODO: VMS-63450: Crop and rotation.
-std::optional<std::vector<Filter>> toVaapi(
+std::optional<std::vector<Filter>> toHardware(
     const nx::core::transcoding::FilterChain& chain, QSize size, const QSize& targetSize)
 {
     if (chain.hasMetadataFilters())
@@ -255,14 +256,14 @@ VideoProcessor::VideoProcessor(const nx::core::transcoding::FilterChain& filters
 
     // TODO: Run the filters that have no device counterpart in software between the device
     // ones, instead of the whole chain in software.
-    auto vaapiFilters = toVaapi(filters, sourceSize, targetSize);
-    if (!vaapiFilters)
+    auto hardwareFilters = toHardware(filters, sourceSize, targetSize);
+    if (!hardwareFilters)
     {
         NX_DEBUG(this, "Filters need software");
         return;
     }
 
-    m_hardware = std::make_unique<HardwareGraph>(device, sourceSize, std::move(*vaapiFilters));
+    m_hardware = std::make_unique<HardwareGraph>(device, sourceSize, std::move(*hardwareFilters));
     if (!m_hardware->probe())
     {
         NX_WARNING(this, "Unable to filter on the device, filtering in software");

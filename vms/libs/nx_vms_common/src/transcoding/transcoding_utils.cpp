@@ -9,11 +9,13 @@
 #include <nx/codec/h263/h263_utils.h>
 #include <nx/fusion/serialization/json.h>
 #include <nx/media/codec_parameters.h>
+#include <nx/media/ffmpeg/ffmpeg_utils.h>
 #include <nx/media/ffmpeg_helper.h>
 #include <nx/streaming/abstract_stream_data_provider.h>
 #include <nx/utils/log/log.h>
 #include <nx/utils/math/math.h>
 #include <nx/vms/common/nx_vms_common_ini.h>
+#include <transcoding/video_encoder.h>
 
 namespace nx::transcoding {
 
@@ -21,6 +23,28 @@ namespace {
 
 constexpr int kWidthAlign = 16;
 constexpr int kHeightAlign = 4;
+
+// FFmpeg's default is the first render node that opens, even one whose VA driver doesn't encode,
+// such as NVIDIA's next to an Intel GPU.
+std::string findEncodingRenderNode()
+{
+    for (int i = 128; i < 136; ++i) //< The nodes FFmpeg tries.
+    {
+        const std::string node = "/dev/dri/renderD" + std::to_string(i);
+        AVBufferRef* device = nullptr;
+        if (av_hwdevice_ctx_create(&device, AV_HWDEVICE_TYPE_VAAPI, node.c_str(), nullptr, 0) < 0)
+            continue;
+        const bool encodes = VideoEncoder::canEncode(device);
+        av_buffer_unref(&device);
+        if (encodes)
+        {
+            NX_INFO(NX_SCOPE_TAG, "Transcoding on %1", node);
+            return node;
+        }
+    }
+    NX_WARNING(NX_SCOPE_TAG, "No render node encodes H.264");
+    return {};
+}
 
 } // namespace
 
@@ -53,6 +77,31 @@ QSize roundSize(const QSize& size)
     int height = qPower2Ceil((unsigned) size.height(), 4);
 
     return QSize(width, height);
+}
+
+AVBufferRef* createHwDevice()
+{
+    std::string name = nx::vms::common::ini().hwTranscodingDevice;
+    if (name.empty() && kHwDeviceType == AV_HWDEVICE_TYPE_VAAPI)
+    {
+        static const std::string node = findEncodingRenderNode();
+        if (node.empty())
+            return nullptr;
+        name = node;
+    }
+
+    AVBufferRef* device = nullptr;
+    if (const int status = av_hwdevice_ctx_create(
+            &device, kHwDeviceType, name.empty() ? nullptr : name.c_str(), nullptr, 0);
+        status < 0)
+    {
+        NX_WARNING(NX_SCOPE_TAG,
+            "Unable to open %1 device \"%2\": %3",
+            av_hwdevice_get_type_name(kHwDeviceType),
+            name,
+            nx::media::ffmpeg::avErrorToString(status));
+    }
+    return device;
 }
 
 AVCodecID findEncoderCodecId(const QString& codecName)

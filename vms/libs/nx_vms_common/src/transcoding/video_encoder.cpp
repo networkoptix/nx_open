@@ -10,8 +10,19 @@ extern "C" {
 #include <nx/media/ffmpeg/ffmpeg_utils.h>
 #include <nx/media/ffmpeg/old_api.h>
 #include <nx/utils/log/log.h>
+#include <transcoding/transcoding_utils.h>
 
 namespace nx::transcoding {
+
+namespace {
+
+// Such as h264_vaapi or hevc_d3d12va.
+std::string hardwareEncoderName(AVCodecID codecId)
+{
+    return std::string(avcodec_get_name(codecId)) + "_" + av_hwdevice_get_type_name(kHwDeviceType);
+}
+
+} // namespace
 
 VideoEncoder::~VideoEncoder()
 {
@@ -27,19 +38,19 @@ bool VideoEncoder::open(
     AVCodecID codecId, const QSize& size, AVBufferRef* device, const Configure& configure)
 {
     close();
-    const char* const hardwareName = !device ? nullptr
-        : codecId == AV_CODEC_ID_H264        ? "h264_vaapi"
-        : codecId == AV_CODEC_ID_HEVC        ? "hevc_vaapi"
-        : codecId == AV_CODEC_ID_AV1         ? "av1_vaapi"
-                                             : nullptr;
-    if (hardwareName)
+    if (device
+        && (codecId == AV_CODEC_ID_H264
+            || codecId == AV_CODEC_ID_HEVC
+            // D3D12VA AV1 opens on Intel, then fails at the first P-frame, too late to fall back.
+            || (codecId == AV_CODEC_ID_AV1 && kHwDeviceType != AV_HWDEVICE_TYPE_D3D12VA)))
     {
-        if (const AVCodec* codec = avcodec_find_encoder_by_name(hardwareName);
+        const std::string name = hardwareEncoderName(codecId);
+        if (const AVCodec* codec = avcodec_find_encoder_by_name(name.c_str());
             codec && openCodec(codec, size, device, configure))
         {
             return true;
         }
-        NX_WARNING(this, "Unable to open %1, encoding in software", hardwareName);
+        NX_WARNING(this, "Unable to open %1, encoding in software", name);
     }
 
     // Hardware encoders are listed after the software ones, so a hardware one here means there
@@ -53,6 +64,18 @@ bool VideoEncoder::open(
     return openCodec(codec, size, /*device*/ nullptr, configure);
 }
 
+bool VideoEncoder::canEncode(AVBufferRef* device)
+{
+    const auto configure = [](AVCodecContext* context, nx::media::ffmpeg::AvOptions&)
+    {
+        context->time_base = {1, 25};
+    };
+    const std::string name = hardwareEncoderName(AV_CODEC_ID_H264);
+    const AVCodec* codec = avcodec_find_encoder_by_name(name.c_str());
+    VideoEncoder encoder;
+    return codec && encoder.openCodec(codec, QSize(256, 256), device, configure);
+}
+
 bool VideoEncoder::openCodec(
     const AVCodec* codec, const QSize& size, AVBufferRef* device, const Configure& configure)
 {
@@ -63,7 +86,7 @@ bool VideoEncoder::openCodec(
 
     m_context->width = size.width();
     m_context->height = size.height();
-    m_context->pix_fmt = device          ? AV_PIX_FMT_VAAPI
+    m_context->pix_fmt = device          ? kHwPixelFormat
         : codec->id == AV_CODEC_ID_MJPEG ? AV_PIX_FMT_YUVJ420P
                                          : AV_PIX_FMT_YUV420P;
     if (device)
@@ -76,7 +99,7 @@ bool VideoEncoder::openCodec(
             return false;
         }
         auto frames = (AVHWFramesContext*) m_context->hw_frames_ctx->data;
-        frames->format = AV_PIX_FMT_VAAPI;
+        frames->format = kHwPixelFormat;
         frames->sw_format = AV_PIX_FMT_NV12;
         frames->width = size.width();
         frames->height = size.height();
