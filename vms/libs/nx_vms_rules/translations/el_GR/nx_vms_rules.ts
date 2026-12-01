@@ -237,6 +237,10 @@
       <translation>Δεν ήταν δυνατή η αποσειριοποίηση των ιδιοτήτων του πεδίου: %1</translation>
     </message>
     <message>
+      <source>Unexpected field &quot;%1&quot;</source>
+      <translation>Μη αναμενόμενο πεδίο &quot;%1&quot;</translation>
+    </message>
+    <message>
       <source>Event: %1 is not registered</source>
       <translation>Συμβάν: Το %1 δεν έχει καταχωρηθεί</translation>
     </message>
@@ -1228,7 +1232,7 @@
     </message>
     <message>
       <source>Archive Index Damaged at %1</source>
-      <translation type="unfinished">Archive Index Damaged at %1</translation>
+      <translation>Κατεστραμμένο Ευρετήριο Αρχείου στη θέση %1</translation>
     </message>
     <message>
       <source>HDD/SSD disk &quot;%1&quot; is full. Disk contains too much data that is not managed by VMS.</source>
@@ -1308,7 +1312,7 @@
     </message>
     <message>
       <source>The archive index on &quot;%1&quot; is damaged. The recordings on this storage will be indexed again. Check the storage for errors.</source>
-      <translation type="unfinished">The archive index on &quot;%1&quot; is damaged. The recordings on this storage will be indexed again. Check the storage for errors.</translation>
+      <translation>Το ευρετήριο αρχείου στο &quot;%1 &quot; έχει καταστραφεί. Οι καταγραφές σε αυτό το αποθηκευτικό μέσο θα ευρετηριαστούν ξανά. Ελέγξτε το αποθηκευτικό μέσο για σφάλματα.</translation>
     </message>
   </context>
   <context>

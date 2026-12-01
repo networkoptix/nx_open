@@ -237,6 +237,10 @@
       <translation>Eigenschaften für Feld %1 konnten nicht deserialisiert werden</translation>
     </message>
     <message>
+      <source>Unexpected field &quot;%1&quot;</source>
+      <translation>Unerwartetes Feld &quot;%1&quot;</translation>
+    </message>
+    <message>
       <source>Event: %1 is not registered</source>
       <translation>Ereignis: %1 ist nicht registriert</translation>
     </message>
@@ -1228,7 +1232,7 @@
     </message>
     <message>
       <source>Archive Index Damaged at %1</source>
-      <translation type="unfinished">Archive Index Damaged at %1</translation>
+      <translation>Archivindex beschädigt bei %1</translation>
     </message>
     <message>
       <source>HDD/SSD disk &quot;%1&quot; is full. Disk contains too much data that is not managed by VMS.</source>
@@ -1308,7 +1312,7 @@
     </message>
     <message>
       <source>The archive index on &quot;%1&quot; is damaged. The recordings on this storage will be indexed again. Check the storage for errors.</source>
-      <translation type="unfinished">The archive index on &quot;%1&quot; is damaged. The recordings on this storage will be indexed again. Check the storage for errors.</translation>
+      <translation>Der Archivindex auf &quot;%1&quot; ist beschädigt. Die Aufnahmen auf diesem Speicher werden neu indiziert. Überprüfen Sie den Speicher auf Fehler.</translation>
     </message>
   </context>
   <context>

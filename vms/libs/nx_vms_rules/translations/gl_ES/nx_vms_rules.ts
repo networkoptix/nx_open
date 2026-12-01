@@ -237,6 +237,10 @@
       <translation>Non se puideron deserializar as propiedades para o campo: %1</translation>
     </message>
     <message>
+      <source>Unexpected field &quot;%1&quot;</source>
+      <translation>Campo inesperado &quot;%1&quot;</translation>
+    </message>
+    <message>
       <source>Event: %1 is not registered</source>
       <translation>O evento: %1 non está rexistrado</translation>
     </message>
@@ -1228,7 +1232,7 @@
     </message>
     <message>
       <source>Archive Index Damaged at %1</source>
-      <translation type="unfinished">Archive Index Damaged at %1</translation>
+      <translation>Índice do arquivo danado en %1</translation>
     </message>
     <message>
       <source>HDD/SSD disk &quot;%1&quot; is full. Disk contains too much data that is not managed by VMS.</source>
@@ -1308,7 +1312,7 @@
     </message>
     <message>
       <source>The archive index on &quot;%1&quot; is damaged. The recordings on this storage will be indexed again. Check the storage for errors.</source>
-      <translation type="unfinished">The archive index on &quot;%1&quot; is damaged. The recordings on this storage will be indexed again. Check the storage for errors.</translation>
+      <translation>O índice do arquivo en &quot;%1&quot; está danado. As gravacións neste almacenamento indexaranse de novo. Comprobe se hai erros no almacenamento.</translation>
     </message>
   </context>
   <context>
