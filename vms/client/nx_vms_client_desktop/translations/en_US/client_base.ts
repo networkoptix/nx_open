@@ -1267,6 +1267,41 @@
     </message>
 </context>
 <context>
+    <name>ExternalLinks</name>
+    <message>
+        <source>Open external link?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This link will open in your web browser:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Make sure you trust this link before continuing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open this link?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This link will open the following location outside of the application:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Links like this can open files or programs on your computer and may be harmful. Open it only if you recognize this location.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open Link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open Anyway</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>FileExtensions</name>
     <message>
         <source>Pictures</source>
