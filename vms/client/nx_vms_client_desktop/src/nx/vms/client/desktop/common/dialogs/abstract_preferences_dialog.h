@@ -58,6 +58,9 @@ public:
      */
     virtual void reject() override;
 
+signals:
+    void applyAvailabilityChanged();
+
 protected:
     /** Update dialog data on showing. */
     virtual void showEvent(QShowEvent* event) override;
@@ -89,6 +92,8 @@ protected:
      * @return Whether all values are correct so saving is possible.
      */
     virtual bool canApplyChanges() const;
+
+    virtual QString applyBlockedReason() const;
 
     /** Whether dialog has at least one running network request. */
     virtual bool isNetworkRequestRunning() const;

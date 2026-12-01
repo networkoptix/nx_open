@@ -54,6 +54,8 @@ protected:
      */
     virtual bool canApplyChanges() const;
 
+    virtual QString applyBlockedReason() const override;
+
     /** Whether dialog has running network request. */
     virtual bool isNetworkRequestRunning() const;
 

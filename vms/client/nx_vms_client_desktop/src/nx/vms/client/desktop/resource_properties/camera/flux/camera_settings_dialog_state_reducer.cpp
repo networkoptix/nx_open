@@ -2913,6 +2913,12 @@ std::pair<bool, State> CameraSettingsDialogStateReducer::setAnalyticsEngines(
         return {false, std::move(state)};
 
     state.analytics.engines = value;
+    auto& settingsByEngineId = state.analytics.settingsByEngineId;
+    for (auto it = settingsByEngineId.begin(); it != settingsByEngineId.end(); ++it)
+    {
+        if (!analyticsEngineIsPresentInList(it.key(), state))
+            it->discardDraft();
+    }
 
     nx::Uuid currentEngineId = state.analytics.currentEngineId;
     if (value.empty() || !analyticsEngineIsPresentInList(state.analytics.currentEngineId, state))
@@ -3020,9 +3026,8 @@ State CameraSettingsDialogStateReducer::setAnalyticsStreamIndex(
     return state;
 }
 
-std::pair<bool, State> CameraSettingsDialogStateReducer::setDeviceAgentSettingsValues(
-    State state,
-    SystemContext* systemContext,
+std::pair<bool, State> CameraSettingsDialogStateReducer::setDeviceAgentSettingsValues(State state,
+    core::AnalyticsSettingsManager* settingsManager,
     const nx::Uuid& engineId,
     const QString& activeElement,
     const QJsonObject& values,
@@ -3037,52 +3042,52 @@ std::pair<bool, State> CameraSettingsDialogStateReducer::setDeviceAgentSettingsV
     }
 
     auto& engineSettings = state.analytics.settingsByEngineId[engineId];
-    auto& storedValues = engineSettings.values;
-    if (storedValues.get() == values && activeElement.isEmpty())
-        return {false, std::move(state)};
-
-    const auto checkInvalidValues =
-        [&storedValues, &invalidValues]()
-        {
-            for (auto it = invalidValues.constBegin(); it != invalidValues.constEnd(); ++it)
-            {
-                const auto key = it.key();
-                const auto baseStoredValues = storedValues.getBase();
-                if (baseStoredValues.contains(key) && baseStoredValues.value(key) != it.value())
-                    return true;
-            }
-            return false;
-        };
-
-    storedValues.setUser(values);
-    engineSettings.hasInvalidUserValues = checkInvalidValues();
-    state.hasChanges = true;
-
-    if (!activeElement.isEmpty())
+    const auto previousValues = engineSettings.values();
+    if (engineSettings.valuesBeforePreview
+        || (previousValues == values && activeElement.isEmpty()))
     {
-        bool loading = systemContext->analyticsSettingsManager()->activeSettingsChanged(
-            core::DeviceAgentId{state.singleCameraProperties.id, engineId},
-            activeElement,
-            state.analytics.settingsByEngineId[engineId].model,
-            values,
-            paramValues);
+        return {false, std::move(state)};
+    }
 
-        state.analytics.settingsByEngineId[engineId].loading = loading;
+    if (activeElement.isEmpty())
+    {
+        engineSettings.updateDraft(previousValues, values);
+        engineSettings.invalidUserValues = invalidValues;
+    }
+    else
+    {
+        const auto model = engineSettings.model.get();
+        if (!settingsManager
+            || !settingsManager->activeSettingsChanged(
+                core::DeviceAgentId{state.singleCameraProperties.id, engineId},
+                activeElement,
+                model,
+                values,
+                paramValues))
+        {
+            // Refresh the editor from the confirmed draft when the preview cannot start.
+            return {true, std::move(state)};
+        }
+        engineSettings.valuesBeforePreview = previousValues;
     }
 
     return {true, std::move(state)};
 }
 
 State CameraSettingsDialogStateReducer::refreshDeviceAgentSettings(
-    State state, SystemContext* systemContext, nx::Uuid engineId)
+    State state, core::AnalyticsSettingsManager* settingsManager, nx::Uuid engineId)
 {
     if (!NX_ASSERT(state.isSingleCamera()))
         return state;
 
-    systemContext->analyticsSettingsManager()->refreshSettings(
-        core::DeviceAgentId{state.singleCameraProperties.id, engineId});
+    if (settingsManager)
+    {
+        settingsManager->refreshSettings(
+            core::DeviceAgentId{state.singleCameraProperties.id, engineId});
+    }
 
     auto& settings = state.analytics.settingsByEngineId[engineId];
+    settings.discardDraft();
     settings.loading = true;
 
     NX_VERBOSE(NX_SCOPE_TAG, "Loading device agent settings for %1", engineId);
@@ -3096,21 +3101,34 @@ std::pair<bool, State> CameraSettingsDialogStateReducer::resetDeviceAgentData(
     bool replaceUser)
 {
     auto& settings = state.analytics.settingsByEngineId[engineId];
-    settings.model = data.model;
-
     if (replaceUser)
     {
-        settings.values.setUser(data.values);
+        if (!settings.valuesBeforePreview)
+            return {false, std::move(state)};
+
+        if (data.status == core::DeviceAgentData::Status::ok)
+        {
+            settings.updateDraft(*settings.valuesBeforePreview, data.values);
+            settings.model.setUser(data.model);
+            settings.errors = data.errors;
+            settings.invalidUserValues = {};
+        }
+        settings.valuesBeforePreview.reset();
     }
     else
     {
-        settings.values.setBase(data.values);
-        settings.values.resetUser();
+        using Status = core::DeviceAgentData::Status;
+        const bool editing = settings.draft || settings.valuesBeforePreview;
+        settings.loading =
+            data.status != Status::ok && !(editing && data.status == Status::failure);
+        if (!editing || data.status == Status::ok)
+        {
+            settings.model.setBase(data.model);
+            settings.savedValues = data.values;
+        }
+        if (!editing)
+            settings.errors = data.errors;
     }
-
-    settings.errors = data.errors;
-    settings.loading = data.status != core::DeviceAgentData::Status::ok;
-    settings.hasInvalidUserValues = false;
 
     NX_TRACE(NX_SCOPE_TAG, "Device agent settings reset for %1, status is %2, loading: %3",
         engineId, (int)data.status, settings.loading);

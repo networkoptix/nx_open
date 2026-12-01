@@ -45,7 +45,7 @@ struct AnalyticsSettingsManager::Private
     AnalyticsSettingsManager* const q;
     AnalyticsSettingsServerInterfacePtr serverInterface;
     QList<rest::Handle> pendingRefreshRequests;
-    QList<rest::Handle> pendingApplyRequests;
+    QMultiHash<nx::Uuid, rest::Handle> pendingApplyRequests;
 
     void start();
 
@@ -87,6 +87,7 @@ struct AnalyticsSettingsManager::Private
     struct SettingsData: DeviceAgentData
     {
         std::weak_ptr<AnalyticsSettingsListener> listener;
+        rest::Handle pendingPreview = 0;
     };
 
     struct Subscription
@@ -343,29 +344,42 @@ bool AnalyticsSettingsManager::activeSettingsChanged(
     if (!device || !engine)
         return false;
 
-    const auto handle = d->serverInterface->activeSettingsChanged(
-        device,
+    const auto handle = d->serverInterface->activeSettingsChanged(device,
         engine,
         activeElement,
         settingsModel,
         settingsValues,
         paramValues,
-        [this, agentId](
-            bool success,
-            rest::Handle /*requestId*/,
+        [this, agentId](bool success,
+            rest::Handle requestId,
             const DeviceAgentActiveSettingChangedResponse& result)
         {
-            if (!success)
+            if (!d->hasSubscription(agentId))
                 return;
 
-            d->previewDataReceived(
-                agentId,
-                DeviceAgentData{
-                    .model = result.settingsModel,
-                    .values = result.settingsValues,
-                    .errors = result.settingsErrors,
-                    .status = DeviceAgentData::Status::ok,
-                });
+            auto& pendingPreview = d->dataByAgentIdRef(agentId).pendingPreview;
+            if (pendingPreview == requestId)
+            {
+                pendingPreview = 0;
+                if (success)
+                {
+                    d->previewDataReceived(agentId,
+                        DeviceAgentData{
+                            .model = result.settingsModel,
+                            .values = result.settingsValues,
+                            .errors = result.settingsErrors,
+                            .status = DeviceAgentData::Status::ok,
+                        });
+                }
+                else
+                {
+                    d->previewDataReceived(
+                        agentId, DeviceAgentData{.status = DeviceAgentData::Status::failure});
+                }
+            }
+
+            if (!success)
+                return;
 
             d->actionResultReceived(
                 agentId,
@@ -376,6 +390,9 @@ bool AnalyticsSettingsManager::activeSettingsChanged(
                     .useDeviceCredentials = result.useDeviceCredentials,
                 });
         });
+
+    if (handle > 0 && d->hasSubscription(agentId))
+        d->dataByAgentIdRef(agentId).pendingPreview = handle;
 
     return handle > 0;
 }
@@ -405,12 +422,16 @@ DeviceAgentData AnalyticsSettingsManager::data(const DeviceAgentId& agentId) con
 AnalyticsSettingsManager::Error AnalyticsSettingsManager::applyChanges(
     const QHash<DeviceAgentId, QPair<QJsonObject, QJsonObject>>& settingsByAgentId)
 {
-    if (!d->pendingApplyRequests.isEmpty())
-        return Error::busy;
+    for (auto it = settingsByAgentId.keyBegin(); it != settingsByAgentId.keyEnd(); ++it)
+    {
+        if (isApplyingChanges(it->device))
+            return Error::busy;
+    }
 
     if (!NX_ASSERT(d->serverInterface))
         return Error::noError;
 
+    bool started = false;
     for (auto it = settingsByAgentId.begin(); it != settingsByAgentId.end(); ++it)
     {
         const auto agentId = it.key();
@@ -422,26 +443,27 @@ AnalyticsSettingsManager::Error AnalyticsSettingsManager::applyChanges(
         const auto& settingsValues = settings.first;
         const auto& settingsModel = settings.second;
 
-        const auto handle = d->serverInterface->applySettings(
-            device,
+        const auto handle = d->serverInterface->applySettings(device,
             engine,
             settingsValues,
             settingsModel,
             [this, agentId](
-                bool success,
-                rest::Handle requestId,
-                const DeviceAgentSettingsResponse& result)
+                bool success, rest::Handle requestId, const DeviceAgentSettingsResponse& result)
             {
-                if (!d->pendingApplyRequests.removeOne(requestId))
+                if (!d->pendingApplyRequests.remove(agentId.device, requestId))
                     return;
 
                 if (d->hasSubscription(agentId))
                     d->loadResponseData(agentId, success, result);
+
+                if (!isApplyingChanges(agentId.device))
+                    emit applyingChangesChanged();
             });
 
         if (handle > 0)
         {
-            d->pendingApplyRequests.append(handle);
+            started = true;
+            d->pendingApplyRequests.insert(agentId.device, handle);
             d->updateStatusAndSettings(
                 agentId,
                 DeviceAgentData::Status::applying,
@@ -449,7 +471,15 @@ AnalyticsSettingsManager::Error AnalyticsSettingsManager::applyChanges(
         }
     }
 
+    if (started)
+        emit applyingChangesChanged();
+
     return Error::noError;
+}
+
+bool AnalyticsSettingsManager::isApplyingChanges(const nx::Uuid& deviceId) const
+{
+    return d->pendingApplyRequests.contains(deviceId);
 }
 
 } // namespace nx::vms::client::core

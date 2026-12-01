@@ -5,6 +5,7 @@
 #include <api/rest_types.h>
 #include <core/resource/camera_resource.h>
 #include <core/resource_management/resource_pool.h>
+#include <nx/vms/api/analytics/device_agent_active_setting_changed_response.h>
 #include <nx/vms/api/analytics/device_agent_settings_response.h>
 #include <nx/vms/common/api/message_processor_mock.h>
 #include <nx/vms/common/resource/analytics_engine_resource.h>
@@ -40,15 +41,17 @@ rest::Handle AnalyticsSettingsMockApiInterface::applySettings(
 }
 
 rest::Handle AnalyticsSettingsMockApiInterface::activeSettingsChanged(
-    const QnVirtualCameraResourcePtr& device,
-    const nx::vms::common::AnalyticsEngineResourcePtr& engine,
+    const QnVirtualCameraResourcePtr& /*device*/,
+    const nx::vms::common::AnalyticsEngineResourcePtr& /*engine*/,
     const QString& /*activeElement*/,
     const QJsonObject& /*settingsModel*/,
     const QJsonObject& /*settingsValues*/,
     const QJsonObject& /*paramValues*/,
     core::AnalyticsActiveSettingsCallback callback)
 {
-    return makeRequest(RequestInfo::Type::get, device, engine, std::move(callback));
+    const auto handle = ++m_lastHandle;
+    m_activeRequests.emplace_back(handle, std::move(callback));
+    return handle;
 }
 
 bool AnalyticsSettingsMockApiInterface::requestWasSent(const core::DeviceAgentId& agentId) const
@@ -88,13 +91,13 @@ rest::Handle AnalyticsSettingsMockApiInterface::makeRequest(
     return m_requests.back().handle;
 }
 
-rest::Handle AnalyticsSettingsMockApiInterface::makeRequest(
-    RequestInfo::Type /*type*/,
-    const QnVirtualCameraResourcePtr& /*device*/,
-    const AnalyticsEngineResourcePtr& /*engine*/,
-    core::AnalyticsActiveSettingsCallback /*callback*/)
+void AnalyticsSettingsMockApiInterface::sendActiveSettingsReply(
+    const DeviceAgentActiveSettingChangedResponse& response, bool success)
 {
-    return {};
+    ASSERT_FALSE(m_activeRequests.empty());
+    auto [handle, callback] = std::move(m_activeRequests.front());
+    m_activeRequests.pop_front();
+    callback(success, handle, response);
 }
 
 ListenerNotifier::ListenerNotifier(const core::AnalyticsSettingsListenerPtr& listener)

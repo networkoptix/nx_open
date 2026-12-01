@@ -130,7 +130,7 @@ struct CameraSettingsDialog::Private: public QObject
     bool hasChanges() const
     {
         return !cameras.empty()
-            && (store->state().hasChanges || advancedSettingsWidget->hasChanges())
+            && (store->state().hasUnsavedChanges() || advancedSettingsWidget->hasChanges())
             && !store->state().readOnly;
     }
 
@@ -324,6 +324,10 @@ CameraSettingsDialog::CameraSettingsDialog(SystemContext* systemContext, QWidget
         this);
 
     d->deviceAgentSettingsAdapter = new DeviceAgentSettingsAdapter(d->store, windowContext(), this);
+    connect(d->deviceAgentSettingsAdapter,
+        &DeviceAgentSettingsAdapter::applyingChangesChanged,
+        this,
+        &CameraSettingsDialog::updateButtonBox);
 
     d->fisheyePreviewController = new FisheyePreviewController(this);
 
@@ -589,7 +593,15 @@ void CameraSettingsDialog::discardChanges()
 
 bool CameraSettingsDialog::canApplyChanges() const
 {
-    return !d->store->state().readOnly && !d->store->state().hasInvalidAnalyticsSettingsValues();
+    return !d->store->state().readOnly && !d->store->state().hasInvalidAnalyticsSettingsValues()
+        && !d->deviceAgentSettingsAdapter->settingsPending();
+}
+
+QString CameraSettingsDialog::applyBlockedReason() const
+{
+    return d->deviceAgentSettingsAdapter->settingsPending()
+        ? tr("Waiting for the camera to finish processing analytics settings.")
+        : QString{};
 }
 
 bool CameraSettingsDialog::isNetworkRequestRunning() const
@@ -625,12 +637,28 @@ bool CameraSettingsDialog::switchCamerasWithConfirmation()
         this);
 
     messageBox.addCustomWidget(new QnResourceListView(d->cameras, &messageBox));
+    const auto updateApplyButton = [this, &messageBox]
+    {
+        auto* button = messageBox.button(QDialogButtonBox::Apply);
+        const bool canSave = !hasChanges() || canApplyChanges();
+        button->setEnabled(canSave);
+        button->setToolTip(canSave ? QString{} : applyBlockedReason());
+    };
+    connect(this, &CameraSettingsDialog::applyAvailabilityChanged, &messageBox, updateApplyButton);
+    updateApplyButton();
     const auto result = static_cast<QDialogButtonBox::StandardButton>(messageBox.exec());
 
     // Logic of requests canceling or waiting will not work if we switch to another camera before
     // closing the dialog. That's why we should wait for network request completion here.
     if (result == QDialogButtonBox::Apply)
-        applyChangesSync();
+    {
+        if (hasChanges())
+        {
+            if (!canApplyChanges())
+                return false;
+            applyChangesSync();
+        }
+    }
     else if (result == QDialogButtonBox::Discard)
         discardChangesSync();
     else // result == QDialogButtonBox::Cancel

@@ -140,6 +140,11 @@ public:
     Error applyChanges(const QHash<DeviceAgentId,
         QPair</*settingsValues*/ QJsonObject, /*settingsModel*/ QJsonObject>>& settingsByAgentId);
 
+    bool isApplyingChanges(const nx::Uuid& deviceId) const;
+
+signals:
+    void applyingChangesChanged();
+
 private:
     struct Private;
     nx::utils::ImplPtr<Private> d;

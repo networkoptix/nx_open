@@ -771,7 +771,8 @@ void CameraSettingsDialogStore::setCurrentAnalyticsEngineId(const nx::Uuid& valu
 
 bool CameraSettingsDialogStore::analyticsSettingsLoading() const
 {
-    return d->state.analytics.settingsByEngineId.value(currentAnalyticsEngineId()).loading;
+    const auto settings = d->state.analytics.settingsByEngineId.value(currentAnalyticsEngineId());
+    return settings.loading || settings.valuesBeforePreview.has_value();
 }
 
 void CameraSettingsDialogStore::setUserEnabledAnalyticsEngines(const QVariantList& value)
@@ -805,12 +806,12 @@ void CameraSettingsDialogStore::setAnalyticsStreamIndex(
 
 QJsonObject CameraSettingsDialogStore::deviceAgentSettingsModel(const nx::Uuid& engineId) const
 {
-    return d->state.analytics.settingsByEngineId.value(engineId).model;
+    return d->state.analytics.settingsByEngineId.value(engineId).model.get();
 }
 
 QJsonObject CameraSettingsDialogStore::deviceAgentSettingsValues(const nx::Uuid& engineId) const
 {
-    return d->state.analytics.settingsByEngineId.value(engineId).values.get();
+    return d->state.analytics.settingsByEngineId.value(engineId).values();
 }
 
 void CameraSettingsDialogStore::setDeviceAgentSettingsValues(
@@ -823,9 +824,8 @@ void CameraSettingsDialogStore::setDeviceAgentSettingsValues(
     d->executeAction(
         [&](State state)
         {
-            return Reducer::setDeviceAgentSettingsValues(
-                std::move(state),
-                d->resource->systemContext()->as<SystemContext>(),
+            return Reducer::setDeviceAgentSettingsValues(std::move(state),
+                d->resource->systemContext()->as<SystemContext>()->analyticsSettingsManager(),
                 engineId,
                 activeElement,
                 values,
@@ -847,8 +847,9 @@ void CameraSettingsDialogStore::refreshDeviceAgentSettings(const nx::Uuid& engin
     d->executeAction(
         [&](State state)
         {
-            return Reducer::refreshDeviceAgentSettings(
-                std::move(state), d->resource->systemContext()->as<SystemContext>(), engineId);
+            return Reducer::refreshDeviceAgentSettings(std::move(state),
+                d->resource->systemContext()->as<SystemContext>()->analyticsSettingsManager(),
+                engineId);
         });
 }
 
@@ -952,7 +953,7 @@ bool CameraSettingsDialogStore::isReadOnly() const
 
 bool CameraSettingsDialogStore::hasChanges() const
 {
-    return d->state.hasChanges;
+    return d->state.hasUnsavedChanges();
 }
 
 } // namespace nx::vms::client::desktop

@@ -25,6 +25,7 @@ public:
     CameraSettingsDialogStore* store = nullptr;
     QnVirtualCameraResourcePtr camera;
     std::unique_ptr<core::AnalyticsSettingsMultiListener> settingsListener;
+    QMetaObject::Connection applyingChangesConnection;
 };
 
 DeviceAgentSettingsAdapter::DeviceAgentSettingsAdapter(
@@ -48,11 +49,16 @@ void DeviceAgentSettingsAdapter::setCamera(const QnVirtualCameraResourcePtr& cam
 {
     if (d->camera != camera)
     {
+        disconnect(d->applyingChangesConnection);
         d->camera = camera;
 
         if (camera)
         {
             auto settingsManager = SystemContext::fromResource(camera)->analyticsSettingsManager();
+            d->applyingChangesConnection = connect(settingsManager,
+                &core::AnalyticsSettingsManager::applyingChangesChanged,
+                this,
+                &DeviceAgentSettingsAdapter::applyingChangesChanged);
 
             d->settingsListener = std::make_unique<core::AnalyticsSettingsMultiListener>(
                 settingsManager,
@@ -106,6 +112,16 @@ void DeviceAgentSettingsAdapter::setCamera(const QnVirtualCameraResourcePtr& cam
     }
 }
 
+bool DeviceAgentSettingsAdapter::settingsPending() const
+{
+    if (!d->camera)
+        return false;
+
+    const auto manager = SystemContext::fromResource(d->camera)->analyticsSettingsManager();
+    const bool applying = manager && manager->isApplyingChanges(d->camera->getId());
+    return d->store->state().analyticsSettingsPending(applying);
+}
+
 void DeviceAgentSettingsAdapter::applySettings()
 {
     if (!d->camera)
@@ -122,11 +138,12 @@ void DeviceAgentSettingsAdapter::applySettings()
 
     for (auto it = settingsByEngineId.begin(); it != settingsByEngineId.end(); ++it)
     {
-        if (it->values.hasUser())
+        if (it->draft)
         {
-            settingsToSet.insert(core::DeviceAgentId{cameraId, it.key()},
-                {it->values.get(), it->model});
-            NX_VERBOSE(this, "Applying changes:\nValues: %1\nModel: %2", it->values.get(), it->model);
+            const auto values = it->values();
+            const auto model = it->model.get();
+            settingsToSet.insert(core::DeviceAgentId{cameraId, it.key()}, {values, model});
+            NX_VERBOSE(this, "Applying changes:\nValues: %1\nModel: %2", values, model);
         }
     }
 

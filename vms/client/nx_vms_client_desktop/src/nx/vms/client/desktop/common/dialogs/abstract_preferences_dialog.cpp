@@ -176,6 +176,11 @@ bool AbstractPreferencesDialog::canApplyChanges() const
         { return !page.enabled || !page.visible || page.preferencesWidget->canApplyChanges(); });
 }
 
+QString AbstractPreferencesDialog::applyBlockedReason() const
+{
+    return {};
+}
+
 bool AbstractPreferencesDialog::isNetworkRequestRunning() const
 {
     return std::ranges::any_of(preferencesPages(),
@@ -260,6 +265,10 @@ void AbstractPreferencesDialog::updateButtonBox()
 
     m_okButton->setEnabled(canApply && !isNetworkRequestRunning);
     m_applyButton->setEnabled(changesPresent && canApply && !isNetworkRequestRunning);
+    const auto reason = canApply ? QString{} : applyBlockedReason();
+    m_okButton->setToolTip(reason);
+    m_applyButton->setToolTip(reason);
+    emit applyAvailabilityChanged();
 }
 
 void AbstractPreferencesDialog::applyChangesSync()
@@ -318,8 +327,16 @@ QDialogButtonBox::StandardButton AbstractPreferencesDialog::showConfirmationDial
         QDialogButtonBox::Yes,
         this);
 
-    if (!canApplyChanges())
-        messageBox.button(QDialogButtonBox::Yes)->setEnabled(false);
+    const auto updateSaveButton = [this, &messageBox]
+    {
+        auto* button = messageBox.button(QDialogButtonBox::Yes);
+        const bool canSave = !hasChanges() || canApplyChanges();
+        button->setEnabled(canSave);
+        button->setToolTip(canSave ? QString{} : applyBlockedReason());
+    };
+    connect(
+        this, &AbstractPreferencesDialog::applyAvailabilityChanged, &messageBox, updateSaveButton);
+    updateSaveButton();
 
     return static_cast<QDialogButtonBox::StandardButton>(messageBox.exec());
 }

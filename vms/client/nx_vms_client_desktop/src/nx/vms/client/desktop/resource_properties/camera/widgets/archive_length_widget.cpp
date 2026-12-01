@@ -117,19 +117,17 @@ void ArchiveLengthWidget::Private::loadState(const CameraSettingsDialogState& st
 {
     forcedMaxRecordedPeriod = state.recording.maxPeriod.forcedMaxValue();
 
-    setPeriodDataToControls(
-        ui->spinBoxMinPeriod,
+    setPeriodDataToControls(ui->spinBoxMinPeriod,
         ui->comboBoxMinPeriodUnit,
         ui->checkBoxMinArchive,
         state.recording.minPeriod,
-        state.hasChanges);
+        state.hasUnsavedChanges());
 
-    setPeriodDataToControls(
-        ui->spinBoxMaxPeriod,
+    setPeriodDataToControls(ui->spinBoxMaxPeriod,
         ui->comboBoxMaxPeriodUnit,
         ui->checkBoxMaxArchive,
         state.recording.maxPeriod,
-        state.hasChanges);
+        state.hasUnsavedChanges());
     updateMaxArchiveSpinboxMaximum();
 
     setReadOnly(ui->checkBoxMinArchive, state.readOnly);

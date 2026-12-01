@@ -7,13 +7,14 @@
 
 #include "camera_settings_dialog_state.h"
 
+namespace nx::vms::client::core { class AnalyticsSettingsManager; }
+
 namespace nx::vms::client::desktop {
 
 class DeviceAgentSettingsAdapter;
 class CameraSettingsAnalyticsEnginesWatcherInterface;
 class CameraAdvancedParametersManifestManager;
 class CameraSettingsResourceAccessWatcher;
-class SystemContext;
 
 class NX_VMS_CLIENT_DESKTOP_API CameraSettingsDialogStateReducer
 {
@@ -181,9 +182,8 @@ public:
     static State setAnalyticsStreamIndex(
         State state, const nx::Uuid& engineId, State::StreamIndex value, ModificationSource source);
 
-    static std::pair<bool, State> setDeviceAgentSettingsValues(
-        State state,
-        SystemContext* systemContext,
+    static std::pair<bool, State> setDeviceAgentSettingsValues(State state,
+        core::AnalyticsSettingsManager* settingsManager,
         const nx::Uuid& engineId,
         const QString& activeElement,
         const QJsonObject& values,
@@ -191,14 +191,14 @@ public:
         const QJsonObject& invalidValues = QJsonObject());
 
     static State refreshDeviceAgentSettings(
-        State state, SystemContext* systemContext, nx::Uuid engineId);
+        State state, core::AnalyticsSettingsManager* settingsManager, nx::Uuid engineId);
 
     /**
      * Resets Analytics Device Agent Data.
      * @param state State.
      * @param engineId Engine id.
      * @param values New Device Agent Data.
-     * @param replaceUser Replaces user values if true, otherwise resets user and base values.
+     * @param replaceUser Replaces the draft if true, otherwise updates saved settings.
      * @return Updated state.
      */
     static std::pair<bool, State> resetDeviceAgentData(

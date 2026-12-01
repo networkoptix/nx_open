@@ -2,9 +2,64 @@
 
 #include "camera_settings_dialog_state.h"
 
+#include <algorithm>
+
 #include <nx/vms/client/desktop/ini.h>
 
 namespace nx::vms::client::desktop {
+
+QJsonObject CameraSettingsDialogState::AnalyticsSettings::EngineSettings::values() const
+{
+    auto result = savedValues;
+    if (draft)
+    {
+        for (auto it = draft->constBegin(); it != draft->constEnd(); ++it)
+            result.insert(it.key(), it.value()); //< An undefined value removes the key.
+    }
+    return result;
+}
+
+void CameraSettingsDialogState::AnalyticsSettings::EngineSettings::updateDraft(
+    const QJsonObject& previousValues, const QJsonObject& newValues)
+{
+    if (!draft)
+        draft.emplace();
+
+    for (auto it = newValues.constBegin(); it != newValues.constEnd(); ++it)
+    {
+        if (previousValues.value(it.key()) != it.value())
+            draft->insert(it.key(), it.value());
+    }
+    for (auto it = previousValues.constBegin(); it != previousValues.constEnd(); ++it)
+    {
+        if (!newValues.contains(it.key()))
+            draft->insert(it.key(), QJsonValue::Undefined);
+    }
+}
+
+void CameraSettingsDialogState::AnalyticsSettings::EngineSettings::discardDraft()
+{
+    draft.reset();
+    model.resetUser();
+    invalidUserValues = {};
+    valuesBeforePreview.reset();
+}
+
+bool CameraSettingsDialogState::AnalyticsSettings::EngineSettings::hasInvalidUserValues() const
+{
+    if (!draft)
+        return false;
+
+    for (auto it = invalidUserValues.constBegin(); it != invalidUserValues.constEnd(); ++it)
+    {
+        if (draft->contains(it.key()) && savedValues.contains(it.key())
+            && savedValues.value(it.key()) != it.value())
+        {
+            return true;
+        }
+    }
+    return false;
+}
 
 bool CameraSettingsDialogState::isSingleCamera() const
 {
@@ -145,10 +200,24 @@ bool CameraSettingsDialogState::canShowHotspotsPage() const
         && ini().enableCameraHotspotsFeature;
 }
 
+bool CameraSettingsDialogState::hasUnsavedChanges() const
+{
+    return hasChanges
+        || std::ranges::any_of(analytics.settingsByEngineId,
+            [](const auto& settings) { return settings.draft || settings.valuesBeforePreview; });
+}
+
+bool CameraSettingsDialogState::analyticsSettingsPending(bool applying) const
+{
+    return std::ranges::any_of(analytics.settingsByEngineId,
+        [applying](const auto& settings)
+        { return settings.valuesBeforePreview || (applying && settings.draft); });
+}
+
 bool CameraSettingsDialogState::hasInvalidAnalyticsSettingsValues() const
 {
     return std::ranges::any_of(analytics.settingsByEngineId,
-        [](auto& settings){ return settings.hasInvalidUserValues; });
+        [](const auto& settings) { return settings.hasInvalidUserValues(); });
 }
 
 bool CameraSettingsDialogState::canShowAdvancedPage() const

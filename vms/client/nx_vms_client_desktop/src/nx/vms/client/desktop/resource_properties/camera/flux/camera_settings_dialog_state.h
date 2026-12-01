@@ -452,13 +452,21 @@ struct NX_VMS_CLIENT_DESKTOP_API CameraSettingsDialogState: AbstractFluxState
             return result;
         }
 
-        struct EngineSettings
+        struct NX_VMS_CLIENT_DESKTOP_API EngineSettings
         {
-            QJsonObject model;
-            UserEditable<QJsonObject> values;
+            UserEditable<QJsonObject> model;
+            QJsonObject savedValues;
+            // A missing draft differs from a preview that only changes the model.
+            std::optional<QHash<QString, QJsonValue>> draft;
             QJsonObject errors;
+            QJsonObject invalidUserValues;
             bool loading = false;
-            bool hasInvalidUserValues = false;
+            std::optional<QJsonObject> valuesBeforePreview;
+
+            QJsonObject values() const;
+            void updateDraft(const QJsonObject& previousValues, const QJsonObject& values);
+            void discardDraft();
+            bool hasInvalidUserValues() const;
         };
         QHash<nx::Uuid /*engineId*/, EngineSettings> settingsByEngineId;
 
@@ -515,6 +523,8 @@ struct NX_VMS_CLIENT_DESKTOP_API CameraSettingsDialogState: AbstractFluxState
     bool canAdjustPtzSensitivity() const;
     bool cameraControlEnabled() const;
     bool canShowHotspotsPage() const;
+    bool hasUnsavedChanges() const;
+    bool analyticsSettingsPending(bool applying) const;
     bool hasInvalidAnalyticsSettingsValues() const;
 
     /**

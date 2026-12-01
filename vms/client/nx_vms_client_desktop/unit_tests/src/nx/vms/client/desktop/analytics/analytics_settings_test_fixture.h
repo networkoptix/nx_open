@@ -3,6 +3,7 @@
 #pragma once
 
 #include <deque>
+#include <utility>
 
 #include <gtest/gtest.h>
 
@@ -54,6 +55,9 @@ public:
         const core::DeviceAgentId& agentId,
         const nx::vms::api::analytics::DeviceAgentSettingsResponse& response,
         bool success = true);
+    void sendActiveSettingsReply(
+        const nx::vms::api::analytics::DeviceAgentActiveSettingChangedResponse& response,
+        bool success = true);
 
 private:
     rest::Handle makeRequest(
@@ -62,14 +66,9 @@ private:
         const nx::vms::common::AnalyticsEngineResourcePtr& engine,
         core::AnalyticsSettingsCallback callback);
 
-    rest::Handle makeRequest(
-        RequestInfo::Type type,
-        const QnVirtualCameraResourcePtr& device,
-        const nx::vms::common::AnalyticsEngineResourcePtr& engine,
-        core::AnalyticsActiveSettingsCallback callback);
-
     rest::Handle m_lastHandle = 0;
     std::deque<RequestInfo> m_requests;
+    std::deque<std::pair<rest::Handle, core::AnalyticsActiveSettingsCallback>> m_activeRequests;
 };
 
 /**

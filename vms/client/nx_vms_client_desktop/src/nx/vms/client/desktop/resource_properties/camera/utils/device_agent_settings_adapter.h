@@ -20,6 +20,8 @@ class CameraSettingsDialogStore;
 
 class DeviceAgentSettingsAdapter: public QObject, public WindowContextAware
 {
+    Q_OBJECT
+
     using base_type = QObject;
 
 public:
@@ -32,6 +34,7 @@ public:
 
     void setCamera(const QnVirtualCameraResourcePtr& camera);
 
+    bool settingsPending() const;
     void applySettings();
 
     /**
@@ -43,6 +46,9 @@ public:
      * Actual data for the currently selected camera.
      */
     std::unordered_map<nx::Uuid, core::DeviceAgentData> dataByEngineId() const;
+
+signals:
+    void applyingChangesChanged();
 
 private:
     class Private;

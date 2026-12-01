@@ -11,14 +11,18 @@
 #include <core/resource/layout_resource.h>
 #include <core/resource/resource_property_key.h>
 #include <core/resource_management/resource_pool.h>
+#include <nx/vms/api/analytics/device_agent_active_setting_changed_response.h>
 #include <nx/vms/client/desktop/resource_properties/camera/flux/camera_settings_dialog_state.h>
 #include <nx/vms/client/desktop/resource_properties/camera/flux/camera_settings_dialog_state_reducer.h>
 #include <nx/vms/client/desktop/resource_properties/camera/utils/camera_settings_dialog_state_conversion_functions.h>
 #include <nx/vms/client/desktop/resource_properties/camera/widgets/private/motion_stream_alerts.h>
 #include <nx/vms/client/desktop/system_context.h>
 #include <nx/vms/client/desktop/test_support/test_context.h>
+#include <nx/vms/common/resource/analytics_engine_resource.h>
 #include <nx/vms/common/resource/camera_resource_stub.h>
 #include <nx/vms/common/system_settings.h>
+
+#include "../../../analytics/analytics_settings_test_fixture.h"
 
 using namespace std::chrono;
 
@@ -1083,44 +1087,263 @@ TEST_F(CameraSettingsDialogStateReducerTest, cameraRotationSaveLoad)
 
 TEST_F(CameraSettingsDialogStateReducerTest, resetDeviceAgentData)
 {
+    using Status = core::DeviceAgentData::Status;
     const auto engineId = nx::Uuid::createUuid();
+    const QJsonObject oldValues{{"name", "base value"}};
+    const QJsonObject oldModel{{"name", "base model"}};
 
-    const State::AnalyticsSettings::EngineSettings initialSettings = {
-        .model = {{"name", "base model"}},
-        .values = {
-            .base = QJsonObject{{"name", "base value"}},
-            .user = QJsonObject{{"name", "user value"}}
-        }
+    const auto makeInitialState = [&]
+    {
+        State state;
+        auto& settings = state.analytics.settingsByEngineId[engineId];
+        settings.model.setBase(oldModel);
+        settings.savedValues = oldValues;
+        return state;
     };
-
-    auto initial =
-        [&]{ return State{ .analytics = { .settingsByEngineId = {{engineId, initialSettings}}}}; };
 
     const QJsonObject newBaseValues = {{"name", "new base value"}};
     const QJsonObject newUserValues = {{"name", "new user value"}};
     const QJsonObject newModel = {{"name", "new model"}};
 
-    auto [result1, baseReset]  = Reducer::resetDeviceAgentData(
-        initial(),
+    const auto baseReset = Reducer::resetDeviceAgentData(makeInitialState(),
         engineId,
-        {.model = newModel, .values = newBaseValues},
-        /*replaceUser*/ false);
+        {.model = newModel, .values = newBaseValues, .status = Status::ok})
+                               .second;
 
-    const auto& baseResetSettings = baseReset.analytics.settingsByEngineId[engineId];
-    EXPECT_EQ(baseResetSettings.values.base, newBaseValues);
-    EXPECT_FALSE(baseResetSettings.values.user.has_value());
-    EXPECT_EQ(baseResetSettings.model, newModel);
+    const auto baseResetSettings = baseReset.analytics.settingsByEngineId.value(engineId);
+    EXPECT_EQ(baseResetSettings.savedValues, newBaseValues);
+    EXPECT_FALSE(baseResetSettings.draft.has_value());
+    EXPECT_EQ(baseResetSettings.model.get(), newModel);
 
-    auto [result2, userReplace] = Reducer::resetDeviceAgentData(
-        initial(),
+    auto initial = makeInitialState();
+    initial.analytics.settingsByEngineId[engineId].valuesBeforePreview = oldValues;
+    const auto userReplace = Reducer::resetDeviceAgentData(std::move(initial),
         engineId,
-        {.model = newModel, .values = newUserValues},
-        /*replaceUser*/ true);
+        {.model = newModel, .values = newUserValues, .status = Status::ok},
+        /*replaceUser*/ true)
+                                 .second;
 
-    const auto& userReplaceSettings = userReplace.analytics.settingsByEngineId[engineId];
-    EXPECT_EQ(userReplaceSettings.values.base, initialSettings.values.base);
-    EXPECT_EQ(userReplaceSettings.values.user, newUserValues);
-    EXPECT_EQ(userReplaceSettings.model, newModel);
+    const auto userReplaceSettings = userReplace.analytics.settingsByEngineId.value(engineId);
+    EXPECT_EQ(userReplaceSettings.savedValues, oldValues);
+    EXPECT_EQ(userReplaceSettings.values(), newUserValues);
+    EXPECT_EQ(userReplaceSettings.model.get(), newModel);
+    EXPECT_FALSE(userReplaceSettings.valuesBeforePreview.has_value());
+}
+
+TEST_F(CameraSettingsDialogStateReducerTest, keepActiveSettingDraftAfterEarlierApply)
+{
+    using Status = core::DeviceAgentData::Status;
+    const auto engineId = nx::Uuid::createUuid();
+    const QJsonObject savedModel{{"type", "saved model"}};
+    const QJsonObject previewModel{{"type", "preview model"}};
+    const QJsonObject savedValues{
+        {"defocus.enabled", false},
+        {"crossLine.enabled", true},
+        {"sensitivity", 3},
+    };
+    const QJsonObject previewValues{
+        {"defocus.enabled", true},
+        {"crossLine.enabled", false},
+        {"sensitivity", 3},
+    };
+
+    const core::DeviceAgentData oldSettings{
+        .model = savedModel, .values = savedValues, .status = Status::ok};
+    auto state = Reducer::resetDeviceAgentData({}, engineId, oldSettings).second;
+
+    state.analytics.settingsByEngineId[engineId].valuesBeforePreview = savedValues;
+    EXPECT_TRUE(state.analyticsSettingsPending(/*applying*/ false));
+    for (const auto status: {Status::applying, Status::loading, Status::failure})
+    {
+        state =
+            Reducer::resetDeviceAgentData(std::move(state), engineId, {.status = status}).second;
+        EXPECT_TRUE(state.analyticsSettingsPending(/*applying*/ false));
+        EXPECT_EQ(state.analytics.settingsByEngineId.value(engineId).savedValues, savedValues);
+    }
+
+    auto applyValues = savedValues;
+    applyValues["sensitivity"] = 5;
+    const core::DeviceAgentData oldApply{
+        .model = savedModel, .values = applyValues, .status = Status::ok};
+    auto matchingNotification = oldApply;
+    matchingNotification.values["crossLine.enabled"] = false;
+    state = Reducer::resetDeviceAgentData(std::move(state), engineId, matchingNotification).second;
+    ASSERT_TRUE(
+        state.analytics.settingsByEngineId.value(engineId).valuesBeforePreview.has_value());
+
+    state = Reducer::resetDeviceAgentData(std::move(state),
+        engineId,
+        {.model = previewModel, .values = previewValues, .status = Status::ok},
+        /*replaceUser*/ true)
+                .second;
+
+    // A saved snapshot that matches the draft must not release its edited keys.
+    state = Reducer::resetDeviceAgentData(std::move(state),
+        engineId,
+        {.model = previewModel, .values = previewValues, .status = Status::ok})
+                .second;
+    state = Reducer::resetDeviceAgentData(std::move(state), engineId, oldApply).second;
+
+    auto expectedDraft = previewValues;
+    expectedDraft["sensitivity"] = 5;
+    EXPECT_TRUE(state.analyticsSettingsPending(/*applying*/ true));
+    EXPECT_FALSE(state.analyticsSettingsPending(/*applying*/ false));
+    for (const auto status: {Status::applying, Status::loading, Status::failure})
+    {
+        state =
+            Reducer::resetDeviceAgentData(std::move(state), engineId, {.status = status}).second;
+        EXPECT_EQ(state.analytics.settingsByEngineId.value(engineId).values(), expectedDraft);
+    }
+
+    const auto& settings = state.analytics.settingsByEngineId[engineId];
+    EXPECT_EQ(settings.model.get(), previewModel);
+    EXPECT_EQ(settings.savedValues, applyValues);
+    EXPECT_TRUE(settings.draft.has_value());
+    EXPECT_EQ(settings.values(), expectedDraft);
+    EXPECT_FALSE(settings.valuesBeforePreview.has_value());
+    EXPECT_FALSE(settings.loading);
+}
+
+TEST_F(CameraSettingsDialogStateReducerTest, failedActiveSettingKeepsConfirmedDraft)
+{
+    using Status = core::DeviceAgentData::Status;
+    const auto engineId = nx::Uuid::createUuid();
+    const QJsonObject savedValues{{"defocus.enabled", false}, {"sensitivity", 3}};
+    auto state =
+        Reducer::resetDeviceAgentData({}, engineId, {.values = savedValues, .status = Status::ok})
+            .second;
+
+    auto confirmedValues = savedValues;
+    confirmedValues["sensitivity"] = 5;
+    auto& settings = state.analytics.settingsByEngineId[engineId];
+    settings.updateDraft(savedValues, confirmedValues);
+    settings.valuesBeforePreview = confirmedValues;
+
+    state = Reducer::resetDeviceAgentData(
+        std::move(state), engineId, {.status = Status::failure}, /*replaceUser*/ true)
+                .second;
+    const auto& result = state.analytics.settingsByEngineId[engineId];
+    EXPECT_FALSE(result.valuesBeforePreview.has_value());
+    EXPECT_EQ(result.values(), confirmedValues);
+}
+
+TEST_F(CameraSettingsDialogStateReducerTest, editedFieldsOwnTheirValidationErrors)
+{
+    using Status = core::DeviceAgentData::Status;
+    const auto engine = makeAnalyticsEngine(/*isLicenseRequired*/ false);
+    State state;
+    state.analytics.engines = {engine};
+    const QJsonObject saved{{"text", ""}, {"enabled", false}};
+    state = Reducer::resetDeviceAgentData(
+        std::move(state), engine.id, {.values = saved, .status = Status::ok})
+                .second;
+
+    auto edited = saved;
+    edited["enabled"] = true;
+    state = Reducer::setDeviceAgentSettingsValues(
+        std::move(state), nullptr, engine.id, {}, edited, {}, {{"text", ""}})
+                .second;
+    EXPECT_TRUE(state.hasUnsavedChanges());
+    EXPECT_FALSE(state.hasInvalidAnalyticsSettingsValues());
+
+    auto corrected = saved;
+    corrected["text"] = "123";
+    state = Reducer::resetDeviceAgentData(
+        std::move(state), engine.id, {.values = corrected, .status = Status::ok})
+                .second;
+    EXPECT_EQ(state.analytics.settingsByEngineId.value(engine.id).values().value("text"),
+        QJsonValue("123"));
+    EXPECT_FALSE(state.hasInvalidAnalyticsSettingsValues());
+
+    state = Reducer::setDeviceAgentSettingsValues(
+        std::move(state), nullptr, engine.id, {}, edited, {}, {{"text", ""}})
+                .second;
+    EXPECT_TRUE(state.hasInvalidAnalyticsSettingsValues());
+}
+
+TEST_F(CameraSettingsDialogStateReducerTest, refreshAndEngineRemovalDiscardAnalyticsDraft)
+{
+    const auto engine = makeAnalyticsEngine(/*isLicenseRequired*/ false);
+    const auto makeEditedState = [&]
+    {
+        State state;
+        state.devicesCount = 1;
+        state.analytics.engines = {engine};
+        auto& settings = state.analytics.settingsByEngineId[engine.id];
+        settings.savedValues = {{"enabled", false}};
+        state = Reducer::setDeviceAgentSettingsValues(
+            std::move(state), nullptr, engine.id, {}, {{"enabled", true}}, {})
+                    .second;
+        state.analytics.settingsByEngineId[engine.id].valuesBeforePreview =
+            state.analytics.settingsByEngineId.value(engine.id).values();
+        return state;
+    };
+
+    const auto refreshed =
+        Reducer::refreshDeviceAgentSettings(makeEditedState(), nullptr, engine.id);
+    EXPECT_FALSE(refreshed.hasUnsavedChanges());
+    EXPECT_FALSE(refreshed.analyticsSettingsPending(/*applying*/ false));
+    EXPECT_FALSE(refreshed.analytics.settingsByEngineId.value(engine.id).draft);
+
+    const auto removed = Reducer::setAnalyticsEngines(makeEditedState(), {}).second;
+    EXPECT_FALSE(removed.hasUnsavedChanges());
+    EXPECT_FALSE(removed.analyticsSettingsPending(/*applying*/ false));
+    EXPECT_FALSE(removed.analytics.settingsByEngineId.value(engine.id).draft);
+}
+
+class CameraSettingsActivePreviewTest: public AnalyticsSettingsTestFixture
+{
+};
+
+TEST_F(CameraSettingsActivePreviewTest, failedFirstPreviewClearsOnlyThePendingEdit)
+{
+    using Reducer = CameraSettingsDialogStateReducer;
+    using Status = core::DeviceAgentData::Status;
+    const auto camera = addCamera();
+    const auto engine = addEngine();
+    const core::DeviceAgentId agentId{camera->getId(), engine->getId()};
+    const QJsonObject saved{{"enabled", false}};
+    const auto listener = manager()->getListener(agentId);
+
+    Reducer::State state;
+    state.analytics.engines = {{.id = agentId.engine}};
+    state.singleCameraProperties.id = agentId.device;
+    state = Reducer::resetDeviceAgentData(
+        std::move(state), agentId.engine, {.values = saved, .status = Status::ok})
+                .second;
+    QObject receiver;
+    QObject::connect(listener.get(),
+        &core::AnalyticsSettingsListener::previewDataReceived,
+        &receiver,
+        [&](const core::DeviceAgentData& data)
+        {
+            state = Reducer::resetDeviceAgentData(
+                std::move(state), agentId.engine, data, /*replaceUser*/ true)
+                        .second;
+        });
+
+    const auto startPreview = [&]
+    {
+        return Reducer::setDeviceAgentSettingsValues(
+            std::move(state), manager(), agentId.engine, "enabled", {{"enabled", true}}, {});
+    };
+
+    for (const bool otherEdit: {false, true})
+    {
+        bool changed = false;
+        std::tie(changed, state) = startPreview();
+        ASSERT_TRUE(changed);
+        EXPECT_TRUE(state.hasUnsavedChanges());
+        EXPECT_TRUE(state.analyticsSettingsPending(/*applying*/ false));
+        std::tie(changed, state) = startPreview();
+        EXPECT_FALSE(changed);
+
+        state.hasChanges = otherEdit;
+        m_serverInterfaceMock->sendActiveSettingsReply({}, /*success*/ false);
+        EXPECT_EQ(state.hasUnsavedChanges(), otherEdit);
+        EXPECT_FALSE(state.analyticsSettingsPending(/*applying*/ false));
+        EXPECT_EQ(state.analytics.settingsByEngineId.value(agentId.engine).values(), saved);
+    }
 }
 
 //-------------------------------------------------------------------------------------------------

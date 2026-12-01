@@ -2,8 +2,11 @@
 
 #include <gtest/gtest.h>
 
-#include <nx/vms/common/resource/analytics_engine_resource.h>
+#include <QtCore/QStringList>
+
+#include <nx/vms/api/analytics/device_agent_active_setting_changed_response.h>
 #include <nx/vms/api/analytics/device_agent_settings_response.h>
+#include <nx/vms/common/resource/analytics_engine_resource.h>
 
 #include <nx/fusion/model_functions.h>
 
@@ -190,11 +193,77 @@ TEST_F(AnalyticsSettingsManagerTest, immediateUpdateOnApplyChanges)
     const auto actualModel = kData1Reply.settingsModel;
     manager()->applyChanges({{deviceAgentId(), {actualValues, actualModel}}});
     EXPECT_TRUE(requestWasSent());
+    EXPECT_TRUE(manager()->isApplyingChanges(deviceAgentId().device));
     ASSERT_EQ(listener()->data().status, core::DeviceAgentData::Status::applying);
     ASSERT_EQ(QJson::serialized(listener()->data().values),
         QJson::serialized(actualValues));
     ASSERT_EQ(QJson::serialized(listener()->data().model),
         QJson::serialized(actualModel));
+
+    whenReceivedTransactionUpdate(kData1Reply);
+    EXPECT_TRUE(manager()->isApplyingChanges(deviceAgentId().device));
+    whenDataReceived(kData1Reply);
+    EXPECT_FALSE(manager()->isApplyingChanges(deviceAgentId().device));
+}
+
+TEST_F(AnalyticsSettingsManagerTest, applyingChangesIsScopedToCamera)
+{
+    using Error = core::AnalyticsSettingsManager::Error;
+    givenDeviceAgent();
+    whenDataReceived(kData1Reply);
+    const auto first = deviceAgentId();
+    const core::DeviceAgentId second{addCamera()->getId(), first.engine};
+    const auto settings = qMakePair(kData1Reply.settingsValues, kData1Reply.settingsModel);
+
+    EXPECT_EQ(manager()->applyChanges({{first, settings}}), Error::noError);
+    EXPECT_TRUE(manager()->isApplyingChanges(first.device));
+    EXPECT_FALSE(manager()->isApplyingChanges(second.device));
+    EXPECT_EQ(manager()->applyChanges({{first, settings}}), Error::busy);
+    EXPECT_EQ(manager()->applyChanges({{second, settings}}), Error::noError);
+    EXPECT_TRUE(manager()->isApplyingChanges(second.device));
+
+    m_serverInterfaceMock->sendReply(first, {}, /*success*/ false);
+    EXPECT_EQ(listener()->data().status, core::DeviceAgentData::Status::failure);
+    EXPECT_FALSE(manager()->isApplyingChanges(first.device));
+    EXPECT_TRUE(manager()->isApplyingChanges(second.device));
+    m_serverInterfaceMock->sendReply(second, kData1Reply);
+    EXPECT_FALSE(manager()->isApplyingChanges(second.device));
+}
+
+TEST_F(AnalyticsSettingsManagerTest, supersededPreviewStillDeliversAction)
+{
+    givenDeviceAgent();
+    whenDataReceived(kData1Reply);
+
+    QList<QJsonObject> previews;
+    QStringList messages;
+    QObject observer;
+    QObject::connect(listener().get(),
+        &core::AnalyticsSettingsListener::previewDataReceived,
+        &observer,
+        [&](const core::DeviceAgentData& data) { previews.push_back(data.values); });
+    QObject::connect(listener().get(),
+        &core::AnalyticsSettingsListener::actionResultReceived,
+        &observer,
+        [&](const api::AnalyticsActionResult& result)
+        { messages.push_back(result.messageToUser); });
+
+    ASSERT_TRUE(manager()->activeSettingsChanged(deviceAgentId(), "first", {}, {}, {}));
+    ASSERT_TRUE(manager()->activeSettingsChanged(deviceAgentId(), "second", {}, {}, {}));
+
+    DeviceAgentActiveSettingChangedResponse first;
+    first.settingsValues = {{"first", true}};
+    first.messageToUser = "First action completed";
+    m_serverInterfaceMock->sendActiveSettingsReply(first);
+    EXPECT_TRUE(previews.empty());
+    EXPECT_EQ(messages, (QStringList{first.messageToUser}));
+
+    DeviceAgentActiveSettingChangedResponse second;
+    second.settingsValues = {{"second", true}};
+    second.messageToUser = "Second action completed";
+    m_serverInterfaceMock->sendActiveSettingsReply(second);
+    EXPECT_EQ(previews, (QList<QJsonObject>{second.settingsValues}));
+    EXPECT_EQ(messages, (QStringList{first.messageToUser, second.messageToUser}));
 }
 
 // Explicit refresh must be handled
