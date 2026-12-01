@@ -259,6 +259,15 @@ class NxOpenConan(ConanFile):
             self.requires("openh264/2.6.0" "#d87623b0e02a383eaf37ad97594ebcc8")
             self.requires("freetype/2.13.2" "#7c23baf248eac45b16b362b8288d11e9")
 
+        # The FFmpeg recipe requires these without a revision, and their revisions are part of its
+        # package id, so a newly uploaded revision would leave FFmpeg without a binary. The
+        # overrides pin them without adding dependencies.
+        self.requires("svt-av1/2.3.0" "#985dcb4df526d5bdc998b3e7681bf6d6", override=True)
+        self.requires("dav1d/1.5.4" "#45b0abcd35aca86be78b53183b59b81f", override=True)
+        self.requires("opus/1.6.1" "#c09e84ff5d291771af7bdba996308f4a", override=True)
+        self.requires(
+            "nv-codec-headers/12.1.14.0" "#65e2d80efd67e46fc41f135f2468e3df", override=True)
+
         if self.isWindows or self.isLinux:
             self.requires("vulkan-headers/1.3.290.0" "#6a0d12455e50dca266c79b88fda818b3")
             if self.settings.arch == "x86_64":
