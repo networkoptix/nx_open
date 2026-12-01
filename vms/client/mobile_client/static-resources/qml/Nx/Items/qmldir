@@ -15,7 +15,6 @@ Placeholder 1.0 Placeholder.qml
 Preview 1.0 Preview.qml
 ProxyItem 1.0 ProxyItem.qml
 SessionCredentialsEditor 1.0 SessionCredentialsEditor.qml
-SessionItem 1.0 SessionItem.qml
 SiteList 1.0 SiteList.qml
 SiteListItem 1.0 SiteListItem.qml
 Skeleton 1.0 Skeleton.qml

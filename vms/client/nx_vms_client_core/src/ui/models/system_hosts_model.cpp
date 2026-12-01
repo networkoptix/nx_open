@@ -142,8 +142,13 @@ QnSystemHostsModel::HostsModel::HostsModel(
 
     connect(m_owner, &QnSystemHostsModel::systemIdChanged, this, &HostsModel::reloadHosts);
     connect(m_owner, &QnSystemHostsModel::localSystemIdChanged, this, &HostsModel::forceResort);
-    connect(m_systemFinder, &SystemFinder::destroyed, this,
-        [this] { m_connections.release(); });
+
+    // There is no system finder in the unit tests mode: the model stays empty then.
+    if (m_systemFinder)
+    {
+        connect(
+            m_systemFinder, &SystemFinder::destroyed, this, [this] { m_connections.release(); });
+    }
 }
 
 QnSystemHostsModel::HostsModel::~HostsModel()
@@ -297,7 +302,7 @@ void QnSystemHostsModel::HostsModel::reloadHosts()
     }
 
     m_connections = {};
-    if (m_systemId.isNull())
+    if (m_systemId.isNull() || !m_systemFinder)
         return;
 
     const auto reloadHostsHandler =

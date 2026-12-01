@@ -17,25 +17,34 @@ QtObject
         property int currentScreen: Controller.UnknownScreen
     }
 
-    readonly property QtObject mainSystemContext: QtObject
+    // Replaceable, since C++ does not take a mock object where it expects the real type: a test of
+    // a component which passes the object to C++ sets null here.
+    property QtObject mainSystemContext: defaults.mainSystemContext
+    property QtObject sessionManager: defaults.sessionManager
+
+    /** The objects of the replaceable members. Not a member of the window context. */
+    readonly property QtObject defaults: QtObject
     {
-        readonly property QtObject userWatcher: QtObject
+        readonly property QtObject mainSystemContext: QtObject
         {
-            property string userFullName
+            readonly property QtObject userWatcher: QtObject
+            {
+                property string userFullName
+            }
         }
-    }
 
-    // Functions only report the call, for SignalSpy.
-    readonly property QtObject sessionManager: QtObject
-    {
-        property bool isCloudSession: false
-        property string systemName
-
-        signal stopSessionByUserCalled()
-
-        function stopSessionByUser()
+        // Functions only report the call, for SignalSpy.
+        readonly property QtObject sessionManager: QtObject
         {
-            stopSessionByUserCalled()
+            property bool isCloudSession: false
+            property string systemName
+
+            signal stopSessionByUserCalled()
+
+            function stopSessionByUser()
+            {
+                stopSessionByUserCalled()
+            }
         }
     }
 
@@ -54,6 +63,7 @@ QtObject
             signal exitFullscreenCalled()
             signal setScreenOrientationCalled(int orientation)
             signal releaseScreenOrientationCalled(int orientation)
+            signal setGestureExclusionAreaCalled(int y, int height)
 
             function enterFullscreen()
             {
@@ -74,13 +84,20 @@ QtObject
             {
                 releaseScreenOrientationCalled(orientation)
             }
+
+            function setGestureExclusionArea(y, height)
+            {
+                setGestureExclusionAreaCalled(y, height)
+            }
         }
     }
 
     function reset()
     {
         deprecatedUiController.currentScreen = Controller.UnknownScreen
+        mainSystemContext = defaults.mainSystemContext
         mainSystemContext.userWatcher.userFullName = ""
+        sessionManager = defaults.sessionManager
         sessionManager.isCloudSession = false
         sessionManager.systemName = ""
         ui.measurements.androidKeyboardHeight = 0

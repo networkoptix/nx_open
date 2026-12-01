@@ -16,6 +16,9 @@ TestCase
     function init()
     {
         failOnWarning(/.?/)
+
+        // A test of a component may have replaced the objects of the mock.
+        windowContext.reset()
     }
 
     /** Fails for a mock member which WindowContext does not have. */
@@ -63,6 +66,11 @@ TestCase
                 tag: "reset of nested object",
                 component: nestedReset,
                 member: "ui.reset"
+            },
+            {
+                tag: "defaults of nested object",
+                component: nestedDefaults,
+                member: "ui.defaults"
             }
         ]
     }
@@ -75,6 +83,24 @@ TestCase
         const mismatches = TestUtils.mockMismatches(mock, kWindowContextType)
         compare(mismatches.length, 1)
         verify(mismatches[0].startsWith(data.member + ":"), mismatches[0])
+    }
+
+    function test_resetRestoresReplacedObjects_data()
+    {
+        return [
+            {tag: "mainSystemContext", member: "mainSystemContext"},
+            {tag: "sessionManager", member: "sessionManager"},
+        ]
+    }
+
+    function test_resetRestoresReplacedObjects(data)
+    {
+        const object = windowContext[data.member]
+        verify(object)
+
+        windowContext[data.member] = null
+        windowContext.reset()
+        compare(windowContext[data.member], object)
     }
 
     function test_unknownClassIsReported()
@@ -209,6 +235,19 @@ TestCase
             readonly property QtObject ui: QtObject
             {
                 function reset() {}
+            }
+        }
+    }
+
+    Component
+    {
+        id: nestedDefaults
+
+        QtObject
+        {
+            readonly property QtObject ui: QtObject
+            {
+                readonly property QtObject defaults: QtObject {}
             }
         }
     }

@@ -18,12 +18,18 @@ QtObject
     // The item which fills the window. ControlTestCase sets it to itself.
     property Item contentItem: null
 
+    // The size of the window. ControlTestCase sets it to its own size.
+    property int width: 0
+    property int height: 0
+
     // A test sets it when the tested component shows banners.
     property WindowBanner banner: null
 
     function reset()
     {
         contentItem = null
+        width = 0
+        height = 0
         banner = null
     }
 }

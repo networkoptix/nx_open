@@ -60,7 +60,7 @@ Pane
                 anchors.verticalCenter: parent.verticalCenter
                 icon.source: "qrc:///images/expand.png"
                 onClicked: hostSelectionDialog.open()
-                visible: hostsModel.count > 1
+                visible: hostsDataAccessor.count > 1
             }
 
             onActiveFocusChanged:
@@ -202,6 +202,12 @@ Pane
         title: qsTr("Users")
         currentItem: login
         onItemActivated: loginField.text = currentItem
+    }
+
+    ModelDataAccessor
+    {
+        id: hostsDataAccessor
+        model: hostsModel
     }
 
     ModelDataAccessor

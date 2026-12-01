@@ -20,6 +20,7 @@ namespace nx::vms::client::mobile::test {
 namespace {
 
 const QByteArray kResetFunction = "reset";
+const QByteArray kDefaultsProperty = "defaults";
 const QByteArray kCallSignalSuffix = "Called";
 
 bool isObjectType(QMetaType type)
@@ -89,6 +90,7 @@ void collectMismatches(
 void collectPropertyMismatches(
     const QObject* mock, const QMetaObject* type, const QString& path, QStringList* result)
 {
+    const bool isRoot = path.isEmpty();
     const auto mockType = mock->metaObject();
 
     // Sorted for a stable report.
@@ -100,6 +102,10 @@ void collectPropertyMismatches(
         const auto mockProperty = mockType->property(mockType->indexOfProperty(name));
         if (!mockProperty.isValid())
             continue; //< Dynamic, invisible to QML.
+
+        // Its objects are compared as the values of the replaceable members.
+        if (isRoot && name == kDefaultsProperty)
+            continue;
 
         const QString member = memberPath(path, name);
         const int index = type->indexOfProperty(name);

@@ -44,9 +44,20 @@ TestCase
         windowContext.reset()
         mainWindow.reset()
         mainWindow.contentItem = test
+        mainWindow.width = test.width
+        mainWindow.height = test.height
         cloudUserProfileWatcher.reset()
+        prepareMocks()
         control = createTemporaryObject(component, test)
         signals.reset()
+    }
+
+    /**
+     * Called after the mocks are reset and before `control` is created. Override it to set what
+     * the bindings of the component read at its creation.
+     */
+    function prepareMocks()
+    {
     }
 
     function signalSpy(name)

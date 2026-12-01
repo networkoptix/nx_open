@@ -19,9 +19,16 @@ and `ControlTestCase` resets them before every test function. `tst_WindowContext
 when the mock has a member which the `WindowContext` class does not have: another name, another
 type or another number of parameters.
 
+Note: C++ does not take a mock object where it expects the real type: a binding which assigns it
+to a C++ property or passes it to a C++ function fails with a warning. The test of such a component
+sets `windowContext.sessionManager` or `windowContext.mainSystemContext` to null in
+`prepareMocks()`, which `ControlTestCase` calls before it creates the component, see
+`tst_Preview.qml`. What the C++ object does with the real one stays untested.
+
 Note: `mainWindow` is a mock too, `MainWindowMock` from `Nx.Test`: main.qml is not loaded in the
 unit tests mode. `ControlTestCase` resets it before every test function and sets its `contentItem`
-to itself. A test of a component which shows banners sets `mainWindow.banner`. Unlike
+to itself and its `width` and `height` to its own size. A test of a component which shows banners
+sets `mainWindow.banner`. Unlike
 `WindowContextMock`, no test compares this mock with main.qml: when a member of the main window is
 renamed or removed, the mock must be changed by hand, otherwise the tests keep passing while the
 component fails in the application.
@@ -33,6 +40,12 @@ function. `tst_CloudUserProfileWatcherMock.qml` compares its members with the
 
 Note: Settings are shared by all test files and some persist between runs, so a test restores the
 ones it changes in `cleanup()`.
+
+Note: A component with a C++ object which takes the window context from QML (a class derived
+from `WindowContextAware`) cannot be tested: the object gets the mock instead of the
+`WindowContext`, so its creation fails an `NX_ASSERT` or crashes. The `InteractiveItem` attached
+type is the exception: the tests replace it with `InteractiveItemType`, which has a registry of
+its own.
 
 ## Running
 

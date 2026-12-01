@@ -93,6 +93,10 @@ FocusScope
         if (LayoutController.fullscreen)
             return
 
+        // A panel without an item stays hidden.
+        if (!panel.item)
+            return
+
         d.lastOpenedPanel = panel
 
         const opposite = panel === leftPanel ? rightPanel : leftPanel

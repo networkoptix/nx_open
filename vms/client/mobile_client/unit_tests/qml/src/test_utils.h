@@ -21,7 +21,7 @@ public:
 
     /**
      * Lists the members of the mock which the class does not have, nested objects included.
-     * Skips reset() of the mock itself and `<function>Called` signals.
+     * Skips reset() and `defaults` of the mock itself and `<function>Called` signals.
      * @param typeName Full class name, known to the meta type system.
      */
     Q_INVOKABLE QStringList mockMismatches(QObject* mock, const QString& typeName) const;

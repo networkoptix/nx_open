@@ -238,9 +238,11 @@ Page
             case SessionManager.UnauthorizedConnectionStatus:
                 const unauthorized = errorCode == SessionManager.UnauthorizedConnectionStatus
                 credentialsEditor.passwordErrorText = errorMessage
+
+                // The focus goes first, since a field hides its error when it gets the focus.
+                focusCredentialsField()
                 credentialsEditor.displayLoginError = unauthorized
                 credentialsEditor.displayPasswordError = unauthorized
-                focusCredentialsField()
                 break
 
             default:

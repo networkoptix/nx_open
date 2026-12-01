@@ -8,6 +8,8 @@
 #include <QtQml/QQmlComponent>
 #include <QtQml/QQmlContext>
 #include <QtQml/QQmlEngine>
+#include <QtQml/qqml.h>
+#include <QtQuick/QQuickItem>
 
 #include <mobile_client/mobile_client_settings.h>
 #include <mobile_client/mobile_client_startup_parameters.h>
@@ -22,6 +24,8 @@
 namespace nx::vms::client::mobile::test {
 
 namespace {
+
+InteractiveItemRegistry* interactiveItemRegistry = nullptr;
 
 /** Makes a mock from the Nx.Test module available in QML as a context property. */
 void addMock(QQmlEngine* engine, const QString& propertyName, const char* typeName)
@@ -39,6 +43,15 @@ void addMock(QQmlEngine* engine, const QString& propertyName, const char* typeNa
 
 } // namespace
 
+InteractiveItemAttached* InteractiveItemType::qmlAttachedProperties(QObject* object)
+{
+    const auto item = qobject_cast<QQuickItem*>(object);
+    if (!NX_ASSERT(item && interactiveItemRegistry))
+        return nullptr;
+
+    return new InteractiveItemAttached(interactiveItemRegistry, item);
+}
+
 void QmlTestSetup::applicationAvailable()
 {
     // Keep the settings in a temporary directory, since the default one persists between runs.
@@ -52,8 +65,19 @@ void QmlTestSetup::applicationAvailable()
     m_appContext = std::make_unique<ApplicationContext>(
         startupParams, std::move(settings), core::ApplicationContext::Mode::unitTests);
 
+    m_interactiveItemRegistry = std::make_unique<InteractiveItemRegistry>();
+    interactiveItemRegistry = m_interactiveItemRegistry.get();
+
     initializeQmlTypes();
     TestUtils::registerQmlType();
+
+    // Registered after the types of the client: of two types with the same name and version QML
+    // takes the one registered last.
+    qmlRegisterUncreatableType<InteractiveItemType>("nx.vms.client.mobile",
+        1,
+        0,
+        "InteractiveItem",
+        "InteractiveItem is not a creatable type");
 
     qRegisterMetaType<WindowContext*>();
 
@@ -75,6 +99,8 @@ void QmlTestSetup::qmlEngineAvailable(QQmlEngine* engine)
 
 void QmlTestSetup::cleanupTestCase()
 {
+    interactiveItemRegistry = nullptr;
+    m_interactiveItemRegistry.reset();
     m_appContext.reset();
 }
 

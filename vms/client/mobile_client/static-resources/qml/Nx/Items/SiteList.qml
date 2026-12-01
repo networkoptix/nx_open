@@ -224,7 +224,7 @@ ListView
     }
 
     readonly property var currentRootType: siteList.currentRoot
-        ? accessor.getData(siteList.currentRoot, "type")
+        ? organizationsAccessor.getData(siteList.currentRoot, "type")
         : undefined
 
     readonly property bool showSections: currentSearchRegExp
@@ -375,6 +375,13 @@ ListView
                 }
             }
         }
+    }
+
+    ModelDataAccessor
+    {
+        id: organizationsAccessor
+
+        model: siteList.organizationsModel
     }
 
     NxObject
