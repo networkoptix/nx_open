@@ -18,6 +18,8 @@ extern "C" {
 #include <nx/core/transcoding/filters/filter_chain.h>
 #include <nx/media/ffmpeg/ffmpeg_utils.h>
 #include <nx/utils/log/log.h>
+#include <transcoding/filters/crop_image_filter.h>
+#include <transcoding/filters/rotate_image_filter.h>
 #include <transcoding/filters/scale_image_filter.h>
 #include <transcoding/transcoding_utils.h>
 
@@ -34,8 +36,22 @@ Filter scale(const QSize& size)
         kHwScaler, nx::format("w=%1:h=%2:format=nv12", size.width(), size.height()).toStdString()};
 }
 
+Filter crop(const QRect& r)
+{
+    return {"crop",
+        nx::format("w=%1:h=%2:x=%3:y=%4", r.width(), r.height(), r.x(), r.y()).toStdString()};
+}
+
+// Consecutive resizes collapse into the last one.
+void append(std::vector<Filter>* filters, Filter filter)
+{
+    if (filter.first == kHwScaler && !filters->empty() && filters->back().first == kHwScaler)
+        filters->back() = std::move(filter);
+    else
+        filters->push_back(std::move(filter));
+}
+
 // The chain as device filters on frames of `size`, or nothing if one has no device counterpart.
-// TODO: VMS-63450: Crop and rotation.
 std::optional<std::vector<Filter>> toHardware(
     const nx::core::transcoding::FilterChain& chain, QSize size, const QSize& targetSize)
 {
@@ -45,20 +61,37 @@ std::optional<std::vector<Filter>> toHardware(
     std::vector<Filter> result;
     for (const auto& filter: chain.filters())
     {
+        const QSize next = filter->updatedResolution(size);
         if (filter.dynamicCast<QnScaleImageFilter>())
         {
-            result.push_back(scale(filter->updatedResolution(size)));
+            append(&result, scale(next));
+        }
+        else if (const auto cropFilter = filter.dynamicCast<QnCropImageFilter>())
+        {
+            if (const QRect rect = cropFilter->rect(size); !rect.isEmpty())
+            {
+                append(&result, crop(rect));
+                // A device frame keeps its size and only marks the region, which the next filter
+                // stretches over its whole output; resizing to the region gives it the true size.
+                append(&result, scale(next));
+            }
+        }
+        else if (const auto rotate = filter.dynamicCast<QnRotateImageFilter>())
+        {
+            static const std::map<int, std::string> kDirections{
+                {90, "clock"}, {180, "reversal"}, {270, "cclock"}};
+            if (const auto it = kDirections.find(rotate->angle()); it != kDirections.end())
+                append(&result, {kHwTransposer, "dir=" + it->second});
         }
         else
         {
             return std::nullopt;
         }
-        size = filter->updatedResolution(size);
+        size = next;
     }
 
     // Gives the encoder surfaces of its size.
-    if (result.empty() || result.back() != scale(targetSize))
-        result.push_back(scale(targetSize));
+    append(&result, scale(targetSize));
     return result;
 }
 

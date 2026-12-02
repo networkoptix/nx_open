@@ -459,6 +459,26 @@ TEST(VideoProcessor, DeviceMatchesSoftware)
     stretch.resolution = QSize(96, 160);
     std::vector<nx::core::transcoding::Settings> cases{scale, stretch};
 
+    nx::core::transcoding::Settings crop;
+    crop.zoomWindow = QRectF(0.3, 0.2, 0.5, 0.6);
+    cases.push_back(crop);
+    crop.resolution = QSize(160, 96);
+    cases.push_back(crop);
+    for (const int rotation: {90, 180, 270})
+    {
+        nx::core::transcoding::Settings rotate;
+        rotate.rotation = rotation;
+        cases.push_back(rotate);
+    }
+    crop.rotation = 270;
+    crop.resolution = QSize(96, 160);
+    cases.push_back(crop);
+
+    // Rounds to an empty rect, which software leaves uncropped.
+    nx::core::transcoding::Settings tinyCrop;
+    tinyCrop.zoomWindow = QRectF(0.5, 0.5, 0.001, 0.001);
+    cases.push_back(tinyCrop);
+
     for (const auto& settings: cases)
     {
         SCOPED_TRACE(nx::format("rotation %1, crop %2, resolution %3",

@@ -23,6 +23,9 @@ public:
 
     virtual QSize updatedResolution(const QSize& srcSize) override;
 
+    /** @return The region cropped out of a frame of this size; empty if nothing is cropped. */
+    QRect rect(const QSize& srcSize) const;
+
 private:
     const bool m_deepCopy;
     bool m_alignSize;

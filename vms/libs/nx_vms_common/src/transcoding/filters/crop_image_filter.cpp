@@ -49,11 +49,7 @@ CLVideoDecoderOutputPtr QnCropImageFilter::updateImage(const CLVideoDecoderOutpu
     if (!m_rectF.isNull() && (m_rect.isNull() || frame->size() != m_size))
     {
         m_size = frame->size();
-        QRect rect(cwiseMul(m_rectF, frame->size()).toRect());
-        if (m_alignSize)
-            rect = nx::transcoding::roundRect(rect);
-        const auto frameRect = QRect(0, 0, frame->width, frame->height);
-        m_rect = rect.intersected(frameRect);
+        m_rect = rect(m_size);
         if (m_rect.isEmpty())
             return frame;
     }
@@ -99,11 +95,20 @@ CLVideoDecoderOutputPtr QnCropImageFilter::updateImage(const CLVideoDecoderOutpu
 
 QSize QnCropImageFilter::updatedResolution(const QSize& srcSize)
 {
+    const QRect rect = this->rect(srcSize);
+    return rect.isEmpty() ? srcSize : rect.size();
+}
+
+QRect QnCropImageFilter::rect(const QSize& srcSize) const
+{
+    if (m_rectF.isNull())
+        return m_rect;
+
     QRect rect(cwiseMul(m_rectF, srcSize).toRect());
     if (rect.isEmpty())
-        return srcSize;
+        return {};
 
     if (m_alignSize)
         rect = nx::transcoding::roundRect(rect);
-    return rect.size();
+    return rect.intersected(QRect(QPoint(), srcSize));
 }

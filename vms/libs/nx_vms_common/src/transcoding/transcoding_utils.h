@@ -22,10 +22,12 @@ namespace nx::transcoding {
 constexpr AVHWDeviceType kHwDeviceType = AV_HWDEVICE_TYPE_D3D12VA;
 constexpr AVPixelFormat kHwPixelFormat = AV_PIX_FMT_D3D12;
 constexpr char kHwScaler[] = "scale_d3d12";
+constexpr char kHwTransposer[] = "transpose_d3d12";
 #else
 constexpr AVHWDeviceType kHwDeviceType = AV_HWDEVICE_TYPE_VAAPI;
 constexpr AVPixelFormat kHwPixelFormat = AV_PIX_FMT_VAAPI;
 constexpr char kHwScaler[] = "scale_vaapi";
+constexpr char kHwTransposer[] = "transpose_vaapi";
 #endif
 
 // The device `hwTranscodingDevice` selects, or null if it doesn't open.
