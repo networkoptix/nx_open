@@ -12,6 +12,8 @@
 
 namespace ec2 {
 
+// TODO: #skolesnik Remove: the only implementation is ec2::AnalyticsNotificationManager
+// (appserver2), which the users can name directly.
 class NX_VMS_COMMON_API AbstractAnalyticsNotificationManager: public QObject
 {
     Q_OBJECT
@@ -33,6 +35,8 @@ signals:
 /**
  * NOTE: All methods are asynchronous, unless specified otherwise.
  */
+// TODO: #skolesnik Remove: the only implementation is the ec2::AnalyticsManager template
+// (appserver2).
 class NX_VMS_COMMON_API AbstractAnalyticsManager
 {
 public:

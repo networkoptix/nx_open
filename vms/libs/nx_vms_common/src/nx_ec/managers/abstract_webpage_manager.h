@@ -12,6 +12,8 @@
 
 namespace ec2 {
 
+// TODO: #skolesnik Remove: the only implementation is ec2::QnWebPageNotificationManager
+// (appserver2), which the users can name directly.
 class NX_VMS_COMMON_API AbstractWebPageNotificationManager: public QObject
 {
     Q_OBJECT
@@ -24,6 +26,8 @@ signals:
 /*!
 \note All methods are asynchronous if other not specified
 */
+// TODO: #skolesnik Remove: the only implementation is the ec2::QnWebPageManager template
+// (appserver2).
 class NX_VMS_COMMON_API AbstractWebPageManager
 {
 public:

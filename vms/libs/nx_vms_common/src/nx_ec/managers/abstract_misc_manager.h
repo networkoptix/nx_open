@@ -17,6 +17,8 @@
 
 namespace ec2 {
 
+// TODO: #skolesnik Remove: the only implementation is ec2::QnMiscNotificationManager (appserver2),
+// which the users can name directly.
 class NX_VMS_COMMON_API AbstractMiscNotificationManager: public QObject
 {
     Q_OBJECT
@@ -28,6 +30,8 @@ signals:
     void miscDataChanged(const QString& name, const QString& value);
 };
 
+// TODO: #skolesnik Remove: the only implementation is the ec2::QnMiscManager template
+// (appserver2).
 class NX_VMS_COMMON_API AbstractMiscManager
 {
 public:

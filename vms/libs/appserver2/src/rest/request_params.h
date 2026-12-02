@@ -8,11 +8,11 @@
 
 #include "request_type_wrappers.h"
 
+class QnResourcePool;
 class QUrlQuery;
 
 namespace Qn { enum class SerializationFormat: int; }
 namespace nx::network::rest { class Params; }
-namespace nx::vms::common { class SystemContext; }
 
 namespace nx::vms::api {
 
@@ -22,42 +22,36 @@ struct StoredFilePath;
 
 namespace ec2 {
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* systemContext,
+bool parseHttpRequestParams(const QnResourcePool* resourcePool,
     const QString& command,
     const nx::network::rest::Params& params,
     QString* value);
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* systemContext,
+bool parseHttpRequestParams(const QnResourcePool* resourcePool,
     const QString& command,
     const nx::network::rest::Params& params,
     nx::vms::api::StoredFilePath* value);
 
 void toUrlParams(const nx::vms::api::StoredFilePath& id, QUrlQuery* query);
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* systemContext,
+bool parseHttpRequestParams(const QnResourcePool* resourcePool,
     const QString& command,
     const nx::network::rest::Params& params,
     nx::Uuid* id);
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* systemContext,
+bool parseHttpRequestParams(const QnResourcePool* resourcePool,
     const QString& command,
     const nx::network::rest::Params& params,
     QnCameraUuid* id);
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* systemContext,
+bool parseHttpRequestParams(const QnResourcePool* resourcePool,
     const QString& command,
     const nx::network::rest::Params& params,
     QnLayoutUuid* id);
 
 void toUrlParams(const nx::Uuid& id, QUrlQuery* query);
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* systemContext,
+bool parseHttpRequestParams(const QnResourcePool* resourcePool,
     const QString& command,
     const nx::network::rest::Params& params,
     nx::vms::api::StorageParentId* id);
@@ -71,32 +65,28 @@ bool parseHttpRequestParams(
 
 void toUrlParams(const Qn::SerializationFormat& format, QUrlQuery* query);
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* systemContext,
+bool parseHttpRequestParams(const QnResourcePool* resourcePool,
     const QString& command,
     const nx::network::rest::Params& params,
     ApiTranLogFilter* tranLogFilter);
 
 void toUrlParams(const ApiTranLogFilter&, QUrlQuery* query);
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* systemContext,
+bool parseHttpRequestParams(const QnResourcePool* resourcePool,
     const QString& command,
     const nx::network::rest::Params& params,
     std::nullptr_t*);
 
 void toUrlParams(const std::nullptr_t&, QUrlQuery* query);
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* systemContext,
+bool parseHttpRequestParams(const QnResourcePool* resourcePool,
     const QString& command,
     const nx::network::rest::Params& params,
     QByteArray* value);
 
 void toUrlParams(const QByteArray& filter, QUrlQuery* query);
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* systemContext,
+bool parseHttpRequestParams(const QnResourcePool* resourcePool,
     const QString& command,
     const nx::network::rest::Params& params,
     QnCameraDataExQuery* query);

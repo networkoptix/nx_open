@@ -13,6 +13,8 @@
 
 namespace ec2 {
 
+// TODO: #skolesnik Remove: the only implementation is ec2::QnMediaServerNotificationManager
+// (appserver2), which the users can name directly.
 class NX_VMS_COMMON_API AbstractMediaServerNotificationManager: public QObject
 {
     Q_OBJECT
@@ -26,6 +28,8 @@ signals:
     void userAttributesRemoved(const nx::Uuid& id);
 };
 
+// TODO: #skolesnik Remove: the only implementation is the ec2::QnMediaServerManager template
+// (appserver2).
 class NX_VMS_COMMON_API AbstractMediaServerManager
 {
 public:

@@ -9,7 +9,6 @@
 #include <nx/fusion/model_functions.h>
 #include <nx/network/rest/params.h>
 #include <nx/vms/api/data/stored_file_data.h>
-#include <nx/vms/common/system_context.h>
 #include <transaction/transaction.h>
 
 namespace ec2 {
@@ -39,8 +38,7 @@ void serialize(const T& value, const QString& key, QUrlQuery* target)
     target->addQueryItem(key, serialized);
 }
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* /*systemContext*/,
+bool parseHttpRequestParams(const QnResourcePool* /*resourcePool*/,
     const QString& command,
     const nx::network::rest::Params& params,
     QString* value)
@@ -49,8 +47,7 @@ bool parseHttpRequestParams(
     return deserialize(params, "group", value);
 }
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* /*systemContext*/,
+bool parseHttpRequestParams(const QnResourcePool* /*resourcePool*/,
     const QString& command,
     const nx::network::rest::Params& params,
     nx::vms::api::StoredFilePath* value)
@@ -64,8 +61,7 @@ void toUrlParams(const nx::vms::api::StoredFilePath& name, QUrlQuery* query)
     serialize(name.path, "folder", query);
 }
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* /*systemContext*/,
+bool parseHttpRequestParams(const QnResourcePool* /*resourcePool*/,
     const QString& /*command*/,
     const nx::network::rest::Params& params,
     QByteArray* value)
@@ -81,14 +77,13 @@ void toUrlParams(const QByteArray& id, QUrlQuery* query)
     serialize(QString::fromLatin1(id), "id", query);
 }
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* systemContext,
+bool parseHttpRequestParams(const QnResourcePool* resourcePool,
     const QString& command,
     const nx::network::rest::Params& params,
     QnCameraDataExQuery* query)
 {
     // Semantics of the returned value is quite strange. We must parse both params anyway.
-    parseHttpRequestParams(systemContext, command, params, &query->id);
+    parseHttpRequestParams(resourcePool, command, params, &query->id);
     deserialize(params, "showDesktopCameras", &query->showDesktopCameras);
     return true;
 }
@@ -99,8 +94,7 @@ void toUrlParams(const QnCameraDataExQuery& filter, QUrlQuery* query)
     serialize(filter.showDesktopCameras, "showDesktopCameras", query);
 }
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* /*systemContext*/,
+bool parseHttpRequestParams(const QnResourcePool* /*resourcePool*/,
     const QString& /*command*/,
     const nx::network::rest::Params& params,
     nx::Uuid* id)
@@ -108,8 +102,7 @@ bool parseHttpRequestParams(
     return deserialize(params, "id", id);
 }
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* systemContext,
+bool parseHttpRequestParams(const QnResourcePool* resourcePool,
     const QString& /*command*/,
     const nx::network::rest::Params& params,
     QnCameraUuid* id)
@@ -119,16 +112,14 @@ bool parseHttpRequestParams(
     if (result)
     {
         static const nx::Uuid kNonExistingUuid("{11111111-1111-1111-1111-111111111111}");
-        *id = nx::camera_id_helper::flexibleIdToId(
-            systemContext->resourcePool(), stringValue);
+        *id = nx::camera_id_helper::flexibleIdToId(resourcePool, stringValue);
         if (id->isNull())
             *id = kNonExistingUuid; //< Turn on data filtering anyway.
     }
     return result;
 }
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* systemContext,
+bool parseHttpRequestParams(const QnResourcePool* resourcePool,
     const QString& /*command*/,
     const nx::network::rest::Params& params,
     QnLayoutUuid* id)
@@ -138,8 +129,7 @@ bool parseHttpRequestParams(
     if (result)
     {
         static const nx::Uuid kNonExistingUuid("{11111111-1111-1111-1111-111111111111}");
-        *id = nx::layout_id_helper::flexibleIdToId(
-            systemContext->resourcePool(), stringValue);
+        *id = nx::layout_id_helper::flexibleIdToId(resourcePool, stringValue);
         if (id->isNull())
             *id = kNonExistingUuid; //< Turn on data filtering anyway.
     }
@@ -151,8 +141,7 @@ void toUrlParams(const nx::Uuid& id, QUrlQuery* query)
     serialize(id, "id", query);
 }
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* /*systemContext*/,
+bool parseHttpRequestParams(const QnResourcePool* /*resourcePool*/,
     const QString& /*command*/,
     const nx::network::rest::Params& params,
     nx::vms::api::StorageParentId* id)
@@ -180,8 +169,7 @@ void toUrlParams(const Qn::SerializationFormat& format, QUrlQuery* query)
     serialize(format, "format", query);
 }
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* /*systemContext*/,
+bool parseHttpRequestParams(const QnResourcePool* /*resourcePool*/,
     const QString& /*command*/,
     const nx::network::rest::Params& params,
     ApiTranLogFilter* tranLogFilter)
@@ -197,8 +185,7 @@ void toUrlParams(const ApiTranLogFilter& tranLogFilter, QUrlQuery* query)
     serialize(tranLogFilter.removeOnly, "remove_only", query);
 }
 
-bool parseHttpRequestParams(
-    nx::vms::common::SystemContext* /*systemContext*/,
+bool parseHttpRequestParams(const QnResourcePool* /*resourcePool*/,
     const QString&,
     const nx::network::rest::Params& /*params*/,
     std::nullptr_t*)

@@ -90,9 +90,14 @@ void registerRestHandlers(
      * %param[ref] _strict,_ticket
      * %permissions Administrator with a fresh session.
      */
-    reg("rest/v{1-3}/servers/:id?", GlobalPermission::none, GlobalPermission::powerUserWithFreshSession,
-        std::make_unique<nx::vms::server::ServersHandler<nx::vms::api::ServerModelV1, QueryProcessor>>(
-            queryProcessor, systemContext));
+    reg("rest/v{1-3}/servers/:id?",
+        GlobalPermission::none,
+        GlobalPermission::powerUserWithFreshSession,
+        std::make_unique<nx::vms::server::ServersHandler<nx::vms::api::ServerModelV1,
+            QueryProcessor>>(queryProcessor,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager(),
+            systemContext->peerId()));
 
     /**%apidoc GET /rest/v{4-}/servers
      * Retrieves all Server records stored in the Site.
@@ -174,9 +179,14 @@ void registerRestHandlers(
      * %param[ref] _strict,_ticket
      * %permissions Administrator with a fresh session.
      */
-    reg("rest/v{4-}/servers/:id?", GlobalPermission::none, GlobalPermission::powerUserWithFreshSession,
-        std::make_unique<nx::vms::server::ServersHandler<nx::vms::api::ServerModelV4, QueryProcessor>>(
-            queryProcessor, systemContext));
+    reg("rest/v{4-}/servers/:id?",
+        GlobalPermission::none,
+        GlobalPermission::powerUserWithFreshSession,
+        std::make_unique<nx::vms::server::ServersHandler<nx::vms::api::ServerModelV4,
+            QueryProcessor>>(queryProcessor,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager(),
+            systemContext->peerId()));
 
     /**%apidoc GET /rest/v{1-}/servers/{serverId}/storages
      * Retrieves all Storage records stored in the Site.
@@ -261,9 +271,13 @@ void registerRestHandlers(
      * %param[ref] _strict,_ticket
      * %permissions Power User.
      */
-    reg("rest/v{1-}/servers/:serverId/storages/:id?", GlobalPermission::none,
-        std::make_unique<nx::vms::server::StoragesHandler<QueryProcessor>>(
-            queryProcessor, storageAccess, systemContext->resourcePool(), systemContext->peerId()));
+    reg("rest/v{1-}/servers/:serverId/storages/:id?",
+        GlobalPermission::none,
+        std::make_unique<nx::vms::server::StoragesHandler<QueryProcessor>>(queryProcessor,
+            storageAccess,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager(),
+            systemContext->peerId()));
 
     /**%apidoc GET /rest/v{1-2}/devices
      * Retrieves all Device records stored in the Site.
@@ -328,9 +342,13 @@ void registerRestHandlers(
      */
     reg("rest/v{1-2}/devices/:id?",
         GlobalPermission::none,
-        std::make_unique<
-            nx::vms::server::DevicesHandler<QueryProcessor, nx::vms::api::DeviceModelV1>>(
-                queryProcessor, systemContext));
+        std::make_unique<nx::vms::server::DevicesHandler<QueryProcessor,
+            nx::vms::api::DeviceModelV1>>(queryProcessor,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager(),
+            systemContext->resourceDataPool(),
+            systemContext->saasServiceManager(),
+            systemContext->peerId()));
 
     /**%apidoc GET /rest/v3/devices
      * Retrieves all Device records stored in the Site.
@@ -395,9 +413,13 @@ void registerRestHandlers(
      */
     reg("rest/v3/devices/:id?",
         GlobalPermission::none,
-        std::make_unique<
-            nx::vms::server::DevicesHandler<QueryProcessor, nx::vms::api::DeviceModelV3>>(
-            queryProcessor, systemContext));
+        std::make_unique<nx::vms::server::DevicesHandler<QueryProcessor,
+            nx::vms::api::DeviceModelV3>>(queryProcessor,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager(),
+            systemContext->resourceDataPool(),
+            systemContext->saasServiceManager(),
+            systemContext->peerId()));
 
     /**%apidoc GET /rest/v4/devices
      * Retrieves all Device records stored in the Site.
@@ -467,9 +489,13 @@ void registerRestHandlers(
      */
     reg("rest/v4/devices/:id?",
         GlobalPermission::none,
-        std::make_unique<
-            nx::vms::server::DevicesHandler<QueryProcessor, nx::vms::api::DeviceModelV4>>(
-            queryProcessor, systemContext));
+        std::make_unique<nx::vms::server::DevicesHandler<QueryProcessor,
+            nx::vms::api::DeviceModelV4>>(queryProcessor,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager(),
+            systemContext->resourceDataPool(),
+            systemContext->saasServiceManager(),
+            systemContext->peerId()));
 
     /**%apidoc GET /rest/v{5-}/devices
      * Retrieves all Device records stored in the Site.
@@ -539,9 +565,13 @@ void registerRestHandlers(
      */
     reg("rest/v{5-}/devices/:id?",
         GlobalPermission::none,
-        std::make_unique<
-            nx::vms::server::DevicesHandler<QueryProcessor, nx::vms::api::DeviceModelV5>>(
-            queryProcessor, systemContext));
+        std::make_unique<nx::vms::server::DevicesHandler<QueryProcessor,
+            nx::vms::api::DeviceModelV5>>(queryProcessor,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager(),
+            systemContext->resourceDataPool(),
+            systemContext->saasServiceManager(),
+            systemContext->peerId()));
 
     /**%apidoc GET /rest/v{1-}/devices/%2A/types
      * Retrieves the list of the supported Device Types.
@@ -602,10 +632,13 @@ void registerRestHandlers(
      *     field via `GET /rest/v3/devices/&ast;/virtual`) or MAC address.
      * %permissions Depends on Resource access rights.
      */
-    reg("rest/v3/devices/:id/virtual", GlobalPermission::none,
-        std::make_unique<
-            nx::vms::server::VirtualDevicesHandler<QueryProcessor, nx::vms::api::DeviceModelV3>>(
-            queryProcessor, systemContext));
+    reg("rest/v3/devices/:id/virtual",
+        GlobalPermission::none,
+        std::make_unique<nx::vms::server::VirtualDevicesHandler<QueryProcessor,
+            nx::vms::api::DeviceModelV3>>(queryProcessor,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager(),
+            systemContext->peerId()));
 
     /**%apidoc POST /rest/v{4-}/devices/%2A/virtual
      * Creates a record in the Site for the new virtual Device.
@@ -660,10 +693,13 @@ void registerRestHandlers(
      *     field via `GET /rest/v{4-}/devices/&ast;/virtual`) or MAC address.
      * %permissions Depends on Resource access rights.
      */
-    reg("rest/v{4-}/devices/:id/virtual", GlobalPermission::none,
-        std::make_unique<
-            nx::vms::server::VirtualDevicesHandler<QueryProcessor, nx::vms::api::DeviceModelV4>>(
-            queryProcessor, systemContext));
+    reg("rest/v{4-}/devices/:id/virtual",
+        GlobalPermission::none,
+        std::make_unique<nx::vms::server::VirtualDevicesHandler<QueryProcessor,
+            nx::vms::api::DeviceModelV4>>(queryProcessor,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager(),
+            systemContext->peerId()));
 
     /**%apidoc GET /rest/v{1-2}/users
      * Retrieves all User records stored in the Site.
@@ -1062,9 +1098,12 @@ void registerRestHandlers(
      * %param[ref] _strict,_ticket
      * %permissions Power User with a fresh session.
      */
-    reg("rest/v{1-2}/userRoles/:id?", GlobalPermission::none, GlobalPermission::powerUserWithFreshSession,
-        std::make_unique<nx::vms::server::UserGroupsHandler<
-            nx::vms::api::UserRoleModel, QueryProcessor>>(queryProcessor, systemContext));
+    reg("rest/v{1-2}/userRoles/:id?",
+        GlobalPermission::none,
+        GlobalPermission::powerUserWithFreshSession,
+        std::make_unique<
+            nx::vms::server::UserGroupsHandler<nx::vms::api::UserRoleModel, QueryProcessor>>(
+            queryProcessor, systemContext->globalSettings(), systemContext->userGroupManager()));
 
     /**%apidoc GET /rest/v{3-}/userGroups
      * Retrieves all User Group records stored in the Site.
@@ -1134,9 +1173,12 @@ void registerRestHandlers(
      * %param[ref] _strict,_ticket
      * %permissions Power User with a fresh session.
      */
-    reg("rest/v{3-}/userGroups/:id?", GlobalPermission::none, GlobalPermission::powerUserWithFreshSession,
-        std::make_unique<nx::vms::server::UserGroupsHandler<
-            nx::vms::api::UserGroupModel, QueryProcessor>>(queryProcessor, systemContext));
+    reg("rest/v{3-}/userGroups/:id?",
+        GlobalPermission::none,
+        GlobalPermission::powerUserWithFreshSession,
+        std::make_unique<
+            nx::vms::server::UserGroupsHandler<nx::vms::api::UserGroupModel, QueryProcessor>>(
+            queryProcessor, systemContext->globalSettings(), systemContext->userGroupManager()));
 
     /**%apidoc GET /rest/v{1-}/layouts
      * Retrieves all Layout records stored in the Site.
@@ -1200,9 +1242,11 @@ void registerRestHandlers(
      * %param[ref] _strict,_ticket
      * %permissions Depends on Resource access rights.
      */
-    reg("rest/v{1-}/layouts/:id?", GlobalPermission::none,
-        std::make_unique<nx::vms::server::LayoutsHandler<QueryProcessor>>(
-            queryProcessor, systemContext));
+    reg("rest/v{1-}/layouts/:id?",
+        GlobalPermission::none,
+        std::make_unique<nx::vms::server::LayoutsHandler<QueryProcessor>>(queryProcessor,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager()));
 
     /**%apidoc GET /rest/v{2-}/layouts/{layoutId}/items
      * Retrieves all Layout Items for the specified Layout record stored in the Site.
@@ -1267,9 +1311,10 @@ void registerRestHandlers(
      * %param[ref] _strict,_ticket
      * %permissions Depends on Resource access rights.
      */
-    reg("rest/v{2-}/layouts/:layoutId/items/:id?", GlobalPermission::none,
+    reg("rest/v{2-}/layouts/:layoutId/items/:id?",
+        GlobalPermission::none,
         std::make_unique<nx::vms::server::LayoutItemsHandler<QueryProcessor>>(
-            queryProcessor, systemContext));
+            queryProcessor, systemContext->resourcePool()));
 
     /**%apidoc GET /rest/v1/layoutTours
      * Retrieves Showreel records stored in the Site.
@@ -1331,8 +1376,12 @@ void registerRestHandlers(
      * %param[ref] _strict,_ticket
      * %permissions Depends on Resource access rights.
      */
-    reg("rest/v1/layoutTours/:id?", GlobalPermission::none,
-        std::make_unique<nx::vms::server::ShowreelsHandler<QueryProcessor>>(queryProcessor));
+    reg("rest/v1/layoutTours/:id?",
+        GlobalPermission::none,
+        std::make_unique<nx::vms::server::ShowreelsHandler<QueryProcessor>>(queryProcessor,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager(),
+            [systemContext] { return systemContext->directConnection(); }));
 
     /**%apidoc GET /rest/v{2-}/showreels
      * Retrieves all Showreel records stored in the Site.
@@ -1396,8 +1445,12 @@ void registerRestHandlers(
      * %param[ref] _strict,_ticket
      * %permissions Depends on Resource access rights.
      */
-    reg("rest/v{2-}/showreels/:id?", GlobalPermission::none,
-        std::make_unique<nx::vms::server::ShowreelsHandler<QueryProcessor>>(queryProcessor));
+    reg("rest/v{2-}/showreels/:id?",
+        GlobalPermission::none,
+        std::make_unique<nx::vms::server::ShowreelsHandler<QueryProcessor>>(queryProcessor,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager(),
+            [systemContext] { return systemContext->directConnection(); }));
 
     /**%apidoc GET /rest/v{3-}/lookupLists
      * Retrieves Lookup List records stored in the Site.
@@ -1528,9 +1581,11 @@ void registerRestHandlers(
      * %param[ref] _strict,_ticket
      * %permissions Depends on Resource access rights.
      */
-    reg("rest/v{1-}/videoWalls/:id?", GlobalPermission::none,
-        std::make_unique<nx::vms::server::VideoWallsHandler<QueryProcessor>>(
-            queryProcessor));
+    reg("rest/v{1-}/videoWalls/:id?",
+        GlobalPermission::none,
+        std::make_unique<nx::vms::server::VideoWallsHandler<QueryProcessor>>(queryProcessor,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager()));
 
     /**%apidoc GET /rest/v{1-2}/webPages
      * Retrieves all Web Page records stored in the Site.
@@ -1589,9 +1644,10 @@ void registerRestHandlers(
      */
     reg("rest/v{1-2}/webPages/:id?",
         GlobalPermission::none,
-        std::make_unique<
-            nx::vms::server::WebPagesHandler<QueryProcessor, nx::vms::api::WebPageModelV1>>(
-            queryProcessor));
+        std::make_unique<nx::vms::server::WebPagesHandler<QueryProcessor,
+            nx::vms::api::WebPageModelV1>>(queryProcessor,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager()));
 
     /**%apidoc GET /rest/v{3-}/webPages
      * Retrieves all Web Page records stored in the Site.
@@ -1655,9 +1711,10 @@ void registerRestHandlers(
      */
     reg("rest/v{3-}/webPages/:id?",
         GlobalPermission::none,
-        std::make_unique<
-            nx::vms::server::WebPagesHandler<QueryProcessor, nx::vms::api::WebPageModelV3>>(
-            queryProcessor));
+        std::make_unique<nx::vms::server::WebPagesHandler<QueryProcessor,
+            nx::vms::api::WebPageModelV3>>(queryProcessor,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager()));
 
     /**%apidoc GET /rest/v1/system/database
      * Retrieves the binary dump of the Site database (shared among all Servers).
@@ -1687,9 +1744,12 @@ void registerRestHandlers(
      * %// NOTE: Administrator or Power User is checked by the handler based on adminApiForPowerUsers
      * setting.
      */
-    reg("rest/v1/system/database", GlobalPermission::requireFreshSession,
-        std::make_unique<nx::vms::server::SystemDatabaseHandlerV1<QueryProcessor>>(
-            queryProcessor));
+    reg("rest/v1/system/database",
+        GlobalPermission::requireFreshSession,
+        std::make_unique<nx::vms::server::SystemDatabaseHandlerV1<QueryProcessor>>(queryProcessor,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager(),
+            systemContext->peerId()));
 
     /**%apidoc GET /rest/v{2-3}/system/database
      * Retrieves the binary dump of the Site database (shared among all Servers).
@@ -1714,9 +1774,12 @@ void registerRestHandlers(
      * %// NOTE: Administrator or Power User is checked by the handler based on the
      *     adminApiForPowerUsers setting.
      */
-    reg("rest/v{2-3}/system/database", GlobalPermission::requireFreshSession,
-        std::make_unique<nx::vms::server::SystemDatabaseHandlerV2<QueryProcessor>>(
-            queryProcessor));
+    reg("rest/v{2-3}/system/database",
+        GlobalPermission::requireFreshSession,
+        std::make_unique<nx::vms::server::SystemDatabaseHandlerV2<QueryProcessor>>(queryProcessor,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager(),
+            systemContext->peerId()));
 
     /**%apidoc GET /rest/v{4-}/site/database
      * Retrieves the binary dump of the Site database (shared among all Servers).
@@ -1742,9 +1805,12 @@ void registerRestHandlers(
      * %// NOTE: Administrator or Power User is checked by the handler based on the
      *     adminApiForPowerUsers setting.
      */
-    reg("rest/v{4-}/site/database", GlobalPermission::requireFreshSession,
-        std::make_unique<nx::vms::server::SystemDatabaseHandlerV2<QueryProcessor>>(
-            queryProcessor));
+    reg("rest/v{4-}/site/database",
+        GlobalPermission::requireFreshSession,
+        std::make_unique<nx::vms::server::SystemDatabaseHandlerV2<QueryProcessor>>(queryProcessor,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager(),
+            systemContext->peerId()));
 
     /**%apidoc[proprietary] GET /rest/v{2-3}/system/databaseData
      * Retrieves the structured data of the Site database (shared among all Servers).
@@ -1762,9 +1828,10 @@ void registerRestHandlers(
      * %permissions Any User.
      * %return:{FullInfoData}
      */
-    reg("rest/v{2-3}/system/databaseData", GlobalPermission::none,
+    reg("rest/v{2-3}/system/databaseData",
+        GlobalPermission::none,
         std::make_unique<nx::vms::server::SystemDatabaseDataHandler<QueryProcessor>>(
-            queryProcessor));
+            queryProcessor, systemContext->resourceAccessManager()));
 
     /**%apidoc[proprietary] GET /rest/v{4-}/site/databaseData
      * Retrieves the structured data of the Site database (shared among all Servers).
@@ -1782,9 +1849,10 @@ void registerRestHandlers(
      * %permissions Any User.
      * %return:{FullInfoData}
      */
-    reg("rest/v{4-}/site/databaseData", GlobalPermission::none,
+    reg("rest/v{4-}/site/databaseData",
+        GlobalPermission::none,
         std::make_unique<nx::vms::server::SystemDatabaseDataHandler<QueryProcessor>>(
-            queryProcessor));
+            queryProcessor, systemContext->resourceAccessManager()));
 
     /**%apidoc[proprietary] GET /rest/v{2-3}/system/transactionLog
      * Retrieves Site database transactions. The response structure may change in the future VMS
@@ -1804,8 +1872,12 @@ void registerRestHandlers(
      * %return:{std::vector<TransactionModel>} Site database transactions.
      * %// NOTE: Permissions are checked by the handler.
      */
-    reg("rest/v{2-3}/system/transactionLog", GlobalPermission::none,
-        std::make_unique<nx::vms::server::TransactionLogHandler>(connection));
+    reg("rest/v{2-3}/system/transactionLog",
+        GlobalPermission::none,
+        std::make_unique<nx::vms::server::TransactionLogHandler>(connection,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager(),
+            systemContext->peerId()));
 
     /**%apidoc[proprietary] GET /rest/v{4-}/site/transactionLog
      * Retrieves Site database transactions. The response structure may change in the future VMS
@@ -1825,6 +1897,10 @@ void registerRestHandlers(
      * %return:{std::vector<TransactionModel>} Site database transactions.
      * %// NOTE: Permissions are checked by the handler.
      */
-    reg("rest/v{4-}/site/transactionLog", GlobalPermission::none,
-        std::make_unique<nx::vms::server::TransactionLogHandler>(connection));
+    reg("rest/v{4-}/site/transactionLog",
+        GlobalPermission::none,
+        std::make_unique<nx::vms::server::TransactionLogHandler>(connection,
+            systemContext->resourcePool(),
+            systemContext->resourceAccessManager(),
+            systemContext->peerId()));
 }

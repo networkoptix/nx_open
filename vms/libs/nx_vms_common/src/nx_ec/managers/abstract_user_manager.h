@@ -14,6 +14,8 @@
 
 namespace ec2 {
 
+// TODO: #skolesnik Remove: the only implementation is ec2::QnUserNotificationManager (appserver2),
+// which the users can name directly.
 class NX_VMS_COMMON_API AbstractUserNotificationManager: public QObject
 {
     Q_OBJECT
@@ -33,6 +35,8 @@ signals:
 /**
  * NOTE: All methods are asynchronous if not specified otherwise.
  */
+// TODO: #skolesnik Remove: the only implementation is the ec2::QnUserManager template
+// (appserver2).
 class NX_VMS_COMMON_API AbstractUserManager
 {
 public:

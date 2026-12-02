@@ -13,6 +13,8 @@
 
 namespace ec2 {
 
+// TODO: #skolesnik Remove: the only implementation is ec2::QnDiscoveryNotificationManager
+// (appserver2), which the users can name directly.
 class NX_VMS_COMMON_API AbstractDiscoveryNotificationManager: public QObject
 {
     Q_OBJECT
@@ -24,6 +26,8 @@ signals:
     void gotInitialDiscoveredServers(const nx::vms::api::DiscoveredServerDataList& discoveredServers);
 };
 
+// TODO: #skolesnik Remove: the only implementation is the ec2::QnDiscoveryManager template
+// (appserver2).
 class NX_VMS_COMMON_API AbstractDiscoveryManager
 {
 public:

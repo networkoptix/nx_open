@@ -18,13 +18,13 @@ class TrackPermissionCrudHandler:
 {
 public:
     template<typename... Args>
-    TrackPermissionCrudHandler(
-        const nx::Uuid& allAccessibleGroupId,
+    TrackPermissionCrudHandler(const nx::Uuid& allAccessibleGroupId,
         QueryProcessor* queryProcessor,
-        Args&&... args)
-        :
-        TrackPermission(
-            queryProcessor->systemContext(),
+        const QnResourcePool* resourcePool,
+        QnResourceAccessManager* resourceAccessManager,
+        Args&&... args):
+        TrackPermission(resourcePool,
+            resourceAccessManager,
             allAccessibleGroupId,
             nx::vms::api::AccessRight::view,
             [this](auto&&... args)

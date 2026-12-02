@@ -8,6 +8,8 @@
 
 namespace ec2 {
 
+// TODO: #skolesnik Remove: the only implementation is ec2::QnTimeNotificationManager (appserver2),
+// which the users can name directly.
 class NX_VMS_COMMON_API AbstractTimeNotificationManager: public QObject
 {
     Q_OBJECT

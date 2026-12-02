@@ -12,7 +12,6 @@
 #include <core/resource_access/resource_access_manager.h>
 #include <core/resource_access/resource_access_subject.h>
 #include <core/resource_management/resource_pool.h>
-#include <nx/vms/common/system_context.h>
 
 struct TrackPermission::Private
 {
@@ -36,7 +35,8 @@ struct TrackPermission::Private
     };
 
     TrackPermission* q;
-    nx::vms::common::SystemContext* systemContext;
+    const QnResourcePool* const resourcePool;
+    QnResourceAccessManager* const resourceAccessManager;
     nx::Uuid allAccessibleGroupId;
     nx::vms::api::AccessRight requiredAccess;
     nx::MoveOnlyFunc<void(const QString& id,
@@ -45,17 +45,17 @@ struct TrackPermission::Private
         notifyFunc;
     nx::Lockable<std::map<nx::Uuid, Subscription>> userSubscriptions;
 
-    Private(
-        TrackPermission* q,
-        nx::vms::common::SystemContext* systemContext,
+    Private(TrackPermission* q,
+        const QnResourcePool* resourcePool,
+        QnResourceAccessManager* resourceAccessManager,
         nx::Uuid allAccessibleGroupId,
         nx::vms::api::AccessRight requiredAccess,
         nx::MoveOnlyFunc<void(const QString& id,
             nx::network::rest::Handler::NotifyType notifyType,
-            std::optional<nx::Uuid> user)> notify)
-        :
+            std::optional<nx::Uuid> user)> notify):
         q(q),
-        systemContext(systemContext),
+        resourcePool(resourcePool),
+        resourceAccessManager(resourceAccessManager),
         allAccessibleGroupId(std::move(allAccessibleGroupId)),
         requiredAccess(requiredAccess),
         notifyFunc(std::move(notify))
@@ -99,7 +99,7 @@ struct TrackPermission::Private
         auto it = lock->find(user);
         if (it == lock->end())
         {
-            auto manager = systemContext->resourceAccessManager();
+            auto manager = resourceAccessManager;
             Subscription subscription;
             const bool all = areAllAccessible(user);
             subscription.accessible = {all, q->accessibleIds(user, all)};
@@ -194,7 +194,7 @@ struct TrackPermission::Private
             return true;
         }
 
-        auto userResource = systemContext->resourcePool()->getResourceById<QnUserResource>(user);
+        auto userResource = resourcePool->getResourceById<QnUserResource>(user);
         if (!userResource || !userResource->isEnabled())
             return false;
 
@@ -208,7 +208,7 @@ struct TrackPermission::Private
         }
 
         return !allAccessibleGroupId.isNull()
-            && systemContext->resourceAccessManager()->hasAccessRights(
+            && resourceAccessManager->hasAccessRights(
                 userResource, allAccessibleGroupId, requiredAccess);
     }
 
@@ -218,18 +218,17 @@ struct TrackPermission::Private
         std::set<QString> result;
         if (all)
         {
-            systemContext->resourcePool()->forEach<T>(
+            resourcePool->forEach<T>(
                 [&result](auto r) { result.insert(r->getId().toSimpleString()); });
             return result;
         }
 
-        auto userResource = systemContext->resourcePool()->getResourceById<QnUserResource>(user);
+        auto userResource = resourcePool->getResourceById<QnUserResource>(user);
         if (!userResource)
             return result;
 
-        systemContext->resourcePool()->forEach<T>(
-            [&result, userResource, m = systemContext->resourceAccessManager(), a = requiredAccess](
-                auto r)
+        resourcePool->forEach<T>(
+            [&result, userResource, m = resourceAccessManager, a = requiredAccess](auto r)
             {
                 if (m->hasAccessRights(userResource, r, a))
                     result.insert(r->getId().toSimpleString());
@@ -238,16 +237,19 @@ struct TrackPermission::Private
     }
 };
 
-TrackPermission::TrackPermission(
-    nx::vms::common::SystemContext* systemContext,
+TrackPermission::TrackPermission(const QnResourcePool* resourcePool,
+    QnResourceAccessManager* resourceAccessManager,
     nx::Uuid allAccessibleGroupId,
     nx::vms::api::AccessRight requiredAccess,
     nx::MoveOnlyFunc<void(const QString& id,
         nx::network::rest::Handler::NotifyType notifyType,
-        std::optional<nx::Uuid> user)> notify)
-    :
-    d(std::make_unique<Private>(
-        this, systemContext, std::move(allAccessibleGroupId), requiredAccess, std::move(notify)))
+        std::optional<nx::Uuid> user)> notify):
+    d(std::make_unique<Private>(this,
+        resourcePool,
+        resourceAccessManager,
+        std::move(allAccessibleGroupId),
+        requiredAccess,
+        std::move(notify)))
 {
 }
 

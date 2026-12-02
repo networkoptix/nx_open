@@ -5,17 +5,17 @@
 #include <nx/network/rest/handler.h>
 #include <nx/vms/api/types/access_rights_types.h>
 
-namespace nx::vms::common { class SystemContext; }
+class QnResourceAccessManager;
+class QnResourcePool;
 
 class TrackPermission
 {
 public:
-    TrackPermission(
-        nx::vms::common::SystemContext* systemContext,
+    TrackPermission(const QnResourcePool* resourcePool,
+        QnResourceAccessManager* resourceAccessManager,
         nx::Uuid allAccessibleGroupId,
         nx::vms::api::AccessRight requiredAccess,
-        nx::MoveOnlyFunc<void(
-            const QString& id,
+        nx::MoveOnlyFunc<void(const QString& id,
             nx::network::rest::Handler::NotifyType notifyType,
             std::optional<nx::Uuid> user)> notify);
 
