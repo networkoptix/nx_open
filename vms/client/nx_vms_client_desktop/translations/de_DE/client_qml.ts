@@ -2561,7 +2561,7 @@ drücken Sie Alt + Klicken Sie, um dem Objekt zu folgen.</translation>
     </message>
     <message>
       <source>Enabling API Integrations registration requests allows third parties to submit approval requests through integration. While safeguards exist, prolonged usage is not recommended. Monitor usage closely and disable this option after all necessary Integrations are installed.</source>
-      <translation type="unfinished">Enabling API Integrations registration requests allows third parties to submit approval requests through integration. While safeguards exist, prolonged usage is not recommended. Monitor usage closely and disable this option after all necessary Integrations are installed.</translation>
+      <translation>Durch die Aktivierung von API-Integrationsregistrierungsanfragen können Drittanbieter Genehmigungsanfragen über die Integration einreichen. Obwohl Sicherheitsvorkehrungen getroffen wurden, wird von einer dauerhaften Nutzung abgeraten. Überwachen Sie die Nutzung sorgfältig und deaktivieren Sie diese Option, sobald alle erforderlichen Integrationen installiert sind.</translation>
     </message>
   </context>
   <context>
@@ -3147,7 +3147,7 @@ drücken Sie Alt + Klicken Sie, um dem Objekt zu folgen.</translation>
     </message>
     <message>
       <source>Test events...</source>
-      <translation type="unfinished">Test events...</translation>
+      <translation>Test-Ereignisse...</translation>
     </message>
   </context>
   <context>
