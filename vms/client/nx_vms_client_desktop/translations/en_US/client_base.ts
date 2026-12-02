@@ -1769,9 +1769,13 @@ License Key: %2</source>
         <source>Incorrect</source>
         <translation></translation>
     </message>
-    <message>
-        <source>Password should contain different types of symbols</source>
-        <translation></translation>
+    <message numerus="yes">
+        <source>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</source>
+        <comment>Numerus: %n is the number of required categories, 2 or more</comment>
+        <translation>
+            <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
+            <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <source>Password must be at least %n characters long</source>

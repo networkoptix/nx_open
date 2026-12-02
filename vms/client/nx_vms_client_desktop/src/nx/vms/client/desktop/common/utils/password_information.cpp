@@ -32,7 +32,11 @@ PasswordInformation::PasswordInformation(PasswordStrength strength)
 
         case PasswordStrength::Weak:
             m_text = tr("Weak");
-            m_hint = tr("Password should contain different types of symbols");
+            m_hint =
+                tr("Password must contain at least %n of the following: lowercase letters, "
+                   "uppercase letters, digits, special characters",
+                    "Numerus: %n is the number of required categories, 2 or more",
+                    PasswordLimitations::kMinimumCategories);
             break;
 
         case PasswordStrength::WeakAndFair:
