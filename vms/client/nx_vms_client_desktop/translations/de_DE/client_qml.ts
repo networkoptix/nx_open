@@ -626,7 +626,7 @@ Wählen Sie eine Integration aus, um mit der Konfiguration ihrer Parameter zu be
     </message>
     <message>
       <source>To allow LDAP users to log in to %1, it is necessary to establish a connection between %1 and a corporate LDAP server.</source>
-      <translation>Um LDAP-Benutzern die Anmeldung bei %1zu ermöglichen, ist es notwendig, eine Verbindung zwischen %1 und einem unternehmensweiten LDAP-Server herzustellen.</translation>
+      <translation>Um LDAP-Benutzern die Anmeldung bei %1 zu ermöglichen, ist es notwendig, eine Verbindung zwischen %1 und einem unternehmensweiten LDAP-Server herzustellen.</translation>
     </message>
   </context>
   <context>
