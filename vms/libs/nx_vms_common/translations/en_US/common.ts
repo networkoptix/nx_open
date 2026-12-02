@@ -342,6 +342,22 @@
         <translation></translation>
     </message>
     <message>
+        <source>Cannot establish an encrypted connection to %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot establish an encrypted connection to the device.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Details: &quot;%1&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Parameters:</source>
         <translation></translation>
     </message>
