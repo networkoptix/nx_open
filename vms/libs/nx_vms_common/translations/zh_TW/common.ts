@@ -332,6 +332,22 @@
       <translation>作業系統發生I/O錯誤，錯誤訊息為: &quot;%1&quot;.</translation>
     </message>
     <message>
+      <source>Cannot establish an encrypted connection to %1.</source>
+      <translation type="unfinished">Cannot establish an encrypted connection to %1.</translation>
+    </message>
+    <message>
+      <source>Cannot establish an encrypted connection to the device.</source>
+      <translation type="unfinished">Cannot establish an encrypted connection to the device.</translation>
+    </message>
+    <message>
+      <source>Details: &quot;%1&quot;.</source>
+      <translation type="unfinished">Details: &quot;%1&quot;.</translation>
+    </message>
+    <message>
+      <source>Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</source>
+      <translation type="unfinished">Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</translation>
+    </message>
+    <message>
       <source>Parameters:</source>
       <translation>參數:</translation>
     </message>
@@ -1906,7 +1922,7 @@
     </message>
     <message>
       <source>Encryption of video streams received from devices (e.g. RTSPS, SRTP): &quot;allowInsecureStream&quot; (not required), &quot;preferSecureStream&quot; (used if supported by the device), &quot;requireSecureStream&quot; (always used).</source>
-      <translation type="unfinished">Encryption of video streams received from devices (e.g. RTSPS, SRTP): &quot;allowInsecureStream&quot; (not required), &quot;preferSecureStream&quot; (used if supported by the device), &quot;requireSecureStream&quot; (always used).</translation>
+      <translation>從裝置接收的影像串流加密（例如 RTSPS、SRTP）：&quot;allowInsecureStream&quot;（非必要）、&quot;preferSecureStream&quot;（裝置支援時使用）、&quot;requireSecureStream&quot;（一律使用）。</translation>
     </message>
     <message>
       <source>Allow Power User editing Security Settings.</source>

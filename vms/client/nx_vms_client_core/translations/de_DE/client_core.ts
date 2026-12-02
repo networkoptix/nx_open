@@ -176,15 +176,15 @@
     <message>
       <source>To log in to this site, disable &quot;Ask for a verification code on every login with your %1 account&quot; in your account settings.</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">To log in to this site, disable &quot;Ask for a verification code on every login with your %1 account&quot; in your account settings.</translation>
+      <translation>Um sich auf dieser Site anzumelden, deaktivieren Sie &quot;Bei jeder Anmeldung mit Ihrem %1 Konto&quot; einen Bestätigungscode anfordern in Ihren Kontoeinstellungen.</translation>
     </message>
     <message>
       <source>You can enable two-factor authentication in your account settings.</source>
-      <translation type="unfinished">You can enable two-factor authentication in your account settings.</translation>
+      <translation>Sie können die Zwei-Faktor-Authentifizierung in Ihren Kontoeinstellungen aktivieren.</translation>
     </message>
     <message>
       <source>Server or network unavailable. Check the address and connection.</source>
-      <translation type="unfinished">Server or network unavailable. Check the address and connection.</translation>
+      <translation>Server oder Netzwerk nicht verfügbar. Überprüfen Sie die Adresse und die Verbindung.</translation>
     </message>
   </context>
   <context>
@@ -480,11 +480,11 @@
     <name>nx::vms::client::core::SoftTriggerCameraButtonController</name>
     <message>
       <source>Press and hold to %1</source>
-      <translation type="unfinished">Press and hold to %1</translation>
+      <translation>Drücken und halten Sie, um %1</translation>
     </message>
     <message>
       <source>%1 (press and hold)</source>
-      <translation type="unfinished">%1 (press and hold)</translation>
+      <translation>%1 (gedrückt halten)</translation>
     </message>
   </context>
   <context>
@@ -495,14 +495,14 @@
     </message>
     <message>
       <source>Microphone</source>
-      <translation type="unfinished">Microphone</translation>
+      <translation>Mikrofon</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::core::bookmarks::BookmarkUtilsStrings</name>
     <message>
       <source>Unknown Object</source>
-      <translation type="unfinished">Unknown Object</translation>
+      <translation>Unbekanntes Objekt</translation>
     </message>
     <message>
       <source>Camera</source>

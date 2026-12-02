@@ -389,7 +389,7 @@
     </message>
     <message>
       <source>Stop Sharing</source>
-      <translation type="unfinished">Stop Sharing</translation>
+      <translation>Nicht mehr teilen</translation>
     </message>
     <message>
       <source>Close</source>
@@ -412,7 +412,7 @@
     </message>
     <message>
       <source>Password protection</source>
-      <translation type="unfinished">Password protection</translation>
+      <translation>Passwortschutz</translation>
     </message>
   </context>
   <context>
@@ -1023,11 +1023,11 @@
     </message>
     <message>
       <source>Non-obfuscated video</source>
-      <translation type="unfinished">Non-obfuscated video</translation>
+      <translation>Unverpixeltes Video</translation>
     </message>
     <message>
       <source>Obfuscation is used to protect sensitive information but also increases CPU usage and export time</source>
-      <translation type="unfinished">Obfuscation is used to protect sensitive information but also increases CPU usage and export time</translation>
+      <translation>Die Verpixelung dient dem Schutz sensibler Informationen, erhöht aber auch die CPU-Auslastung und die Exportzeit</translation>
     </message>
   </context>
   <context>
@@ -1046,7 +1046,7 @@
     </message>
     <message>
       <source>Object type</source>
-      <translation type="unfinished">Object type</translation>
+      <translation>Objekt-Typ</translation>
     </message>
     <message>
       <source>Has attributes</source>
@@ -1054,7 +1054,7 @@
     </message>
     <message>
       <source>Display attributes</source>
-      <translation type="unfinished">Display attributes</translation>
+      <translation>Anzeigeattribute</translation>
     </message>
     <message>
       <source>Delete</source>
@@ -2146,23 +2146,23 @@ und klicken Sie auf die Schaltfläche &quot;Suchen&quot;</translation>
     </message>
     <message>
       <source>Contact your Channel Partner to add services</source>
-      <translation type="unfinished">Contact your Channel Partner to add services</translation>
+      <translation>Wenden Sie sich an Ihren Vertriebspartner, um Dienste hinzuzufügen</translation>
     </message>
     <message>
       <source>Channel Partner Contact</source>
-      <translation type="unfinished">Channel Partner Contact</translation>
+      <translation>Kontakt zum Vertriebspartner</translation>
     </message>
     <message>
       <source>Services state</source>
-      <translation type="unfinished">Services state</translation>
+      <translation>Status der Dienste</translation>
     </message>
     <message>
       <source>Organization&apos;s limits violation</source>
-      <translation type="unfinished">Organization&apos;s limits violation</translation>
+      <translation>Verstoß gegen die Beschränkungen der Organisation</translation>
     </message>
     <message>
       <source>Service Allocation</source>
-      <translation type="unfinished">Service Allocation</translation>
+      <translation>Dienstzuweisung</translation>
     </message>
   </context>
   <context>
@@ -2268,11 +2268,11 @@ und klicken Sie auf die Schaltfläche &quot;Suchen&quot;</translation>
     </message>
     <message>
       <source>Display servers in tree for non-power users</source>
-      <translation type="unfinished">Display servers in tree for non-power users</translation>
+      <translation>Server in Baumstruktur für Nicht-Power-User anzeigen</translation>
     </message>
     <message>
       <source>Video Redaction</source>
-      <translation type="unfinished">Video Redaction</translation>
+      <translation>Video schwärzen</translation>
     </message>
     <message>
       <source>Configure...</source>
@@ -2280,19 +2280,19 @@ und klicken Sie auf die Schaltfläche &quot;Suchen&quot;</translation>
     </message>
     <message>
       <source>Blur</source>
-      <translation type="unfinished">Blur</translation>
+      <translation>Blur</translation>
     </message>
     <message>
       <source>Exclude Cameras</source>
-      <translation type="unfinished">Exclude Cameras</translation>
+      <translation>Kameras ausschließen</translation>
     </message>
     <message>
       <source>Apply session duration to Cloud users</source>
-      <translation type="unfinished">Apply session duration to Cloud users</translation>
+      <translation>Sitzungsdauer auf Cloud-Benutzer anwenden</translation>
     </message>
     <message>
       <source>Remote Access Tool</source>
-      <translation type="unfinished">Remote Access Tool</translation>
+      <translation>Fernzugriffs-Werkzeug</translation>
     </message>
     <message>
       <source>Administrators</source>
@@ -2373,11 +2373,11 @@ und klicken Sie auf die Schaltfläche &quot;Suchen&quot;</translation>
     </message>
     <message>
       <source>Remote Access</source>
-      <translation type="unfinished">Remote Access</translation>
+      <translation>Fernzugriff</translation>
     </message>
     <message>
       <source>Enable hardware decoding</source>
-      <translation type="unfinished">Enable hardware decoding</translation>
+      <translation>Hardware-Dekodierung aktivieren</translation>
     </message>
   </context>
   <context>
@@ -2570,7 +2570,7 @@ und klicken Sie auf die Schaltfläche &quot;Suchen&quot;</translation>
     </message>
     <message>
       <source>Del</source>
-      <translation type="unfinished">Del</translation>
+      <translation>Del</translation>
     </message>
   </context>
   <context>
@@ -2585,7 +2585,7 @@ und klicken Sie auf die Schaltfläche &quot;Suchen&quot;</translation>
     </message>
     <message>
       <source>Del</source>
-      <translation type="unfinished">Del</translation>
+      <translation>Del</translation>
     </message>
   </context>
   <context>
@@ -2668,11 +2668,11 @@ und klicken Sie auf die Schaltfläche &quot;Suchen&quot;</translation>
     </message>
     <message>
       <source>Every</source>
-      <translation type="unfinished">Every</translation>
+      <translation>Alle</translation>
     </message>
     <message>
       <source>Force open in a dedicated window</source>
-      <translation type="unfinished">Force open in a dedicated window</translation>
+      <translation>Öffnen in einem eigenen Fenster erzwingen</translation>
     </message>
   </context>
   <context>

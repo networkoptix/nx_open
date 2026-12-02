@@ -2091,7 +2091,7 @@ Wählen Sie eine Integration aus, um mit der Konfiguration ihrer Parameter zu be
     </message>
     <message>
       <source>Find similar</source>
-      <translation type="unfinished">Find similar</translation>
+      <translation>Ähnliches finden</translation>
     </message>
   </context>
   <context>

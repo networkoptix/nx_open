@@ -7588,6 +7588,10 @@ Se tiñas intención de mover os datos analíticos a outra localización de alma
       <source>Expert</source>
       <translation>Experto/a</translation>
     </message>
+    <message>
+      <source>Waiting for the camera to finish processing analytics settings.</source>
+      <translation type="unfinished">Waiting for the camera to finish processing analytics settings.</translation>
+    </message>
     <message numerus="yes">
       <source>Changes to the following %n devices are not saved:</source>
       <translation>

@@ -236,7 +236,7 @@
     </message>
     <message>
       <source>Unexpected field &quot;%1&quot;</source>
-      <translation type="unfinished">Unexpected field &quot;%1&quot;</translation>
+      <translation>未預期欄位 &quot;%1&quot;</translation>
     </message>
     <message>
       <source>Event: %1 is not registered</source>
@@ -1218,7 +1218,7 @@
     </message>
     <message>
       <source>Archive Index Damaged at %1</source>
-      <translation type="unfinished">Archive Index Damaged at %1</translation>
+      <translation>位於 %1 的檔案索引損壞</translation>
     </message>
     <message>
       <source>HDD/SSD disk &quot;%1&quot; is full. Disk contains too much data that is not managed by VMS.</source>
@@ -1298,7 +1298,7 @@
     </message>
     <message>
       <source>The archive index on &quot;%1&quot; is damaged. The recordings on this storage will be indexed again. Check the storage for errors.</source>
-      <translation type="unfinished">The archive index on &quot;%1&quot; is damaged. The recordings on this storage will be indexed again. Check the storage for errors.</translation>
+      <translation>&quot;%1&quot; 上的檔案索引已損壞。此儲存裝置上的錄影資料將重新建立索引。請檢查儲存設備是否有錯誤。</translation>
     </message>
   </context>
   <context>

@@ -1264,35 +1264,35 @@
     <name>ExternalLinks</name>
     <message>
       <source>Open external link?</source>
-      <translation type="unfinished">Open external link?</translation>
+      <translation>外部リンクを開きますか?</translation>
     </message>
     <message>
       <source>This link will open in your web browser:</source>
-      <translation type="unfinished">This link will open in your web browser:</translation>
+      <translation>このリンクはWebブラウザで開きます:</translation>
     </message>
     <message>
       <source>Make sure you trust this link before continuing.</source>
-      <translation type="unfinished">Make sure you trust this link before continuing.</translation>
+      <translation>続行する前に、このリンクが信頼できるものであることを確認してください。</translation>
     </message>
     <message>
       <source>Open this link?</source>
-      <translation type="unfinished">Open this link?</translation>
+      <translation>このリンクを開きますか?</translation>
     </message>
     <message>
       <source>This link will open the following location outside of the application:</source>
-      <translation type="unfinished">This link will open the following location outside of the application:</translation>
+      <translation>このリンクは、アプリケーションの外部で次の場所を開きます:</translation>
     </message>
     <message>
       <source>Links like this can open files or programs on your computer and may be harmful. Open it only if you recognize this location.</source>
-      <translation type="unfinished">Links like this can open files or programs on your computer and may be harmful. Open it only if you recognize this location.</translation>
+      <translation>このようなリンクは、コンピューター上のファイルやプログラムを開くことができ、有害な可能性があります。リンク先を理解している場合のみ開いてください。</translation>
     </message>
     <message>
       <source>Open Link</source>
-      <translation type="unfinished">Open Link</translation>
+      <translation>リンクを開く</translation>
     </message>
     <message>
       <source>Open Anyway</source>
-      <translation type="unfinished">Open Anyway</translation>
+      <translation>このまま開く</translation>
     </message>
   </context>
   <context>
@@ -7475,6 +7475,10 @@ If you intended to move analytics data to another storage location, please conta
     <message>
       <source>Expert</source>
       <translation>エキスパート</translation>
+    </message>
+    <message>
+      <source>Waiting for the camera to finish processing analytics settings.</source>
+      <translation type="unfinished">Waiting for the camera to finish processing analytics settings.</translation>
     </message>
     <message numerus="yes">
       <source>Changes to the following %n devices are not saved:</source>

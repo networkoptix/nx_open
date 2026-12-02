@@ -820,7 +820,7 @@
     </message>
     <message>
       <source>Organization Structure</source>
-      <translation type="unfinished">Organization Structure</translation>
+      <translation>組織用戶結構</translation>
     </message>
     <message>
       <source>Log In</source>

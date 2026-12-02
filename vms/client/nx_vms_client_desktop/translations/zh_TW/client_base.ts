@@ -1264,35 +1264,35 @@
     <name>ExternalLinks</name>
     <message>
       <source>Open external link?</source>
-      <translation type="unfinished">Open external link?</translation>
+      <translation>開啟外部連結？</translation>
     </message>
     <message>
       <source>This link will open in your web browser:</source>
-      <translation type="unfinished">This link will open in your web browser:</translation>
+      <translation>此連結將在您的瀏覽器中開啟：</translation>
     </message>
     <message>
       <source>Make sure you trust this link before continuing.</source>
-      <translation type="unfinished">Make sure you trust this link before continuing.</translation>
+      <translation>請確認您信任此連結後再繼續。</translation>
     </message>
     <message>
       <source>Open this link?</source>
-      <translation type="unfinished">Open this link?</translation>
+      <translation>開啟此連結？</translation>
     </message>
     <message>
       <source>This link will open the following location outside of the application:</source>
-      <translation type="unfinished">This link will open the following location outside of the application:</translation>
+      <translation>此連結將在應用程式外部開啟以下位置：</translation>
     </message>
     <message>
       <source>Links like this can open files or programs on your computer and may be harmful. Open it only if you recognize this location.</source>
-      <translation type="unfinished">Links like this can open files or programs on your computer and may be harmful. Open it only if you recognize this location.</translation>
+      <translation>此類連結可以開啟您電腦上的文件或應用程式，並可能造成損害。請僅在您確認來源位置的情況下開啟。</translation>
     </message>
     <message>
       <source>Open Link</source>
-      <translation type="unfinished">Open Link</translation>
+      <translation>開啟連結</translation>
     </message>
     <message>
       <source>Open Anyway</source>
-      <translation type="unfinished">Open Anyway</translation>
+      <translation>仍要開啟</translation>
     </message>
   </context>
   <context>
@@ -7470,6 +7470,10 @@ If you intended to move analytics data to another storage location, please conta
     <message>
       <source>Expert</source>
       <translation>專家模式</translation>
+    </message>
+    <message>
+      <source>Waiting for the camera to finish processing analytics settings.</source>
+      <translation type="unfinished">Waiting for the camera to finish processing analytics settings.</translation>
     </message>
     <message numerus="yes">
       <source>Changes to the following %n devices are not saved:</source>

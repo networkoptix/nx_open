@@ -332,6 +332,22 @@
       <translation>Đã xảy ra lỗi đầu vào/đầu ra. Tin nhắn hệ điều hành: &quot;%1&quot;.</translation>
     </message>
     <message>
+      <source>Cannot establish an encrypted connection to %1.</source>
+      <translation type="unfinished">Cannot establish an encrypted connection to %1.</translation>
+    </message>
+    <message>
+      <source>Cannot establish an encrypted connection to the device.</source>
+      <translation type="unfinished">Cannot establish an encrypted connection to the device.</translation>
+    </message>
+    <message>
+      <source>Details: &quot;%1&quot;.</source>
+      <translation type="unfinished">Details: &quot;%1&quot;.</translation>
+    </message>
+    <message>
+      <source>Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</source>
+      <translation type="unfinished">Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</translation>
+    </message>
+    <message>
       <source>Parameters:</source>
       <translation>Tham số:</translation>
     </message>

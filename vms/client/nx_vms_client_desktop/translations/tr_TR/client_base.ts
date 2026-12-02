@@ -7587,6 +7587,10 @@ Analytics verilerini başka bir depolama konumuna taşımak istiyorsanız, devam
       <source>Expert</source>
       <translation>Uzman</translation>
     </message>
+    <message>
+      <source>Waiting for the camera to finish processing analytics settings.</source>
+      <translation type="unfinished">Waiting for the camera to finish processing analytics settings.</translation>
+    </message>
     <message numerus="yes">
       <source>Changes to the following %n devices are not saved:</source>
       <translation>

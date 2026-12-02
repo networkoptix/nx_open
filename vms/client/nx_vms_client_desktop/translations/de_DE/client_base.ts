@@ -1270,35 +1270,35 @@
     <name>ExternalLinks</name>
     <message>
       <source>Open external link?</source>
-      <translation type="unfinished">Open external link?</translation>
+      <translation>Externen Link öffnen?</translation>
     </message>
     <message>
       <source>This link will open in your web browser:</source>
-      <translation type="unfinished">This link will open in your web browser:</translation>
+      <translation>Dieser Link wird sich in Ihrem Webbrowser öffnen:</translation>
     </message>
     <message>
       <source>Make sure you trust this link before continuing.</source>
-      <translation type="unfinished">Make sure you trust this link before continuing.</translation>
+      <translation>Bitte vergewissern Sie sich, dass Sie diesem Link vertrauen, bevor Sie fortfahren.</translation>
     </message>
     <message>
       <source>Open this link?</source>
-      <translation type="unfinished">Open this link?</translation>
+      <translation>Diesen Link öffnen?</translation>
     </message>
     <message>
       <source>This link will open the following location outside of the application:</source>
-      <translation type="unfinished">This link will open the following location outside of the application:</translation>
+      <translation>Dieser Link öffnet die folgende Seite außerhalb der Anwendung:</translation>
     </message>
     <message>
       <source>Links like this can open files or programs on your computer and may be harmful. Open it only if you recognize this location.</source>
-      <translation type="unfinished">Links like this can open files or programs on your computer and may be harmful. Open it only if you recognize this location.</translation>
+      <translation>Solche Links können Dateien oder Programme auf Ihrem Computer öffnen und möglicherweise schädlich sein. Öffnen Sie sie nur, wenn Sie den Ort kennen.</translation>
     </message>
     <message>
       <source>Open Link</source>
-      <translation type="unfinished">Open Link</translation>
+      <translation>Link öffnen</translation>
     </message>
     <message>
       <source>Open Anyway</source>
-      <translation type="unfinished">Open Anyway</translation>
+      <translation>Trotzdem öffnen</translation>
     </message>
   </context>
   <context>
@@ -1694,7 +1694,7 @@ Lizenzschlüssel: %2</translation>
     </message>
     <message>
       <source>Username or Password are incorrect</source>
-      <translation type="unfinished">Username or Password are incorrect</translation>
+      <translation>Benutzername oder Passwort sind falsch</translation>
     </message>
     <message>
       <source>Insecure</source>
@@ -4620,15 +4620,15 @@ Wenn Sie Analysedaten an einen anderen Speicherort verschieben möchten, wenden 
     </message>
     <message>
       <source>Isolated - server reads and writes exclusively to its own folder. It deletes old data only from its own folder.</source>
-      <translation type="unfinished">Isolated - server reads and writes exclusively to its own folder. It deletes old data only from its own folder.</translation>
+      <translation>Isoliert – der Server liest und schreibt ausschließlich in seinen eigenen Ordner. Alte Daten werden nur aus dem eigenen Ordner gelöscht.</translation>
     </message>
     <message>
       <source>Cloud storage cannot be enabled.</source>
-      <translation type="unfinished">Cloud storage cannot be enabled.</translation>
+      <translation>Cloud-Speicher kann nicht aktiviert werden.</translation>
     </message>
     <message>
       <source>To activate it add %1 more suitable services or reduce the number of cameras with backup enabled.</source>
-      <translation type="unfinished">To activate it add %1 more suitable services or reduce the number of cameras with backup enabled.</translation>
+      <translation>Um dies zu aktivieren, fügen Sie %1 geeignetere Dienste hinzu oder reduzieren Sie die Anzahl der Kameras mit aktivierter Backup-Funktion.</translation>
     </message>
     <message>
       <source>Insufficient services</source>
@@ -5150,7 +5150,7 @@ Wenn Sie Analysedaten an einen anderen Speicherort verschieben möchten, wenden 
     </message>
     <message>
       <source>Site will stop functioning tomorrow</source>
-      <translation type="unfinished">Site will stop functioning tomorrow</translation>
+      <translation>Die Site wird morgen nicht mehr funktionieren</translation>
     </message>
     <message numerus="yes">
       <source>Site will stop functioning in %n days</source>
@@ -6869,7 +6869,7 @@ Wenn Sie Analysedaten an einen anderen Speicherort verschieben möchten, wenden 
     </message>
     <message>
       <source>&quot;All archive&quot; option was changed to &quot;Motion, Objects, Bookmarks&quot; due to cloud storage backup was enabled</source>
-      <translation type="unfinished">&quot;All archive&quot; option was changed to &quot;Motion, Objects, Bookmarks&quot; due to cloud storage backup was enabled</translation>
+      <translation>&quot;Die Option „Alle Archivierungsoptionen“&quot; wurde aufgrund der aktivierten Cloud-Speichersicherung in &quot;„Bewegung, Objekte, Lesezeichen“&quot; geändert</translation>
     </message>
     <message>
       <source>Site is currently suspended</source>
@@ -7588,6 +7588,10 @@ Wenn Sie Analysedaten an einen anderen Speicherort verschieben möchten, wenden 
       <source>Expert</source>
       <translation>Experte</translation>
     </message>
+    <message>
+      <source>Waiting for the camera to finish processing analytics settings.</source>
+      <translation type="unfinished">Waiting for the camera to finish processing analytics settings.</translation>
+    </message>
     <message numerus="yes">
       <source>Changes to the following %n devices are not saved:</source>
       <translation>
@@ -7931,7 +7935,7 @@ Wenn Sie Analysedaten an einen anderen Speicherort verschieben möchten, wenden 
     </message>
     <message>
       <source>Enter access link to continue your session</source>
-      <translation type="unfinished">Enter access link to continue your session</translation>
+      <translation>Geben Sie den Zugangslink ein, um Ihre Sitzung fortzusetzen</translation>
     </message>
     <message>
       <source>Your session has expired. Please sign in again with your link to continue.</source>
@@ -8899,7 +8903,7 @@ Wenn Sie Analysedaten an einen anderen Speicherort verschieben möchten, wenden 
     <name>nx::vms::client::desktop::IntegrationSettingsWatcher</name>
     <message>
       <source>API Integrations approval requests are permitted</source>
-      <translation type="unfinished">API Integrations approval requests are permitted</translation>
+      <translation>Genehmigungsanfragen für API-Integrationen sind zulässig</translation>
     </message>
     <message>
       <source>API Integrations registration requests are enabled. While safeguards exist, prolonged usage is not recommended. Consider disabling this option after all necessary Integrations are installed.</source>
@@ -9532,7 +9536,7 @@ Die Systemleistung ist beeinträchtigt.</translation>
     </message>
     <message>
       <source>Enter your account password to merge Sites</source>
-      <translation type="unfinished">Enter your account password to merge Sites</translation>
+      <translation>Geben Sie Ihr Kontopasswort ein, um die Sites zusammenzuführen</translation>
     </message>
     <message>
       <source>Merge</source>
@@ -10423,7 +10427,7 @@ Sie können die Bewegungserkennung erzwingen, aber sie kann zu einem erheblichen
     </message>
     <message>
       <source>An integration may interact with the Desktop Client and request access to the user session</source>
-      <translation type="unfinished">An integration may interact with the Desktop Client and request access to the user session</translation>
+      <translation>Eine Integration kann mit dem Desktop-Client interagieren und Zugriff auf die Benutzersitzung anfordern</translation>
     </message>
     <message>
       <source>Proxy this integration through the server</source>
@@ -11446,7 +11450,7 @@ Dieses Zertifikat sollte nicht gepinnt werden, wenn Sie das Server-SSL-Zertifika
     <message>
       <source>Your access to the Site expires in %1</source>
       <comment>%1 is a duration</comment>
-      <translation type="unfinished">Your access to the Site expires in %1</translation>
+      <translation>Ihr Zugriff auf die Site läuft in %1 ab</translation>
     </message>
   </context>
   <context>
@@ -13122,7 +13126,7 @@ Diese Webseite präsentierte ein nicht vertrauenswürdiges Zertifikat. Es wird n
     <name>nx::vms::client::desktop::saas::TierUsageModel</name>
     <message>
       <source>Limitation</source>
-      <translation type="unfinished">Limitation</translation>
+      <translation>Einschränkung</translation>
     </message>
     <message>
       <source>Allowed</source>

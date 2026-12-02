@@ -7588,6 +7588,10 @@ Hvis du hadde tenkt å flytte analysedata til et annet lagringssted, kan du kont
       <source>Expert</source>
       <translation>Ekspert</translation>
     </message>
+    <message>
+      <source>Waiting for the camera to finish processing analytics settings.</source>
+      <translation type="unfinished">Waiting for the camera to finish processing analytics settings.</translation>
+    </message>
     <message numerus="yes">
       <source>Changes to the following %n devices are not saved:</source>
       <translation>
