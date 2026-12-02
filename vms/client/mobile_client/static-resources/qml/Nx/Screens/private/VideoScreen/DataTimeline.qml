@@ -321,6 +321,11 @@ Rectangle
                     if (!timeMarkers.positioning)
                         return
 
+                    // Advanced every frame, so time spent outside the sensitive area isn't
+                    // accumulated into the first scroll step inside it.
+                    const elapsedMs = currentTimeMs - lastTimeMs
+                    lastTimeMs = currentTimeMs
+
                     const geometry = Qt.rect(
                         0, -outset, timeScale.width, timeScale.height + outset * 2)
 
@@ -330,17 +335,13 @@ Rectangle
                     if (!velocity)
                         return
 
-                    const deltaMs = velocity * (currentTimeMs - lastTimeMs)
-                        * timeScale.millisecondsPerPixel
-
+                    const deltaMs = velocity * elapsedMs * timeScale.millisecondsPerPixel
                     const maxStartTimeMs = currentTimeMs - timeScale.durationMs
 
                     timeScale.startTimeMs = Math.max(timeline.bottomBoundMs,
                         Math.min(timeScale.startTimeMs + deltaMs, maxStartTimeMs))
 
                     timeline.windowAtLive = timeScale.startTimeMs === maxStartTimeMs
-
-                    lastTimeMs = currentTimeMs
                 }
             }
         }
