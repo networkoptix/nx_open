@@ -51,6 +51,9 @@ public:
     /** Is not used and not implemented. */
     virtual bool isNegativeSpeedSupported() const = 0;
 
+    /** Whether the archive is played backwards (negative speed). */
+    virtual bool isReverseMode() const = 0;
+
     void setCycleMode(bool value);
 
     /**

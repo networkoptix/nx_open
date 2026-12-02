@@ -10,8 +10,6 @@
 #include <nx/utils/thread/long_runnable.h>
 #include <utils/common/from_this_to_shared.h>
 
-class QnAbstractStreamDataProvider;
-class QnResource;
 class QnAbstractMediaDataReceptor;
 
 #define CL_MAX_DATASIZE (10*1024*1024) // assume we can never get compressed data with  size greater than this
@@ -34,12 +32,6 @@ public:
     virtual void subscribe(QnAbstractMediaDataReceptor* dp) { addDataProcessor(dp); }
     virtual void unsubscribe(QnAbstractMediaDataReceptor* dp) { removeDataProcessor(dp); }
 
-    virtual bool isReverseMode() const { return false;}
-
-    void setNeedSleep(bool sleep);
-
-    double getSpeed() const;
-
     /* One resource may have several providers used with different roles*/
     virtual void setRole(Qn::ConnectionRole role);
     Qn::ConnectionRole getRole() const;
@@ -49,9 +41,6 @@ public:
     virtual bool hasVideo() const { return true; }
     virtual bool needConfigureProvider() const;
     virtual void startIfNotRunning() { start(); }
-
-signals:
-    void videoLayoutChanged();
 
 protected:
     void addDataProcessorLocked(

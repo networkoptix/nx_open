@@ -466,13 +466,7 @@ bool QnRtspClientArchiveDelegate::openInternal()
 
         QString vLayout = m_rtspSession->getVideoLayout();
         if (!vLayout.isEmpty())
-        {
-            auto newValue = QnCustomResourceVideoLayout::fromString(vLayout);
-            bool isChanged = getVideoLayout()->toString() != newValue->toString();
-            setCustomVideoLayout(newValue);
-            if (m_reader && isChanged)
-                emit m_reader->videoLayoutChanged();
-        }
+            setCustomVideoLayout(QnCustomResourceVideoLayout::fromString(vLayout));
     }
     return isOpened;
 }

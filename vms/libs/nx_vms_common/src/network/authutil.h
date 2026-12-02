@@ -10,7 +10,8 @@
 #include <nx/fusion/model_functions_fwd.h>
 #include <nx/network/http/http_types.h>
 
-QMap<QByteArray, QByteArray> parseAuthData(const QByteArray& authData, char delimiter);
+NX_VMS_COMMON_API QMap<QByteArray, QByteArray> parseAuthData(
+    const QByteArray& authData, char delimiter);
 
 /**
  * Calculate HA1 (see rfc 2617).

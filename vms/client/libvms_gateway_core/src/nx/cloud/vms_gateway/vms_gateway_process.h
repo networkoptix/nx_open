@@ -20,8 +20,6 @@
 namespace nx {
 namespace cloud {
 
-namespace relaying { class RelayEngine; }
-
 namespace gateway {
 
 class AuthorizationManager;

@@ -9,7 +9,6 @@
 #include "camera_list_reply.h"
 #include "configure_reply.h"
 #include "getnonce_reply.h"
-#include "hardware_ids_reply.h"
 #include "legacy_audit_record.h"
 #include "manual_camera_seach_reply.h"
 #include "ping_reply.h"
@@ -37,8 +36,6 @@ QN_FUSION_ADAPT_STRUCT_FUNCTIONS(
 QN_FUSION_ADAPT_STRUCT_FUNCTIONS(QnTimeReply, (ubjson)(xml)(json)(csv_record), QnTimeReply_Fields)
 QN_FUSION_ADAPT_STRUCT_FUNCTIONS(
     SyncTimeData, (ubjson)(xml)(json)(csv_record), SyncTimeData_Fields)
-QN_FUSION_ADAPT_STRUCT_FUNCTIONS(
-    ApiServerHardwareIdsData, (ubjson)(xml)(json)(csv_record), ApiServerHardwareIdsData_Fields)
 QN_FUSION_ADAPT_STRUCT_FUNCTIONS(
     QnTestEmailSettingsReply, (ubjson)(xml)(json)(csv_record), QnTestEmailSettingsReply_Fields)
 QN_FUSION_ADAPT_STRUCT_FUNCTIONS(QnPingReply, (ubjson)(xml)(json)(csv_record), QnPingReply_Fields)

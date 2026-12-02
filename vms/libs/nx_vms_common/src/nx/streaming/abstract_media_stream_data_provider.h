@@ -26,16 +26,13 @@ public:
     float getFrameRate() const;
     float getAverageGopSize() const;
 
-    virtual bool hasThread() const { return true; }
     virtual bool reinitResourceOnStreamError() const { return true; }
     bool isConnectionLost() const;
     const QnResourcePtr& resource() const;
 
 protected:
-    virtual void sleepIfNeeded() {}
     virtual void beforeRun();
     virtual void afterRun();
-    virtual bool beforeGetData() { return true; }
 
     void checkAndFixTimeFromCamera(const QnAbstractMediaDataPtr& data);
     void resetTimeCheck();
