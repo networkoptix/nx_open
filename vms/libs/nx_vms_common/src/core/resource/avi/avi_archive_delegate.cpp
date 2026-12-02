@@ -369,6 +369,7 @@ qint64 QnAviArchiveDelegate::seek(qint64 time, bool findIFrame)
             NX_DEBUG(this,
                 "Cannot seek into position %1. Resource URL: %2, av_seek_frame result: %3.",
                 timeToSeek, nx::utils::url::hidePassword(m_resource->getUrl()), result);
+            m_readFailed = m_formatContext->pb && m_formatContext->pb->error < 0;
             return kSeekError;
         }
     }
@@ -376,7 +377,10 @@ qint64 QnAviArchiveDelegate::seek(qint64 time, bool findIFrame)
     {
         // MP3 seek is buggy in the current ffmpeg version.
         if (!reopen())
+        {
+            m_readFailed = true;
             return kSeekError;
+        }
     }
 
     m_lastSeekTime = timeToSeek + m_startTimeUs; //< File physical time to UTC time.
