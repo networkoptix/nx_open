@@ -16,7 +16,7 @@
     <name>AdvancedSettingsDialog</name>
     <message>
       <source>LDAP - Advanced Settings</source>
-      <translation>LDAP – erweiterte Einstellungen</translation>
+      <translation>LDAP – Erweiterte Einstellungen</translation>
     </message>
     <message>
       <source>Users</source>
@@ -79,7 +79,7 @@
     <name>AdvancedUpdateSettings</name>
     <message>
       <source>Advanced Update Settings</source>
-      <translation>Erweiterte Updateeinstellungen</translation>
+      <translation>Erweiterte Update-Einstellungen</translation>
     </message>
     <message>
       <source>Notifications</source>
@@ -91,11 +91,11 @@
     </message>
     <message>
       <source>Automatic client updates</source>
-      <translation>Automatische Clientupdates</translation>
+      <translation>Automatische Client-Updates</translation>
     </message>
     <message>
       <source>Turn this option on to make connected clients update automatically to the latest compatible version.</source>
-      <translation>Aktivieren Sie diese Option, um angeschlossene Clients automatisch auf die neueste kompatible Version zu aktualisieren.</translation>
+      <translation>Aktivieren Sie diese Option, damit verbundene Clients automatisch auf die neueste kompatible Version aktualisiert werden.</translation>
     </message>
     <message>
       <source>Connecting clients will be automatically updated to the new version when it’s available.</source>
@@ -103,7 +103,7 @@
     </message>
     <message>
       <source>All connecting clients are updating to version %1.</source>
-      <translation>Alle verbundenen Clients aktualisieren auf Version %1.</translation>
+      <translation>Alle verbundenen Clients werden auf Version %1 aktualisiert.</translation>
     </message>
     <message>
       <source>Connecting clients will be updated to version %1 on %2.</source>
@@ -2561,7 +2561,7 @@ drücken Sie Alt + Klicken Sie, um dem Objekt zu folgen.</translation>
     </message>
     <message>
       <source>Enabling API Integrations registration requests allows third parties to submit approval requests through integration. While safeguards exist, prolonged usage is not recommended. Monitor usage closely and disable this option after all necessary Integrations are installed.</source>
-      <translation type="unfinished">Enabling API Integrations registration requests allows third parties to submit approval requests through integration. While safeguards exist, prolonged usage is not recommended. Monitor usage closely and disable this option after all necessary Integrations are installed.</translation>
+      <translation>Durch die Aktivierung von API-Integrationsregistrierungsanfragen können Drittanbieter Genehmigungsanfragen über die Integration einreichen. Obwohl Sicherheitsvorkehrungen getroffen wurden, wird von einer dauerhaften Nutzung abgeraten. Überwachen Sie die Nutzung sorgfältig und deaktivieren Sie diese Option, sobald alle erforderlichen Integrationen installiert sind.</translation>
     </message>
   </context>
   <context>
@@ -3147,7 +3147,7 @@ drücken Sie Alt + Klicken Sie, um dem Objekt zu folgen.</translation>
     </message>
     <message>
       <source>Test events...</source>
-      <translation type="unfinished">Test events...</translation>
+      <translation>Test-Ereignisse...</translation>
     </message>
   </context>
   <context>
