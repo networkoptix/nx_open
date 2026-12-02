@@ -42,6 +42,9 @@ NX_REFLECTION_INSTRUMENT(HealthReply, (status)(failed))
  * - /readyz: 200 once every registered readiness probe passes, 503 naming those that do not.
  * - /malloc_info and /debug/counters: the in-process diagnostics (/debug/pprof analogue).
  *
+ * A service with a long start-up may listen before its main listener exists: while it warms up,
+ * /livez answers 200 and /readyz 503 naming the stage (see HealthMonitor::setWarmupStage()).
+ *
  * The health endpoints are always served, whether or not the service registered any readiness
  * probe. They answer {"status": "ok"} while healthy and
  * {"status": "unavailable", "failed": {check: reason}} otherwise.
@@ -56,8 +59,9 @@ public:
     PrivateHttpServer(nx::prometheus::Registry* registry, const SocketAddress& endpoint);
 
     /**
-     * NOTE: listen() starts the monitor, so its readiness probes and its check period have to be
-     * set before that call. The liveness target may be set after it.
+     * NOTE: listen() starts the monitor, so its check period has to be set before that call,
+     * and its readiness probes too unless it is warming up. The liveness target may be set after
+     * it.
      */
     HealthMonitor& healthMonitor();
 

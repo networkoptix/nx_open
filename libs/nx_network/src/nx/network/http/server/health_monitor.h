@@ -35,6 +35,14 @@ namespace nx::network::http::server {
  * Readiness is the set of probes registered by the service; a dependency that has not been
  * checked yet is reported as not ready. With no probes registered the service is always ready,
  * matching the Go nxhttp package.
+ *
+ * A service with a long start-up may also report what it is busy with until its application
+ * listener exists, by naming a warm-up stage (setWarmupStage()). While it warms up, liveness is
+ * reported as alive - the process is up and progressing, restarting it would only start the
+ * warm-up over - and readiness fails the kWarmupCheckName check with the current stage, next to
+ * the probes registered so far, which may be registered after the start until the warm-up ends.
+ * Setting the liveness target completes the warm-up: from then on both checks are made as
+ * described above.
  */
 class NX_NETWORK_API HealthMonitor
 {
@@ -51,6 +59,9 @@ public:
 
     /** The name reported for a failing liveness check. */
     static inline const std::string kLivenessCheckName = "listener";
+
+    /** The readiness check that fails, naming the current stage, while the service warms up. */
+    static inline const std::string kWarmupCheckName = "warmup";
 
     /**
      * The path the liveness self-request is sent to. It is not expected to be registered on the
@@ -83,17 +94,27 @@ public:
     /**
      * Adds a named dependency check to run on every cycle. Registering the same name again
      * replaces the previous probe.
-     * NOTE: Must be called before start().
+     * NOTE: Must be called before start(), or after it while warming up. Must be called from the
+     * thread owning this object, as start() is.
      */
     void registerReadinessProbe(std::string name, Probe probe);
 
     /**
-     * The application listener the liveness self-request is sent to. May be called before or
-     * after start(), so that a service can serve its health endpoints while it is still
-     * initializing, before its application listener exists. Until it is called there is nothing
-     * for liveness to report but the process being up, so liveness is reported as alive.
+     * The application listener the liveness self-request is sent to. Completes the warm-up, if
+     * one is in progress. May be called before or after start(), so that a service can serve its
+     * health endpoints while it is still initializing, before its application listener exists.
+     * Until it is called there is nothing for liveness to report but the process being up, so
+     * liveness is reported as alive.
      */
     void setLivenessTarget(const SocketAddress& endpoint, bool isSecure);
+
+    /**
+     * Starts the warm-up, or moves it on to the next stage. The stage is reported by readiness
+     * as the reason of the kWarmupCheckName failure, so it should read as what the service is
+     * busy with: "database", "account_cache".
+     * NOTE: May be called from any thread, but not once the warm-up is completed.
+     */
+    void setWarmupStage(std::string stage);
 
     /**
      * The period between check cycles. Every check is given half of it to complete, so that a
@@ -130,7 +151,13 @@ private:
     struct State
     {
         mutable nx::Mutex mutex;
+
+        // What is checked. Guarded, since a service warming up changes it after the start.
+        std::map<std::string, Probe> probes;
         nx::Url livenessUrl;
+        std::optional<std::string> warmupStage;
+
+        // What the checks found.
         std::optional<CheckResult> liveness;
         bool livenessCheckInFlight = false;
         std::map<std::string, CheckResult> readiness;
@@ -170,7 +197,7 @@ private:
     // writes into a state that is still alive rather than into freed memory.
     const std::shared_ptr<State> m_state = std::make_shared<State>();
     std::chrono::milliseconds m_checkPeriod = kDefaultCheckPeriod;
-    std::map<std::string, Probe> m_probes;
+    // Written and read by the thread owning this object only: start() and the setup calls.
     bool m_isStarted = false;
     aio::Timer m_timer;
     std::unique_ptr<AsyncClient> m_livenessClient;

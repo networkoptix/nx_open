@@ -40,13 +40,21 @@ HealthMonitor::~HealthMonitor()
 
 void HealthMonitor::registerReadinessProbe(std::string name, Probe probe)
 {
-    if (!NX_ASSERT(!m_isStarted, "Readiness probe %1 is registered after the start", name))
-        return;
+    NX_MUTEX_LOCKER lock(&m_state->mutex);
 
-    if (m_probes.contains(name))
+    // Checked under the same lock the probe is added under: the warm-up may be completed from
+    // another thread meanwhile.
+    if (!NX_ASSERT(!m_isStarted || m_state->warmupStage,
+            "Readiness probe %1 is registered after the start and the warm-up",
+            name))
+    {
+        return;
+    }
+
+    if (m_state->probes.contains(name))
         NX_WARNING(this, "Readiness probe %1 is re-registered", name);
 
-    m_probes[std::move(name)] = std::move(probe);
+    m_state->probes[std::move(name)] = std::move(probe);
 }
 
 void HealthMonitor::setLivenessTarget(const SocketAddress& endpoint, bool isSecure)
@@ -67,6 +75,22 @@ void HealthMonitor::setLivenessTarget(const SocketAddress& endpoint, bool isSecu
 
     NX_MUTEX_LOCKER lock(&m_state->mutex);
     m_state->livenessUrl = std::move(livenessUrl);
+    m_state->warmupStage.reset();
+}
+
+void HealthMonitor::setWarmupStage(std::string stage)
+{
+    NX_MUTEX_LOCKER lock(&m_state->mutex);
+
+    if (!NX_ASSERT(m_state->livenessUrl.isEmpty(),
+            "Warm-up stage %1 is set after the warm-up has completed",
+            stage))
+    {
+        return;
+    }
+
+    NX_DEBUG(this, "Warm-up stage: %1", stage);
+    m_state->warmupStage = std::move(stage);
 }
 
 void HealthMonitor::setCheckPeriod(std::chrono::milliseconds period)
@@ -110,6 +134,8 @@ HealthMonitor::Status HealthMonitor::liveness() const
 {
     NX_MUTEX_LOCKER lock(&m_state->mutex);
 
+    // Not set yet - the service is still warming up or initializing: there is no listener for
+    // the self-request to go to.
     if (m_state->livenessUrl.isEmpty())
         return {};
 
@@ -132,7 +158,11 @@ HealthMonitor::Status HealthMonitor::readiness() const
     Status status;
 
     NX_MUTEX_LOCKER lock(&m_state->mutex);
-    for (const auto& [name, probe]: m_probes)
+
+    if (m_state->warmupStage)
+        addFailure(&status, kWarmupCheckName, *m_state->warmupStage);
+
+    for (const auto& [name, probe]: m_state->probes)
     {
         const auto it = m_state->readiness.find(name);
         if (it == m_state->readiness.end())
@@ -203,7 +233,15 @@ void HealthMonitor::checkLiveness()
 
 void HealthMonitor::checkReadiness()
 {
-    for (const auto& [name, probe]: m_probes)
+    // Copied, so that the probes are invoked with no lock held, and so that a probe registered
+    // meanwhile does not invalidate the iteration.
+    std::map<std::string, Probe> probes;
+    {
+        NX_MUTEX_LOCKER lock(&m_state->mutex);
+        probes = m_state->probes;
+    }
+
+    for (const auto& [name, probe]: probes)
     {
         {
             NX_MUTEX_LOCKER lock(&m_state->mutex);

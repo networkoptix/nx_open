@@ -2,6 +2,7 @@
 
 #include <atomic>
 #include <chrono>
+#include <functional>
 #include <mutex>
 #include <optional>
 #include <sstream>
@@ -186,6 +187,10 @@ protected:
     // of these.
     static constexpr std::chrono::milliseconds kCheckPeriod = HealthMonitor::kMinCheckPeriod;
 
+    // How long a state that takes a few check cycles to be reached is waited for. Generous, so
+    // that only a state that is never reached fails a test - rather than hanging it.
+    static constexpr std::chrono::milliseconds kWaitLimit = kCheckPeriod * 50;
+
     ~PrivateHttpServerHealthTest()
     {
         m_privateServer.pleaseStopSync();
@@ -232,8 +237,8 @@ protected:
      */
     void whenApplicationListenerAnswered()
     {
-        while (m_selfRequestCount == 0)
-            std::this_thread::sleep_for(kCheckPeriod);
+        if (!eventually([this]() { return m_selfRequestCount > 0; }))
+            ADD_FAILURE() << "the application listener got no self-request";
     }
 
     void whenStartPrivateServer()
@@ -250,6 +255,44 @@ protected:
     {
         m_privateServer.healthMonitor().setCheckPeriod(kCheckPeriod);
         ASSERT_TRUE(m_privateServer.listen());
+    }
+
+    void givenWarmupStage(const std::string& stage)
+    {
+        m_privateServer.healthMonitor().setWarmupStage(stage);
+    }
+
+    void whenWarmupStageIs(const std::string& stage)
+    {
+        m_privateServer.healthMonitor().setWarmupStage(stage);
+    }
+
+    /** The service completes its warm-up by naming the listener it is now serving on. */
+    void whenWarmupCompletes() { givenApplicationServer(); }
+
+    /** A single request, with no waiting: the warm-up state is expected to be reported at once. */
+    HealthReply whenReadinessIsRequested()
+    {
+        const auto [statusCode, body] = doGet(PrivateHttpServer::kReadinessPath);
+
+        HealthReply reply;
+        EXPECT_TRUE(nx::reflect::json::deserialize(body, &reply)) << "body: " << body;
+        EXPECT_EQ(StatusCode::serviceUnavailable, statusCode) << "body: " << body;
+
+        return reply;
+    }
+
+    /** Waits for the readiness reply to name the check with the reason given. */
+    bool thenReadinessReports(const std::string& checkName, const std::string& reason)
+    {
+        return eventually(
+            [&]()
+            {
+                HealthReply reply;
+                const auto body = doGet(PrivateHttpServer::kReadinessPath).second;
+                return nx::reflect::json::deserialize(body, &reply)
+                    && failureReason(reply, checkName) == reason;
+            });
     }
 
     void whenProbeReports(std::optional<std::string> error)
@@ -276,11 +319,17 @@ protected:
 
     HealthReply thenHealthIs(const std::string& path, StatusCode::Value expectedStatusCode)
     {
-        auto response = doGet(path);
-        while (response.first != expectedStatusCode)
+        std::pair<StatusCode::Value, std::string> response;
+        if (!eventually(
+                [&]()
+                {
+                    response = doGet(path);
+                    return response.first == expectedStatusCode;
+                }))
         {
-            std::this_thread::sleep_for(kCheckPeriod);
-            response = doGet(path);
+            ADD_FAILURE()
+                << path << " never answered " << (int) expectedStatusCode
+                << "; the last answer: " << (int) response.first << " " << response.second;
         }
 
         HealthReply reply;
@@ -312,6 +361,21 @@ protected:
         return {
             (StatusCode::Value) client.response()->statusLine.statusCode,
             body ? body->toStdString() : std::string()};
+    }
+
+    /** Checks the condition every check period until it holds or kWaitLimit runs out. */
+    bool eventually(const std::function<bool()>& condition) const
+    {
+        const auto deadline = std::chrono::steady_clock::now() + kWaitLimit;
+        while (!condition())
+        {
+            if (std::chrono::steady_clock::now() >= deadline)
+                return false;
+
+            std::this_thread::sleep_for(kCheckPeriod);
+        }
+
+        return true;
     }
 
 protected:
@@ -451,6 +515,58 @@ TEST_F(PrivateHttpServerHealthTest, health_is_served_before_the_application_list
         thenHealthIs(PrivateHttpServer::kLivenessPath, StatusCode::serviceUnavailable);
     ASSERT_TRUE(reply.failed.has_value()) << "the reply names no failing check";
     EXPECT_TRUE(reply.failed->contains(HealthMonitor::kLivenessCheckName));
+}
+
+//-------------------------------------------------------------------------------------------------
+// Warm-up: the private listener is up before the service has its application listener.
+
+TEST_F(PrivateHttpServerHealthTest, warming_up_service_is_alive_but_not_ready)
+{
+    givenWarmupStage("loading the cache");
+    whenStartPrivateServerWithNoLivenessTarget();
+
+    EXPECT_EQ(StatusCode::ok, doGet(PrivateHttpServer::kLivenessPath).first);
+
+    const auto reply = whenReadinessIsRequested();
+    EXPECT_EQ(HealthReply::Status::unavailable, reply.status);
+    EXPECT_EQ("loading the cache", failureReason(reply, HealthMonitor::kWarmupCheckName));
+}
+
+TEST_F(PrivateHttpServerHealthTest, readiness_names_the_current_warmup_stage)
+{
+    givenWarmupStage("opening the database");
+    whenStartPrivateServerWithNoLivenessTarget();
+
+    whenWarmupStageIs("loading the cache");
+
+    EXPECT_EQ("loading the cache",
+        failureReason(whenReadinessIsRequested(), HealthMonitor::kWarmupCheckName));
+}
+
+TEST_F(PrivateHttpServerHealthTest, readiness_follows_the_probes_once_warmup_completes)
+{
+    givenWarmupStage("loading the cache");
+    whenStartPrivateServerWithNoLivenessTarget();
+
+    // Registered while warming up, as a service does once the dependency it probes exists.
+    givenReadinessProbe();
+    whenProbeReports("the database is unreachable");
+    ASSERT_TRUE(thenReadinessReports(kProbeName, "the database is unreachable"))
+        << "a probe registered during the warm-up is not checked";
+
+    whenWarmupCompletes();
+
+    const auto reply =
+        thenHealthIs(PrivateHttpServer::kReadinessPath, StatusCode::serviceUnavailable);
+    EXPECT_EQ("the database is unreachable", failureReason(reply, kProbeName));
+    EXPECT_FALSE(reply.failed && reply.failed->contains(HealthMonitor::kWarmupCheckName))
+        << "the warm-up is still reported: "
+        << failureReason(reply, HealthMonitor::kWarmupCheckName);
+
+    whenProbeReports(std::nullopt);
+
+    EXPECT_EQ(HealthReply::Status::ok,
+        thenHealthIs(PrivateHttpServer::kReadinessPath, StatusCode::ok).status);
 }
 
 } // namespace nx::network::http::server::test
