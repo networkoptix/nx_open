@@ -50,7 +50,9 @@ struct NX_VMS_API UpdateIntegrationRequest: IntegrationRequestIdentity
     /**%apidoc Integration authentication code, 4 decimal digits. */
     QString pinCode;
 
-    /**%apidoc[opt] Whether the Integration is REST-only. */
+    /**%apidoc[opt] Whether the Integration is REST-only. For a REST-only Integration the Server
+     * ignores deviceAgentSettingsModel in both the Engine and Device Agent manifests.
+     */
     bool isRestOnly = false;
 
     /**%apidoc Device Agent Manifest should be provided by REST-only Integrations. */

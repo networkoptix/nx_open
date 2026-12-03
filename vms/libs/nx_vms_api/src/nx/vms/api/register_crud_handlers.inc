@@ -2835,10 +2835,10 @@ static void registerIntegrationRequestRestHandlers(nx::network::rest::HandlerPoo
      * %return:{RegisterIntegrationResponse}
      *
      **%apidoc PATCH /rest/v{4-}/analytics/integrations/%2A/requests/{requestId}
-     * Modifes the specified Integration Request.
+     * Modifies the specified Integration Request.
      * %caption Modify Integration Request
      * %ingroup Analytics
-     * %struct UpdateIntegrationRequest
+     * %struct[opt] UpdateIntegrationRequest
      * %param[ref] _strict,_ticket
      * %permissions Depends on Resource access rights.
      * %return:{IntegrationRequestData}
