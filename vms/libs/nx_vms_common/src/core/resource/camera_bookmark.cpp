@@ -11,7 +11,6 @@
 #include <nx/vms/common/bookmark/bookmark_helpers.h>
 #include <nx/vms/common/bookmark/bookmark_sort.h>
 #include <nx/vms/common/resource/bookmark_filter.h>
-#include <utils/camera/camera_names_watcher.h>
 #include <utils/common/synctime.h>
 
 namespace {

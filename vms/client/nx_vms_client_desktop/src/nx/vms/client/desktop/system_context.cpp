@@ -92,6 +92,7 @@ SystemContext::SystemContext(Mode mode, nx::Uuid peerId, QObject* parent):
         resetAccessController(new CachingAccessController(this));
 
     d->otherServersManager = std::make_unique<OtherServersManager>(this);
+    d->cameraNameWatcher = std::make_unique<CameraNameWatcher>(this);
 
     switch (mode)
     {
@@ -189,6 +190,11 @@ SystemContext* SystemContext::fromResource(const QnResourcePtr& resource)
 BookmarkTagsWatcher* SystemContext::bookmarkTagWatcher() const
 {
     return d->bookmarkTagWatcher.get();
+}
+
+CameraNameWatcher* SystemContext::cameraNameWatcher() const
+{
+    return d->cameraNameWatcher.get();
 }
 
 DesktopCameraConnectionController* SystemContext::desktopCameraConnectionController()

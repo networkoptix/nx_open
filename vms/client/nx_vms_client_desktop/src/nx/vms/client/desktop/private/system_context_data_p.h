@@ -5,7 +5,11 @@
 #include <api/media_server_statistics_manager.h>
 #include <nx/vms/client/core/analytics/analytics_settings_manager.h>
 #include <nx/vms/client/desktop/bookmarks/bookmark_tags_watcher.h>
+#include <nx/vms/client/desktop/camera/camera_name_watcher.h>
 #include <nx/vms/client/desktop/camera/storage_location_camera_controller.h>
+#include <nx/vms/client/desktop/file_cache/local_image_cache.h>
+#include <nx/vms/client/desktop/file_cache/server_file_cache.h>
+#include <nx/vms/client/desktop/file_cache/server_notification_cache.h>
 #include <nx/vms/client/desktop/intercom/intercom_manager.h>
 #include <nx/vms/client/desktop/network/server_port_watcher.h>
 #include <nx/vms/client/desktop/other_servers/other_servers_manager.h>
@@ -24,9 +28,6 @@
 #include <nx/vms/client/desktop/system_health/system_health_state.h>
 #include <nx/vms/client/desktop/system_logon/logic/delayed_data_loader.h>
 #include <nx/vms/client/desktop/utils/ldap_status_watcher.h>
-#include <nx/vms/client/desktop/file_cache/local_image_cache.h>
-#include <nx/vms/client/desktop/file_cache/server_file_cache.h>
-#include <nx/vms/client/desktop/file_cache/server_notification_cache.h>
 #include <nx/vms/client/desktop/utils/server_remote_access_watcher.h>
 #include <nx/vms/client/desktop/videowall/desktop_camera_connection_controller.h>
 #include <nx/vms/client/desktop/videowall/desktop_camera_stub_controller.h>
@@ -45,6 +46,7 @@ struct SystemContext::Private
     std::unique_ptr<LdapStatusWatcher> ldapStatusWatcher;
     std::unique_ptr<OtherServersManager> otherServersManager;
     std::unique_ptr<BookmarkTagsWatcher> bookmarkTagWatcher;
+    std::unique_ptr<CameraNameWatcher> cameraNameWatcher;
     std::unique_ptr<StatisticsSender> statisticsSender;
     std::unique_ptr<VirtualCameraManager> virtualCameraManager;
     std::unique_ptr<LocalResourcesInitializer> localResourcesInitializer;

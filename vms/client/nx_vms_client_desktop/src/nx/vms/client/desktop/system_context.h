@@ -23,6 +23,7 @@ class AnalyticsSettingsManager;
 namespace nx::vms::client::desktop {
 
 class BookmarkTagsWatcher;
+class CameraNameWatcher;
 class DefaultPasswordCamerasWatcher;
 class DesktopCameraConnectionController;
 class DesktopCameraStubController;
@@ -79,6 +80,7 @@ public:
     DesktopCameraStubController* desktopCameraStubController();
 
     BookmarkTagsWatcher* bookmarkTagWatcher() const;
+    CameraNameWatcher* cameraNameWatcher() const;
     VideoWallOnlineScreensWatcher* videoWallOnlineScreensWatcher() const;
     LdapStatusWatcher* ldapStatusWatcher() const;
     NonEditableUsersAndGroups* nonEditableUsersAndGroups() const;

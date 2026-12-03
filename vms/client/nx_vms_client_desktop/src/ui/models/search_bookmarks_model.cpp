@@ -18,6 +18,7 @@
 #include <nx/vms/client/core/skin/resource_icon_cache.h>
 #include <nx/vms/client/core/watchers/server_time_watcher.h>
 #include <nx/vms/client/desktop/application_context.h>
+#include <nx/vms/client/desktop/camera/camera_name_watcher.h>
 #include <nx/vms/client/desktop/system_context.h>
 #include <nx/vms/common/bookmark/bookmark_helpers.h>
 #include <nx/vms/common/bookmark/bookmark_sort.h>
@@ -25,7 +26,6 @@
 #include <nx/vms/time/formatter.h>
 #include <ui/workbench/workbench_context.h>
 #include <ui/workbench/workbench_context_aware.h>
-#include <utils/camera/camera_names_watcher.h>
 
 using std::chrono::milliseconds;
 
@@ -127,7 +127,9 @@ QnSearchBookmarksModelPrivate::QnSearchBookmarksModelPrivate(QnSearchBookmarksMo
     m_filter.limit = kMaxVisibleRows;
     m_filter.orderBy = QnSearchBookmarksModel::defaultSortOrder();
 
-    connect(systemContext()->cameraNamesWatcher(), &QnCameraNamesWatcher::cameraNameChanged, this,
+    connect(systemContext()->cameraNameWatcher(),
+        &CameraNameWatcher::cameraNameChanged,
+        this,
         [this](/*const QString &cameraUuid*/)
         {
             if (isUpdating())
@@ -370,7 +372,7 @@ QVariant QnSearchBookmarksModelPrivate::getData(const QModelIndex& index, int ro
                 ? bookmark.description
                 : nx::utils::elideString(bookmark.description, kMaxDescriptionLength);
         case QnSearchBookmarksModel::kCamera:
-            return systemContext()->cameraNamesWatcher()->getCameraName(bookmark.cameraId);
+            return systemContext()->cameraNameWatcher()->getCameraName(bookmark.cameraId);
         default:
             return QString();
     }

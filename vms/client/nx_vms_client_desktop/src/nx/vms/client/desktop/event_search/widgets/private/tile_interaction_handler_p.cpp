@@ -40,6 +40,7 @@
 #include <nx/vms/client/core/watchers/server_time_watcher.h>
 #include <nx/vms/client/desktop/analytics/analytics_actions_helper.h>
 #include <nx/vms/client/desktop/application_context.h>
+#include <nx/vms/client/desktop/camera/camera_name_watcher.h>
 #include <nx/vms/client/desktop/common/dialogs/web_view_dialog.h>
 #include <nx/vms/client/desktop/event_search/right_panel_models_adapter.h>
 #include <nx/vms/client/desktop/event_search/widgets/event_ribbon.h>
@@ -63,7 +64,6 @@
 #include <ui/workbench/workbench_item.h>
 #include <ui/workbench/workbench_layout.h>
 #include <ui/workbench/workbench_navigator.h>
-#include <utils/camera/camera_names_watcher.h>
 #include <utils/common/delayed.h>
 
 namespace nx::vms::client::desktop {
@@ -418,8 +418,8 @@ void TileInteractionHandler::copyBookmarkToClipboard(const QModelIndex &index)
 
                         case HeaderItem::camera:
                         {
-                            cellValue = system()->cameraNamesWatcher()->getCameraName(
-                                bookmark.cameraId);
+                            cellValue =
+                                system()->cameraNameWatcher()->getCameraName(bookmark.cameraId);
                             break;
                         }
 

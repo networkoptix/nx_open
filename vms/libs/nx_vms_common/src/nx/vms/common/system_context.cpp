@@ -83,8 +83,6 @@ SystemContext::SystemContext(Mode mode, nx::Uuid peerId, QObject* parent):
             .messageBodyReadTimeout = ::rest::kDefaultVmsApiTimeout
         });
     }
-
-    d->cameraNamesWatcher = std::make_unique<QnCameraNamesWatcher>(d->resourcePool.get());
 }
 
 SystemContext::~SystemContext()
@@ -300,11 +298,6 @@ void SystemContext::setMessageProcessor(QnCommonMessageProcessor* messageProcess
 void SystemContext::setCameraHistoryPool(QnCameraHistoryPool* pool)
 {
     d->cameraHistoryPool.reset(pool);
-}
-
-QnCameraNamesWatcher* SystemContext::cameraNamesWatcher() const
-{
-    return d->cameraNamesWatcher.get();
 }
 
 SystemContext::Mode SystemContext::mode() const

@@ -27,7 +27,6 @@
 #include <nx/vms/common/user_management/user_group_manager.h>
 #include <nx/vms/discovery/manager.h>
 #include <nx/vms/event/rule_manager.h>
-#include <utils/camera/camera_names_watcher.h>
 
 #include "../system_context.h"
 
@@ -67,7 +66,6 @@ struct SystemContext::Private
 
     QPointer<nx::vms::discovery::Manager> moduleDiscoveryManager;
     nx::vms::rules::Engine* vmsRulesEngine = {};
-    std::unique_ptr<QnCameraNamesWatcher> cameraNamesWatcher;
 };
 
 } // namespace nx::vms::common
