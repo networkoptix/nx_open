@@ -23,6 +23,7 @@
 
 #include "basic_event.h"
 #include "field_types.h"
+#include "utils/unordered.h"
 
 namespace nx::vms::rules {
 
@@ -82,7 +83,7 @@ void initializeMetatypesInternal()
     QnJsonSerializer::registerSerializer<UuidList>();
 
     qRegisterMetaType<UuidSet>("UuidSet");
-    QnJsonSerializer::registerSerializer<UuidSet>();
+    QnJsonSerializer::registerSerializer(new utils::UuidSetJsonSerializer());
 
     QnJsonSerializer::registerSerializer<std::chrono::seconds>();
     QnJsonSerializer::registerSerializer<std::chrono::microseconds>();
