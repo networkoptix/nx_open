@@ -5,6 +5,7 @@
 #include <cctype>
 
 #include <QtCore/QJsonValue>
+#include <QtCore/QSet>
 #include <QtCore/QStringView>
 #include <QtCore/QUrlQuery>
 #include <QtNetwork/QHostAddress>
@@ -485,6 +486,18 @@ std::string Url::toPercentEncoding(
 
 namespace utils::url {
 
+namespace {
+
+/** Query parameters whose values are secrets as a whole, so they are always masked. */
+bool isSensitiveQueryParam(const QString& name)
+{
+    static const QSet<QString> kSensitiveQueryParams{
+        "auth", "access_token", "refresh_token", "tmp_token"};
+    return kSensitiveQueryParams.contains(name.toLower());
+}
+
+} // namespace
+
 bool equal(const nx::Url& lhs, const nx::Url& rhs, ComparisonFlags flags)
 {
     if (flags.testFlag(ComparisonFlag::All))
@@ -547,6 +560,12 @@ QString hidePassword(nx::Url url)
         QUrlQuery resultQuery;
         for (const auto& p : QUrlQuery(url.query()).queryItems())
         {
+            if (isSensitiveQueryParam(p.first))
+            {
+                resultQuery.addQueryItem(p.first, Url::kMaskedPassword);
+                continue;
+            }
+
             const auto percentDecoded = Url::fromPercentEncoding(p.second.toUtf8());
             resultQuery.addQueryItem(p.first, hidePassword(percentDecoded));
         }

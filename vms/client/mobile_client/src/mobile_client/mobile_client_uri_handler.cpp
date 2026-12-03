@@ -12,6 +12,7 @@
 #include <nx/network/cloud/cloud_connect_controller.h>
 #include <nx/network/socket_global.h>
 #include <nx/utils/scope_guard.h>
+#include <nx/utils/url.h>
 #include <nx/vms/client/core/network/cloud_auth_data.h>
 #include <nx/vms/client/core/network/cloud_status_watcher.h>
 #include <nx/vms/client/core/network/oauth_client.h>
@@ -442,9 +443,9 @@ const char*QnMobileClientUriHandler::handlerMethodName()
 
 void QnMobileClientUriHandler::handleUrl(const QUrl& nativeUrl)
 {
-    NX_DEBUG(this, "handleUrl(): start: url is <%1>", nativeUrl.toString(QUrl::RemovePassword));
-
     const auto url = nx::Url::fromQUrl(nativeUrl);
+    NX_DEBUG(this, "handleUrl(): start: url is <%1>", nx::utils::url::hidePassword(url));
+
     SystemUri uri(url);
 
     if (!uri.isValid(/*requireAuthForCloudSystemConnection*/ false))

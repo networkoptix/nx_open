@@ -241,6 +241,7 @@ NX_UTILS_API nx::Url parseUrlFields(const QString& urlStr, QString scheme = "");
 
 /**
  * Hides password in the url and also in the query parameters, provided they are valid urls.
+ * Values of the sensitive query parameters (e.g. `access_token`) are masked entirely.
  * Note: the function MUST be used for any string which may contain URL when printing to logs.
  * Note: Behavior may be altered by setting the showPasswordsInLogs nx_utils.ini to true; in this
  * case url.toString() is returned.

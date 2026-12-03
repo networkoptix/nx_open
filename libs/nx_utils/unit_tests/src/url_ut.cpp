@@ -179,6 +179,23 @@ TEST(Url, hidePassword)
     EXPECT_EQ(
         url::hidePassword("/api/storageStatus?path=smb%3A%2F%2FTestUser%3ATestPassword%40192.168.1.40%2Fsh1"),
         "/api/storageStatus?path=smb://TestUser@192.168.1.40/sh1");
+
+    EXPECT_EQ(url::hidePassword("/authorize?client_type=renew&access_token=nxcdb-abc.def&lang=en"),
+        "/authorize?client_type=renew&access_token=******&lang=en");
+
+    // Only the parameter name matters: a value equal to a sensitive name is kept.
+    EXPECT_EQ(url::hidePassword("/token?grant_type=refresh_token&refresh_token=nxcdb-abc.def"),
+        "/token?grant_type=refresh_token&refresh_token=******");
+
+    EXPECT_EQ(url::hidePassword("nx-vms://example.com/client?auth=YWRtaW46cXdl&from=portal"),
+        "nx-vms://example.com/client?auth=******&from=portal");
+
+    EXPECT_EQ(url::hidePassword("nx-vms://example.com/client?tmp_token=vmsTmp-abc&from=portal"),
+        "nx-vms://example.com/client?tmp_token=******&from=portal");
+
+    // Parameter names are matched case-insensitively and kept as is.
+    EXPECT_EQ(url::hidePassword("/authorize?Access_Token=nxcdb-abc.def&AUTH=YWRtaW46cXdl"),
+        "/authorize?Access_Token=******&AUTH=******");
 }
 
 TEST(Url, hidePassword_debug)
@@ -197,6 +214,18 @@ TEST(Url, hidePassword_debug)
     EXPECT_EQ(
         url::hidePassword("/api/storageStatus?path=smb%3A%2F%2FTestUser%3ATestPassword%40192.168.1.40%2Fsh1"),
         "/api/storageStatus?path=smb%3A%2F%2FTestUser%3ATestPassword%40192.168.1.40%2Fsh1");
+
+    EXPECT_EQ(url::hidePassword("/authorize?client_type=renew&access_token=nxcdb-abc.def&lang=en"),
+        "/authorize?client_type=renew&access_token=nxcdb-abc.def&lang=en");
+
+    EXPECT_EQ(url::hidePassword("/token?grant_type=refresh_token&refresh_token=nxcdb-abc.def"),
+        "/token?grant_type=refresh_token&refresh_token=nxcdb-abc.def");
+
+    EXPECT_EQ(url::hidePassword("nx-vms://example.com/client?auth=YWRtaW46cXdl&from=portal"),
+        "nx-vms://example.com/client?auth=YWRtaW46cXdl&from=portal");
+
+    EXPECT_EQ(url::hidePassword("nx-vms://example.com/client?tmp_token=vmsTmp-abc&from=portal"),
+        "nx-vms://example.com/client?tmp_token=vmsTmp-abc&from=portal");
 }
 
 TEST(Url, webPageHostsEqual)

@@ -692,11 +692,20 @@ void CloudStatusWatcher::Private::issueAccessToken()
 void CloudStatusWatcher::Private::validateAccessToken()
 {
     auto callback = nx::utils::AsyncHandlerExecutor(this).bind(
-        [this](ResultCode result, ValidateTokenResponse response)
+        [this](ResultCode result, TokenIntrospectionResponse response)
         {
-            NX_DEBUG(this, "Validate token result: %1", result);
+            NX_DEBUG(this,
+                "Introspect token result: %1, active: %2, error: %3",
+                result,
+                response.active,
+                response.error);
             if (!cloudConnection)
                 return;
+
+            // Introspection reports an unknown, expired or revoked token as a successful request
+            // with an inactive token.
+            if (result == ResultCode::ok && !response.active)
+                result = ResultCode::notAuthorized;
 
             if (result != ResultCode::ok)
             {
@@ -729,8 +738,8 @@ void CloudStatusWatcher::Private::validateAccessToken()
                 emit q->refreshTokenChanged(m_authData.refreshToken);
         });
 
-    cloudConnection->oauthManager()->legacyValidateToken(
-        m_authData.credentials.authToken.value, std::move(callback));
+    cloudConnection->oauthManager()->introspectToken(
+        {.token = m_authData.credentials.authToken.value}, std::move(callback));
 }
 
 void CloudStatusWatcher::Private::scheduleConnectionRetryIfNeeded()

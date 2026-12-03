@@ -12,6 +12,7 @@
 #include <client/client_runtime_settings.h>
 #include <nx/network/url/url_builder.h>
 #include <nx/utils/log/log.h>
+#include <nx/utils/url.h>
 #include <nx/vms/client/core/network/cloud_status_watcher.h>
 #include <nx/vms/client/core/network/oauth_client.h>
 #include <nx/vms/client/core/settings/client_core_settings.h>
@@ -110,7 +111,7 @@ void OauthLoginDialogPrivate::load(const QUrl& url)
     displayUrl(m_requestedUrl);
 
     const QString urlStr = url.toString(QUrl::RemovePassword | QUrl::FullyEncoded);
-    NX_DEBUG(this, "Opening URL: %1", urlStr);
+    NX_DEBUG(this, "Opening URL: %1", nx::utils::url::hidePassword(nx::Url::fromQUrl(url)));
 
     const QString script = QString("window.location.replace(\'%1\')").arg(urlStr);
     m_webViewWidget->controller()->runJavaScript(script);
@@ -134,7 +135,7 @@ void OauthLoginDialogPrivate::retryLoad()
 void OauthLoginDialogPrivate::at_urlChanged()
 {
     const QUrl url = m_webViewWidget->controller()->url();
-    NX_DEBUG(this, "Url changed: %1", url);
+    NX_DEBUG(this, "Url changed: %1", nx::utils::url::hidePassword(nx::Url::fromQUrl(url)));
     displayUrl(url);
 }
 

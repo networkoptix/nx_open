@@ -15,6 +15,7 @@
 #include <nx/network/url/url_builder.h>
 #include <nx/utils/cryptographic_hash.h>
 #include <nx/utils/log/log.h>
+#include <nx/utils/url.h>
 #include <nx/vms/client/core/common/utils/encoded_string.h>
 #include <nx/vms/client/desktop/ini.h>
 #include <utils/common/command_line_parser.h>
@@ -168,9 +169,10 @@ QnStartupParameters QnStartupParameters::fromCommandLineArg(int argc, char** arg
         /* Restore protocol part that was cut out. */
         QString fixedUri = QString("%1://%2").arg(
             nx::branding::nativeUriProtocol()).arg(strCustomUri);
-        NX_DEBUG(NX_SCOPE_TAG, "Run with custom URI %1", fixedUri);
+        NX_DEBUG(NX_SCOPE_TAG, "Run with custom URI %1", nx::utils::url::hidePassword(fixedUri));
         result.customUri = nx::vms::utils::SystemUri(fixedUri);
-        NX_DEBUG(NX_SCOPE_TAG, "Parsed to %1", result.customUri.toUrl());
+        NX_DEBUG(
+            NX_SCOPE_TAG, "Parsed to %1", nx::utils::url::hidePassword(result.customUri.toUrl()));
     }
     result.videoWallGuid = nx::Uuid(strVideoWallGuid);
     result.videoWallItemGuid = nx::Uuid(strVideoWallItemGuid);

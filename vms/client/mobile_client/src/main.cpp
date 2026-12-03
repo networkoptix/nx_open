@@ -48,6 +48,7 @@ extern "C" {
 #include <nx/utils/log/log_initializer.h>
 #include <nx/utils/rlimit.h>
 #include <nx/utils/timer_manager.h>
+#include <nx/utils/url.h>
 #include <nx/vms/client/core/cloud_features/cloud_feature_watcher.h>
 #include <nx/vms/client/core/cross_system/cloud_cross_system_manager.h>
 #include <nx/vms/client/core/network/cloud_auth_data.h>
@@ -319,7 +320,7 @@ static void initializeNetworkLogging()
 void processStartupParams(const QnMobileClientStartupParameters& startupParameters)
 {
     if (startupParameters.url.isValid())
-        NX_DEBUG(NX_SCOPE_TAG, "--url: %1", startupParameters.url);
+        NX_DEBUG(NX_SCOPE_TAG, "--url: %1", nx::utils::url::hidePassword(startupParameters.url));
 
     const auto authData = core::appContext()->coreSettings()->cloudAuthData();
     if (!authData.empty())
