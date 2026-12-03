@@ -98,6 +98,7 @@ namespace {
 
 const int kSuccessCode = 0;
 static constexpr int kStarDragDistance = 20;
+const char* const kVkDeviceShared = "QT_VK_DEVICE_SHARED";
 
 void initApplication(const QnStartupParameters& startupParams)
 {
@@ -317,7 +318,16 @@ void setGraphicsSettingsEarly(const QnStartupParameters& startupParams)
         params.inst = instance;
         params.window = &window;
 
-        return QRhi::probe(QRhi::Vulkan, &params);
+        // Probe with device sharing off: the main window QRhi must be the one creating the shared
+        // VkDevice, since the video decoder takes device extensions from it and an importing QRhi
+        // reports none. The variable is set by the caller or inherited from the parent client.
+        const QByteArray deviceShared = qgetenv(kVkDeviceShared);
+        qunsetenv(kVkDeviceShared);
+        const bool result = QRhi::probe(QRhi::Vulkan, &params);
+        if (!deviceShared.isEmpty())
+            qputenv(kVkDeviceShared, deviceShared);
+
+        return result;
     }
 #endif
 
@@ -361,8 +371,6 @@ void setGraphicsSettings()
     if (gpuInfo.name.toLower().contains("nvidia") && graphicsApi == GraphicsApi::vulkan)
     {
         // Nvidia drivers cannot create more than 5 VK devices, so enable device sharing.
-        static const char* kVkDeviceShared = "QT_VK_DEVICE_SHARED";
-
         if (qgetenv(kVkDeviceShared).isEmpty())
             qputenv(kVkDeviceShared, "1");
 
