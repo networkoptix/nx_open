@@ -13,7 +13,7 @@ namespace nx::analytics::taxonomy {
 class State;
 class DescriptorContainer;
 
-class StateWatcher: public AbstractStateWatcher
+class NX_VMS_COMMON_API StateWatcher: public AbstractStateWatcher
 {
 public:
     StateWatcher(

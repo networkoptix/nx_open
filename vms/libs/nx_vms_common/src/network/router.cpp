@@ -15,6 +15,9 @@ using namespace nx::vms::common;
 
 namespace {
 
+// TODO: #skolesnik Refactor: at least add an overload taking the Module Discovery Manager as the
+// first argument, so that the caller passes its own one instead of the one read here from
+// SystemContext::moduleDiscoveryManager().
 QnRoute routeTo(
     SystemContext* systemContext,
     const nx::Uuid& serverId,

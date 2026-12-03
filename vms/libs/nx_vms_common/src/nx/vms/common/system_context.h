@@ -108,7 +108,7 @@ public:
      * and on the number of the running client instance, so different Client windows have different
      * peer ids.
      */
-    const nx::Uuid& peerId() const;
+    virtual const nx::Uuid& peerId() const;
 
     /**
      * Id of the connection in the Audit Trail and Runtime Info Manager. Must be implemented in
@@ -121,6 +121,9 @@ public:
      */
     virtual AbstractCertificateVerifier* certificateVerifier() const;
 
+    // TODO: #skolesnik Remove from this base class. Here it only stores the pointer returned by
+    // moduleDiscoveryManager(); the checking starts in nx::vms::client::core::SystemContext, and
+    // the Server does not need this call at all.
     /**
      * Start checking what VMS Server network interfaces are accessible.
      */
@@ -130,7 +133,7 @@ public:
      * Helper class to find the shortest route to the VMS Server. Can be null, e.g. in unit tests
      * or in the cross-System contexts.
      */
-    nx::vms::discovery::Manager* moduleDiscoveryManager() const;
+    virtual nx::vms::discovery::Manager* moduleDiscoveryManager() const;
 
     /**
      * Interface for the Message Bus connection.
@@ -142,8 +145,10 @@ public:
      */
     virtual nx::network::http::Credentials credentials() const;
 
-    QnCommonMessageProcessor* messageProcessor() const;
+    virtual QnCommonMessageProcessor* messageProcessor() const;
 
+    // TODO: #skolesnik Not used by the Server or by nx_vms_common itself, only by the Clients and
+    // the test contexts. Move into nx::vms::client::core::SystemContext if needed, or remove.
     template <class MessageProcessorType, typename ...Args>
     MessageProcessorType* createMessageProcessor(Args... args)
     {
@@ -152,122 +157,136 @@ public:
         return processor;
     }
 
-    void deleteMessageProcessor();
+    // TODO: #skolesnik Not used by the Server or by nx_vms_common itself, only by the Clients and
+    // the test contexts. Move into nx::vms::client::core::SystemContext if needed, or remove.
+    virtual void deleteMessageProcessor();
 
     /**
      * List of all licenses, installed in the System.
      */
-    QnLicensePool* licensePool() const;
+    virtual QnLicensePool* licensePool() const;
 
-    saas::ServiceManager* saasServiceManager() const;
+    virtual saas::ServiceManager* saasServiceManager() const;
 
     /** Watches and notifies when Device license usage is changed in the System. */
-    DeviceLicenseUsageWatcher* deviceLicenseUsageWatcher() const;
+    virtual DeviceLicenseUsageWatcher* deviceLicenseUsageWatcher() const;
 
     /** Watches and notifies when Video Wall license usage is changed in the System. */
-    VideoWallLicenseUsageWatcher* videoWallLicenseUsageWatcher() const;
+    virtual VideoWallLicenseUsageWatcher* videoWallLicenseUsageWatcher() const;
 
-    PixelationSettings* pixelationSettings() const;
+    virtual PixelationSettings* pixelationSettings() const;
 
     /**
      * List of all Resources in the System. Some data is stored in the external dictionaries.
      */
-    QnResourcePool* resourcePool() const;
+    virtual QnResourcePool* resourcePool() const;
 
     /**
      * Information about default Device property values based on Device model.
      */
-    QnResourceDataPool* resourceDataPool() const;
+    virtual QnResourceDataPool* resourceDataPool() const;
 
     /**
      * Resource external data: status.
      */
-    QnResourceStatusDictionary* resourceStatusDictionary() const;
+    virtual QnResourceStatusDictionary* resourceStatusDictionary() const;
 
     /**
      * Resource external data: properties.
      */
-    QnResourcePropertyDictionary* resourcePropertyDictionary() const;
+    virtual QnResourcePropertyDictionary* resourcePropertyDictionary() const;
 
     /**
      * Information about Servers, storing Device footage.
      */
-    QnCameraHistoryPool* cameraHistoryPool() const;
+    virtual QnCameraHistoryPool* cameraHistoryPool() const;
 
     /**
      * A pool of reusable HTTP connections.
      */
-    nx::network::http::ClientPool* httpClientPool() const;
+    virtual nx::network::http::ClientPool* httpClientPool() const;
 
     /**
      * Resource external data: Server additional addresses.
      */
-    QnServerAdditionalAddressesDictionary* serverAdditionalAddressesDictionary() const;
+    virtual QnServerAdditionalAddressesDictionary* serverAdditionalAddressesDictionary() const;
 
     /**
      * List of all peers, connected to the System.
      */
-    QnRuntimeInfoManager* runtimeInfoManager() const;
+    virtual QnRuntimeInfoManager* runtimeInfoManager() const;
 
     /**
      * System settings, which do not depend on any Device or Server and are applied globally.
      * Currently stored as Resource Properties for the `admin` User.
      */
-    SystemSettings* globalSettings() const;
+    virtual SystemSettings* globalSettings() const;
 
     /**
      * List of all User Groups.
      */
-    UserGroupManager* userGroupManager() const;
+    virtual UserGroupManager* userGroupManager() const;
 
     /**
      * Manages which Resources are directly shared with Users or Roles.
      */
-    nx::core::access::AccessRightsManager* accessRightsManager() const;
+    virtual nx::core::access::AccessRightsManager* accessRightsManager() const;
 
     /**
      * Keeps track of User and User Group own global permissions and notifies about their changes.
      */
-    nx::core::access::GlobalPermissionsWatcher* globalPermissionsWatcher() const;
+    virtual nx::core::access::GlobalPermissionsWatcher* globalPermissionsWatcher() const;
 
     /**
      * Manages which permissions User has on each of its accessible Resources.
      */
-    QnResourceAccessManager* resourceAccessManager() const;
+    virtual QnResourceAccessManager* resourceAccessManager() const;
 
     /**
      * Manages relations between Users and Groups.
      */
-    nx::core::access::ResourceAccessSubjectHierarchy* accessSubjectHierarchy() const;
+    virtual nx::core::access::ResourceAccessSubjectHierarchy* accessSubjectHierarchy() const;
 
     /**
      * Manages Showreels.
      */
-    ShowreelManager* showreelManager() const;
+    virtual ShowreelManager* showreelManager() const;
 
     /**
      * Manages Lookup Lists. Initialized on the server side by default, on the desktop client only
      * after first use. While not initialized, it is accessible but contains no data.
      */
-    LookupListManager* lookupListManager() const;
+    virtual LookupListManager* lookupListManager() const;
 
     /**
      * Manages old event rules.
      */
-    nx::vms::event::RuleManager* eventRuleManager() const;
+    virtual nx::vms::event::RuleManager* eventRuleManager() const;
 
-    nx::vms::rules::Engine* vmsRulesEngine() const;
-    void setVmsRulesEngine(nx::vms::rules::Engine* engine);
+    virtual nx::vms::rules::Engine* vmsRulesEngine() const;
+    virtual void setVmsRulesEngine(nx::vms::rules::Engine* engine);
 
-    nx::analytics::taxonomy::DescriptorContainer* analyticsDescriptorContainer() const;
+    virtual nx::analytics::taxonomy::DescriptorContainer* analyticsDescriptorContainer() const;
 
-    nx::analytics::taxonomy::AbstractStateWatcher* analyticsTaxonomyStateWatcher() const;
+    virtual nx::analytics::taxonomy::AbstractStateWatcher* analyticsTaxonomyStateWatcher() const;
 
     std::shared_ptr<nx::analytics::taxonomy::AbstractState> analyticsTaxonomyState() const;
 
-    std::shared_ptr<nx::metric::Storage> metrics() const;
+    virtual std::shared_ptr<nx::metric::Storage> metrics() const;
 
 protected:
+    struct NoStateTag
+    {
+    };
+
+    /**
+     * Creates no state and allocates nothing. For the Server only: its ad hoc System Context view
+     * overrides every accessor and returns the state the Server module owns. mode() must not be
+     * called on such a context.
+     * TODO: #skolesnik Remove together with the ad hoc System Context view of the Server.
+     */
+    explicit SystemContext(NoStateTag);
+
     virtual void setMessageProcessor(QnCommonMessageProcessor* messageProcessor);
     void setCameraHistoryPool(QnCameraHistoryPool* pool);
 

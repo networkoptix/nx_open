@@ -85,6 +85,10 @@ SystemContext::SystemContext(Mode mode, nx::Uuid peerId, QObject* parent):
     }
 }
 
+SystemContext::SystemContext(NoStateTag): d(static_cast<Private*>(nullptr))
+{
+}
+
 SystemContext::~SystemContext()
 {
 }
@@ -118,8 +122,9 @@ nx::vms::discovery::Manager* SystemContext::moduleDiscoveryManager() const
 
 std::shared_ptr<ec2::AbstractECConnection> SystemContext::messageBusConnection() const
 {
-    if (d->messageProcessor)
-        return d->messageProcessor->connection();
+    // Not virtual: nx::vms::client::core::SystemContext hides it with a different implementation.
+    if (const auto processor = messageProcessor())
+        return processor->connection();
 
     return nullptr;
 }
