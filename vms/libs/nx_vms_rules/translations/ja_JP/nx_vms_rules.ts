@@ -1223,6 +1223,10 @@
       <translation>%1 でI/Oエラーが発生しました。</translation>
     </message>
     <message>
+      <source>Archive Index Damaged at %1</source>
+      <translation>%1 のアーカイブインデックスが破損しています。</translation>
+    </message>
+    <message>
       <source>HDD/SSD disk &quot;%1&quot; is full. Disk contains too much data that is not managed by VMS.</source>
       <translation>HDD/SSDディスク &quot;%1&quot; がいっぱいです。ディスク上にVMS管理外のデータが多すぎます。</translation>
     </message>
@@ -1297,6 +1301,10 @@
     <message>
       <source>Archive Backup Failed at %1</source>
       <translation>アーカイブのバックアップ失敗: %1</translation>
+    </message>
+    <message>
+      <source>The archive index on &quot;%1&quot; is damaged. The recordings on this storage will be indexed again. Check the storage for errors.</source>
+      <translation>&quot;%1&quot; のアーカイブインデックスが破損しています。このストレージ上の録画インデックスが再作成されます。ストレージにエラーがないか確認してください。</translation>
     </message>
   </context>
   <context>

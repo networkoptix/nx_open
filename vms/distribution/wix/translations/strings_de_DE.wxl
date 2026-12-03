@@ -3,7 +3,14 @@
   <String Id="Caption">[WixBundleName]-Setup - [WixBundleVersion]</String>
   <String Id="Title">[WixBundleName] - [WixBundleVersion]</String>
   <String Id="Components">[InstallerTitle]</String>
-  <String Id="HelpText">/install | /repair | /uninstall | /layout [directory] - installiert, repariert, deinstalliert oder erstellt eine komplette lokale Kopie des Bundles im Verzeichnis. Installieren ist die Voreinstellung. /passive | /quiet - zeigt eine minimale Benutzeroberfläche ohne Prompts an oder zeigt keine Benutzeroberfläche und keine Prompts an. Standardmäßig werden die Benutzeroberfläche und alle Prompts angezeigt. /norestart - unterdrückt alle Versuche eines Neustarts. Standardmäßig wird die Benutzeroberfläche vor dem Neustart gefragt. /log log.txt - protokolliert in eine bestimmte Datei. Standardmäßig wird eine Protokolldatei in %TEMP% erstellt.</String>
+  <String Id="HelpText">/install | /repair | /deinstallieren | /layout [directory] - installiert, repariert, Deinstallationen oder
+   erstellt eine komplette lokale Kopie des Bundles im Verzeichnis. Installation ist die Standardeinstellung.
+
+/passive | /quiet - zeigt minimales UI ohne Eingabeaufforderungen an oder zeigt kein UI und
+   keine Eingabeaufforderungen. Standardmäßig werden alle Eingabeaufforderungen angezeigt.
+
+/norestart - unterdrücken Sie alle Neustartversuche. Standardmäßig wird die UI vor dem Neustart abgefragt.
+/log log. xt - Protokolle zu einer bestimmten Datei. Standardmäßig wird eine Protokolldatei in %TEMP% erstellt.</String>
   <String Id="ConfirmCancelMessage">Sind Sie sicher, dass Sie abbrechen möchten?</String>
   <String Id="ClientAndServer">Client und Server</String>
   <String Id="ClientOnly">Nur Client</String>
