@@ -12,11 +12,11 @@
 #include <common/common_globals.h>
 #include <core/ptz/ptz_preset.h>
 #include <core/resource/motion_window.h>
-#include <core/resource/resource_fwd.h>
 #include <nx/core/resource/using_media2_type.h>
 #include <nx/vms/api/data/saas_data.h>
 #include <nx/vms/api/types/rtp_types.h>
 #include <nx/vms/client/core/resource/media_dewarping_params.h>
+#include <nx/vms/client/core/resource/resource_fwd.h>
 #include <nx/vms/client/desktop/common/flux/flux_types.h>
 
 #include "camera_settings_dialog_state.h"
@@ -50,47 +50,46 @@ public:
     const CameraSettingsDialogState& state() const;
 
     /** Initial dialog opening or cameras set change. */
-    void loadCameras(
-        const QnVirtualCameraResourceList& cameras,
+    void loadCameras(const core::CameraResourceList& cameras,
         DeviceAgentSettingsAdapter* deviceAgentSettingsAdapter = nullptr,
         CameraSettingsAnalyticsEnginesWatcherInterface* analyticsEnginesWatcher = nullptr,
         CameraAdvancedParametersManifestManager* advancedParametersManifestManager = nullptr,
         CameraSettingsResourceAccessWatcher* accessWatcher = nullptr);
 
     /** Motion detection support was changed on one of the cameras. */
-    void handleMotionTypeChanged(const QnVirtualCameraResourceList& cameras);
+    void handleMotionTypeChanged(const core::CameraResourceList& cameras);
 
     /** Motion detection was forced on one of the cameras. */
-    void handleMotionForcedChanged(const QnVirtualCameraResourceList& cameras);
+    void handleMotionForcedChanged(const core::CameraResourceList& cameras);
 
     /** Dual streaming support was changed on one of the cameras. */
-    void handleDualStreamingChanged(const QnVirtualCameraResourceList& cameras);
+    void handleDualStreamingChanged(const core::CameraResourceList& cameras);
 
     /** Media streams parameters were changed on one of the cameras. */
-    void handleMediaStreamsChanged(const QnVirtualCameraResourceList& cameras);
+    void handleMediaStreamsChanged(const core::CameraResourceList& cameras);
 
     /** Motion stream was changed on one of the cameras. */
-    void handleMotionStreamChanged(const QnVirtualCameraResourceList& cameras);
+    void handleMotionStreamChanged(const core::CameraResourceList& cameras);
 
     /** Motion regions were changed on one of the cameras. */
-    void handleMotionRegionsChanged(const QnVirtualCameraResourceList& cameras);
+    void handleMotionRegionsChanged(const core::CameraResourceList& cameras);
 
     /** Stream urls were changed on one of the cameras. */
-    void handleStreamUrlsChanged(const QnVirtualCameraResourceList& cameras);
+    void handleStreamUrlsChanged(const core::CameraResourceList& cameras);
 
     /** Compatible object types were changed on one of the cameras. */
-    void handleCompatibleObjectTypesMaybeChanged(const QnVirtualCameraResourceList& cameras);
+    void handleCompatibleObjectTypesMaybeChanged(const core::CameraResourceList& cameras);
 
     /** Status of one of the cameras was changed. */
-    void handleStatusChanged(const QnVirtualCameraResourceList& cameras);
+    void handleStatusChanged(const core::CameraResourceList& cameras);
 
     /** Media capabilities were changed on one of the cameras. */
-    void handleMediaCapabilitiesChanged(const QnVirtualCameraResourceList& cameras);
+    void handleMediaCapabilitiesChanged(const core::CameraResourceList& cameras);
 
     /** Audio enabled status were changed on one of the cameras. */
-    void handleAudioEnabledChanged(const QnVirtualCameraResourceList& cameras);
+    void handleAudioEnabledChanged(const core::CameraResourceList& cameras);
 
-    void updatePtzSettings(const QnVirtualCameraResourceList& cameras);
+    void updatePtzSettings(const core::CameraResourceList& cameras);
     void setReadOnly(bool value);
     void setSelectedTab(CameraSettingsTab value);
     void setSettingsOptimizationEnabled(bool value);

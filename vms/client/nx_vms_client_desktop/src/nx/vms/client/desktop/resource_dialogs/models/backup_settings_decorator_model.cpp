@@ -13,6 +13,7 @@
 #include <nx/analytics/utils.h>
 #include <nx/utils/scoped_change_notifier.h>
 #include <nx/vms/client/core/common/models/item_model_algorithm.h>
+#include <nx/vms/client/core/resource/camera_resource.h>
 #include <nx/vms/client/core/resource_views/data/resource_extra_status.h>
 #include <nx/vms/client/core/resource_views/data/resource_tree_globals.h>
 #include <nx/vms/client/core/skin/color_theme.h>
@@ -126,9 +127,9 @@ struct BackupSettingsDecoratorModel::Private
 {
     BackupSettingsDecoratorModel* const q;
 
-    QHash<QnVirtualCameraResourcePtr, BackupContentTypes> changedContentTypes;
-    QHash<QnVirtualCameraResourcePtr, CameraBackupQuality> changedQuality;
-    QHash<QnVirtualCameraResourcePtr, bool> changedEnabledState;
+    QHash<core::CameraResourcePtr, BackupContentTypes> changedContentTypes;
+    QHash<core::CameraResourcePtr, CameraBackupQuality> changedQuality;
+    QHash<core::CameraResourcePtr, bool> changedEnabledState;
     std::optional<nx::vms::api::BackupSettings> changedGlobalBackupSettings;
 
     bool isCloudBackupStorage = false;
@@ -136,13 +137,13 @@ struct BackupSettingsDecoratorModel::Private
 
     QSet<rest::Handle> requests;
 
-    BackupContentTypes backupContentTypes(const QnVirtualCameraResourcePtr& camera) const;
-    CameraBackupQuality backupQuality(const QnVirtualCameraResourcePtr& camera) const;
-    bool backupEnabled(const QnVirtualCameraResourcePtr& camera) const;
+    BackupContentTypes backupContentTypes(const core::CameraResourcePtr& camera) const;
+    CameraBackupQuality backupQuality(const core::CameraResourcePtr& camera) const;
+    bool backupEnabled(const core::CameraResourcePtr& camera) const;
 
     void setGlobalBackupSettings(const nx::vms::api::BackupSettings& backupSettings);
 
-    QnVirtualCameraResourceList camerasToApplySettings() const;
+    core::CameraResourceList camerasToApplySettings() const;
     void onRowsAboutToBeRemoved(const QModelIndex& parent, int from, int to);
 
     std::optional<MessageTexts> nothingToBackupWarning(const QModelIndex& index) const;
@@ -150,7 +151,7 @@ struct BackupSettingsDecoratorModel::Private
     std::optional<MessageTexts> contentTypesFixedForCloudStorageWarning(
         const QModelIndex& index) const;
 
-    int availableCloudStorageServices(const QnVirtualCameraResourcePtr& camera) const;
+    int availableCloudStorageServices(const core::CameraResourcePtr& camera) const;
     void proposeServicesUsageChange();
 
     bool isCloudStorageInSuspendedState() const;
@@ -165,7 +166,7 @@ struct BackupSettingsDecoratorModel::Private
 // BackupSettingsDecoratorModel::Private definition.
 
 BackupContentTypes BackupSettingsDecoratorModel::Private::backupContentTypes(
-    const QnVirtualCameraResourcePtr& camera) const
+    const core::CameraResourcePtr& camera) const
 {
     if (changedContentTypes.contains(camera))
         return changedContentTypes.value(camera);
@@ -174,7 +175,7 @@ BackupContentTypes BackupSettingsDecoratorModel::Private::backupContentTypes(
 }
 
 CameraBackupQuality BackupSettingsDecoratorModel::Private::backupQuality(
-    const QnVirtualCameraResourcePtr& camera) const
+    const core::CameraResourcePtr& camera) const
 {
     if (!camera->hasDualStreaming())
         return CameraBackupQuality::CameraBackupBoth;
@@ -186,7 +187,7 @@ CameraBackupQuality BackupSettingsDecoratorModel::Private::backupQuality(
 }
 
 bool BackupSettingsDecoratorModel::Private::backupEnabled(
-    const QnVirtualCameraResourcePtr& camera) const
+    const core::CameraResourcePtr& camera) const
 {
     if (changedEnabledState.contains(camera))
         return changedEnabledState.value(camera);
@@ -207,15 +208,16 @@ void BackupSettingsDecoratorModel::Private::setGlobalBackupSettings(
         changedGlobalBackupSettings = backupSettings;
 }
 
-QnVirtualCameraResourceList BackupSettingsDecoratorModel::Private::camerasToApplySettings() const
+core::CameraResourceList BackupSettingsDecoratorModel::Private::camerasToApplySettings() const
 {
-    QnVirtualCameraResourceList cameras =
+    core::CameraResourceList cameras =
         changedContentTypes.keys() + changedQuality.keys() + changedEnabledState.keys();
 
     if (changedGlobalBackupSettings)
     {
-        cameras.append(q->resourcePool()->getAllCameras(QnResourcePtr(), /*ignoreDesktopCameras*/ true)
-            .filtered(cameraHasDefaultBackupSettings));
+        cameras.append(q->resourcePool()
+                ->getAllCameras(QnResourcePtr(), /*ignoreDesktopCameras*/ true)
+                .filtered<core::CameraResource>(cameraHasDefaultBackupSettings));
     }
 
     std::ranges::sort(cameras);
@@ -345,7 +347,7 @@ std::optional<MessageTexts> BackupSettingsDecoratorModel::Private::servicesOveru
 }
 
 int BackupSettingsDecoratorModel::Private::availableCloudStorageServices(
-    const QnVirtualCameraResourcePtr& camera) const
+    const core::CameraResourcePtr& camera) const
 {
     const auto resolution = camera->backupMegapixels(backupQuality(camera));
     const auto servicesSummary = cloudStorageUsageHelper->allInfoForResolution(resolution);
@@ -824,7 +826,7 @@ QVariant BackupSettingsDecoratorModel::headerData(
     return base_type::headerData(section, orientation, role);
 }
 
-QnVirtualCameraResourcePtr BackupSettingsDecoratorModel::cameraResource(
+core::CameraResourcePtr BackupSettingsDecoratorModel::cameraResource(
     const QModelIndex& index) const
 {
     if (!index.isValid() || !(index.model() == this))
@@ -835,7 +837,7 @@ QnVirtualCameraResourcePtr BackupSettingsDecoratorModel::cameraResource(
     if (resourceData.isNull())
         return {};
 
-    return resourceData.value<QnResourcePtr>().dynamicCast<QnVirtualCameraResource>();
+    return resourceData.value<QnResourcePtr>().dynamicCast<core::CameraResource>();
 }
 
 void BackupSettingsDecoratorModel::loadState(const ServerSettingsDialogState& state)

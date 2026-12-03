@@ -317,8 +317,13 @@ private:
     struct CameraMovingInfo
     {
         CameraMovingInfo() {}
-        CameraMovingInfo(const QnVirtualCameraResourceList& cameras, const QnMediaServerResourcePtr& dstServer) : cameras(cameras), dstServer(dstServer) {}
-        QnVirtualCameraResourceList cameras;
+        CameraMovingInfo(
+            const core::CameraResourceList& cameras, const QnMediaServerResourcePtr& dstServer):
+            cameras(cameras),
+            dstServer(dstServer)
+        {
+        }
+        core::CameraResourceList cameras;
         QnMediaServerResourcePtr dstServer;
     };
     QMap<int, CameraMovingInfo> m_awaitingMoveCameras;

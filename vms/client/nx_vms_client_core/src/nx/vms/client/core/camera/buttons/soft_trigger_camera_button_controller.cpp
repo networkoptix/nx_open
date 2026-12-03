@@ -3,7 +3,6 @@
 #include "soft_trigger_camera_button_controller.h"
 
 #include <api/server_rest_connection.h>
-#include <core/resource/camera_resource.h>
 #include <core/resource/user_resource.h>
 #include <core/resource_access/global_permissions_watcher.h>
 #include <core/resource_access/resource_access_manager.h>
@@ -20,6 +19,7 @@
 #include <nx/vms/client/core/access/access_controller.h>
 #include <nx/vms/client/core/application_context.h>
 #include <nx/vms/client/core/network/remote_connection.h>
+#include <nx/vms/client/core/resource/camera_resource.h>
 #include <nx/vms/client/core/resource/server.h>
 #include <nx/vms/client/core/system_context.h>
 #include <nx/vms/client/core/watchers/server_time_watcher.h>

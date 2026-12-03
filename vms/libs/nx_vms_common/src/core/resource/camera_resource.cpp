@@ -20,13 +20,10 @@
 #include <licensing/license.h>
 #include <nx/analytics/utils.h>
 #include <nx/fusion/model_functions.h>
-#include <nx/media/stream_event.h>
-#include <nx/network/aio/aio_service.h>
 #include <nx/network/http/http_types.h>
 #include <nx/network/nettools.h>
 #include <nx/network/rest/user_access_data.h>
 #include <nx/network/rtsp/rtsp_types.h>
-#include <nx/network/socket_global.h>
 #include <nx/reflect/string_conversion.h>
 #include <nx/utils/crypt/symmetrical.h>
 #include <nx/utils/json/qt_geometry_reflect.h>
@@ -34,7 +31,6 @@
 #include <nx/utils/std/algorithm.h>
 #include <nx/utils/std_helpers.h>
 #include <nx/utils/thread/mutex.h>
-#include <nx/utils/thread/sync_queue.h>
 #include <nx/vms/api/data/backup_settings.h>
 #include <nx/vms/api/data/camera_data.h>
 #include <nx/vms/common/intercom/utils.h>
@@ -47,7 +43,6 @@
 #include <nx_ec/managers/abstract_camera_manager.h>
 #include <recording/time_period_list.h>
 #include <utils/camera/camera_bitrate_calculator.h>
-#include <utils/camera/camera_diagnostics.h>
 #include <utils/common/util.h>
 
 #include "resource_data_structures.h"
@@ -60,8 +55,6 @@ namespace {
 namespace api = nx::vms::api;
 
 using namespace nx::vms::common;
-
-constexpr std::chrono::milliseconds kDefaultNetworkTimeout = std::chrono::seconds(10);
 
 using StreamFpsSharingMethod = QnVirtualCameraResource::StreamFpsSharingMethod;
 static const QString kRelayHost("relay.vmsproxy.com");
@@ -78,11 +71,6 @@ static const QMap<StreamFpsSharingMethod, QString> kFpsSharingMethodToString{
     {StreamFpsSharingMethod::pixels, "sharePixels"},
     {StreamFpsSharingMethod::none, "noSharing"},
 };
-
-QString boolToPropertyStr(bool value)
-{
-    return value ? lit("1") : lit("0");
-}
 
 bool cameraExists(QnResourcePool* resourcePool, const nx::Uuid& uuid)
 {
@@ -733,12 +721,6 @@ void QnVirtualCameraResource::setAuth(const QAuthenticator &auth)
         QString("%1:%2").arg(auth.user()) .arg(auth.password()));
 }
 
-void QnVirtualCameraResource::setDefaultAuth(const QAuthenticator &auth)
-{
-    setProperty(nx::vms::api::device_properties::kDefaultCredentials,
-        QString("%1:%2").arg(auth.user()).arg(auth.password()));
-}
-
 QAuthenticator QnVirtualCameraResource::getAuth() const
 {
     QString value = getProperty(nx::vms::api::device_properties::kCredentials);
@@ -786,52 +768,9 @@ int QnVirtualCameraResource::mediaPort() const
     return getProperty(mediaPortKey()).toInt();
 }
 
-void QnVirtualCameraResource::setMediaPort(int value)
-{
-    if (value != mediaPort())
-        setProperty(mediaPortKey(), value > 0 ? QString::number(value) : QString());
-}
-
-QDateTime QnVirtualCameraResource::getLastDiscoveredTime() const
-{
-    NX_MUTEX_LOCKER mutexLocker(&m_mutex);
-    return m_lastDiscoveredTime;
-}
-
-void QnVirtualCameraResource::setLastDiscoveredTime(const QDateTime& time)
-{
-    NX_MUTEX_LOCKER mutexLocker(&m_mutex);
-    m_lastDiscoveredTime = time;
-}
-
-std::chrono::milliseconds QnVirtualCameraResource::getNetworkTimeout() const
-{
-    return kDefaultNetworkTimeout;
-}
-
 int QnVirtualCameraResource::getChannel() const
 {
     return 0;
-}
-
-CameraDiagnostics::Result QnVirtualCameraResource::checkIfOnline()
-{
-    NX_ASSERT(!nx::network::SocketGlobals::aioService().isInAnyAioThread(),
-        "checkIfOnline() blocks waiting for a completion that is delivered in an aio thread");
-
-    const auto result = std::make_shared<nx::utils::SyncQueue<CameraDiagnostics::Result>>();
-    checkIfOnlineAsync(
-        [result](CameraDiagnostics::Result checkResult) { result->push(std::move(checkResult)); });
-
-    return result->pop(getNetworkTimeout() * 3)
-        .value_or(CameraDiagnostics::CannotEstablishConnectionResult(httpPort()));
-}
-
-void QnVirtualCameraResource::checkIfOnlineAsync(CheckIfOnlineHandler completionHandler)
-{
-    nx::network::SocketGlobals::aioService().post(
-        [completionHandler = std::move(completionHandler)]
-        { completionHandler(CameraDiagnostics::NotImplementedResult()); });
 }
 
 nx::Uuid QnVirtualCameraResource::physicalIdToId(const QString& physicalId)
@@ -850,14 +789,6 @@ void QnVirtualCameraResource::setAuth(const QString &user, const QString &passwo
     auth.setUser(user);
     auth.setPassword(password);
     setAuth(auth);
-}
-
-void QnVirtualCameraResource::setDefaultAuth(const QString &user, const QString &password)
-{
-    QAuthenticator auth;
-    auth.setUser(user);
-    auth.setPassword(password);
-    setDefaultAuth(auth);
 }
 
 bool QnVirtualCameraResource::isGroupPlayOnly() const
@@ -901,7 +832,6 @@ void QnVirtualCameraResource::updateInternal(const QnResourcePtr& source, Notifi
     {
         NX_ASSERT(getPhysicalId() == otherNetwork->getPhysicalId() || getPhysicalId().isNull());
         m_macAddress = otherNetwork->m_macAddress;
-        m_lastDiscoveredTime = otherNetwork->m_lastDiscoveredTime;
     }
 
     QnVirtualCameraResourcePtr other_casted = qSharedPointerDynamicCast<QnVirtualCameraResource>(source);
@@ -954,43 +884,6 @@ float QnVirtualCameraResource::getMaxFps(nx::vms::api::StreamIndex streamIndex) 
             })
         .or_else(readMaxFps)
         .value_or(kDefaultMaxFps);
-}
-
-std::set<double> QnVirtualCameraResource::getAvailableFps(
-    nx::vms::api::StreamIndex streamIndex /* = nx::vms::api::StreamIndex::primary*/) const
-{
-    return streamCapability(streamIndex)
-        .transform([](const auto& caps) { return caps.availableFps; })
-        .value_or(std::set<double>{});
-}
-
-float QnVirtualCameraResource::strictFpsToLimits(float fps,
-    nx::vms::api::StreamIndex streamIndex/* = nx::vms::api::StreamIndex::primary*/) const noexcept
-{
-    return streamCapability(streamIndex)
-        .transform([fps](const auto& caps) { return caps.strictFps(fps); })
-        .value_or(fps);
-}
-
-void QnVirtualCameraResource::setAvailableFps(
-    std::set<double> availableFps, nx::vms::api::StreamIndex streamIndex)
-{
-    updateCameraMediaCapability(
-        [streamIndex, fps = std::move(availableFps)](nx::vms::api::CameraMediaCapability& capability)
-        {
-            capability.streamCapabilities[streamIndex].availableFps = std::move(fps);
-        });
-}
-
-void QnVirtualCameraResource::setFpsLimits(float minFps, float maxFps,
-    nx::vms::api::StreamIndex streamIndex/* = nx::vms::api::StreamIndex::primary*/)
-{
-    updateCameraMediaCapability(
-        [=](nx::vms::api::CameraMediaCapability& capability)
-        {
-            capability.streamCapabilities[streamIndex].minFps = minFps;
-            capability.streamCapabilities[streamIndex].maxFps = maxFps;
-        });
 }
 
 void QnVirtualCameraResource::setMaxFps(float maxFps,
@@ -1097,12 +990,6 @@ bool QnVirtualCameraResource::isRemoteArchiveMotionDetectionEnabled() const
     return valueStr.isEmpty() || QnLexical::deserialized<bool>(valueStr, true);
 }
 
-void QnVirtualCameraResource::setRemoteArchiveMotionDetectionEnabled(bool value)
-{
-    const QString valueStr = value ? QString() : QnLexical::serialized(value);
-    setProperty(nx::vms::api::device_properties::kRemoteArchiveMotionDetectionKey, valueStr);
-}
-
 QnMotionRegion QnVirtualCameraResource::getMotionRegion() const
 {
     auto motionList = getMotionRegionList();
@@ -1116,26 +1003,6 @@ QList<QnMotionRegion> QnVirtualCameraResource::getMotionRegionList() const
 {
     NX_MUTEX_LOCKER lock(&m_attributesMutex);
     return parseMotionRegionList(m_userAttributes.motionMask).value_or(QList<QnMotionRegion>());
-}
-
-void QnVirtualCameraResource::setMotionRegionList(const QList<QnMotionRegion>& maskList)
-{
-    auto data = serializeMotionRegionList(maskList).toLatin1();
-    {
-        NX_MUTEX_LOCKER lock(&m_attributesMutex);
-        if (m_userAttributes.motionMask == data)
-            return;
-
-        m_userAttributes.motionMask = data;
-
-        // TODO: This code does not work correctly when motion type is `default` or `none`.
-        if (m_userAttributes.motionType != nx::vms::api::MotionType::software)
-        {
-            for (int i = 0; i < getVideoLayout()->channelCount(); ++i)
-                setMotionMaskPhysical(i);
-        }
-    }
-    emit motionRegionChanged(::toSharedPointer(this));
 }
 
 void QnVirtualCameraResource::setScheduleTasks(const QnScheduleTaskList& scheduleTasks)
@@ -1200,17 +1067,6 @@ bool QnVirtualCameraResource::isDtsBased() const
     return m_cachedIsDtsBased.get() || enforcedDeviceType() == nx::vms::api::DeviceType::nvr;
 }
 
-bool QnVirtualCameraResource::supportsSchedule() const
-{
-    if (hasFlags(Qn::virtual_camera))
-        return false;
-
-    if (!hasVideo() && !isAudioSupported())
-        return false;
-
-    return !isDtsBased();
-}
-
 bool QnVirtualCameraResource::isAnalog() const
 {
     QString val = getProperty(nx::vms::api::device_properties::kAnalog);
@@ -1223,11 +1079,6 @@ bool QnVirtualCameraResource::isAnalogEncoder() const
         return true;
 
     return resourceData().value<bool>(ResourceDataKey::kAnalogEncoder);
-}
-
-bool QnVirtualCameraResource::isOnvifDevice() const
-{
-    return hasCameraCapabilities(nx::vms::api::DeviceCapability::isOnvif);
 }
 
 bool QnVirtualCameraResource::isSharingLicenseInGroup() const
@@ -1355,24 +1206,6 @@ void QnVirtualCameraResource::at_motionRegionChanged()
     }
 }
 
-int QnVirtualCameraResource::motionWindowCount() const
-{
-    QString val = getProperty(nx::vms::api::device_properties::kMotionWindowCnt);
-    return val.toInt();
-}
-
-int QnVirtualCameraResource::motionMaskWindowCount() const
-{
-    QString val = getProperty(nx::vms::api::device_properties::kMotionMaskWindowCnt);
-    return val.toInt();
-}
-
-int QnVirtualCameraResource::motionSensWindowCount() const
-{
-    QString val = getProperty(nx::vms::api::device_properties::kMotionSensWindowCnt);
-    return val.toInt();
-}
-
 bool QnVirtualCameraResource::hasTwoWayAudio() const
 {
     return hasCameraCapabilities(nx::vms::api::DeviceCapability::audioTransmit);
@@ -1429,37 +1262,6 @@ void QnVirtualCameraResource::setPtzCapabilities(
             NX_ASSERT(false, "Wrong ptz type, we should never be here");
     }
     NX_ASSERT(false, "Wrong ptz type, we should never be here");
-}
-
-void QnVirtualCameraResource::setPtzCapability(
-    Ptz::Capabilities capability,
-    bool value,
-    ptz::Type ptzType)
-{
-    setPtzCapabilities(value
-        ? (getPtzCapabilities(ptzType) | capability)
-        : (getPtzCapabilities(ptzType) & ~capability),
-        ptzType);
-}
-
-bool QnVirtualCameraResource::canSwitchPtzPresetTypes() const
-{
-    const auto capabilities = getPtzCapabilities();
-    if (!(capabilities & Ptz::Capability::nativePresets))
-        return false;
-
-    if (capabilities & Ptz::Capability::disabledNxPresets)
-        return false;
-
-    // Check if our server can emulate presets.
-    return (capabilities & Ptz::Capability::absolutePanTiltZoomRotation)
-        && (capabilities & Ptz::Capability::positioningDeviceLogical);
-}
-
-void QnVirtualCameraResource::setAudioSupported(bool isSupported)
-{
-    updateCameraMediaCapability([isSupported](nx::vms::api::CameraMediaCapability& capability)
-        { capability.hasAudio = isSupported; });
 }
 
 bool QnVirtualCameraResource::isAudioSupported() const
@@ -1641,18 +1443,6 @@ void QnVirtualCameraResource::setDefaultGroupName(const QString& value)
     emit groupNameChanged(::toSharedPointer(this));
 }
 
-void QnVirtualCameraResource::setUserDefinedGroupName(const QString& value)
-{
-    {
-        NX_MUTEX_LOCKER lock(&m_attributesMutex);
-        if (m_userAttributes.userDefinedGroupName == value)
-            return;
-
-        m_userAttributes.userDefinedGroupName = value;
-    }
-    emit groupNameChanged(::toSharedPointer(this));
-}
-
 QString QnVirtualCameraResource::getGroupId() const
 {
     SAFE(return m_groupId)
@@ -1710,26 +1500,11 @@ void QnVirtualCameraResource::setFirmware(const QString &firmware)
     setProperty(nx::vms::api::device_properties::kFirmware, fixedFirmware);
 }
 
-QString QnVirtualCameraResource::getSerialNumber() const
-{
-    return getProperty(nx::vms::api::device_properties::kCameraSerialNumber);
-}
-
-void QnVirtualCameraResource::setSerialNumber(const QString& serialNumber)
-{
-    setProperty(nx::vms::api::device_properties::kCameraSerialNumber, serialNumber);
-}
-
 bool QnVirtualCameraResource::trustCameraTime() const
 {
     return QnLexical::deserialized<bool>(
         getProperty(nx::vms::api::device_properties::kTrustCameraTime),
         /*default value*/ true);
-}
-
-void QnVirtualCameraResource::setTrustCameraTime(bool value)
-{
-    setProperty(nx::vms::api::device_properties::kTrustCameraTime, boolToPropertyStr(value));
 }
 
 bool QnVirtualCameraResource::keepCameraTimeSettings() const
@@ -1788,22 +1563,10 @@ void QnVirtualCameraResource::setLogicalId(int value)
     emit logicalIdChanged(::toSharedPointer(this));
 }
 
-void QnVirtualCameraResource::setMaxPeriod(std::chrono::seconds value)
-{
-    NX_MUTEX_LOCKER lock(&m_attributesMutex);
-    m_userAttributes.maxArchivePeriodS = value;
-}
-
 std::chrono::seconds QnVirtualCameraResource::maxPeriod() const
 {
     NX_MUTEX_LOCKER lock(&m_attributesMutex);
     return m_userAttributes.maxArchivePeriodS;
-}
-
-void QnVirtualCameraResource::setPreferredServerId(const nx::Uuid& value)
-{
-    NX_MUTEX_LOCKER lock(&m_attributesMutex);
-    m_userAttributes.preferredServerId = value;
 }
 
 nx::Uuid QnVirtualCameraResource::preferredServerId() const
@@ -1819,26 +1582,9 @@ bool QnVirtualCameraResource::isRemoteArchiveSynchronizationEnabled() const
         defaultRemoteArchiveSynchronizationEnabledState());
 }
 
-void QnVirtualCameraResource::setRemoteArchiveSynchronizationEnabled(bool value)
-{
-    if (!hasCameraCapabilities(nx::vms::api::DeviceCapability::remoteArchive))
-        return;
-
-    setProperty(nx::vms::api::device_properties::kRemoteArchiveSynchronizationEnabled,
-        value == defaultRemoteArchiveSynchronizationEnabledState()
-            ? QString()
-            : boolToPropertyStr(value));
-}
-
 bool QnVirtualCameraResource::defaultRemoteArchiveSynchronizationEnabledState() const
 {
     return hasCameraCapabilities(nx::vms::api::DeviceCapability::remoteArchive);
-}
-
-void QnVirtualCameraResource::updatePreferredServerId()
-{
-    if (preferredServerId().isNull())
-        setPreferredServerId(getParentId());
 }
 
 void QnVirtualCameraResource::setMinPeriod(std::chrono::seconds value)
@@ -1859,22 +1605,10 @@ int QnVirtualCameraResource::recordBeforeMotionSec() const
     return m_userAttributes.recordBeforeMotionSec;
 }
 
-void QnVirtualCameraResource::setRecordBeforeMotionSec(int value)
-{
-    NX_MUTEX_LOCKER lock(&m_attributesMutex);
-    m_userAttributes.recordBeforeMotionSec = value;
-}
-
 int QnVirtualCameraResource::recordAfterMotionSec() const
 {
     NX_MUTEX_LOCKER lock(&m_attributesMutex);
     return m_userAttributes.recordAfterMotionSec;
-}
-
-void QnVirtualCameraResource::setRecordAfterMotionSec(int value)
-{
-    NX_MUTEX_LOCKER lock(&m_attributesMutex);
-    m_userAttributes.recordAfterMotionSec = value;
 }
 
 void QnVirtualCameraResource::setScheduleEnabled(bool value)
@@ -1899,18 +1633,6 @@ Qn::FailoverPriority QnVirtualCameraResource::failoverPriority() const
 {
     NX_MUTEX_LOCKER lock(&m_attributesMutex);
     return m_userAttributes.failoverPriority;
-}
-
-void QnVirtualCameraResource::setFailoverPriority(Qn::FailoverPriority value)
-{
-    {
-        NX_MUTEX_LOCKER lock(&m_attributesMutex);
-        if (m_userAttributes.failoverPriority == value)
-            return;
-
-        m_userAttributes.failoverPriority = value;
-    }
-    emit failoverPriorityChanged(::toSharedPointer(this));
 }
 
 bool QnVirtualCameraResource::isAudioRequired() const
@@ -2015,21 +1737,6 @@ bool QnVirtualCameraResource::isTwoWayAudioEnabled() const
            && (audioOutputDeviceId.isNull() || cameraExists(resourcePool(), audioOutputDeviceId));
 }
 
-void QnVirtualCameraResource::setTwoWayAudioEnabled(bool enabled)
-{
-    if (!NX_ASSERT(!hasFlags(Qn::virtual_camera),
-        "Two way audio isn't configurable for virtual cameras"))
-    {
-        return;
-    }
-
-    if (!audioOutputDeviceId().isNull() && !cameraExists(resourcePool(), audioOutputDeviceId()))
-        setAudioOutputDeviceId({});
-
-    if (enabled != isTwoWayAudioEnabled())
-        setProperty(nx::vms::api::device_properties::kTwoWayAudioEnabled, QnLexical::serialized(enabled));
-}
-
 nx::Uuid QnVirtualCameraResource::audioOutputDeviceId() const
 {
     return nx::Uuid::fromStringSafe(getProperty(nx::vms::api::device_properties::kAudioOutputDeviceId));
@@ -2044,31 +1751,6 @@ QnVirtualCameraResourcePtr QnVirtualCameraResource::audioOutputDevice() const
         return redirectedOutputCamera;
 
     return toSharedPointer(this);
-}
-
-void QnVirtualCameraResource::setAudioOutputDeviceId(const nx::Uuid& deviceId)
-{
-    if (!NX_ASSERT(deviceId != getId(), "Only another device may act as audio output override"))
-        return;
-
-    if (!NX_ASSERT(!hasFlags(Qn::virtual_camera),
-        "Audio output override cannot be set for a virtual camera"))
-    {
-        return;
-    }
-
-    if (deviceId == audioOutputDeviceId())
-        return;
-
-    if (deviceId.isNull())
-    {
-        // Null QString is always stored instead of string representation of null nx::Uuid to prevent
-        // false property change notifications.
-        setProperty(nx::vms::api::device_properties::kAudioOutputDeviceId, QString());
-        return;
-    }
-
-    setProperty(nx::vms::api::device_properties::kAudioOutputDeviceId, deviceId.toSimpleString());
 }
 
 bool QnVirtualCameraResource::isManuallyAdded() const
@@ -2123,12 +1805,6 @@ bool QnVirtualCameraResource::cameraHotspotsEnabled() const
     return QnLexical::deserialized(propertyValue, false);
 }
 
-void QnVirtualCameraResource::setCameraHotspotsEnabled(bool enabled)
-{
-    if (enabled != cameraHotspotsEnabled())
-        setProperty(nx::vms::api::device_properties::kCameraHotspotsEnabled, QnLexical::serialized(enabled));
-}
-
 nx::vms::common::CameraHotspotDataList QnVirtualCameraResource::cameraHotspots() const
 {
     const auto hotspotsPropertyValue = getProperty(nx::vms::api::device_properties::kCameraHotspotsData);
@@ -2143,23 +1819,6 @@ nx::vms::common::CameraHotspotDataList QnVirtualCameraResource::cameraHotspots()
         return {};
 
     return hotspotsData;
-}
-
-void QnVirtualCameraResource::setCameraHotspots(
-    const nx::vms::common::CameraHotspotDataList& hotspots)
-{
-    nx::vms::common::CameraHotspotDataList savedHotspots;
-
-    std::ranges::copy_if(hotspots,
-        std::back_inserter(savedHotspots),
-        [](const auto& hotspot) { return hotspot.isValid(); });
-
-    for (auto& hotspot: savedHotspots)
-        hotspot.fixupData();
-
-    setProperty(nx::vms::api::device_properties::kCameraHotspotsData, !savedHotspots.empty()
-                                                          ? QString::fromStdString(nx::reflect::json::serialize(savedHotspots))
-                                                          : QString());
 }
 
 bool QnVirtualCameraResource::isDualStreamingDisabled() const
@@ -2189,23 +1848,11 @@ bool QnVirtualCameraResource::isPrimaryStreamRecorded() const
     return !forbidden;
 }
 
-void QnVirtualCameraResource::setPrimaryStreamRecorded(bool value)
-{
-    const QString valueStr = value ? "" : "1";
-    setProperty(nx::vms::api::device_properties::kDontRecordPrimaryStreamKey, valueStr);
-}
-
 bool QnVirtualCameraResource::isAudioRecorded() const
 {
     const bool forbidden =
         getProperty(nx::vms::api::device_properties::kDontRecordAudio).toInt() > 0;
     return !forbidden;
-}
-
-void QnVirtualCameraResource::setRecordAudio(bool value)
-{
-    const QString valueStr = value ? "" : "1";
-    setProperty(nx::vms::api::device_properties::kDontRecordAudio, valueStr);
 }
 
 bool QnVirtualCameraResource::isSecondaryStreamRecorded() const
@@ -2218,31 +1865,10 @@ bool QnVirtualCameraResource::isSecondaryStreamRecorded() const
     return !forbidden;
 }
 
-void QnVirtualCameraResource::setSecondaryStreamRecorded(bool value)
-{
-    if (!hasDualStreamingInternal() && isDualStreamingDisabled())
-        return;
-
-    const QString valueStr = value ? "" : "1";
-    setProperty(nx::vms::api::device_properties::kDontRecordSecondaryStreamKey, valueStr);
-}
-
 void QnVirtualCameraResource::setCameraControlDisabled(bool value)
 {
     NX_MUTEX_LOCKER lock(&m_attributesMutex);
     m_userAttributes.controlEnabled = !value;
-}
-
-bool QnVirtualCameraResource::isCameraControlDisabled() const
-{
-    if (const auto context = systemContext())
-    {
-        const auto& settings = context->globalSettings();
-        if (settings && !settings->isCameraSettingsOptimizationEnabled())
-            return true;
-    }
-
-    return isCameraControlDisabledInternal();
 }
 
 bool QnVirtualCameraResource::isCameraControlDisabledInternal() const
@@ -2294,22 +1920,6 @@ void QnVirtualCameraResource::removeStatusFlags(Qn::CameraStatusFlag flag)
         m_statusFlags = value;
     }
     emit statusFlagsChanged(::toSharedPointer(this));
-}
-
-bool QnVirtualCameraResource::needCheckIpConflicts() const {
-    return !hasCameraCapabilities(nx::vms::api::DeviceCapability::shareIp);
-}
-
-QnTimePeriodList QnVirtualCameraResource::getDtsTimePeriodsByMotionRegion(
-    const QList<QRegion>& /*regions*/,
-    std::chrono::milliseconds /*msStartTime*/,
-    std::chrono::milliseconds /*msEndTime*/,
-    int /*detailLevel*/,
-    bool /*keepSmalChunks*/,
-    int /*limit*/,
-    Qt::SortOrder /*sortOrder*/)
-{
-    return QnTimePeriodList();
 }
 
 bool QnVirtualCameraResource::mergeResourcesIfNeeded(const QnVirtualCameraResourcePtr& camera)
@@ -2409,6 +2019,11 @@ void QnVirtualCameraResource::resetCachedValues()
     m_secondaryStreamConfiguration.reset();
 }
 
+QString QnVirtualCameraResource::boolToPropertyStr(bool value)
+{
+    return value ? "1" : "0";
+}
+
 bool QnVirtualCameraResource::useBitratePerGop() const
 {
     auto result = getProperty(nx::vms::api::device_properties::kBitratePerGOP);
@@ -2430,21 +2045,6 @@ nx::core::resource::UsingOnvifMedia2Type QnVirtualCameraResource::useMedia2ToFet
 bool QnVirtualCameraResource::isIOModule() const
 {
     return m_cachedIsIOModule.get();
-}
-
-nx::core::resource::AbstractRemoteArchiveManager* QnVirtualCameraResource::remoteArchiveManager()
-{
-    return nullptr;
-}
-
-float QnVirtualCameraResource::rawSuggestBitrateKbps(
-    Qn::StreamQuality quality, QSize resolution, int fps, const QString& codec)
-{
-    return nx::vms::common::CameraBitrateCalculator::suggestBitrateForQualityKbps(
-        quality,
-        resolution,
-        fps,
-        codec);
 }
 
 Qn::ConnectionRole QnVirtualCameraResource::toConnectionRole(nx::vms::api::StreamIndex index)
@@ -2492,25 +2092,11 @@ nx::vms::api::ptz::PresetType QnVirtualCameraResource::defaultPreferredPtzPreset
         nx::vms::api::ptz::PresetType::native);
 }
 
-void QnVirtualCameraResource::setDefaultPreferredPtzPresetType(nx::vms::api::ptz::PresetType presetType)
-{
-    setProperty(nx::vms::api::device_properties::kDefaultPreferredPtzPresetType,
-        QString::fromStdString(nx::reflect::toString(presetType)));
-}
-
 Ptz::Capabilities QnVirtualCameraResource::ptzCapabilitiesUserIsAllowedToModify() const
 {
     return nx::reflect::fromString(
         getProperty(nx::vms::api::device_properties::kPtzCapabilitiesUserIsAllowedToModify).toStdString(),
         Ptz::Capabilities(Ptz::Capability::none));
-}
-
-void QnVirtualCameraResource::setPtzCapabilitesUserIsAllowedToModify(Ptz::Capabilities capabilities)
-{
-    // Property was moved to DeviceModelV4, and we switched database type from lexical to int.
-    setProperty(
-        nx::vms::api::device_properties::kPtzCapabilitiesUserIsAllowedToModify,
-        QString::number(static_cast<int>(capabilities)));
 }
 
 Ptz::Capabilities QnVirtualCameraResource::ptzCapabilitiesAddedByUser() const
@@ -2540,54 +2126,6 @@ bool QnVirtualCameraResource::isPtzPanTiltSensitivityUniform() const
     return storedPtzPanTiltSensitivity(*this).y() <= 0.0;
 }
 
-void QnVirtualCameraResource::setPtzPanTiltSensitivity(const QPointF& value)
-{
-    setProperty(nx::vms::api::device_properties::kPtzPanTiltSensitivity, QString(QJson::serialized(QPointF(
-        std::clamp(value.x(), Ptz::kMinimumSensitivity, Ptz::kMaximumSensitivity),
-        value.y() > 0.0
-        ? std::clamp(value.y(), Ptz::kMinimumSensitivity, Ptz::kMaximumSensitivity)
-        : 0.0))));
-}
-
-void QnVirtualCameraResource::setPtzPanTiltSensitivity(const qreal& uniformValue)
-{
-    setPtzPanTiltSensitivity(QPointF(uniformValue, 0.0 /*uniformity flag*/));
-}
-
-bool QnVirtualCameraResource::isVideoQualityAdjustable() const
-{
-    const auto recordingParamsForbidden =
-        [this]()
-        {
-          // This parameter can never be overridden. Just read the Resource type info.
-          QnResourceTypePtr resourceType = qnResTypePool->getResourceType(getTypeId());
-          return resourceType && resourceType->hasParam(nx::vms::api::device_properties::kNoRecordingParams);
-        };
-
-    return hasVideo()
-           && !recordingParamsForbidden()
-           && !hasCameraCapabilities(nx::vms::api::DeviceCapability::fixedQuality);
-}
-
-float QnVirtualCameraResource::suggestBitrateKbps(
-    const QnLiveStreamParams& streamParams, Qn::ConnectionRole role) const
-{
-    if (streamParams.bitrateKbps > 0)
-    {
-        auto result = streamParams.bitrateKbps;
-        const auto& streamCapabilities = cameraMediaCapability().streamCapabilities;
-        if (auto f = streamCapabilities.find(toStreamIndex(role));
-            f != streamCapabilities.cend() && f->second.maxBitrateKbps > 0)
-        {
-            result = qBound(f->second.minBitrateKbps, result, f->second.maxBitrateKbps);
-        }
-
-        return result;
-    }
-    return suggestBitrateForQualityKbps(
-        streamParams.quality, streamParams.resolution, streamParams.fps, streamParams.codec, role);
-}
-
 int QnVirtualCameraResource::suggestBitrateForQualityKbps(Qn::StreamQuality quality,
     QSize resolution, int fps, const QString& codec, Qn::ConnectionRole role) const
 {
@@ -2610,24 +2148,6 @@ int QnVirtualCameraResource::suggestBitrateForQualityKbps(Qn::StreamQuality qual
         useBitratePerGop());
 }
 
-bool QnVirtualCameraResource::setCameraCredentialsSync(
-    const QAuthenticator& /*auth*/, QString* outErrorString)
-{
-    if (outErrorString)
-        *outErrorString = lit("Operation is not permitted.");
-    return false;
-}
-
-nx::media::StreamEvent QnVirtualCameraResource::checkForErrors() const
-{
-    const auto capabilities = getCameraCapabilities();
-    if (capabilities.testFlag(nx::vms::api::DeviceCapability::isDefaultPassword))
-        return nx::media::StreamEvent::forbiddenWithDefaultPassword;
-    if (capabilities.testFlag(nx::vms::api::DeviceCapability::isOldFirmware))
-        return nx::media::StreamEvent::oldFirmware;
-    return nx::media::StreamEvent::noEvent;
-}
-
 // TODO: #skolesnik Seems like it can be simplified.
 QnResourceData QnVirtualCameraResource::resourceData() const
 {
@@ -2648,14 +2168,6 @@ QString QnVirtualCameraResource::configuredVideoLayout() const
         return resType->defaultValue(nx::vms::api::device_properties::kVideoLayout);
 
     return {};
-}
-
-nx::vms::api::ExtendedCameraOutputs QnVirtualCameraResource::extendedOutputs() const
-{
-    nx::vms::api::ExtendedCameraOutputs result{};
-    for (const auto& port: ioPortDescriptions(Qn::IOPortType::PT_Output))
-        result |= port.extendedCameraOutput();
-    return result;
 }
 
 nx::vms::api::CameraAttributesData QnVirtualCameraResource::getUserAttributes() const
@@ -2750,17 +2262,6 @@ void QnVirtualCameraResource::forceDisableAudio()
     saveProperties();
 }
 
-void QnVirtualCameraResource::updateDefaultAuthIfEmpty(const QString& login, const QString& password)
-{
-    auto credentials = getProperty(nx::vms::api::device_properties::kDefaultCredentials);
-
-    if (credentials.isEmpty() || credentials == ":")
-    {
-        setDefaultAuth(login, password);
-        saveProperties();
-    }
-}
-
 QString QnVirtualCameraResource::sourceUrl(Qn::ConnectionRole role) const
 {
     if (!storeUrlForRole(role))
@@ -2798,17 +2299,11 @@ void QnVirtualCameraResource::updateSourceUrl(const nx::Url& tempUrl,
         saveProperties();
 }
 
-bool QnVirtualCameraResource::virtualCameraIgnoreTimeZone() const
+bool QnVirtualCameraResource::ignoreTimeZone() const
 {
     return QnLexical::deserialized(
         getProperty(kVirtualCameraIgnoreTimeZone),
         false);
-}
-
-void QnVirtualCameraResource::setVirtualCameraIgnoreTimeZone(bool value)
-{
-    NX_ASSERT(hasFlags(Qn::virtual_camera));
-    setProperty(kVirtualCameraIgnoreTimeZone, value ? "true" : "");
 }
 
 nx::vms::api::RtpTransportType QnVirtualCameraResource::preferredRtpTransport() const
@@ -2865,13 +2360,6 @@ QnAspectRatio QnVirtualCameraResource::aspectRatio() const
         return QnAspectRatio();
 
     return QnAspectRatio(size);
-}
-
-QnAspectRatio QnVirtualCameraResource::aspectRatioRotated() const
-{
-    return QnAspectRatio::isRotated90(forcedRotation().value_or(0))
-        ? aspectRatio().inverted()
-        : aspectRatio();
 }
 
 void QnVirtualCameraResource::emitPropertyChanged(
@@ -3129,27 +2617,6 @@ bool QnVirtualCameraResource::hasDualStreamingInternal() const
     return cameraMediaCapability().hasDualStreaming;
 }
 
-bool QnVirtualCameraResource::isWebPageSupported() const
-{
-    if (hasFlags(Qn::virtual_camera))
-        return false;
-
-    const bool isNetworkLink = hasCameraCapabilities(
-        nx::vms::api::DeviceCapabilities(nx::vms::api::DeviceCapability::customMediaUrl)
-            | nx::vms::api::DeviceCapability::fixedQuality);
-    if (isNetworkLink)
-        return false;
-
-    const bool isUsbDevice = getVendor() == "usb_cam"
-        && getMAC().isNull()
-        && sourceUrl(Qn::CR_LiveVideo).isEmpty()
-        && sourceUrl(Qn::CR_SecondaryLiveVideo).isEmpty();
-    if (isUsbDevice)
-        return false;
-
-    return true;
-}
-
 int QnVirtualCameraResource::customWebPagePort() const
 {
     return getProperty(nx::vms::api::device_properties::kCustomWebPagePort).toInt();
@@ -3228,38 +2695,6 @@ bool QnVirtualCameraResource::canApplyScheduleTask(const QnScheduleTask& task) c
         !supportedObjectTypes().empty());
 }
 
-bool QnVirtualCameraResource::canApplySchedule(
-    const QnScheduleTaskList& schedule,
-    bool dualStreamingAllowed,
-    bool motionDetectionAllowed,
-    bool objectDetectionAllowed)
-{
-    return std::ranges::all_of(
-        schedule,
-        [&](const QnScheduleTask& task)
-        {
-            return canApplyScheduleTask(
-                task,
-                dualStreamingAllowed,
-                motionDetectionAllowed,
-                objectDetectionAllowed);
-        });
-}
-
-bool QnVirtualCameraResource::canApplySchedule(const QnScheduleTaskList& schedule) const
-{
-    return canApplySchedule(schedule,
-        hasDualStreaming() && isSecondaryStreamRecorded(),
-        isMotionDetectionActive(),
-        !supportedObjectTypes().empty());
-}
-
-void QnVirtualCameraResource::setAvailableProfiles(const nx::vms::api::DeviceProfiles& value)
-{
-    setProperty(nx::vms::api::device_properties::kAvailableProfiles,
-        QString::fromStdString(nx::reflect::json::serialize(value)));
-}
-
 nx::vms::api::DeviceProfiles QnVirtualCameraResource::availableProfiles() const
 {
     const auto data = getProperty(nx::vms::api::device_properties::kAvailableProfiles).toStdString();
@@ -3273,15 +2708,6 @@ nx::vms::api::DeviceProfiles QnVirtualCameraResource::availableProfiles() const
             getId(), result.toString());
     }
     return profiles;
-}
-
-void QnVirtualCameraResource::setForcedProfile(const QString& token, nx::vms::api::StreamIndex index)
-{
-    using namespace nx::vms::api;
-    setProperty(index == StreamIndex::primary
-            ? nx::vms::api::device_properties::kForcedPrimaryProfile
-            : nx::vms::api::device_properties::kForcedSecondaryProfile,
-        token);
 }
 
 QString QnVirtualCameraResource::forcedProfile(nx::vms::api::StreamIndex index) const

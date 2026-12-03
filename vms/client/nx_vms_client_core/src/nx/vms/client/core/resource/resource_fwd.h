@@ -17,6 +17,7 @@ namespace nx::vms::client::core {
 
 class CameraResource;
 using CameraResourcePtr = QnSharedResourcePointer<CameraResource>;
+using CameraResourceList = QnSharedResourcePointerList<CameraResource>;
 class DesktopResource;
 using DesktopResourcePtr = QnSharedResourcePointer<DesktopResource>;
 class ServerResource;

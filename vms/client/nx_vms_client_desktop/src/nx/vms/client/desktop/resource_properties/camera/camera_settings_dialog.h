@@ -2,7 +2,7 @@
 
 #pragma once
 
-#include <core/resource/resource_fwd.h>
+#include <nx/vms/client/core/resource/resource_fwd.h>
 #include <ui/dialogs/common/session_aware_dialog.h>
 #include <ui/workbench/workbench_context_aware.h>
 
@@ -23,7 +23,7 @@ public:
     CameraSettingsDialog(SystemContext* systemContext, QWidget* parent = nullptr);
     virtual ~CameraSettingsDialog() override;
 
-    bool setCameras(const QnVirtualCameraResourceList& cameras, bool force = false);
+    bool setCameras(const core::CameraResourceList& cameras, bool force = false);
 
     const CameraSettingsDialogState& state() const;
 

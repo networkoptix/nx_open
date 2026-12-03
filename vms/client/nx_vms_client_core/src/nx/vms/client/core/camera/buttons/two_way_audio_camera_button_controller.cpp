@@ -2,11 +2,11 @@
 
 #include "two_way_audio_camera_button_controller.h"
 
-#include <core/resource/camera_resource.h>
 #include <core/resource/user_resource.h>
 #include <nx/audio/audiodevice.h>
 #include <nx/vms/client/core/access/access_controller.h>
 #include <nx/vms/client/core/application_context.h>
+#include <nx/vms/client/core/resource/camera_resource.h>
 #include <nx/vms/client/core/resource/screen_recording/desktop_resource.h>
 #include <nx/vms/client/core/settings/client_core_settings.h>
 #include <nx/vms/client/core/system_context.h>

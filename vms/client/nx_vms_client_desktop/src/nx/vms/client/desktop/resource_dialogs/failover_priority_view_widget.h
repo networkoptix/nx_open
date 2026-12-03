@@ -4,8 +4,8 @@
 
 #include <QtCore/QHash>
 
-#include <core/resource/resource_fwd.h>
 #include <nx/vms/api/types/resource_types.h>
+#include <nx/vms/client/core/resource/resource_fwd.h>
 #include <nx/vms/client/desktop/resource_dialogs/detailed_resource_tree_widget.h>
 
 namespace nx::vms::client::desktop {
@@ -16,7 +16,7 @@ class FailoverPriorityViewWidget: public DetailedResourceTreeWidget
 {
     Q_OBJECT
     using base_type = DetailedResourceTreeWidget;
-    using FailoverPriorityMap = QHash<QnVirtualCameraResourcePtr, nx::vms::api::FailoverPriority>;
+    using FailoverPriorityMap = QHash<core::CameraResourcePtr, nx::vms::api::FailoverPriority>;
 
 public:
     FailoverPriorityViewWidget(SystemContext* system, QWidget* parent);

@@ -16,6 +16,7 @@
 #include <nx/utils/json/qt_geometry_reflect.h>
 #include <nx/utils/qt_helpers.h>
 #include <nx/vms/client/core/ptz/remote_ptz_controller.h>
+#include <nx/vms/client/core/resource/camera_resource.h>
 #include <nx/vms/client/desktop/application_context.h>
 #include <nx/vms/client/desktop/common/utils/widget_anchor.h>
 #include <nx/vms/client/desktop/help/help_topic.h>
@@ -89,7 +90,7 @@ struct CameraSettingsDialog::Private: public QObject
     QPointer<CameraSettingsRemoteChangesWatcher> cameraPropertyWatcher;
     QPointer<CameraSettingsPtzCapabilitiesWatcher> cameraPtzCapabilitiesWatcher;
     QPointer<CameraSettingsResourceAccessWatcher> cameraResourceAccessWatcher;
-    QnVirtualCameraResourceList cameras;
+    core::CameraResourceList cameras;
     QPointer<nx::vms::license::CamLicenseUsageHelper> licenseUsageHelper;
     QPointer<CameraAdvancedParamsWidget> advancedSettingsWidget;
     QPointer<CameraMotionSettingsWidget> motionSettingsWidget;
@@ -257,8 +258,9 @@ struct CameraSettingsDialog::Private: public QObject
     void handleCamerasWithDefaultPasswordChanged()
     {
         const auto defaultPasswordWatcher = q->systemContext()->defaultPasswordCamerasWatcher();
-        const auto troublesomeCameras = defaultPasswordWatcher->camerasWithDefaultPassword()
-            .intersect(nx::utils::toQSet(cameras));
+        const auto troublesomeCameras =
+            defaultPasswordWatcher->camerasWithDefaultPassword().intersect(
+                nx::utils::toQSet(QnVirtualCameraResourceList(cameras)));
 
         if (!troublesomeCameras.empty())
             q->setCurrentPage(int(CameraSettingsTab::general));
@@ -428,13 +430,12 @@ CameraSettingsDialog::CameraSettingsDialog(SystemContext* systemContext, QWidget
 
     // TODO: #sivanov Should we handle current user permission to camera change?
     // TODO: #sivanov Shouldn't this logic be encapsulated in the selection watcher?
-    connect(
-        resourcePool(),
+    connect(resourcePool(),
         &QnResourcePool::resourceRemoved,
         this,
         [this](const QnResourcePtr& resource)
         {
-            const auto camera = resource.dynamicCast<QnVirtualCameraResource>();
+            const auto camera = resource.dynamicCast<core::CameraResource>();
             if (!camera)
                 return;
 
@@ -464,9 +465,8 @@ CameraSettingsDialog::CameraSettingsDialog(SystemContext* systemContext, QWidget
         d->fisheyePreviewController,
         [this](const CameraSettingsDialogState& state)
         {
-            const auto singleCamera = d->cameras.size() == 1
-                ? d->cameras.first()
-                : QnVirtualCameraResourcePtr();
+            const auto singleCamera =
+                d->cameras.size() == 1 ? d->cameras.first() : core::CameraResourcePtr();
 
             d->fisheyePreviewController->preview(
                 singleCamera,
@@ -489,7 +489,7 @@ CameraSettingsDialog::~CameraSettingsDialog()
 {
 }
 
-bool CameraSettingsDialog::setCameras(const QnVirtualCameraResourceList& cameras, bool force)
+bool CameraSettingsDialog::setCameras(const core::CameraResourceList& cameras, bool force)
 {
     // Ignore click on the same camera.
     if (!force && d->cameras == cameras)
@@ -506,7 +506,7 @@ bool CameraSettingsDialog::setCameras(const QnVirtualCameraResourceList& cameras
     if (askConfirmation && !switchCamerasWithConfirmation())
         return false;
 
-    const auto singleCamera = cameras.size() == 1 ? cameras.first() : QnVirtualCameraResourcePtr();
+    const auto singleCamera = cameras.size() == 1 ? cameras.first() : core::CameraResourcePtr();
 
     d->cameras = cameras;
 
@@ -541,8 +541,7 @@ bool CameraSettingsDialog::setCameras(const QnVirtualCameraResourceList& cameras
     d->cameraPreview->setResource(singleCamera);
     d->updatePreviewIfNeeded(/*forceRefresh*/ true);
 
-    const auto camerasSet = nx::utils::toQSet(cameras);
-    d->cameraPtzCapabilitiesWatcher->setCameras(camerasSet);
+    d->cameraPtzCapabilitiesWatcher->setCameras(cameras);
 
     d->handleCamerasWithDefaultPasswordChanged();
 

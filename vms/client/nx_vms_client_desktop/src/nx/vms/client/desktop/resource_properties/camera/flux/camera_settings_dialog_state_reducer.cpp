@@ -49,8 +49,8 @@ using StandardRotation = core::StandardRotation;
 
 using UsingOnvifMedia2Type = nx::core::resource::UsingOnvifMedia2Type;
 
-using Camera = QnVirtualCameraResourcePtr;
-using Cameras = QnVirtualCameraResourceList;
+using Camera = core::CameraResourcePtr;
+using Cameras = core::CameraResourceList;
 
 using MotionType = nx::vms::api::MotionType;
 using StreamIndex = nx::vms::api::StreamIndex;
@@ -445,11 +445,10 @@ State updateDuplicateLogicalIdInfo(State state)
     const auto currentLogicalId = state.singleCameraSettings.logicalId();
 
     const auto isSameLogicalId =
-        [&currentId, &currentLogicalId](const Camera& camera)
-        {
-            return camera->logicalId() == currentLogicalId
-                && camera->getId() != currentId;
-        };
+        [&currentId, &currentLogicalId](const QnVirtualCameraResourcePtr& camera)
+    {
+        return camera->logicalId() == currentLogicalId && camera->getId() != currentId;
+    };
 
     if (currentLogicalId > 0)
     {
@@ -966,7 +965,7 @@ State loadSingleCameraProperties(
     state.devicesDescription.hasObjectDetection =
         calculateSingleCameraObjectDetectionSupport(state);
 
-    state.virtualCameraIgnoreTimeZone = singleCamera->virtualCameraIgnoreTimeZone();
+    state.virtualCameraIgnoreTimeZone = singleCamera->ignoreTimeZone();
 
     state.singleCameraSettings.audioInputDeviceId = singleCamera->audioInputDeviceId();
     state.singleCameraSettings.audioOutputDeviceId = singleCamera->audioOutputDeviceId();
@@ -981,9 +980,7 @@ State loadSingleCameraProperties(
     return state;
 }
 
-void initKeepCameraTimeSettingsDefaultStates(
-    const QnVirtualCameraResourceList& cameras,
-    State* state)
+void initKeepCameraTimeSettingsDefaultStates(const core::CameraResourceList& cameras, State* state)
 {
     state->expert.isKeepCameraTimeSettingsDefault = std::ranges::all_of(cameras,
         [](const auto& camera)
@@ -998,8 +995,7 @@ void initKeepCameraTimeSettingsDefaultStates(
 }
 
 void initRemoteArchiveSynchronizationEnabledDefaultStates(
-    const QnVirtualCameraResourceList& cameras,
-    State* state)
+    const core::CameraResourceList& cameras, State* state)
 {
     state->expert.isRemoteArchiveSynchronizationEnabledDefault = std::ranges::all_of(cameras,
         [](const auto& camera)
@@ -1212,12 +1208,9 @@ State CameraSettingsDialogStateReducer::updatePtzSettings(
 
     if (state.hasStoppablePtz())
     {
-        fetchFromCameras<bool>(state.expert.doNotSendStopPtzCommand, cameras,
-            [](const Camera& camera)
-            {
-                const auto clientCamera = camera.dynamicCast<core::CameraResource>();
-                return !(clientCamera && clientCamera->autoSendPtzStopCommand());
-            });
+        fetchFromCameras<bool>(state.expert.doNotSendStopPtzCommand,
+            cameras,
+            [](const Camera& camera) { return !camera->autoSendPtzStopCommand(); });
     }
 
     const auto hasPtzSensitivity =
@@ -1647,8 +1640,7 @@ State CameraSettingsDialogStateReducer::loadCameras(
 }
 
 State CameraSettingsDialogStateReducer::handleMotionTypeChanged(
-    State state,
-    const QnVirtualCameraResourceList& cameras)
+    State state, const core::CameraResourceList& cameras)
 {
     NX_VERBOSE(NX_SCOPE_TAG, "%1 for cameras %2", __func__, cameras);
 
@@ -1665,8 +1657,7 @@ State CameraSettingsDialogStateReducer::handleMotionTypeChanged(
 }
 
 State CameraSettingsDialogStateReducer::handleMotionForcedChanged(
-    State state,
-    const QnVirtualCameraResourceList& cameras)
+    State state, const core::CameraResourceList& cameras)
 {
     NX_VERBOSE(NX_SCOPE_TAG, "%1 for cameras %2", __func__, cameras);
 
@@ -1683,8 +1674,7 @@ State CameraSettingsDialogStateReducer::handleMotionForcedChanged(
 }
 
 State CameraSettingsDialogStateReducer::handleDualStreamingChanged(
-    State state,
-    const QnVirtualCameraResourceList& cameras)
+    State state, const core::CameraResourceList& cameras)
 {
     NX_VERBOSE(NX_SCOPE_TAG, "%1 for cameras %2", __func__, cameras);
 
@@ -1706,8 +1696,7 @@ State CameraSettingsDialogStateReducer::handleDualStreamingChanged(
 }
 
 State CameraSettingsDialogStateReducer::handleMediaStreamsChanged(
-    State state,
-    const QnVirtualCameraResourceList& cameras)
+    State state, const core::CameraResourceList& cameras)
 {
     NX_VERBOSE(NX_SCOPE_TAG, "%1 for cameras %2", __func__, cameras);
 
@@ -1729,8 +1718,7 @@ State CameraSettingsDialogStateReducer::handleMediaStreamsChanged(
 }
 
 State CameraSettingsDialogStateReducer::handleMotionStreamChanged(
-    State state,
-    const QnVirtualCameraResourceList& cameras)
+    State state, const core::CameraResourceList& cameras)
 {
     NX_VERBOSE(NX_SCOPE_TAG, "%1 for cameras %2", __func__, cameras);
 
@@ -1748,8 +1736,7 @@ State CameraSettingsDialogStateReducer::handleMotionStreamChanged(
 }
 
 State CameraSettingsDialogStateReducer::handleMotionRegionsChanged(
-    State state,
-    const QnVirtualCameraResourceList& cameras)
+    State state, const core::CameraResourceList& cameras)
 {
     NX_VERBOSE(NX_SCOPE_TAG, "%1 for cameras %2", __func__, cameras);
 
@@ -1761,8 +1748,7 @@ State CameraSettingsDialogStateReducer::handleMotionRegionsChanged(
 }
 
 State CameraSettingsDialogStateReducer::handleStreamUrlsChanged(
-    State state,
-    const QnVirtualCameraResourceList& cameras)
+    State state, const core::CameraResourceList& cameras)
 {
     NX_VERBOSE(NX_SCOPE_TAG, "%1 for cameras %2", __func__, cameras);
 
@@ -1773,8 +1759,7 @@ State CameraSettingsDialogStateReducer::handleStreamUrlsChanged(
 }
 
 State CameraSettingsDialogStateReducer::handleCompatibleObjectTypesMaybeChanged(
-    State state,
-    const QnVirtualCameraResourceList& cameras)
+    State state, const core::CameraResourceList& cameras)
 {
     NX_VERBOSE(NX_SCOPE_TAG, "%1 for cameras %2", __func__, cameras);
 
@@ -1798,8 +1783,7 @@ State CameraSettingsDialogStateReducer::handleCompatibleObjectTypesMaybeChanged(
 }
 
 State CameraSettingsDialogStateReducer::handleStatusChanged(
-    State state,
-    const QnVirtualCameraResourceList& cameras)
+    State state, const core::CameraResourceList& cameras)
 {
     NX_VERBOSE(NX_SCOPE_TAG, "%1 for cameras %2", __func__, cameras);
 
@@ -1821,8 +1805,7 @@ State CameraSettingsDialogStateReducer::handleStatusChanged(
 }
 
 State CameraSettingsDialogStateReducer::handleMediaCapabilitiesChanged(
-    State state,
-    const QnVirtualCameraResourceList& cameras)
+    State state, const core::CameraResourceList& cameras)
 {
     NX_VERBOSE(NX_SCOPE_TAG, "%1 for cameras %2", __func__, cameras);
 
@@ -1836,7 +1819,7 @@ State CameraSettingsDialogStateReducer::handleMediaCapabilitiesChanged(
 }
 
 State CameraSettingsDialogStateReducer::handleAudioEnabledChanged(
-    State state, const QnVirtualCameraResourceList& cameras)
+    State state, const core::CameraResourceList& cameras)
 {
     NX_VERBOSE(NX_SCOPE_TAG, "%1 for cameras %2", __func__, cameras);
 

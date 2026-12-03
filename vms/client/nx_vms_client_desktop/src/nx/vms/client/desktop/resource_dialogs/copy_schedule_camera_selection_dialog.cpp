@@ -6,6 +6,7 @@
 
 #include <core/misc/schedule_task.h>
 #include <core/resource/camera_resource.h>
+#include <nx/vms/client/core/resource/camera_resource.h>
 #include <nx/vms/client/desktop/help/help_topic.h>
 #include <nx/vms/client/desktop/help/help_topic_accessor.h>
 #include <nx/vms/client/desktop/resource_dialogs/details/filtered_resource_view_widget.h>
@@ -32,10 +33,10 @@ AlertTextProvider initAlertTextProvider(const CameraSettingsDialogState& setting
                 ? settings.singleCameraProperties.hasVideo
                 : settings.devicesDescription.supportsVideo == CombinedValue::All;
 
-            QnVirtualCameraResourceList cameras;
+            core::CameraResourceList cameras;
             for (const auto& resource: resources)
             {
-                if (auto camera = resource.dynamicCast<QnVirtualCameraResource>())
+                if (auto camera = resource.dynamicCast<core::CameraResource>())
                     cameras.append(camera);
             }
 
@@ -54,13 +55,9 @@ AlertTextProvider initAlertTextProvider(const CameraSettingsDialogState& setting
                 }
             }
 
-            const bool canApplySchedule = std::ranges::all_of(
-                cameras,
-                [schedule = settings.recording.schedule()]
-                    (const QnVirtualCameraResourcePtr& camera)
-                {
-                    return camera->canApplySchedule(schedule);
-                });
+            const bool canApplySchedule = std::ranges::all_of(cameras,
+                [schedule = settings.recording.schedule()](const core::CameraResourcePtr& camera)
+                { return camera->canApplySchedule(schedule); });
             if (!canApplySchedule)
             {
                 alertRows.append(CopyScheduleCameraSelectionDialog::tr(
@@ -100,7 +97,7 @@ ResourceFilter supportsSchedule(const CameraSettingsDialogState& settings)
             if (resource->getId() == selfId)
                 return false;
 
-            if (auto camera = resource.dynamicCast<QnVirtualCameraResource>())
+            if (auto camera = resource.dynamicCast<core::CameraResource>())
                 return camera->supportsSchedule();
 
             return false;
@@ -109,14 +106,13 @@ ResourceFilter supportsSchedule(const CameraSettingsDialogState& settings)
 
 ResourceValidator canApplySchedule(const CameraSettingsDialogState& settings)
 {
-    return
-        [schedule = settings.recording.schedule()](const QnResourcePtr& resource)
-        {
-            if (auto camera = resource.dynamicCast<QnVirtualCameraResource>())
-                return camera->canApplySchedule(schedule);
+    return [schedule = settings.recording.schedule()](const QnResourcePtr& resource)
+    {
+        if (auto camera = resource.dynamicCast<core::CameraResource>())
+            return camera->canApplySchedule(schedule);
 
-            return false;
-        };
+        return false;
+    };
 }
 
 QWidget* createCheckBoxFooterWidget()

@@ -13,6 +13,7 @@
 #include <nx/vms/api/data/camera_attributes_data.h>
 #include <nx/vms/api/data/license_data.h>
 #include <nx/vms/api/types/resource_types.h>
+#include <nx/vms/client/core/resource/camera_resource.h>
 #include <nx/vms/client/desktop/common/utils/item_view_hover_tracker.h>
 #include <nx/vms/client/desktop/common/widgets/tree_view.h>
 #include <nx/vms/client/desktop/resource_dialogs/backup_settings_view_common.h>

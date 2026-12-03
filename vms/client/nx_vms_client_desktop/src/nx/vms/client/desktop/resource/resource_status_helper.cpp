@@ -15,6 +15,7 @@
 #include <core/resource_access/resource_access_filter.h>
 #include <nx/utils/scoped_connections.h>
 #include <nx/vms/client/core/access/access_controller.h>
+#include <nx/vms/client/core/resource/camera_resource.h>
 #include <nx/vms/client/desktop/application_context.h>
 #include <nx/vms/client/desktop/license/utils.h>
 #include <nx/vms/client/desktop/menu/action.h>
@@ -65,7 +66,7 @@ private:
     QPointer<WindowContext> m_context;
     QnResourcePtr m_resource;
     AccessController::NotifierHelper m_accessNotifier;
-    QnVirtualCameraResourcePtr m_camera;
+    core::CameraResourcePtr m_camera;
     std::unique_ptr<nx::vms::license::SingleCamLicenseStatusHelper> m_licenseHelper;
     nx::utils::ScopedConnections m_contextConnections;
     nx::utils::ScopedConnections m_resourceConnections;
@@ -190,7 +191,7 @@ void ResourceStatusHelper::Private::setResource(QnResource* value)
     m_accessNotifier.reset();
 
     m_resource = value ? value->toSharedPointer() : QnResourcePtr();
-    m_camera = m_resource.objectCast<QnVirtualCameraResource>();
+    m_camera = m_resource.objectCast<core::CameraResource>();
 
     if (m_resource)
     {

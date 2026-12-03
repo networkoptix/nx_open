@@ -4,7 +4,7 @@
 
 #include <QtCore/QCoreApplication>
 
-#include <core/resource/resource_fwd.h>
+#include <nx/vms/client/core/resource/resource_fwd.h>
 
 namespace nx::vms::client::desktop {
 
@@ -16,8 +16,7 @@ class NX_VMS_CLIENT_DESKTOP_API CameraSettingsDialogStateConversionFunctions
 
 public:
     static void applyStateToCameras(
-        const CameraSettingsDialogState& state,
-        const QnVirtualCameraResourceList& cameras);
+        const CameraSettingsDialogState& state, const core::CameraResourceList& cameras);
 };
 
 } // namespace nx::vms::client::desktop

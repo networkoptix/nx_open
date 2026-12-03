@@ -18,6 +18,7 @@
 #include <nx/utils/qt_helpers.h>
 #include <nx/utils/uuid.h>
 #include <nx/vms/client/core/access/access_controller.h>
+#include <nx/vms/client/core/resource/camera_resource.h>
 #include <nx/vms/client/core/resource/layout_resource.h>
 #include <nx/vms/client/core/resource/resource_descriptor_helpers.h>
 #include <nx/vms/client/core/skin/skin.h>
@@ -202,7 +203,7 @@ void AlarmLayoutHandler::adjustLayoutCellAspectRatio(QnWorkbenchLayout* layout)
             {
                 if (auto resource = core::getResourceByDescriptor(item.resource))
                 {
-                    if (auto camera = resource.objectCast<QnVirtualCameraResource>())
+                    if (auto camera = resource.objectCast<core::CameraResource>())
                     {
                         const auto result = camera->aspectRatioRotated();
                         if (result.isValid())

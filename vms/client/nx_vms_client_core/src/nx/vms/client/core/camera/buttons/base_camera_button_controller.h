@@ -3,8 +3,8 @@
 #pragma once
 
 #include <common/common_globals.h>
-#include <core/resource/resource_fwd.h>
 #include <nx/utils/impl_ptr.h>
+#include <nx/vms/client/core/resource/resource_fwd.h>
 
 #include "abstract_camera_button_controller.h"
 
@@ -55,7 +55,7 @@ protected:
 
     bool hasRequiredPermissions() const;
 
-    QnVirtualCameraResourcePtr camera() const;
+    CameraResourcePtr camera() const;
 
     /**
      * Adds or updates button record.

@@ -4,6 +4,7 @@
 
 #include <gtest/gtest.h>
 
+#include <core/resource/media_server_resource.h>
 #include <core/resource/resource_property_key.h>
 #include <core/resource_management/resource_pool.h>
 #include <nx/utils/impl_ptr.h>
@@ -14,8 +15,8 @@
 #include <nx/vms/client/desktop/resource_properties/camera/utils/camera_settings_dialog_state_conversion_functions.h>
 #include <nx/vms/client/desktop/resource_properties/camera/watchers/camera_settings_remote_changes_watcher.h>
 #include <nx/vms/client/desktop/system_context.h>
+#include <nx/vms/client/desktop/test_support/client_camera_resource_stub.h>
 #include <nx/vms/client/desktop/test_support/test_context.h>
-#include <nx/vms/common/resource/camera_resource_stub.h>
 
 namespace nx::vms::client::desktop {
 
@@ -81,7 +82,7 @@ public:
     Store& store() { return *m_store; }
     const State& state() const { return m_store->state(); }
 
-    void setCameras(const QnVirtualCameraResourceList& cameras)
+    void setCameras(const core::CameraResourceList& cameras)
     {
         m_store->loadCameras(cameras, nullptr, nullptr);
         m_changesWatcher->setCameras(cameras);
@@ -102,17 +103,25 @@ public:
         <= QnVirtualCameraResource::kMaximumMotionDetectionPixels);
 
 protected:
-    CameraResourceStubPtr makeCamera(
-        const QSize& primaryResolution = highResolution1,
+    ClientCameraResourceStubPtr makeCamera(const QSize& primaryResolution = highResolution1,
         const QSize& secondaryResolution = lowResolution1)
     {
-        CameraResourceStubPtr camera(
-            new CameraResourceStub(primaryResolution, secondaryResolution));
+        ClientCameraResourceStubPtr camera(
+            new ClientCameraResourceStub(primaryResolution, secondaryResolution));
+
+        // Client Camera status depends on its parent Server status.
+        if (!m_server)
+        {
+            m_server = addServer();
+            m_server->setStatus(nx::vms::api::ResourceStatus::online);
+        }
+        camera->setParentId(m_server->getId());
         systemContext()->resourcePool()->addResource(camera);
         return camera;
     }
 
 private:
+    QnMediaServerResourcePtr m_server;
     nx::utils::ImplPtr<Store> m_store;
     nx::utils::ImplPtr<CameraSettingsRemoteChangesWatcher> m_changesWatcher;
 };
@@ -489,7 +498,7 @@ TEST_F(CameraSettingsMotionStreamsTest, disableDualStreamingMultiple)
     NX_ASSERT(camera2->motionStreamIndex() == makeStreamIndex(StreamIndex::secondary, false));
     NX_ASSERT(camera2->hasDualStreaming());
 
-    QnVirtualCameraResourceList cameras{camera1, camera2};
+    core::CameraResourceList cameras{camera1, camera2};
 
     // Cameras without motion detection do not depend on dual streaming.
     setCameras(cameras);

@@ -9,6 +9,7 @@
 #include <QtCore/QJsonObject>
 
 #include <core/resource/layout_resource.h>
+#include <core/resource/media_server_resource.h>
 #include <core/resource/resource_property_key.h>
 #include <core/resource_management/resource_pool.h>
 #include <nx/vms/api/analytics/device_agent_active_setting_changed_response.h>
@@ -17,9 +18,9 @@
 #include <nx/vms/client/desktop/resource_properties/camera/utils/camera_settings_dialog_state_conversion_functions.h>
 #include <nx/vms/client/desktop/resource_properties/camera/widgets/private/motion_stream_alerts.h>
 #include <nx/vms/client/desktop/system_context.h>
+#include <nx/vms/client/desktop/test_support/client_camera_resource_stub.h>
 #include <nx/vms/client/desktop/test_support/test_context.h>
 #include <nx/vms/common/resource/analytics_engine_resource.h>
-#include <nx/vms/common/resource/camera_resource_stub.h>
 #include <nx/vms/common/system_settings.h>
 
 #include "../../../analytics/analytics_settings_test_fixture.h"
@@ -105,20 +106,30 @@ public:
     using Reducer = CameraSettingsDialogStateReducer;
 
 protected:
-    CameraResourceStubPtr createCamera() const
+    void addCameraToPool(const ClientCameraResourceStubPtr& camera) const
     {
-        const auto resourcePool = systemContext()->resourcePool();
-        const auto camera = CameraResourceStubPtr(new CameraResourceStub());
-        resourcePool->addResource(camera);
+        // Client Camera status depends on its parent Server status.
+        if (!m_server)
+        {
+            m_server = addServer();
+            m_server->setStatus(nx::vms::api::ResourceStatus::online);
+        }
+        camera->setParentId(m_server->getId());
+        systemContext()->resourcePool()->addResource(camera);
+    }
+
+    ClientCameraResourceStubPtr createCamera() const
+    {
+        const auto camera = ClientCameraResourceStubPtr(new ClientCameraResourceStub());
+        addCameraToPool(camera);
         return camera;
     }
 
-    CameraResourceStubPtr createNvrCamera() const
+    ClientCameraResourceStubPtr createNvrCamera() const
     {
-        const auto resourcePool = systemContext()->resourcePool();
-        const auto camera = CameraResourceStubPtr(new CameraResourceStub());
+        const auto camera = ClientCameraResourceStubPtr(new ClientCameraResourceStub());
         camera->markCameraAsNvr();
-        resourcePool->addResource(camera);
+        addCameraToPool(camera);
         return camera;
     }
 
@@ -131,6 +142,9 @@ protected:
         s.readOnly = false;
         return s;
     }
+
+private:
+    mutable QnMediaServerResourcePtr m_server;
 };
 
 TEST_F(CameraSettingsDialogStateReducerTest, recordingPeriodsBasicChecks)
@@ -169,7 +183,7 @@ TEST_F(CameraSettingsDialogStateReducerTest, recordingPeriodsMaxArchiveDaysLimit
 
 TEST_F(CameraSettingsDialogStateReducerTest, recordingPeriodsApplicableChecks)
 {
-    const QnVirtualCameraResourceList cameras = {createCamera(), createCamera()};
+    const core::CameraResourceList cameras = {createCamera(), createCamera()};
 
     // Same recording periods values, same "manual" mode.
     cameras[0]->setMinPeriod(std::chrono::days(1));
@@ -331,7 +345,7 @@ TEST_F(CameraSettingsDialogStateReducerTest, brushFpsIsValidAfterCleanSchedule)
 
     const auto camera = createCamera();
     camera->setMaxFps(kDefaultFps);
-    const QnVirtualCameraResourceList cameras{camera};
+    const core::CameraResourceList cameras{camera};
 
     State initial = Reducer::loadCameras({}, cameras);
 
@@ -357,7 +371,7 @@ TEST_F(CameraSettingsDialogStateReducerTest, scheduleFpsIsValidAfterCameraUpdate
     const auto camera = createCamera();
     camera->setStatus(nx::vms::api::ResourceStatus::online);
     camera->setMaxFps(k60Fps);
-    QnVirtualCameraResourceList cameras{camera};
+    core::CameraResourceList cameras{camera};
     ASSERT_TRUE(camera->getScheduleTasks().empty());
 
     State first = Reducer::loadCameras({}, cameras);
@@ -417,7 +431,7 @@ TEST_F(CameraSettingsDialogStateReducerTest, maxInitialScheduleFpsForUnauthorize
 // If clean schedule, fps brush should be reset to a default value.
 TEST_F(CameraSettingsDialogStateReducerTest, brushQualityIsLoaded)
 {
-    const QnVirtualCameraResourceList cameras{createCamera()};
+    const core::CameraResourceList cameras{createCamera()};
 
     static constexpr auto kCustomQuality = Qn::StreamQuality::low;
 
@@ -559,8 +573,8 @@ TEST_F(CameraSettingsDialogStateReducerTest, brushFpsChangeFromFpsLockedBitrate)
     static constexpr float kCustomBitrate = 0.5f;
 
     // At low resolution and fps all qualities get the minimal suggested bitrate.
-    const auto camera = CameraResourceStubPtr(new CameraResourceStub(QSize(320, 240)));
-    systemContext()->resourcePool()->addResource(camera);
+    const auto camera = ClientCameraResourceStubPtr(new ClientCameraResourceStub(QSize(320, 240)));
+    addCameraToPool(camera);
     camera->setMaxFps(kDefaultFps);
 
     State state = Reducer::loadCameras({}, {camera});
@@ -850,7 +864,7 @@ TEST_F(CameraSettingsDialogStateReducerTest, noScheduleAlertsWithDifferentDevice
         Qn::StreamQuality::normal,
         kSomeFps));
 
-    CameraResourceStubPtr dtsBasedCamera = createNvrCamera();
+    ClientCameraResourceStubPtr dtsBasedCamera = createNvrCamera();
 
     State noAlert = Reducer::loadCameras({}, {camera, dtsBasedCamera});
     ASSERT_TRUE(!noAlert.scheduleAlerts);
@@ -891,7 +905,7 @@ TEST_F(CameraSettingsDialogStateReducerTest, virtualCameraIgnoreTimeZone)
     // Test default camera state.
     const auto camera = createCamera();
 
-    ASSERT_FALSE(camera->virtualCameraIgnoreTimeZone());
+    ASSERT_FALSE(camera->ignoreTimeZone());
     State state2 = Reducer::loadCameras({}, {camera});
     ASSERT_FALSE(state2.virtualCameraIgnoreTimeZone);
 
@@ -899,7 +913,7 @@ TEST_F(CameraSettingsDialogStateReducerTest, virtualCameraIgnoreTimeZone)
     ASSERT_EQ(state2.devicesDescription.isVirtualCamera, CombinedValue::None);
     state2 = Reducer::setVirtualCameraIgnoreTimeZone(std::move(state2), true);
     CameraSettingsDialogStateConversionFunctions::applyStateToCameras(state2, {camera});
-    ASSERT_FALSE(camera->virtualCameraIgnoreTimeZone());
+    ASSERT_FALSE(camera->ignoreTimeZone());
 
     // Test value setting for virtual cameras.
     camera->addFlags(Qn::virtual_camera);
@@ -907,7 +921,7 @@ TEST_F(CameraSettingsDialogStateReducerTest, virtualCameraIgnoreTimeZone)
     ASSERT_EQ(state3.devicesDescription.isVirtualCamera, CombinedValue::All);
     state3 = Reducer::setVirtualCameraIgnoreTimeZone(std::move(state3), true);
     CameraSettingsDialogStateConversionFunctions::applyStateToCameras(state3, {camera});
-    ASSERT_TRUE(camera->virtualCameraIgnoreTimeZone());
+    ASSERT_TRUE(camera->ignoreTimeZone());
 }
 
 TEST_F(CameraSettingsDialogStateReducerTest, analyzedStreamIndexAndVisibility)
@@ -1055,7 +1069,7 @@ TEST_F(CameraSettingsDialogStateReducerTest, webPageMultipleCamerasCustomPort)
     auto camera1 = createCamera();
     camera1->setCustomWebPagePort(555);
     auto camera2 = createCamera();
-    QnVirtualCameraResourceList cameras{camera1, camera2};
+    core::CameraResourceList cameras{camera1, camera2};
     State state = Reducer::loadCameras({}, cameras);
     EXPECT_FALSE(state.expert.customWebPagePort.hasValue());
     State changed = Reducer::setCustomWebPagePort(std::move(state), 80);
@@ -1070,7 +1084,7 @@ TEST_F(CameraSettingsDialogStateReducerTest, cameraRotationSaveLoad)
     using StandardRotation = nx::vms::client::core::StandardRotation;
 
     auto camera = createCamera();
-    QnVirtualCameraResourceList cameras{camera};
+    core::CameraResourceList cameras{camera};
     State first = Reducer::loadCameras({}, cameras);
     ASSERT_TRUE(first.imageControl.rotationAvailable);
     ASSERT_TRUE(first.imageControl.rotation.hasValue());

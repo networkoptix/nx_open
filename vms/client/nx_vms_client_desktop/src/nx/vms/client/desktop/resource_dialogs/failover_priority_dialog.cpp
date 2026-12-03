@@ -5,6 +5,7 @@
 
 #include <core/resource/camera_resource.h>
 #include <core/resource_management/resource_pool.h>
+#include <nx/vms/client/core/resource/camera_resource.h>
 #include <nx/vms/client/desktop/application_context.h>
 #include <nx/vms/client/desktop/help/help_topic.h>
 #include <nx/vms/client/desktop/help/help_topic_accessor.h>
@@ -34,10 +35,8 @@ FailoverPriorityDialog::FailoverPriorityDialog(QWidget* parent):
                 return;
 
             qnResourcesChangesManager->saveCameras(modifiedFailoverPriority.keys(),
-                [&modifiedFailoverPriority](const QnVirtualCameraResourcePtr& camera)
-                {
-                    camera->setFailoverPriority(modifiedFailoverPriority[camera]);
-                });
+                [&modifiedFailoverPriority](const core::CameraResourcePtr& camera)
+                { camera->setFailoverPriority(modifiedFailoverPriority[camera]); });
         };
 }
 

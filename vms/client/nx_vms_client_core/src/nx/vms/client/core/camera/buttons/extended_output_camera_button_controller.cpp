@@ -12,6 +12,7 @@
 #include <nx/vms/client/core/camera/buttons/intercom_helper.h>
 #include <nx/vms/client/core/camera/iomodule/io_module_monitor.h>
 #include <nx/vms/client/core/io_ports/io_ports_compatibility_interface.h>
+#include <nx/vms/client/core/resource/camera_resource.h>
 #include <nx/vms/client/core/system_context.h>
 #include <nx/vms/event/action_parameters.h>
 
@@ -92,21 +93,20 @@ struct ExtendedOutputCameraButtonController::Private
 
 void ExtendedOutputCameraButtonController::Private::updateOutputs()
 {
-    const auto newOutputs =
-        [this]()
-        {
-            const auto camera = q->camera();
-            OutputsSet result;
-            if (!camera || !q->hasRequiredPermissions())
-                return result;
-
-            result = outputSetFromFlags(camera->extendedOutputs()).intersect(allowedOutputs);
-            const auto it = result.find(ExtendedCameraOutput::autoTracking);
-            if (it != result.end() && !activeObjectTracking)
-                result.erase(it);
-
+    const auto newOutputs = [this]()
+    {
+        const auto camera = q->camera();
+        OutputsSet result;
+        if (!camera || !q->hasRequiredPermissions())
             return result;
-        }();
+
+        result = outputSetFromFlags(camera->extendedOutputs()).intersect(allowedOutputs);
+        const auto it = result.find(ExtendedCameraOutput::autoTracking);
+        if (it != result.end() && !activeObjectTracking)
+            result.erase(it);
+
+        return result;
+    }();
 
     if (outputs == newOutputs)
         return;

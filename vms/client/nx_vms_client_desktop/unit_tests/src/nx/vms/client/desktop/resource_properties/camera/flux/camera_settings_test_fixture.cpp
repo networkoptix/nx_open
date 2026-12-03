@@ -2,6 +2,7 @@
 
 #include "camera_settings_test_fixture.h"
 
+#include <core/resource/media_server_resource.h>
 #include <core/resource_management/resource_pool.h>
 #include <nx/vms/client/desktop/resource_properties/camera/utils/camera_settings_dialog_state_conversion_functions.h>
 #include <nx/vms/client/desktop/resource_properties/camera/watchers/camera_settings_analytics_engines_watcher.h>
@@ -34,7 +35,10 @@ struct CameraSettingsTestFixture::Private
 {
 
     std::unique_ptr<CameraSettingsAnalyticsEnginesWatcherStub> analyticsEnginesWatcher;
-    StubCameraResourceList cameras;
+    ClientCameraResourceStubList cameras;
+
+    /** Client Camera status depends on its parent Server status. */
+    QnMediaServerResourcePtr server;
 
     Private()
     {
@@ -62,9 +66,9 @@ CameraSettingsTestFixture::~CameraSettingsTestFixture()
 {
 }
 
-CameraResourceStubPtr CameraSettingsTestFixture::givenCamera(CameraFeatures features)
+ClientCameraResourceStubPtr CameraSettingsTestFixture::givenCamera(CameraFeatures features)
 {
-    const auto camera = CameraResourceStubPtr(new CameraResourceStub());
+    const auto camera = ClientCameraResourceStubPtr(new ClientCameraResourceStub());
     if (!features.testFlag(CameraFeature::motion))
         camera->setMotionType(MotionType::none);
 
@@ -78,6 +82,12 @@ CameraResourceStubPtr CameraSettingsTestFixture::givenCamera(CameraFeatures feat
     if (features.testFlag(CameraFeature::remoteArchive))
         camera->setCameraCapabilities(nx::vms::api::DeviceCapability::remoteArchive);
 
+    if (!d->server)
+    {
+        d->server = addServer();
+        d->server->setStatus(nx::vms::api::ResourceStatus::online);
+    }
+    camera->setParentId(d->server->getId());
     systemContext()->resourcePool()->addResource(camera);
     d->cameras.push_back(camera);
 
@@ -91,7 +101,7 @@ CameraResourceStubPtr CameraSettingsTestFixture::givenCamera(CameraFeatures feat
     return camera;
 }
 
-StubCameraResourceList CameraSettingsTestFixture::cameras() const
+ClientCameraResourceStubList CameraSettingsTestFixture::cameras() const
 {
     return d->cameras;
 }
@@ -101,7 +111,7 @@ void CameraSettingsTestFixture::whenChangesAreSaved()
     CameraSettingsDialogStateConversionFunctions::applyStateToCameras(state(), d->cameras);
 }
 
-void CameraSettingsTestFixture::whenCameraRemoved(CameraResourceStubPtr camera)
+void CameraSettingsTestFixture::whenCameraRemoved(ClientCameraResourceStubPtr camera)
 {
     d->cameras.removeOne(camera);
     systemContext()->resourcePool()->removeResource(camera);
@@ -113,8 +123,8 @@ void CameraSettingsTestFixture::whenCameraRemoved(CameraResourceStubPtr camera)
         /*accessWatcher*/ nullptr);
 }
 
-void CameraSettingsTestFixture::whenCameraStatusChangedTo(CameraResourceStubPtr camera,
-    nx::vms::api::ResourceStatus status)
+void CameraSettingsTestFixture::whenCameraStatusChangedTo(
+    ClientCameraResourceStubPtr camera, nx::vms::api::ResourceStatus status)
 {
     camera->setStatus(status);
     dispatch(Reducer::handleStatusChanged, d->cameras);
@@ -127,9 +137,7 @@ void CameraSettingsTestFixture::whenCameraStatusChangedTo(nx::vms::api::Resource
 }
 
 void CameraSettingsTestFixture::whenCameraFeaturesEnabled(
-    CameraResourceStubPtr camera,
-    CameraFeatures features,
-    bool on)
+    ClientCameraResourceStubPtr camera, CameraFeatures features, bool on)
 {
     if (features.testFlag(CameraFeature::motion))
     {

@@ -4,8 +4,8 @@
 
 #include <QtCore/QObject>
 
-#include <core/resource/resource_fwd.h>
 #include <nx/utils/impl_ptr.h>
+#include <nx/vms/client/core/resource/resource_fwd.h>
 
 namespace nx::vms::client::desktop {
 
@@ -22,7 +22,7 @@ public:
 
     virtual ~CameraSettingsPtzCapabilitiesWatcher() override;
 
-    void setCameras(const QnVirtualCameraResourceSet& value);
+    void setCameras(const core::CameraResourceList& value);
 
 private:
     struct Private;

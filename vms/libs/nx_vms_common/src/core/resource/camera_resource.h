@@ -37,13 +37,8 @@
 #include <utils/common/aspect_ratio.h>
 
 class QAuthenticator;
-class QnAbstractArchiveDelegate;
 class QnResourceData;
 class QnMotionRegion;
-
-namespace nx::core::resource { class AbstractRemoteArchiveManager; }
-namespace nx::media { enum class StreamEvent; }
-namespace CameraDiagnostics { class Result; }
 
 class NX_VMS_COMMON_API QnVirtualCameraResource:
     public QnMediaResource,
@@ -149,9 +144,6 @@ public:
     void setAuth(const QString &user, const QString &password);
     void setAuth(const QAuthenticator &auth);
 
-    void setDefaultAuth(const QString &user, const QString &password);
-    void setDefaultAuth(const QAuthenticator &auth);
-
     /**
      * Parse user and password from the colon-delimited string.
      */
@@ -164,40 +156,11 @@ public:
 
     /* By default, it is rtsp port (554). */
     virtual int mediaPort() const;
-    void setMediaPort(int value);
-
-    // This value is updated by discovery process.
-    QDateTime getLastDiscoveredTime() const;
-    void setLastDiscoveredTime(const QDateTime &time);
-
-    // All data readers and any sockets will use this number as timeout value.
-    virtual std::chrono::milliseconds getNetworkTimeout() const;
 
     // In some cases it is necessary to update only a couple of field from just discovered resource.
     virtual bool mergeResourcesIfNeeded(const QnVirtualCameraResourcePtr& source);
 
     virtual int getChannel() const;
-
-    /**
-     * Receives the check result: noError if the device is online, otherwise the reason why it is
-     * not.
-     */
-    using CheckIfOnlineHandler = std::function<void(CameraDiagnostics::Result)>;
-
-    /**
-     * Synchronous version of \a checkIfOnlineAsync(). Returns CannotEstablishConnectionResult if
-     * the check does not complete in time.
-     */
-    CameraDiagnostics::Result checkIfOnline();
-
-    /**
-     * Checks if camera is online
-     * \param completionHandler Invoked on check completion.
-     * \note Implementation MUST check not only camera address:port accessibility, but also check
-     * some unique parameters of camera
-     * \note Default implementation returns NotImplementedResult
-     */
-    virtual void checkIfOnlineAsync(CheckIfOnlineHandler completionHandler);
 
     static nx::Uuid physicalIdToId(const QString& uniqId);
 
@@ -205,13 +168,9 @@ public:
 
     static QString mediaPortKey();
 
-    void setAudioSupported(bool isSupported);
     virtual bool isAudioSupported() const;
 
     bool isIOModule() const;
-    int motionWindowCount() const;
-    int motionMaskWindowCount() const;
-    int motionSensWindowCount() const;
     bool hasTwoWayAudio() const;
 
     Ptz::Capabilities getPtzCapabilities(
@@ -221,15 +180,8 @@ public:
     bool hasAnyOfPtzCapabilities(
         Ptz::Capabilities capabilities,
         nx::vms::common::ptz::Type ptzType = nx::vms::common::ptz::Type::operational) const;
-    void setPtzCapabilities(
-        Ptz::Capabilities capabilities,
+    void setPtzCapabilities(Ptz::Capabilities capabilities,
         nx::vms::common::ptz::Type ptzType = nx::vms::common::ptz::Type::operational);
-    void setPtzCapability(
-        Ptz::Capabilities capability,
-        bool value,
-        nx::vms::common::ptz::Type ptzType = nx::vms::common::ptz::Type::operational);
-
-    bool canSwitchPtzPresetTypes() const;
 
     /**
      * Actual motion type used when the `MotionType::default_` value is selected.
@@ -264,20 +216,14 @@ public:
      */
     void setMotionType(nx::vms::api::MotionType value);
 
-    virtual float getMaxFps(nx::vms::api::StreamIndex streamIndex = nx::vms::api::StreamIndex::primary) const;
-    std::set<double> getAvailableFps(
+    virtual float getMaxFps(
         nx::vms::api::StreamIndex streamIndex = nx::vms::api::StreamIndex::primary) const;
-    float strictFpsToLimits(float initialFps, nx::vms::api::StreamIndex streamIndex = nx::vms::api::StreamIndex::primary) const noexcept;
-
-    void setFpsLimits(float minFps, float maxFps, nx::vms::api::StreamIndex streamIndex = nx::vms::api::StreamIndex::primary);
-    void setMaxFps(float maxFps, nx::vms::api::StreamIndex streamIndex = nx::vms::api::StreamIndex::primary);
-    void setAvailableFps(std::set<double> availableFps,
-        nx::vms::api::StreamIndex streamIndex = nx::vms::api::StreamIndex::primary);
+    void setMaxFps(
+        float maxFps, nx::vms::api::StreamIndex streamIndex = nx::vms::api::StreamIndex::primary);
 
     virtual int reservedSecondStreamFps() const;
 
     QList<QnMotionRegion> getMotionRegionList() const;
-    void setMotionRegionList(const QList<QnMotionRegion>& maskList);
 
     QnMotionRegion getMotionRegion() const;
 
@@ -294,12 +240,6 @@ public:
      */
     bool isRemoteArchiveMotionDetectionEnabled() const;
 
-    /**
-     * Enable or disable motion detection in the remote archive. Actual for the virtual
-     * devices and for the edge devices (with RemoteArchiveCapability).
-     */
-    void setRemoteArchiveMotionDetectionEnabled(bool value);
-
     void setScheduleTasks(const QnScheduleTaskList &scheduleTasks);
     QnScheduleTaskList getScheduleTasks() const;
 
@@ -315,14 +255,8 @@ public:
     /** Returns true if device stores archive on a external system */
     bool isDtsBased() const;
 
-    /** @return True if recording schedule can be configured for this device. */
-    bool supportsSchedule() const;
-
     /** Returns true if it is a analog encoder (described in resource_data.json) */
     bool isAnalogEncoder() const;
-
-    /** Returns true if it is an onvif device camera. */
-    bool isOnvifDevice() const;
 
     /** Returns edge, analog or digital class */
     virtual Qn::LicenseType licenseType() const;
@@ -362,8 +296,6 @@ public:
     void updateCameraMediaCapability(
         std::function<void(nx::vms::api::CameraMediaCapability& capability)> updater);
 
-    virtual QnAbstractArchiveDelegate* createArchiveDelegate() { return 0; }
-
     // Returns user-defined camera name (if not empty), default name otherwise
     QString getUserDefinedName() const;
 
@@ -373,12 +305,6 @@ public:
     QString getDefaultGroupName() const;
     virtual void setDefaultGroupName(const QString& value);
 
-    /**
-     * Set group name (the one is show to the user in client)
-     * This name is set by user.
-     * \a setDefaultGroupName name is generally set automatically (e.g., by server)
-     */
-    void setUserDefinedGroupName( const QString& value );
     virtual QString getGroupId() const;
     virtual void setGroupId(const QString& value);
 
@@ -389,7 +315,6 @@ public:
     void setScheduleEnabled(bool value);
 
     Qn::FailoverPriority failoverPriority() const;
-    void setFailoverPriority(Qn::FailoverPriority value);
 
     void updateAudioRequired();
     void updateAudioRequiredOnDevice(const QString& deviceId);
@@ -439,21 +364,11 @@ public:
      */
     bool isTwoWayAudioEnabled() const;
 
-    /** Sets whether audio transmitting should be enabled or disabled. */
-    void setTwoWayAudioEnabled(bool value);
-
     /** @return ID of device which used as audio output override for the camera. */
     nx::Uuid audioOutputDeviceId() const;
 
     /** @return Redirected audio output (if any) or self. */
     QnVirtualCameraResourcePtr audioOutputDevice() const;
-
-    /**
-     * Sets ID of device which will be used as audio output override for the camera.
-     * @param deviceId Valid another device ID expected. Null ID should be set if this device's
-     *     own audio output is intended to be used.
-     */
-    void setAudioOutputDeviceId(const nx::Uuid& deviceId);
 
     bool isManuallyAdded() const;
     void setManuallyAdded(bool value);
@@ -467,17 +382,8 @@ public:
     /** @return Whether camera hotspots enabled or not. */
     bool cameraHotspotsEnabled() const;
 
-    /** Sets whether camera hotspots enabled or not. */
-    void setCameraHotspotsEnabled(bool enabled);
-
     /** @return List of camera hotspots description data structures. */
     nx::vms::common::CameraHotspotDataList cameraHotspots() const;
-
-    /**
-     * Sets camera hotspots descriptions to the resource as is. Data validity is the responsibility
-     * of the caller.
-     */
-    void setCameraHotspots(const nx::vms::common::CameraHotspotDataList& cameraHotspots);
 
     QString getModel() const;
     void setModel(const QString &model);
@@ -485,11 +391,7 @@ public:
     QString getFirmware() const;
     void setFirmware(const QString &firmware);
 
-    QString getSerialNumber() const;
-    void setSerialNumber(const QString& serialNumber);
-
     bool trustCameraTime() const;
-    void setTrustCameraTime(bool value);
 
     bool keepCameraTimeSettings() const;
     void setKeepCameraTimeSettings(bool value);
@@ -535,20 +437,9 @@ public:
     bool isPrimaryStreamRecorded() const;
 
     /**
-     * Enable or disable primary stream recording. Even if recording is disabled, the stream still
-     * can be used for motion or objects detection.
-     */
-    void setPrimaryStreamRecorded(bool value);
-
-    /**
      * @return Whether primary and secondary streams should record audio track.
      */
     bool isAudioRecorded() const;
-
-    /**
-     * Enable or disable audio track recording for the primary and secondary streams.
-     */
-    void setRecordAudio(bool value);
 
     /**
      * @return Whether secondary stream is not recorded by the server. Even if recording is
@@ -556,15 +447,8 @@ public:
      */
     bool isSecondaryStreamRecorded() const;
 
-    /**
-     * Enable or disable secondary stream recording. Even if recording is disabled, the stream
-     * still can be used for motion or objects detection.
-     */
-    void setSecondaryStreamRecorded(bool value);
-
     void setCameraControlDisabled(bool value);
     bool isCameraControlDisabledInternal() const;
-    virtual bool isCameraControlDisabled() const;
 
     // TODO: #2.4 #rvasilenko #High Move to runtime data
     Qn::CameraStatusFlags statusFlags() const;
@@ -573,47 +457,19 @@ public:
     void addStatusFlags(Qn::CameraStatusFlag value);
     void removeStatusFlags(Qn::CameraStatusFlag value);
 
-    virtual bool needCheckIpConflicts() const;
-
-    void setMaxPeriod(std::chrono::seconds value);
     std::chrono::seconds maxPeriod() const;
 
     void setMinPeriod(std::chrono::seconds value);
     std::chrono::seconds minPeriod() const;
 
     int recordBeforeMotionSec() const;
-    void setRecordBeforeMotionSec(int value);
 
     int recordAfterMotionSec() const;
-    void setRecordAfterMotionSec(int value);
 
-    void setPreferredServerId(const nx::Uuid& value);
     nx::Uuid preferredServerId() const;
 
     bool isRemoteArchiveSynchronizationEnabled() const;
-    void setRemoteArchiveSynchronizationEnabled(bool value);
     bool defaultRemoteArchiveSynchronizationEnabledState() const;
-
-    /** If preferred server is not set, assigns current server as preferred. */
-    void updatePreferredServerId();
-
-    /**
-     * Returns list of time periods of DTS archive, containing motion at specified \a regions with
-     * timestamp in region [\a msStartTime; \a msEndTime)
-     * \param detailLevel Minimal time period gap (usec) that is of interest to the caller.
-     * Two time periods lying closer to each other than \a detailLevel usec SHOULD be reported as
-     * one
-     * \note Used only if \a QnVirtualCameraResource::isDtsBased() is \a true
-     * \note Default implementation does nothing
-     */
-    virtual QnTimePeriodList getDtsTimePeriodsByMotionRegion(
-        const QList<QRegion>& regions,
-        std::chrono::milliseconds msStartTime,
-        std::chrono::milliseconds msEndTime,
-        int detailLevel,
-        bool keepSmalChunks,
-        int limit,
-        Qt::SortOrder sortOrder);
 
     /**
      * @param ports Ports data to save into resource property.
@@ -628,8 +484,6 @@ public:
 
     bool isIntercom() const;
 
-    nx::vms::api::ExtendedCameraOutputs extendedOutputs() const;
-
     virtual bool useBitratePerGop() const;
 
     virtual nx::core::resource::UsingOnvifMedia2Type useMedia2ToFetchProfiles() const;
@@ -637,26 +491,10 @@ public:
     // Allow getting multi video layout directly from a RTSP SDP info
     virtual bool allowRtspVideoLayout() const { return true; }
 
-    /** Return non zero media event error if camera resource has an issue. */
-    nx::media::StreamEvent checkForErrors() const;
-
-    virtual nx::core::resource::AbstractRemoteArchiveManager* remoteArchiveManager();
-
-    virtual float suggestBitrateKbps(
-        const QnLiveStreamParams& streamParams, Qn::ConnectionRole role) const;
-    static float rawSuggestBitrateKbps(
-        Qn::StreamQuality quality, QSize resolution, int fps, const QString& codec);
-
     virtual bool hasVideo(const QnAbstractStreamDataProvider* dataProvider = nullptr) const override;
 
     /** Whether the camera has audio, concerning redirected audio input device if it is set. */
     virtual bool hasAudio() const;
-
-    /**
-     * Update user password at the camera. This function is able to change password for existing user only.
-     */
-    virtual bool setCameraCredentialsSync(
-        const QAuthenticator& auth, QString* outErrorString = nullptr);
 
     /** Returns true if camera credential was auto detected by media server. */
     bool isDefaultAuth() const;
@@ -673,11 +511,8 @@ public:
     void setUserPreferredPtzPresetType(nx::vms::api::ptz::PresetType);
 
     nx::vms::api::ptz::PresetType defaultPreferredPtzPresetType() const;
-    void setDefaultPreferredPtzPresetType(nx::vms::api::ptz::PresetType);
 
     Ptz::Capabilities ptzCapabilitiesUserIsAllowedToModify() const;
-
-    void setPtzCapabilitesUserIsAllowedToModify(Ptz::Capabilities);
 
     Ptz::Capabilities ptzCapabilitiesAddedByUser() const;
 
@@ -685,10 +520,6 @@ public:
 
     QPointF ptzPanTiltSensitivity() const;
     bool isPtzPanTiltSensitivityUniform() const; //< Whether pan and tilt use the same sensitivity.
-    void setPtzPanTiltSensitivity(const QPointF& value);
-    void setPtzPanTiltSensitivity(const qreal& uniformValue);
-
-    bool isVideoQualityAdjustable() const;
 
     virtual QnResourceData resourceData() const;
 
@@ -728,19 +559,15 @@ public:
     void forceDisableAudio();
     bool isForcedAudioSupported() const;
 
-    void updateDefaultAuthIfEmpty(const QString& login, const QString& password);
-
     //! Camera source URL, commonly - rtsp link.
     QString sourceUrl(Qn::ConnectionRole role) const;
     void updateSourceUrl(const nx::Url& url, Qn::ConnectionRole role, bool save = true);
 
-    bool virtualCameraIgnoreTimeZone() const;
     /**
-     * Meaningful only for virtual camera.
-     * If the value is true, video's timestamps is considered as local client time.
-     * Otherwise, timestamps is considered as UTC.
+     * Applicable only to devices with the Qn::virtual_camera flag. Whether timestamps of the
+     * uploaded video files are treated as the client's local time instead of UTC.
      */
-    void setVirtualCameraIgnoreTimeZone(bool value);
+    bool ignoreTimeZone() const;
 
     nx::vms::api::RtpTransportType preferredRtpTransport() const;
     CameraMediaStreams mediaStreams() const;
@@ -748,9 +575,6 @@ public:
 
     /** @return frame aspect ratio of a single channel. Does not account for default rotation. */
     virtual QnAspectRatio aspectRatio() const;
-
-    /** @return frame aspect ratio of a single channel. Accounts for default rotation. */
-    virtual QnAspectRatio aspectRatioRotated() const;
 
     /**
      * @return Ids of Analytics Engines which are actually compatible with the Device, enabled by
@@ -832,9 +656,6 @@ public:
 
     void setAnalyzedStreamIndex(nx::Uuid engineId, nx::vms::api::StreamIndex streamIndex);
 
-    /** Whether this camera supports web page. */
-    bool isWebPageSupported() const;
-
     /**
      * Customized user-provided port for Camera Web Page.
      * @return positive value if custom port is set; 0 if default port should be used.
@@ -860,31 +681,12 @@ public:
     /** Checks if schedule task is applicable: recording mode and metadata types are supported. */
     bool canApplyScheduleTask(const QnScheduleTask& task) const;
 
-    /** Checks if all schedule tasks are applicable. */
-    static bool canApplySchedule(
-        const QnScheduleTaskList& schedule,
-        bool dualStreamingAllowed,
-        bool motionDetectionAllowed,
-        bool objectDetectionAllowed);
-
-    /** Checks if all schedule tasks are applicable. */
-    bool canApplySchedule(const QnScheduleTaskList& schedule) const;
-
     static constexpr QSize kMaximumSecondaryStreamResolution{1024, 768};
     static constexpr int kMaximumMotionDetectionPixels
         = kMaximumSecondaryStreamResolution.width() * kMaximumSecondaryStreamResolution.height();
 
-    /**
-     * Set a list of available device profiles. It can be used on camera Expert dialog
-     * to manually setup camera profile to use
-     */
-    void setAvailableProfiles(const nx::vms::api::DeviceProfiles& value);
-
     /** Get a list of available device profiles. */
     nx::vms::api::DeviceProfiles availableProfiles() const;
-
-    /** Manually setup a profile ID to use. */
-    void setForcedProfile(const QString& id, nx::vms::api::StreamIndex index);
 
     /** Read manually configured profile ID to use. Can be empty. */
     QString forcedProfile(nx::vms::api::StreamIndex index) const;
@@ -963,11 +765,12 @@ protected:
 
     nx::vms::api::DeviceType enforcedDeviceType() const;
 
+    /** Serializes a boolean value of a device property as "1" or "0". */
+    static QString boolToPropertyStr(bool value);
+
 private:
     nx::utils::MacAddress m_macAddress;
     QString m_physicalId;
-
-    QDateTime m_lastDiscoveredTime;
 
     nx::utils::CachedValue<nx::network::HostAddress> m_cachedHostAddress;
 

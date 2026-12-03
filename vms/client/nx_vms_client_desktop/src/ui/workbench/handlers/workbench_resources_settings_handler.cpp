@@ -11,6 +11,7 @@
 #include <core/resource_management/resource_discovery_manager.h>
 #include <core/resource_management/resource_pool.h>
 #include <nx/utils/scope_guard.h>
+#include <nx/vms/client/core/resource/camera_resource.h>
 #include <nx/vms/client/core/resource/layout_resource.h>
 #include <nx/vms/client/desktop/access/caching_access_controller.h>
 #include <nx/vms/client/desktop/application_context.h>
@@ -47,9 +48,9 @@ using nx::vms::client::core::LayoutResourcePtr;
 namespace {
 
 // TODO: #sivanov Implement context-aware permissions check.
-QnVirtualCameraResourceList settingsAvailableCameras(const QnResourceList& resources)
+nx::vms::client::core::CameraResourceList settingsAvailableCameras(const QnResourceList& resources)
 {
-    return resources.filtered<QnVirtualCameraResource>(
+    return resources.filtered<nx::vms::client::core::CameraResource>(
         [](const QnVirtualCameraResourcePtr& camera)
         {
             return camera
@@ -243,75 +244,74 @@ void QnWorkbenchResourcesSettingsHandler::at_copyRecordingScheduleAction_trigger
     const bool copyArchiveLength = dialog->copyArchiveLength();
     const auto applyChanges =
         [&settings, &licenseUsageHelper, proposeToEnableRecording, copyArchiveLength](
-            const QnVirtualCameraResourcePtr& camera)
+            const nx::vms::client::core::CameraResourcePtr& camera)
+    {
+        using CameraBitrateCalculator = nx::vms::common::CameraBitrateCalculator;
+
+        licenseUsageHelper.propose(camera, proposeToEnableRecording);
+        camera->setScheduleEnabled(
+            proposeToEnableRecording && !licenseUsageHelper.isOverflowForCamera(camera));
+
+        const int maxFps = camera->getMaxFps();
+        const int reservedSecondStreamFps =
+            camera->hasDualStreaming() ? camera->reservedSecondStreamFps() : 0;
+
+        const QnScheduleTaskList schedule = settings.recording.schedule();
+
+        QnScheduleTaskList tasks;
+        for (auto task: schedule)
         {
-            using CameraBitrateCalculator = nx::vms::common::CameraBitrateCalculator;
-
-            licenseUsageHelper.propose(camera, proposeToEnableRecording);
-            camera->setScheduleEnabled(proposeToEnableRecording
-                && !licenseUsageHelper.isOverflowForCamera(camera));
-
-            const int maxFps = camera->getMaxFps();
-            const int reservedSecondStreamFps =
-                camera->hasDualStreaming() ? camera->reservedSecondStreamFps() : 0;
-
-            const QnScheduleTaskList schedule = settings.recording.schedule();
-
-            QnScheduleTaskList tasks;
-            for (auto task: schedule)
+            if (!camera->canApplyScheduleTask(task))
             {
-                if (!camera->canApplyScheduleTask(task))
-                {
-                    task.recordingType = RecordingType::always;
-                    task.metadataTypes = {};
-                }
-
-                const int originalFps = task.fps;
-                task.fps = qMin(task.fps, maxFps - reservedSecondStreamFps);
-
-                // Try to calculate new custom bitrate.
-                if (const auto bitrate = task.bitrateKbps)
-                {
-                    // Target camera supports custom bitrate
-                    const auto normalBitrate = CameraBitrateCalculator::roundKbpsToMbps(
-                        CameraBitrateCalculator::suggestBitrateForQualityKbps(
-                            task.streamQuality,
-                            settings.recording.defaultStreamResolution,
-                            originalFps,
-                            QString(), //< Calculate bitrate for default codec.
-                            settings.recording.mediaStreamCapability,
-                            settings.recording.useBitratePerGop));
-
-                    const auto bitrateAspect = (bitrate - normalBitrate) / normalBitrate;
-                    const auto targetNormalBitrate = CameraBitrateCalculator::roundKbpsToMbps(
-                        camera->suggestBitrateForQualityKbps(
-                            task.streamQuality,
-                            camera->streamInfo().getResolution(),
-                            task.fps,
-                            QString())); //< Bitrate for default codec.
-
-                    const auto targetBitrate = targetNormalBitrate * bitrateAspect;
-                    task.bitrateKbps = targetBitrate;
-                }
-
-                tasks.push_back(task);
+                task.recordingType = RecordingType::always;
+                task.metadataTypes = {};
             }
-            camera->setScheduleTasks(tasks);
 
-            if (auto beforeSec = settings.recording.thresholds.beforeSec; beforeSec.hasValue())
-                camera->setRecordBeforeMotionSec(beforeSec());
-            if (auto afterSec = settings.recording.thresholds.afterSec; afterSec.hasValue())
-                camera->setRecordAfterMotionSec(afterSec());
+            const int originalFps = task.fps;
+            task.fps = qMin(task.fps, maxFps - reservedSecondStreamFps);
 
-            if (copyArchiveLength)
+            // Try to calculate new custom bitrate.
+            if (const auto bitrate = task.bitrateKbps)
             {
-                camera->setMinPeriod(settings.recording.minPeriod.rawValue());
-                camera->setMaxPeriod(settings.recording.maxPeriod.rawValue());
-            }
-        };
+                // Target camera supports custom bitrate
+                const auto normalBitrate = CameraBitrateCalculator::roundKbpsToMbps(
+                    CameraBitrateCalculator::suggestBitrateForQualityKbps(task.streamQuality,
+                        settings.recording.defaultStreamResolution,
+                        originalFps,
+                        QString(), //< Calculate bitrate for default codec.
+                        settings.recording.mediaStreamCapability,
+                        settings.recording.useBitratePerGop));
 
-    auto selectedCameras = resourcePool()->getResourcesByIds<QnVirtualCameraResource>(
-        dialog->resourceSelectionWidget()->selectedResourcesIds());
+                const auto bitrateAspect = (bitrate - normalBitrate) / normalBitrate;
+                const auto targetNormalBitrate = CameraBitrateCalculator::roundKbpsToMbps(
+                    camera->suggestBitrateForQualityKbps(task.streamQuality,
+                        camera->streamInfo().getResolution(),
+                        task.fps,
+                        QString())); //< Bitrate for default codec.
+
+                const auto targetBitrate = targetNormalBitrate * bitrateAspect;
+                task.bitrateKbps = targetBitrate;
+            }
+
+            tasks.push_back(task);
+        }
+        camera->setScheduleTasks(tasks);
+
+        if (auto beforeSec = settings.recording.thresholds.beforeSec; beforeSec.hasValue())
+            camera->setRecordBeforeMotionSec(beforeSec());
+        if (auto afterSec = settings.recording.thresholds.afterSec; afterSec.hasValue())
+            camera->setRecordAfterMotionSec(afterSec());
+
+        if (copyArchiveLength)
+        {
+            camera->setMinPeriod(settings.recording.minPeriod.rawValue());
+            camera->setMaxPeriod(settings.recording.maxPeriod.rawValue());
+        }
+    };
+
+    auto selectedCameras =
+        resourcePool()->getResourcesByIds<nx::vms::client::core::CameraResource>(
+            dialog->resourceSelectionWidget()->selectedResourcesIds());
 
     qnResourcesChangesManager->saveCameras(selectedCameras, applyChanges);
 }

@@ -3,11 +3,11 @@
 #pragma once
 
 #include <api/server_rest_connection_fwd.h>
-#include <core/resource/resource_fwd.h>
 #include <core/resource/user_resource.h>
 #include <core/resource_access/resource_access_map.h>
 #include <core/resource_access/resource_access_subject.h>
 #include <nx/network/rest/result.h>
+#include <nx/vms/client/core/resource/resource_fwd.h>
 #include <nx/vms/utils/abstract_session_token_helper.h>
 
 namespace nx::vms::client::desktop {
@@ -27,7 +27,7 @@ public:
     ResourcesChangesManager(QObject* parent = nullptr);
     ~ResourcesChangesManager();
 
-    using CameraChangesFunction = std::function<void(const QnVirtualCameraResourcePtr&)>;
+    using CameraChangesFunction = std::function<void(const core::CameraResourcePtr&)>;
     using UserChangesFunction = std::function<void(const QnUserResourcePtr&)>;
     using UserCallbackFunction = std::function<void(bool, const QnUserResourcePtr&)>;
     using RoleCallbackFunction = std::function<void(bool, const nx::vms::api::UserGroupData&)>;
@@ -49,12 +49,10 @@ public:
         const nx::vms::common::SessionTokenHelperPtr& helper = nullptr);
 
     /** Apply changes to the given camera. */
-    void saveCamera(const QnVirtualCameraResourcePtr& camera,
-        CameraChangesFunction applyChanges);
+    void saveCamera(const core::CameraResourcePtr& camera, CameraChangesFunction applyChanges);
 
     /** Apply changes to the given list of cameras. */
-    void saveCameras(const QnVirtualCameraResourceList& cameras,
-        CameraChangesFunction applyChanges);
+    void saveCameras(const core::CameraResourceList& cameras, CameraChangesFunction applyChanges);
 
     /** Apply changes to the given list of cameras. */
     void saveCamerasBatch(const QnVirtualCameraResourceList& cameras,
@@ -64,8 +62,8 @@ public:
     /** Apply changes to the given camera as a core resource, e.g. change parent id.
      *  Strongly not recommended to use from client code.
      */
-    void saveCamerasCore(const QnVirtualCameraResourceList& cameras,
-        CameraChangesFunction applyChanges);
+    void saveCamerasCore(
+        const core::CameraResourceList& cameras, CameraChangesFunction applyChanges);
 
     using SaveServerCallback = std::function<void(
         bool /*success*/,

@@ -60,10 +60,12 @@ public:
             qobject_cast<CachingAccessController*>(this->accessController());
         NX_ASSERT(accessController);
 
-        connect(accessController, &CachingAccessController::permissionsChanged, this,
+        connect(accessController,
+            &CachingAccessController::permissionsChanged,
+            this,
             [this](const QnResourcePtr& resource)
             {
-                const auto camera = resource.dynamicCast<QnVirtualCameraResource>();
+                const auto camera = resource.dynamicCast<core::CameraResource>();
                 if (camera && Private::isIntercom(camera))
                     updateLocalLayouts({camera});
             });
@@ -71,23 +73,16 @@ public:
         tryCreateLayouts(getAllIntercomCameras());
 
         const auto camerasListener =
-            new core::SessionResourcesSignalListener<QnVirtualCameraResource>(
-                systemContext(), this);
+            new core::SessionResourcesSignalListener<core::CameraResource>(systemContext(), this);
 
-        camerasListener->setOnAddedHandler(
-            [this](const QnVirtualCameraResourceList& cameras)
-            {
-                tryCreateLayouts(getIntercomCameras(cameras));
-            });
+        camerasListener->setOnAddedHandler([this](const core::CameraResourceList& cameras)
+            { tryCreateLayouts(getIntercomCameras(cameras)); });
 
-        camerasListener->setOnRemovedHandler(
-            [this](const QnVirtualCameraResourceList& cameras)
-            {
-                tryRemoveLayouts(getIntercomCameras(cameras), /*localOnly*/ false);
-            });
+        camerasListener->setOnRemovedHandler([this](const core::CameraResourceList& cameras)
+            { tryRemoveLayouts(getIntercomCameras(cameras), /*localOnly*/ false); });
 
         camerasListener->addOnPropertyChangedHandler(
-            [this](const QnVirtualCameraResourcePtr& camera, const QString& key)
+            [this](const core::CameraResourcePtr& camera, const QString& key)
             {
                 if (key == nx::vms::api::device_properties::kIoSettings && Private::isIntercom(camera))
                     tryCreateLayouts({camera});
@@ -96,49 +91,43 @@ public:
         camerasListener->start();
     }
 
-    static bool isIntercom(const QnVirtualCameraResourcePtr& camera)
-    {
-        const auto clientCamera = camera.dynamicCast<core::CameraResource>();
-        return NX_ASSERT(clientCamera) && clientCamera->isIntercom();
-    }
+    static bool isIntercom(const core::CameraResourcePtr& camera) { return camera->isIntercom(); }
 
-    QnVirtualCameraResourceList getIntercomCameras(
-        const QnVirtualCameraResourceList& cameras) const
+    core::CameraResourceList getIntercomCameras(const core::CameraResourceList& cameras) const
     {
         return cameras.filtered(&Private::isIntercom);
     }
 
-    QnVirtualCameraResourceList getAllIntercomCameras() const
+    core::CameraResourceList getAllIntercomCameras() const
     {
         const auto currentUser = accessController()->user();
         return currentUser
-            ? getIntercomCameras(resourcePool()->getAllCameras())
-            : QnVirtualCameraResourceList{};
+            ? getIntercomCameras(resourcePool()->getResources<core::CameraResource>())
+            : core::CameraResourceList{};
     }
 
-    bool hasAccess(const QnVirtualCameraResourcePtr& camera)
+    bool hasAccess(const core::CameraResourcePtr& camera)
     {
         return accessController()->hasPermissions(camera,
             Qn::ViewLivePermission | Qn::TwoWayAudioPermission);
     }
 
-    void tryCreateLayouts(const QnVirtualCameraResourceList& intercomCameras)
+    void tryCreateLayouts(const core::CameraResourceList& intercomCameras)
     {
         for (const auto& intercom: intercomCameras)
             tryCreateIntercomLocalLayout(intercom);
     }
 
-    void tryRemoveLayouts(
-        const QnVirtualCameraResourceList& intercomCameras, bool localOnly)
+    void tryRemoveLayouts(const core::CameraResourceList& intercomCameras, bool localOnly)
     {
         for (const auto& intercom: intercomCameras)
             tryRemoveIntercomLayout(intercom, localOnly);
     }
 
-    void updateLocalLayouts(const QnVirtualCameraResourceList& intercomCameras)
+    void updateLocalLayouts(const core::CameraResourceList& intercomCameras)
     {
-        QnVirtualCameraResourceList accessible;
-        QnVirtualCameraResourceList inaccessible;
+        core::CameraResourceList accessible;
+        core::CameraResourceList inaccessible;
 
         for (const auto& intercom: intercomCameras)
         {
@@ -150,7 +139,7 @@ public:
         tryCreateLayouts(accessible);
     }
 
-    void tryCreateIntercomLocalLayout(const QnVirtualCameraResourcePtr& intercomCamera)
+    void tryCreateIntercomLocalLayout(const core::CameraResourcePtr& intercomCamera)
     {
         if (!NX_ASSERT(Private::isIntercom(intercomCamera)) || !hasAccess(intercomCamera))
             return;
@@ -194,7 +183,7 @@ public:
         }
     }
 
-    void tryRemoveIntercomLayout(const QnVirtualCameraResourcePtr& intercomCamera, bool localOnly)
+    void tryRemoveIntercomLayout(const core::CameraResourcePtr& intercomCamera, bool localOnly)
     {
         if (!NX_ASSERT(Private::isIntercom(intercomCamera)))
             return;

@@ -12,6 +12,7 @@
 #include <nx/vms/api/data/layout_data.h>
 #include <nx/vms/client/core/cross_system/cloud_layouts_manager.h>
 #include <nx/vms/client/core/file_cache/file_cache.h>
+#include <nx/vms/client/core/resource/camera_resource.h>
 #include <nx/vms/client/core/resource/layout_resource.h>
 #include <nx/vms/client/core/resource/resource_descriptor_helpers.h>
 #include <nx/vms/client/desktop/application_context.h>
@@ -43,7 +44,7 @@ core::LayoutResourcePtr layoutFromResource(const QnResourcePtr& resource)
     core::LayoutResourcePtr layout(new core::LayoutResource());
     layout->setCellSpacing(0);
     layout->setName(resource->getName());
-    if (const auto camera = resource.dynamicCast<QnVirtualCameraResource>())
+    if (const auto camera = resource.dynamicCast<core::CameraResource>())
     {
         const auto ar = camera->aspectRatioRotated();
         if (ar.isValid())

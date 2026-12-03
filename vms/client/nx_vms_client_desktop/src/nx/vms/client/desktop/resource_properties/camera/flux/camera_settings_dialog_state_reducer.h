@@ -3,7 +3,7 @@
 #pragma once
 
 #include <api/model/analytics_actions.h>
-#include <core/resource/resource_fwd.h>
+#include <nx/vms/client/core/resource/resource_fwd.h>
 
 #include "camera_settings_dialog_state.h"
 
@@ -22,66 +22,49 @@ public:
     using State = CameraSettingsDialogState;
     using ScheduleTasks = State::RecordingSettings::ScheduleTasks;
 
-    static State loadCameras(
-        State state,
-        const QnVirtualCameraResourceList& cameras,
+    static State loadCameras(State state,
+        const core::CameraResourceList& cameras,
         DeviceAgentSettingsAdapter* deviceAgentSettingsAdapter = nullptr,
         CameraSettingsAnalyticsEnginesWatcherInterface* analyticsEnginesWatcher = nullptr,
         CameraAdvancedParametersManifestManager* advancedParametersManifestManager = nullptr,
         CameraSettingsResourceAccessWatcher* accessWatcher = nullptr);
 
     /** Motion detection support was changed on one of the cameras. */
-    static State handleMotionTypeChanged(State state, const QnVirtualCameraResourceList& cameras);
+    static State handleMotionTypeChanged(State state, const core::CameraResourceList& cameras);
 
     /** Motion detection was forced on one of the cameras. */
-    static State handleMotionForcedChanged(
-        State state,
-        const QnVirtualCameraResourceList& cameras);
+    static State handleMotionForcedChanged(State state, const core::CameraResourceList& cameras);
 
     /** Dual streaming support was changed on one of the cameras. */
-    static State handleDualStreamingChanged(
-        State state,
-        const QnVirtualCameraResourceList& cameras);
+    static State handleDualStreamingChanged(State state, const core::CameraResourceList& cameras);
 
     /** Media streams parameters were changed on one of the cameras. */
-    static State handleMediaStreamsChanged(
-        State state,
-        const QnVirtualCameraResourceList& cameras);
+    static State handleMediaStreamsChanged(State state, const core::CameraResourceList& cameras);
 
     /** Motion stream was changed on one of the cameras. */
-    static State handleMotionStreamChanged(
-        State state,
-        const QnVirtualCameraResourceList& cameras);
+    static State handleMotionStreamChanged(State state, const core::CameraResourceList& cameras);
 
     /** Motion regions were changed on one of the cameras. */
-    static State handleMotionRegionsChanged(
-        State state,
-        const QnVirtualCameraResourceList& cameras);
+    static State handleMotionRegionsChanged(State state, const core::CameraResourceList& cameras);
 
     /** Stream urls were changed on one of the cameras. */
-    static State handleStreamUrlsChanged(
-        State state,
-        const QnVirtualCameraResourceList& cameras);
+    static State handleStreamUrlsChanged(State state, const core::CameraResourceList& cameras);
 
     /** Compatible object types were changed on one of the cameras. */
     static State handleCompatibleObjectTypesMaybeChanged(
-        State state,
-        const QnVirtualCameraResourceList& cameras);
+        State state, const core::CameraResourceList& cameras);
 
     /** Status of one of the cameras was changed. */
-    static State handleStatusChanged(State state, const QnVirtualCameraResourceList& cameras);
+    static State handleStatusChanged(State state, const core::CameraResourceList& cameras);
 
     /** Media capabilities were changed on one of the cameras. */
     static State handleMediaCapabilitiesChanged(
-        State state,
-        const QnVirtualCameraResourceList& cameras);
+        State state, const core::CameraResourceList& cameras);
 
     /** Audio enabled status were changed on one of the cameras. */
-    static State handleAudioEnabledChanged(
-        State state,
-        const QnVirtualCameraResourceList& cameras);
+    static State handleAudioEnabledChanged(State state, const core::CameraResourceList& cameras);
 
-    static State updatePtzSettings(State state, const QnVirtualCameraResourceList& cameras);
+    static State updatePtzSettings(State state, const core::CameraResourceList& cameras);
     static State setSelectedTab(State state, CameraSettingsTab value);
     static State setReadOnly(State state, bool value);
     static State setSettingsOptimizationEnabled(State state, bool value);

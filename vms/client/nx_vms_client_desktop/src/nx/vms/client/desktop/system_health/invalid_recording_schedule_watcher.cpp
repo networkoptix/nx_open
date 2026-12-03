@@ -4,6 +4,7 @@
 
 #include <core/resource/camera_resource.h>
 #include <core/resource_management/resource_pool.h>
+#include <nx/vms/client/core/resource/camera_resource.h>
 #include <nx/vms/client/core/resource/session_resources_signal_listener.h>
 #include <nx/vms/client/desktop/system_context.h>
 
@@ -11,7 +12,7 @@ namespace nx::vms::client::desktop {
 
 namespace {
 
-bool isScheduleValid(const QnVirtualCameraResourcePtr& camera)
+bool isScheduleValid(const core::CameraResourcePtr& camera)
 {
     return !camera->isScheduleEnabled()
         || !camera->supportsSchedule()
@@ -27,7 +28,7 @@ struct InvalidRecordingScheduleWatcher::Private
     {
     }
 
-    bool addCameraIfScheduleIsInvalid(const QnVirtualCameraResourcePtr& camera)
+    bool addCameraIfScheduleIsInvalid(const core::CameraResourcePtr& camera)
     {
         if (isScheduleValid(camera))
             return false;
@@ -39,7 +40,7 @@ struct InvalidRecordingScheduleWatcher::Private
         return true;
     }
 
-    void handleCameraChanged(const QnVirtualCameraResourcePtr& camera)
+    void handleCameraChanged(const core::CameraResourcePtr& camera)
     {
         bool changed = false;
         if (isScheduleValid(camera))
@@ -68,12 +69,11 @@ InvalidRecordingScheduleWatcher::InvalidRecordingScheduleWatcher(
     SystemContextAware(systemContext),
     d(new Private(this))
 {
-    auto camerasListener = new core::SessionResourcesSignalListener<QnVirtualCameraResource>(
-        systemContext,
-        this);
+    auto camerasListener =
+        new core::SessionResourcesSignalListener<core::CameraResource>(systemContext, this);
 
     camerasListener->setOnAddedHandler(
-        [this](const QnVirtualCameraResourceList& cameras)
+        [this](const core::CameraResourceList& cameras)
         {
             bool changed = false;
             for (const auto& camera: cameras)
@@ -84,7 +84,7 @@ InvalidRecordingScheduleWatcher::InvalidRecordingScheduleWatcher(
         });
 
     camerasListener->setOnRemovedHandler(
-        [this](const QnVirtualCameraResourceList& cameras)
+        [this](const core::CameraResourceList& cameras)
         {
             bool changed = false;
             for (const auto& camera: cameras)
@@ -94,11 +94,10 @@ InvalidRecordingScheduleWatcher::InvalidRecordingScheduleWatcher(
                 emit camerasChanged();
         });
 
-    auto handleCameraChanged =
-        [this](const QnVirtualCameraResourcePtr& camera)
-        {
-            d->handleCameraChanged(camera);
-        };
+    auto handleCameraChanged = [this](const core::CameraResourcePtr& camera)
+    {
+        d->handleCameraChanged(camera);
+    };
 
     camerasListener->addOnSignalHandler(&QnVirtualCameraResource::scheduleEnabledChanged,
         handleCameraChanged);
@@ -114,20 +113,20 @@ InvalidRecordingScheduleWatcher::InvalidRecordingScheduleWatcher(
         &QnVirtualCameraResource::compatibleObjectTypesMaybeChanged,
         handleCameraChanged);
 
-    camerasListener->addOnPropertyChangedHandler(
-        [handleCameraChanged]
-            (const QnVirtualCameraResourcePtr& camera, const QString& key)
-            {
-                if (key == nx::vms::api::device_properties::kStreamUrls
-                    || key == nx::vms::api::device_properties::kMediaStreams
-                    || key == nx::vms::api::device_properties::kMotionStreamKey
-                    || key == nx::vms::api::device_properties::kForcedMotionDetectionKey
-                    || key == nx::vms::api::device_properties::kDontRecordSecondaryStreamKey
-                    )
-                {
-                    handleCameraChanged(camera);
-                }
-            });
+    const auto handlePropertyChanged =
+        [handleCameraChanged](const core::CameraResourcePtr& camera, const QString& key)
+    {
+        if (key == nx::vms::api::device_properties::kStreamUrls
+            || key == nx::vms::api::device_properties::kMediaStreams
+            || key == nx::vms::api::device_properties::kMotionStreamKey
+            || key == nx::vms::api::device_properties::kForcedMotionDetectionKey
+            || key == nx::vms::api::device_properties::kDontRecordSecondaryStreamKey)
+        {
+            handleCameraChanged(camera);
+        }
+    };
+
+    camerasListener->addOnPropertyChangedHandler(handlePropertyChanged);
 
     camerasListener->start();
 }

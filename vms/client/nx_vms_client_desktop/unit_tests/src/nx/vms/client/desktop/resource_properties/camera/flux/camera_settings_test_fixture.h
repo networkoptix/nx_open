@@ -6,8 +6,8 @@
 #include <nx/vms/client/desktop/common/flux/flux_state_store.h>
 #include <nx/vms/client/desktop/resource_properties/camera/flux/camera_settings_dialog_state.h>
 #include <nx/vms/client/desktop/resource_properties/camera/flux/camera_settings_dialog_state_reducer.h>
+#include <nx/vms/client/desktop/test_support/client_camera_resource_stub.h>
 #include <nx/vms/client/desktop/test_support/test_context.h>
-#include <nx/vms/common/resource/camera_resource_stub.h>
 
 namespace nx::vms::client::desktop {
 namespace test {
@@ -33,23 +33,21 @@ protected:
     };
     Q_DECLARE_FLAGS(CameraFeatures, CameraFeature)
 
-    CameraResourceStubPtr givenCamera(CameraFeatures features =
-        CameraFeatures(CameraFeature::motion) | CameraFeature::objects);
+    ClientCameraResourceStubPtr givenCamera(
+        CameraFeatures features = CameraFeatures(CameraFeature::motion) | CameraFeature::objects);
 
-    StubCameraResourceList cameras() const;
+    ClientCameraResourceStubList cameras() const;
 
     void whenChangesAreSaved();
 
-    void whenCameraRemoved(CameraResourceStubPtr camera);
+    void whenCameraRemoved(ClientCameraResourceStubPtr camera);
 
-    void whenCameraStatusChangedTo(CameraResourceStubPtr camera,
-        nx::vms::api::ResourceStatus status);
+    void whenCameraStatusChangedTo(
+        ClientCameraResourceStubPtr camera, nx::vms::api::ResourceStatus status);
     void whenCameraStatusChangedTo(nx::vms::api::ResourceStatus status);
 
     void whenCameraFeaturesEnabled(
-        CameraResourceStubPtr camera,
-        CameraFeatures features,
-        bool on = true);
+        ClientCameraResourceStubPtr camera, CameraFeatures features, bool on = true);
 
     /** Process all cameras at once. */
     void whenCameraFeaturesEnabled(

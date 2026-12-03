@@ -23,6 +23,7 @@
 #include <nx/vms/api/data/user_group_model.h>
 #include <nx/vms/api/data/user_model.h>
 #include <nx/vms/client/core/network/remote_connection.h>
+#include <nx/vms/client/core/resource/camera_resource.h>
 #include <nx/vms/client/core/resource/layout_resource.h>
 #include <nx/vms/client/core/utils/log_strings_format.h>
 #include <nx/vms/client/desktop/resource/rest_api_helper.h>
@@ -173,24 +174,23 @@ void ResourcesChangesManager::deleteResource(
         this);
 }
 
-void ResourcesChangesManager::saveCamera(const QnVirtualCameraResourcePtr& camera,
-    CameraChangesFunction applyChanges)
+void ResourcesChangesManager::saveCamera(
+    const core::CameraResourcePtr& camera, CameraChangesFunction applyChanges)
 {
-    saveCameras(QnVirtualCameraResourceList() << camera, applyChanges);
+    saveCameras({camera}, applyChanges);
 }
 
-void ResourcesChangesManager::saveCameras(const QnVirtualCameraResourceList& cameras,
-    CameraChangesFunction applyChanges)
+void ResourcesChangesManager::saveCameras(
+    const core::CameraResourceList& cameras, CameraChangesFunction applyChanges)
 {
     if (!applyChanges)
         return;
 
-    auto batchFunction =
-        [cameras, applyChanges]()
-        {
-            for (const QnVirtualCameraResourcePtr& camera: cameras)
-                applyChanges(camera);
-        };
+    auto batchFunction = [cameras, applyChanges]()
+    {
+        for (const auto& camera: cameras)
+            applyChanges(camera);
+    };
     saveCamerasBatch(cameras, batchFunction);
 }
 
@@ -256,7 +256,7 @@ void ResourcesChangesManager::saveCamerasBatch(const QnVirtualCameraResourceList
 }
 
 void ResourcesChangesManager::saveCamerasCore(
-    const QnVirtualCameraResourceList& cameras, CameraChangesFunction applyChanges)
+    const core::CameraResourceList& cameras, CameraChangesFunction applyChanges)
 {
     NX_ASSERT(applyChanges); //< ::saveCamerasCore is to be removed someday.
     if (!applyChanges)

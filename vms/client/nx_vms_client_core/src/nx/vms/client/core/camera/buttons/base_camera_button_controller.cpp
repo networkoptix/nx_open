@@ -2,10 +2,10 @@
 
 #include "base_camera_button_controller.h"
 
-#include <core/resource/camera_resource.h>
 #include <core/resource_management/resource_pool.h>
 #include <nx/utils/scope_guard.h>
 #include <nx/vms/client/core/access/access_controller.h>
+#include <nx/vms/client/core/resource/camera_resource.h>
 #include <nx/vms/client/core/system_context.h>
 
 namespace nx::vms::client::core {
@@ -30,7 +30,7 @@ struct BaseCameraButtonController::Private
     const CameraButtonData::Group buttonGroup;
 
     CameraButtonDataList buttons;
-    QnVirtualCameraResourcePtr camera;
+    CameraResourcePtr camera;
     UuidSet activeActions;
 
     AccessController::NotifierPtr accessNotifier;
@@ -44,7 +44,7 @@ struct BaseCameraButtonController::Private
 
 void BaseCameraButtonController::Private::setupCamera()
 {
-    const auto newCamera = q->resource().dynamicCast<QnVirtualCameraResource>();
+    const auto newCamera = q->resource().dynamicCast<CameraResource>();
 
     if (newCamera == camera)
         return;
@@ -195,7 +195,7 @@ bool BaseCameraButtonController::hasRequiredPermissions() const
     return d->hasRequiredPermissions;
 }
 
-QnVirtualCameraResourcePtr BaseCameraButtonController::camera() const
+CameraResourcePtr BaseCameraButtonController::camera() const
 {
     return d->camera;
 }

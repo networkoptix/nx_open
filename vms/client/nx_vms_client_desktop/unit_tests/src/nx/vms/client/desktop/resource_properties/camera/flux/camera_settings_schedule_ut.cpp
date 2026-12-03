@@ -109,13 +109,11 @@ protected:
     {
         const auto cameras = this->cameras();
 
-        auto isScheduleValid =
-            [](const QnVirtualCameraResourcePtr& camera)
-            {
-                return !camera->isScheduleEnabled()
-                    || !camera->supportsSchedule()
-                    || camera->canApplySchedule(camera->getScheduleTasks());
-            };
+        auto isScheduleValid = [](const core::CameraResourcePtr& camera)
+        {
+            return !camera->isScheduleEnabled() || !camera->supportsSchedule()
+                || camera->canApplySchedule(camera->getScheduleTasks());
+        };
 
         const bool informerIsShown = std::ranges::any_of(
             cameras,

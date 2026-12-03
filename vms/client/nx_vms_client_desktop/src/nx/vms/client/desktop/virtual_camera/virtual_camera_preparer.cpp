@@ -178,7 +178,7 @@ void VirtualCameraPreparer::checkLocally(VirtualCameraPayload& payload)
         {
             bool ignoreTimeZone = false;
             if (auto virtualCamera = d->camera.dynamicCast<QnVirtualCameraResource>())
-                ignoreTimeZone = virtualCamera->virtualCameraIgnoreTimeZone();
+                ignoreTimeZone = virtualCamera->ignoreTimeZone();
 
             if (ignoreTimeZone)
             {

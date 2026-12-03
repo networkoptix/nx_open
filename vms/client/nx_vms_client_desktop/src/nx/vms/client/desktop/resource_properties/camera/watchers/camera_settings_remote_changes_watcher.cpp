@@ -4,10 +4,10 @@
 
 #include <QtCore/QPointer>
 
-#include <core/resource/camera_resource.h>
 #include <core/resource/resource_property_key.h>
 #include <nx/utils/algorithm/same.h>
 #include <nx/utils/scoped_connections.h>
+#include <nx/vms/client/core/resource/camera_resource.h>
 
 #include "../flux/camera_settings_dialog_state.h"
 #include "../flux/camera_settings_dialog_store.h"
@@ -19,7 +19,7 @@ class CameraSettingsRemoteChangesWatcher::Private: public QObject
 public:
     Private(CameraSettingsDialogStore* store): QObject(), store(store) {}
 
-    void setCameras(const QnVirtualCameraResourceList& value)
+    void setCameras(const core::CameraResourceList& value)
     {
         if (cameras == value)
             return;
@@ -118,7 +118,7 @@ private:
 
 private:
     QPointer<CameraSettingsDialogStore> store;
-    QnVirtualCameraResourceList cameras;
+    core::CameraResourceList cameras;
     nx::utils::ScopedConnections connections;
 };
 
@@ -135,7 +135,7 @@ CameraSettingsRemoteChangesWatcher::~CameraSettingsRemoteChangesWatcher()
 {
 }
 
-void CameraSettingsRemoteChangesWatcher::setCameras(const QnVirtualCameraResourceList& value)
+void CameraSettingsRemoteChangesWatcher::setCameras(const core::CameraResourceList& value)
 {
     d->setCameras(value);
 }

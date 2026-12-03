@@ -6,10 +6,10 @@
 
 #include <QtCore/QIdentityProxyModel>
 
-#include <core/resource/resource_fwd.h>
 #include <nx/vms/api/data/backup_settings.h>
 #include <nx/vms/api/data/camera_attributes_data.h>
 #include <nx/vms/api/types/resource_types.h>
+#include <nx/vms/client/core/resource/resource_fwd.h>
 #include <nx/vms/client/desktop/system_context_aware.h>
 
 namespace nx::vms::client::desktop {
@@ -38,7 +38,7 @@ public:
         Qt::Orientation orientation,
         int role = Qt::DisplayRole) const override;
 
-    QnVirtualCameraResourcePtr cameraResource(const QModelIndex& index) const;
+    core::CameraResourcePtr cameraResource(const QModelIndex& index) const;
 
     nx::vms::api::BackupSettings globalBackupSettings() const;
 

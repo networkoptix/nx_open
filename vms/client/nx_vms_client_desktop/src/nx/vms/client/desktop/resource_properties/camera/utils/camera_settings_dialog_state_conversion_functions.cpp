@@ -29,7 +29,7 @@ namespace nx::vms::client::desktop {
 namespace {
 
 using State = CameraSettingsDialogState;
-using Cameras = QnVirtualCameraResourceList;
+using Cameras = core::CameraResourceList;
 using Rotation = core::Rotation;
 
 using StreamIndex = nx::vms::api::StreamIndex;
@@ -42,28 +42,30 @@ enum class PeriodType
 };
 
 void tryStoreRecordingPeriodChanges(
-    const RecordingPeriod& data,
-    const QnVirtualCameraResourceList& cameras,
-    PeriodType type)
+    const RecordingPeriod& data, const core::CameraResourceList& cameras, PeriodType type)
 {
-    using getterType = std::function<std::chrono::seconds(const QnVirtualCameraResourcePtr&)>;
-    using setterType = std::function<void(const QnVirtualCameraResourcePtr&, std::chrono::seconds)>;
+    using getterType = std::function<std::chrono::seconds(const core::CameraResourcePtr&)>;
+    using setterType = std::function<void(const core::CameraResourcePtr&, std::chrono::seconds)>;
 
-    static const getterType minGetter =
-        [](const QnVirtualCameraResourcePtr& camera) { return camera->minPeriod(); };
+    static const getterType minGetter = [](const core::CameraResourcePtr& camera)
+    {
+        return camera->minPeriod();
+    };
     static const setterType minSetter =
-        [](const QnVirtualCameraResourcePtr& camera, std::chrono::seconds value)
-        {
-            return camera->setMinPeriod(value);
-        };
+        [](const core::CameraResourcePtr& camera, std::chrono::seconds value)
+    {
+        return camera->setMinPeriod(value);
+    };
 
-    static const getterType maxGetter =
-        [](const QnVirtualCameraResourcePtr& camera) { return camera->maxPeriod(); };
+    static const getterType maxGetter = [](const core::CameraResourcePtr& camera)
+    {
+        return camera->maxPeriod();
+    };
     static const setterType maxSetter =
-        [](const QnVirtualCameraResourcePtr& camera, std::chrono::seconds value)
-        {
-            return camera->setMaxPeriod(value);
-        };
+        [](const core::CameraResourcePtr& camera, std::chrono::seconds value)
+    {
+        return camera->setMaxPeriod(value);
+    };
 
     const setterType& setter = type == PeriodType::minPeriod ? minSetter : maxSetter;
 
@@ -89,12 +91,6 @@ void tryStoreRecordingPeriodChanges(
         if (currentManualMode != data.isManualMode())
             setter(camera, -value);
     }
-}
-
-//TODO #lbusygin: move conversion to resource layer
-QString boolToPropertyStr(bool value)
-{
-    return value ? lit("1") : lit("0");
 }
 
 void setCustomRotation(
@@ -198,9 +194,8 @@ void setKeepCameraTimeSettings(bool value, const Cameras& cameras)
 
 void setUseBitratePerGOP(bool value, const Cameras& cameras)
 {
-    const auto valueStr = boolToPropertyStr(value);
     for (const auto& camera: cameras)
-        camera->setProperty(nx::vms::api::device_properties::kBitratePerGOP, valueStr);
+        camera->setUseBitratePerGop(value);
 }
 
 void setUseMedia2ToFetchProfiles(nx::core::resource::UsingOnvifMedia2Type value, const Cameras& cameras)
@@ -252,7 +247,7 @@ void setPreferredPtzPresetType(nx::core::ptz::PresetType value, const Cameras& c
 
 void setDoNotSendStopPtzCommand(bool value, const Cameras& cameras)
 {
-    for (const auto& camera: cameras.filtered<core::CameraResource>())
+    for (const auto& camera: cameras)
         camera->setAutoSendPtzStopCommand(!value);
 }
 
@@ -342,8 +337,7 @@ void setTrustCameraTime(bool value, const Cameras& cameras)
         camera->setTrustCameraTime(value);
 }
 
-void applyMotionDetectionParameters(
-    const State& state, const QnVirtualCameraResourcePtr& camera)
+void applyMotionDetectionParameters(const State& state, const core::CameraResourcePtr& camera)
 {
     if (!NX_ASSERT(camera))
         return;
@@ -378,7 +372,7 @@ void setVirtualCameraIgnoreTimeZoneEnabled(bool value, const Cameras& cameras)
     for (const auto& camera: cameras)
     {
         if (camera->hasFlags(Qn::virtual_camera))
-            camera->setVirtualCameraIgnoreTimeZone(value);
+            camera->setIgnoreTimeZone(value);
     }
 }
 
@@ -394,7 +388,7 @@ void setRemoteArchiveMotionDetection(bool value, const Cameras& cameras)
 void setAudioEnabled(bool value, const Cameras& cameras)
 {
     const bool multipleEnable = value && (cameras.size() > 1);
-    QnVirtualCameraResourceList skippedCameras;
+    core::CameraResourceList skippedCameras;
 
     for (const auto& camera: cameras)
     {
@@ -428,7 +422,7 @@ void setAudioEnabled(bool value, const Cameras& cameras)
 void setTwoWayAudioEnabled(bool value, const Cameras& cameras)
 {
     const bool multipleEnable = value && (cameras.size() > 1);
-    QnVirtualCameraResourceList skippedCameras;
+    core::CameraResourceList skippedCameras;
 
     for (const auto& camera: cameras)
     {
@@ -460,21 +454,20 @@ void setTwoWayAudioEnabled(bool value, const Cameras& cameras)
     }
 }
 
-void setAudioInputDeviceId(const nx::Uuid& deviceId, const QnVirtualCameraResourcePtr& camera)
+void setAudioInputDeviceId(const nx::Uuid& deviceId, const core::CameraResourcePtr& camera)
 {
     if (camera->audioInputDeviceId() != deviceId)
         camera->setAudioInputDeviceId(deviceId);
 }
 
-void setAudioOutputDeviceId(const nx::Uuid& deviceId, const QnVirtualCameraResourcePtr& camera)
+void setAudioOutputDeviceId(const nx::Uuid& deviceId, const core::CameraResourcePtr& camera)
 {
     if (camera->audioOutputDeviceId() != deviceId)
         camera->setAudioOutputDeviceId(deviceId);
 }
 
-void setCameraHotspots(
-    const nx::vms::common::CameraHotspotDataList& cameraHotspots,
-    const QnVirtualCameraResourcePtr& camera)
+void setCameraHotspots(const nx::vms::common::CameraHotspotDataList& cameraHotspots,
+    const core::CameraResourcePtr& camera)
 {
     const auto resourcePool = camera->resourcePool();
 
@@ -495,7 +488,7 @@ void setCameraHotspots(
     camera->setCameraHotspots(validHotspots);
 }
 
-void setCredentials(const QnVirtualCameraResourcePtr& camera, const QAuthenticator& authenticator)
+void setCredentials(const core::CameraResourcePtr& camera, const QAuthenticator& authenticator)
 {
     if ((camera->isMultiSensorCamera() || camera->isNvr()) && !camera->getGroupId().isEmpty())
         core::CameraResource::setAuthToCameraGroup(camera, authenticator);

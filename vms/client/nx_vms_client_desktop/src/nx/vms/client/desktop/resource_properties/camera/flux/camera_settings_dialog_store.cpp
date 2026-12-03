@@ -13,6 +13,7 @@
 #include <nx/utils/qt_helpers.h>
 #include <nx/utils/std_helpers.h>
 #include <nx/vms/client/core/qml/qml_ownership.h>
+#include <nx/vms/client/core/resource/camera_resource.h>
 #include <nx/vms/client/desktop/common/flux/private_flux_store.h>
 #include <nx/vms/client/desktop/system_context.h>
 #include <nx/vms/time/formatter.h>
@@ -58,8 +59,7 @@ const State& CameraSettingsDialogStore::state() const
     return d->state;
 }
 
-void CameraSettingsDialogStore::loadCameras(
-    const QnVirtualCameraResourceList& cameras,
+void CameraSettingsDialogStore::loadCameras(const core::CameraResourceList& cameras,
     DeviceAgentSettingsAdapter* deviceAgentSettingsAdapter,
     CameraSettingsAnalyticsEnginesWatcherInterface* analyticsEnginesWatcher,
     CameraAdvancedParametersManifestManager* advancedParametersManifestManager,
@@ -73,8 +73,7 @@ void CameraSettingsDialogStore::loadCameras(
             if (!cameras.empty())
                 d->resource = cameras.first().data();
 
-            return Reducer::loadCameras(
-                std::move(state),
+            return Reducer::loadCameras(std::move(state),
                 cameras,
                 deviceAgentSettingsAdapter,
                 analyticsEnginesWatcher,
@@ -83,109 +82,75 @@ void CameraSettingsDialogStore::loadCameras(
         });
 }
 
-void CameraSettingsDialogStore::handleMotionTypeChanged(const QnVirtualCameraResourceList& cameras)
+void CameraSettingsDialogStore::handleMotionTypeChanged(const core::CameraResourceList& cameras)
 {
     d->executeAction(
         [&](State state) { return Reducer::handleMotionTypeChanged(std::move(state), cameras); });
 }
 
-void CameraSettingsDialogStore::handleMotionForcedChanged(
-    const QnVirtualCameraResourceList& cameras)
+void CameraSettingsDialogStore::handleMotionForcedChanged(const core::CameraResourceList& cameras)
 {
-    d->executeAction(
-        [&](State state)
-        {
-            return Reducer::handleMotionForcedChanged(std::move(state), cameras);
-        });
+    d->executeAction([&](State state)
+        { return Reducer::handleMotionForcedChanged(std::move(state), cameras); });
 }
 
-void CameraSettingsDialogStore::handleDualStreamingChanged(
-    const QnVirtualCameraResourceList& cameras)
+void CameraSettingsDialogStore::handleDualStreamingChanged(const core::CameraResourceList& cameras)
 {
-    d->executeAction(
-        [&](State state)
-        {
-            return Reducer::handleDualStreamingChanged(std::move(state), cameras);
-        });
+    d->executeAction([&](State state)
+        { return Reducer::handleDualStreamingChanged(std::move(state), cameras); });
 }
 
-void CameraSettingsDialogStore::handleMediaStreamsChanged(
-    const QnVirtualCameraResourceList& cameras)
+void CameraSettingsDialogStore::handleMediaStreamsChanged(const core::CameraResourceList& cameras)
 {
-    d->executeAction(
-        [&](State state)
-        {
-            return Reducer::handleMediaStreamsChanged(std::move(state), cameras);
-        });
+    d->executeAction([&](State state)
+        { return Reducer::handleMediaStreamsChanged(std::move(state), cameras); });
 }
 
-void CameraSettingsDialogStore::handleMotionStreamChanged(
-    const QnVirtualCameraResourceList& cameras)
+void CameraSettingsDialogStore::handleMotionStreamChanged(const core::CameraResourceList& cameras)
 {
-    d->executeAction(
-        [&](State state)
-        {
-            return Reducer::handleMotionStreamChanged(std::move(state), cameras);
-        });
+    d->executeAction([&](State state)
+        { return Reducer::handleMotionStreamChanged(std::move(state), cameras); });
 }
 
-void CameraSettingsDialogStore::handleMotionRegionsChanged(
-    const QnVirtualCameraResourceList& cameras)
+void CameraSettingsDialogStore::handleMotionRegionsChanged(const core::CameraResourceList& cameras)
 {
-    d->executeAction(
-        [&](State state)
-        {
-            return Reducer::handleMotionRegionsChanged(std::move(state), cameras);
-        });
+    d->executeAction([&](State state)
+        { return Reducer::handleMotionRegionsChanged(std::move(state), cameras); });
 }
 
-void CameraSettingsDialogStore::handleStreamUrlsChanged(
-    const QnVirtualCameraResourceList& cameras)
+void CameraSettingsDialogStore::handleStreamUrlsChanged(const core::CameraResourceList& cameras)
 {
     d->executeAction(
-        [&](State state)
-        {
-            return Reducer::handleStreamUrlsChanged(std::move(state), cameras);
-        });
+        [&](State state) { return Reducer::handleStreamUrlsChanged(std::move(state), cameras); });
 }
 
 void CameraSettingsDialogStore::handleCompatibleObjectTypesMaybeChanged(
-    const QnVirtualCameraResourceList& cameras)
+    const core::CameraResourceList& cameras)
 {
-    d->executeAction(
-        [&](State state)
-        {
-            return Reducer::handleCompatibleObjectTypesMaybeChanged(std::move(state), cameras);
-        });
+    d->executeAction([&](State state)
+        { return Reducer::handleCompatibleObjectTypesMaybeChanged(std::move(state), cameras); });
 }
 
-void CameraSettingsDialogStore::handleStatusChanged(const QnVirtualCameraResourceList& cameras)
+void CameraSettingsDialogStore::handleStatusChanged(const core::CameraResourceList& cameras)
 {
     d->executeAction(
         [&](State state) { return Reducer::handleStatusChanged(std::move(state), cameras); });
 }
 
 void CameraSettingsDialogStore::handleMediaCapabilitiesChanged(
-    const QnVirtualCameraResourceList& cameras)
+    const core::CameraResourceList& cameras)
 {
-    d->executeAction(
-        [&](State state)
-        {
-            return Reducer::handleMediaCapabilitiesChanged(std::move(state), cameras);
-        });
+    d->executeAction([&](State state)
+        { return Reducer::handleMediaCapabilitiesChanged(std::move(state), cameras); });
 }
 
-void CameraSettingsDialogStore::handleAudioEnabledChanged(
-    const QnVirtualCameraResourceList& cameras)
+void CameraSettingsDialogStore::handleAudioEnabledChanged(const core::CameraResourceList& cameras)
 {
-    d->executeAction(
-        [&](State state)
-        {
-            return Reducer::handleAudioEnabledChanged(std::move(state), cameras);
-        });
+    d->executeAction([&](State state)
+        { return Reducer::handleAudioEnabledChanged(std::move(state), cameras); });
 }
 
-void CameraSettingsDialogStore::updatePtzSettings(const QnVirtualCameraResourceList& cameras)
+void CameraSettingsDialogStore::updatePtzSettings(const core::CameraResourceList& cameras)
 {
     d->executeAction(
         [&](State state) { return Reducer::updatePtzSettings(std::move(state), cameras); });

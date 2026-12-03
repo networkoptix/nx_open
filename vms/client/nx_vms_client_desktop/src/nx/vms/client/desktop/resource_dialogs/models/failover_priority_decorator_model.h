@@ -8,6 +8,7 @@
 
 #include <core/resource/resource.h>
 #include <nx/vms/api/types/resource_types.h>
+#include <nx/vms/client/core/resource/resource_fwd.h>
 
 namespace nx::vms::client::desktop {
 
@@ -15,7 +16,7 @@ class FailoverPriorityDecoratorModel: public QIdentityProxyModel
 {
     Q_OBJECT
     using base_type = QIdentityProxyModel;
-    using FailoverPriorityMap = QHash<QnVirtualCameraResourcePtr, nx::vms::api::FailoverPriority>;
+    using FailoverPriorityMap = QHash<core::CameraResourcePtr, nx::vms::api::FailoverPriority>;
 
 public:
     FailoverPriorityDecoratorModel(QObject* parent = nullptr);

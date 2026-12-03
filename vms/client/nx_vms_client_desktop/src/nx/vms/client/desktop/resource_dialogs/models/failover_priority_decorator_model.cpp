@@ -4,7 +4,7 @@
 
 #include <utility>
 
-#include <core/resource/camera_resource.h>
+#include <nx/vms/client/core/resource/camera_resource.h>
 #include <nx/vms/client/desktop/resource_dialogs/resource_dialogs_constants.h>
 
 namespace nx::vms::client::desktop {
@@ -18,9 +18,11 @@ QVariant FailoverPriorityDecoratorModel::data(const QModelIndex& index, int role
 {
     if (role == ResourceDialogItemRole::FailoverPriorityRole)
     {
-        const auto camera = index.siblingAtColumn(failover_priority_view::ResourceColumn)
-            .data(core::ResourceRole)
-            .value<QnResourcePtr>().dynamicCast<QnVirtualCameraResource>();
+        const auto camera =
+            index.siblingAtColumn(failover_priority_view::ResourceColumn)
+                .data(core::ResourceRole)
+                .value<QnResourcePtr>()
+                .dynamicCast<core::CameraResource>();
 
         if (camera.isNull())
             return {};
@@ -50,8 +52,10 @@ void FailoverPriorityDecoratorModel::setFailoverPriorityOverride(
             continue;
         }
 
-        const auto cameraResource = index.data(core::ResourceRole).value<QnResourcePtr>()
-            .dynamicCast<QnVirtualCameraResource>();
+        const auto cameraResource =
+            index.data(core::ResourceRole)
+                .value<QnResourcePtr>()
+                .dynamicCast<core::CameraResource>();
 
         if (!cameraResource)
             continue;

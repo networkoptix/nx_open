@@ -4,9 +4,9 @@
 
 #include <QtCore/QPointer>
 
-#include <core/resource/camera_resource.h>
 #include <core/resource/resource_property_key.h>
 #include <nx/utils/scoped_connections.h>
+#include <nx/vms/client/core/resource/camera_resource.h>
 #include <nx/vms/client/desktop/resource_properties/camera/flux/camera_settings_dialog_store.h>
 
 namespace nx::vms::client::desktop {
@@ -14,7 +14,7 @@ namespace nx::vms::client::desktop {
 struct CameraSettingsPtzCapabilitiesWatcher::Private: QObject
 {
     QPointer<CameraSettingsDialogStore> store;
-    QnVirtualCameraResourceSet cameras;
+    core::CameraResourceList cameras;
     nx::utils::ScopedConnections connections;
 
     Private(CameraSettingsDialogStore* store);
@@ -32,14 +32,14 @@ void CameraSettingsPtzCapabilitiesWatcher::Private::handlePropertyChanged(
     const QString& key) const
 {
     if (store && key == nx::vms::api::device_properties::kPtzCapabilitiesUserIsAllowedToModify)
-        store->updatePtzSettings(cameras.values());
+        store->updatePtzSettings(cameras);
 }
 
 void CameraSettingsPtzCapabilitiesWatcher::Private::handlePtzCapabilitiesChanged(
     const QnVirtualCameraResourcePtr& /*resource*/) const
 {
     if (store)
-        store->updatePtzSettings(cameras.values());
+        store->updatePtzSettings(cameras);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -57,7 +57,7 @@ CameraSettingsPtzCapabilitiesWatcher::~CameraSettingsPtzCapabilitiesWatcher()
 {
 }
 
-void CameraSettingsPtzCapabilitiesWatcher::setCameras(const QnVirtualCameraResourceSet& value)
+void CameraSettingsPtzCapabilitiesWatcher::setCameras(const core::CameraResourceList& value)
 {
     if (d->cameras == value)
         return;

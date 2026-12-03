@@ -1377,7 +1377,7 @@ std::optional<QnVirtualCameraResourceList> ActionHandler::checkCameraList(
 {
     if (!m_awaitingMoveCameras.contains(handle))
         return std::nullopt;
-    QnVirtualCameraResourceList modifiedResources = m_awaitingMoveCameras.value(handle).cameras;
+    core::CameraResourceList modifiedResources = m_awaitingMoveCameras.value(handle).cameras;
     QnMediaServerResourcePtr server = m_awaitingMoveCameras.value(handle).dstServer;
     m_awaitingMoveCameras.remove(handle);
 
@@ -1401,7 +1401,7 @@ std::optional<QnVirtualCameraResourceList> ActionHandler::checkCameraList(
         return std::nullopt;
     }
 
-    QnVirtualCameraResourceList errorResources; // TODO: #sivanov Check server cameras.
+    core::CameraResourceList errorResources; // TODO: #sivanov Check server cameras.
     for (auto itr = modifiedResources.begin(); itr != modifiedResources.end();)
     {
         if (!reply.physicalIdList.contains((*itr)->getPhysicalId()))
@@ -1449,10 +1449,8 @@ std::optional<QnVirtualCameraResourceList> ActionHandler::checkCameraList(
 
     const nx::Uuid serverId = server->getId();
     qnResourcesChangesManager->saveCameras(modifiedResources,
-        [serverId](const QnVirtualCameraResourcePtr &camera)
-        {
-            camera->setPreferredServerId(serverId);
-        });
+        [serverId](const core::CameraResourcePtr& camera)
+        { camera->setPreferredServerId(serverId); });
 
     qnResourcesChangesManager->saveCamerasCore(modifiedResources,
         [serverId](const QnVirtualCameraResourcePtr &camera)
@@ -1514,11 +1512,11 @@ void ActionHandler::moveResourcesToServer(
             }
         };
 
-    QnVirtualCameraResourceList camerasToMove;
+    core::CameraResourceList camerasToMove;
 
     if (server) //< Null server is for webpages only, cameras cannot be moved out of the server.
     {
-        camerasToMove = resources.filtered<QnVirtualCameraResource>(
+        camerasToMove = resources.filtered<core::CameraResource>(
             [serverId = server->getId()](const auto& camera)
             {
                 // Moving camera into its owner does nothing, also skip cameras from other systems.
@@ -2685,8 +2683,8 @@ void ActionHandler::at_renameAction_triggered()
         // Recorder name should not be validated.
         QString groupId = camera->getGroupId();
 
-        QnVirtualCameraResourceList modified = resourcePool()->getResources()
-            .filtered<QnVirtualCameraResource>(
+        core::CameraResourceList modified =
+            resourcePool()->getResources().filtered<core::CameraResource>(
                 [groupId](const auto& camera) { return camera->getGroupId() == groupId; });
 
         qnResourcesChangesManager->saveCameras(modified,
@@ -2702,7 +2700,7 @@ void ActionHandler::at_renameAction_triggered()
                     server->setName(oldName);
             }));
     }
-    else if (QnVirtualCameraResourcePtr camera = resource.dynamicCast<QnVirtualCameraResource>())
+    else if (auto camera = resource.dynamicCast<core::CameraResource>())
     {
         qnResourcesChangesManager->saveCamera(camera,
             [name](const auto& camera) { camera->setName(name); });

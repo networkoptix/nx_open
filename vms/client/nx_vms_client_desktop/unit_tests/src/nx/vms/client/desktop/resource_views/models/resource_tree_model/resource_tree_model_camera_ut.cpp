@@ -19,6 +19,21 @@ namespace test {
 using namespace core::test::index_condition;
 using nx::vms::client::core::ResourceTree::NodeType;
 
+namespace {
+
+/**
+ * Sets the user-defined group name on the common Camera stub, which has no setter for it. The
+ * Resource Tree reacts only to groupNameChanged(), so the way the value is set doesn't matter.
+ */
+void setUserDefinedGroupName(const QnVirtualCameraResourcePtr& camera, const QString& name)
+{
+    auto attributes = camera->getUserAttributes();
+    attributes.userDefinedGroupName = name;
+    camera->setUserAttributesAndNotify(attributes);
+}
+
+} // namespace
+
 // String constants.
 static constexpr auto kUniqueCameraName = "unique_camera_name";
 static constexpr auto kUniqueGroupName = "unique_group_name";
@@ -153,7 +168,7 @@ TEST_F(ResourceTreeModelTest, recorderNameIsNotDefaultIfUserDefinedNameExists)
         camera->setDefaultGroupName(kDefaultGroupName);
 
     // When user defined group name is set to the first camera;
-    cameraList.first()->setUserDefinedGroupName(kUserGroupName);
+    setUserDefinedGroupName(cameraList.first(), kUserGroupName);
 
     // When user with power user permissions is logged in.
     loginAsPowerUser("power_user");
@@ -167,8 +182,8 @@ TEST_F(ResourceTreeModelTest, recorderNameIsNotDefaultIfUserDefinedNameExists)
     logout();
 
     // Order of cameras doesn't matter.
-    cameraList.first()->setUserDefinedGroupName({});
-    cameraList.last()->setUserDefinedGroupName(kUserGroupName);
+    setUserDefinedGroupName(cameraList.first(), {});
+    setUserDefinedGroupName(cameraList.last(), kUserGroupName);
 
     loginAsPowerUser("power_user");
     ASSERT_TRUE(onlyOneMatches(displayFullMatch(kUserGroupName)));
@@ -978,7 +993,7 @@ TEST_F(ResourceTreeModelTest, recorderDisplayNameMapping)
             displayFullMatch(recorderCamera->getGroupId()))));
 
     // When user defined group name is set to the recorder camera.
-    recorderCamera->setUserDefinedGroupName(kUserDefinedGroupName);
+    setUserDefinedGroupName(recorderCamera, kUserDefinedGroupName);
 
     // Then recorder node have user defined group name as display text.
     ASSERT_TRUE(onlyOneMatches(
@@ -1009,7 +1024,7 @@ TEST_F(ResourceTreeModelTest, recorderGroupRenamedWhenGroupNameSetToTheLastAdded
     resourcePool()->removeResource(firstRecorderCamera);
 
     // When user defined group name is set to the second recorder camera.
-    secondRecorderCamera->setUserDefinedGroupName(kUserDefinedGroupName);
+    setUserDefinedGroupName(secondRecorderCamera, kUserDefinedGroupName);
 
     // Then recorder node have user defined group name as display text.
     ASSERT_TRUE(onlyOneMatches(
@@ -1043,7 +1058,7 @@ TEST_F(ResourceTreeModelTest, multisensorCameraDisplayNameMapping)
             displayFullMatch(multisensorSubCamera->getGroupId()))));
 
     // When user defined group name is set to the multisensor camera.
-    multisensorSubCamera->setUserDefinedGroupName(kUserDefinedGroupName);
+    setUserDefinedGroupName(multisensorSubCamera, kUserDefinedGroupName);
 
     // Then multisensor camera node have user defined group name as display text.
     ASSERT_TRUE(onlyOneMatches(

@@ -117,6 +117,6 @@ QString serializeMotionRegion(const QnMotionRegion& region);
 NX_VMS_COMMON_API std::optional<QList<QnMotionRegion>> parseMotionRegionList(
     const QByteArray& regionsString);
 
-QString serializeMotionRegionList(const QList<QnMotionRegion>& regions);
+NX_VMS_COMMON_API QString serializeMotionRegionList(const QList<QnMotionRegion>& regions);
 
 #endif // __MOTION_WINDOW_H__
