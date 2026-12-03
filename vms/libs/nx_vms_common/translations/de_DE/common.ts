@@ -842,8 +842,8 @@
       <source>%n/%1 Video Wall Licenses</source>
       <comment>%n will be replaced by the total count</comment>
       <translation>
-        <numerusform>%n/%1 Videowand-Lizenz</numerusform>
-        <numerusform>%n/%1 Videowand-Lizenzen</numerusform>
+        <numerusform>%n/%1 Videowall-Lizenz</numerusform>
+        <numerusform>%n/%1 Videowall-Lizenzen</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -866,8 +866,8 @@
       <source>%n/%1 Free Licenses</source>
       <comment>%n will be replaced by the total count</comment>
       <translation>
-        <numerusform>%n/%1 Free-Lizenz</numerusform>
-        <numerusform>%n/%1 Free-Lizenzen</numerusform>
+        <numerusform>%n/%1 Kostenlose Lizenz</numerusform>
+        <numerusform>%n/%1 Kostenlose Lizenzen</numerusform>
       </translation>
     </message>
     <message numerus="yes">
