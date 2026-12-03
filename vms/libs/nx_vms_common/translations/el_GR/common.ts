@@ -343,19 +343,19 @@
     </message>
     <message>
       <source>Cannot establish an encrypted connection to %1.</source>
-      <translation type="unfinished">Cannot establish an encrypted connection to %1.</translation>
+      <translation>Δεν είναι δυνατή η δημιουργία κρυπτογραφημένης σύνδεσης με το %1.</translation>
     </message>
     <message>
       <source>Cannot establish an encrypted connection to the device.</source>
-      <translation type="unfinished">Cannot establish an encrypted connection to the device.</translation>
+      <translation>Δεν είναι δυνατή η δημιουργία κρυπτογραφημένης σύνδεσης με τη συσκευή.</translation>
     </message>
     <message>
       <source>Details: &quot;%1&quot;.</source>
-      <translation type="unfinished">Details: &quot;%1&quot;.</translation>
+      <translation>Λεπτομέρειες: &quot;%1&quot;.</translation>
     </message>
     <message>
       <source>Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</source>
-      <translation type="unfinished">Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</translation>
+      <translation>Βεβαιωθείτε ότι είναι ενεργοποιημένες οι κρυπτογραφημένες συνδέσεις στη συσκευή ή επιτρέψτε μη ασφαλείς συνδέσεις συσκευών στις ρυθμίσεις της Τοποθεσίας.</translation>
     </message>
     <message>
       <source>Parameters:</source>

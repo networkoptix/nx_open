@@ -343,19 +343,19 @@
     </message>
     <message>
       <source>Cannot establish an encrypted connection to %1.</source>
-      <translation type="unfinished">Cannot establish an encrypted connection to %1.</translation>
+      <translation>Kan ikke oprette en krypteret forbindelse til %1.</translation>
     </message>
     <message>
       <source>Cannot establish an encrypted connection to the device.</source>
-      <translation type="unfinished">Cannot establish an encrypted connection to the device.</translation>
+      <translation>Kan ikke oprette en krypteret forbindelse til enheden.</translation>
     </message>
     <message>
       <source>Details: &quot;%1&quot;.</source>
-      <translation type="unfinished">Details: &quot;%1&quot;.</translation>
+      <translation>Detaljer: &quot;%1&quot;.</translation>
     </message>
     <message>
       <source>Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</source>
-      <translation type="unfinished">Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</translation>
+      <translation>Sørg for, at krypterede forbindelser er aktiveret på enheden, eller tillad usikre enhedsforbindelser i site indstillinger.</translation>
     </message>
     <message>
       <source>Parameters:</source>

@@ -7590,7 +7590,7 @@ Hvis du havde til hensigt at flytte analysedata til en anden lagringsplacering, 
     </message>
     <message>
       <source>Waiting for the camera to finish processing analytics settings.</source>
-      <translation type="unfinished">Waiting for the camera to finish processing analytics settings.</translation>
+      <translation>Venter på at kameraet afslutter behandlingen af analyseindstillinger.</translation>
     </message>
     <message numerus="yes">
       <source>Changes to the following %n devices are not saved:</source>

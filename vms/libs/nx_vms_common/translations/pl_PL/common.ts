@@ -363,19 +363,19 @@
     </message>
     <message>
       <source>Cannot establish an encrypted connection to %1.</source>
-      <translation type="unfinished">Cannot establish an encrypted connection to %1.</translation>
+      <translation>Nie można nawiązać szyfrowanego połączenia z %1.</translation>
     </message>
     <message>
       <source>Cannot establish an encrypted connection to the device.</source>
-      <translation type="unfinished">Cannot establish an encrypted connection to the device.</translation>
+      <translation>Nie można nawiązać szyfrowanego połączenia z urządzeniem.</translation>
     </message>
     <message>
       <source>Details: &quot;%1&quot;.</source>
-      <translation type="unfinished">Details: &quot;%1&quot;.</translation>
+      <translation>Szczegóły: &quot;%1&quot;.</translation>
     </message>
     <message>
       <source>Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</source>
-      <translation type="unfinished">Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</translation>
+      <translation>Sprawdź, czy na urządzeniu włączono szyfrowane połączenia lub zezwól na niezabezpieczone połączenia urządzenia w ustawieniach witryny.</translation>
     </message>
     <message>
       <source>Parameters:</source>

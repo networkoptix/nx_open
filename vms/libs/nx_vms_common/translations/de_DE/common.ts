@@ -343,19 +343,19 @@
     </message>
     <message>
       <source>Cannot establish an encrypted connection to %1.</source>
-      <translation type="unfinished">Cannot establish an encrypted connection to %1.</translation>
+      <translation>Es konnte keine verschlüsselte Verbindung zu %1 hergestellt werden.</translation>
     </message>
     <message>
       <source>Cannot establish an encrypted connection to the device.</source>
-      <translation type="unfinished">Cannot establish an encrypted connection to the device.</translation>
+      <translation>Es konnte keine verschlüsselte Verbindung zum Gerät hergestellt werden.</translation>
     </message>
     <message>
       <source>Details: &quot;%1&quot;.</source>
-      <translation type="unfinished">Details: &quot;%1&quot;.</translation>
+      <translation>Details: &quot;%1&quot;.</translation>
     </message>
     <message>
       <source>Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</source>
-      <translation type="unfinished">Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</translation>
+      <translation>Stellen Sie sicher, dass verschlüsselte Verbindungen auf dem Gerät aktiviert sind, oder erlauben Sie unsichere Geräteverbindungen in den Site-Einstellungen.</translation>
     </message>
     <message>
       <source>Parameters:</source>
@@ -858,8 +858,8 @@
       <source>%n/%1 Video Wall Licenses</source>
       <comment>%n will be replaced by the total count</comment>
       <translation>
-        <numerusform>%n/%1 Videowand-Lizenz</numerusform>
-        <numerusform>%n/%1 Videowand-Lizenzen</numerusform>
+        <numerusform>%n/%1 Videowall-Lizenz</numerusform>
+        <numerusform>%n/%1 Videowall-Lizenzen</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -882,8 +882,8 @@
       <source>%n/%1 Free Licenses</source>
       <comment>%n will be replaced by the total count</comment>
       <translation>
-        <numerusform>%n/%1 Free-Lizenz</numerusform>
-        <numerusform>%n/%1 Free-Lizenzen</numerusform>
+        <numerusform>%n/%1 Kostenlose Lizenz</numerusform>
+        <numerusform>%n/%1 Kostenlose Lizenzen</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -968,7 +968,7 @@
     <message numerus="yes">
       <source>%n groups</source>
       <translation>
-        <numerusform>%n Gruppen</numerusform>
+        <numerusform>%n Gruppe</numerusform>
         <numerusform>%n Gruppen</numerusform>
       </translation>
     </message>

@@ -39,14 +39,14 @@
     <message numerus="yes">
       <source>%n Object Attributes</source>
       <comment>%n is number of attributes</comment>
-      <translation type="unfinished">
-        <numerusform>%n Object Attributes</numerusform>
-        <numerusform>%n Object Attributes</numerusform>
+      <translation>
+        <numerusform>%n Objekt-Attribut</numerusform>
+        <numerusform>%n Objekt-Attribute</numerusform>
       </translation>
     </message>
     <message>
       <source>Shared Only</source>
-      <translation type="unfinished">Shared Only</translation>
+      <translation>Nur freigegebene</translation>
     </message>
   </context>
   <context>
@@ -65,18 +65,18 @@
     <message>
       <source>Cannot connect to the Site &quot;%1&quot;</source>
       <comment>%1 is a site name</comment>
-      <translation type="unfinished">Cannot connect to the Site &quot;%1&quot;</translation>
+      <translation>Keine Verbindung zur Site &quot;%1&quot;</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::mobile::MediaDownloadBackend</name>
     <message>
       <source>Can&apos;t download video</source>
-      <translation type="unfinished">Can&apos;t download video</translation>
+      <translation>Kann Video nicht herunterladen</translation>
     </message>
     <message>
       <source>Please check a network connection.</source>
-      <translation type="unfinished">Please check a network connection.</translation>
+      <translation>Bitte überprüfen Sie Ihre Netzwerkverbindung.</translation>
     </message>
   </context>
   <context>
@@ -91,7 +91,7 @@
     </message>
     <message>
       <source>Cannot change notifications settings</source>
-      <translation type="unfinished">Cannot change notifications settings</translation>
+      <translation>Benachrichtigungseinstellungen können nicht geändert werden</translation>
     </message>
   </context>
   <context>
@@ -99,7 +99,7 @@
     <message>
       <source>%1 ago</source>
       <comment>notification time, like &apos;1 min ago&apos;</comment>
-      <translation type="unfinished">%1 ago</translation>
+      <translation>vor %1</translation>
     </message>
   </context>
   <context>
