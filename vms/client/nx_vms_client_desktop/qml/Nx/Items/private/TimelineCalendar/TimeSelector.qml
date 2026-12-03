@@ -83,7 +83,9 @@ Item
                 property int hour: model.hour
 
                 readonly property QnTimePeriod dayRange: dayHoursModel.dayRange
+                // The hour skipped by a DST shift has no time range.
                 readonly property QnTimePeriod hourRange: model.timeRange
+                    ?? NxGlobals.timePeriodFromInterval(0, 0)
 
                 width: grid.cellWidth
                 height: 32

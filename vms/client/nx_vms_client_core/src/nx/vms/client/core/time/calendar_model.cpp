@@ -306,7 +306,7 @@ void CalendarModel::setMonth(int month)
         return;
 
     d->currentMonth = Month(d->timeZone, d->currentMonth.year, month);
-    emit yearChanged();
+    emit monthChanged();
 
     d->resetDaysModelData();
 }

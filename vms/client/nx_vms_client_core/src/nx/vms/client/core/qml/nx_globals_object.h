@@ -110,6 +110,9 @@ public:
 
     Q_INVOKABLE QString dateTimeInShortFormat(const QDateTime& dateTime);
 
+    /** The system 12/24-hour setting, the timeline uses the same one. */
+    Q_INVOKABLE bool is24HoursTimeFormat() const;
+
     Q_INVOKABLE QString highlightMatch(
         const QString& text, const QRegularExpression& rx, const QColor& color) const;
 

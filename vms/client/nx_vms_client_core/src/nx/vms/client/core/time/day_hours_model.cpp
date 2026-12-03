@@ -244,7 +244,8 @@ void DayHoursModel::setTimeZone(QTimeZone value)
 QnTimePeriod DayHoursModel::dayRange() const
 {
     auto dateTime = d->date.startOfDay(d->timeZone);
-    auto nextDayDateTime = dateTime.addDays(1);
+    // The next day may start not at the same time as this one because of DST.
+    auto nextDayDateTime = d->date.addDays(1).startOfDay(d->timeZone);
     return QnTimePeriod::fromInterval(
         dateTime.toMSecsSinceEpoch(), nextDayDateTime.toMSecsSinceEpoch());
 }
@@ -269,6 +270,9 @@ QVariant DayHoursModel::data(const QModelIndex& index, int role) const
     auto dateTime = d->date.startOfDay(d->timeZone);
     dateTime.setTime(QTime(hour, 0));
 
+    // The hour skipped by a DST shift is moved forward by setTime(), it does not exist.
+    const bool isHourValid = dateTime.isValid() && dateTime.time().hour() == hour;
+
     switch (role)
     {
         case Qt::DisplayRole:
@@ -282,10 +286,10 @@ QVariant DayHoursModel::data(const QModelIndex& index, int role) const
         case AnyCameraHasArchiveRole:
             return d->hourHasArchive[(int) PeriodStorageType::allCameras][hour];
         case IsHourValidRole:
-            return dateTime.isValid();
+            return isHourValid;
         case TimeRangeRole:
         {
-            if (!dateTime.isValid())
+            if (!isHourValid)
                 return QVariant();
 
             auto nextHourDateTime = d->date.startOfDay(d->timeZone);
@@ -300,7 +304,8 @@ QVariant DayHoursModel::data(const QModelIndex& index, int role) const
             }
             else
             {
-                nextHourDateTime = dateTime.addDays(1);
+                // The last hour ends at the start of the next day.
+                nextHourDateTime = d->date.addDays(1).startOfDay(d->timeZone);
             }
 
             return QVariant::fromValue(QnTimePeriod::fromInterval(

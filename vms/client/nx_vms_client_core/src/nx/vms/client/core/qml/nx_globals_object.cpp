@@ -391,6 +391,11 @@ QString NxGlobalsObject::dateTimeInShortFormat(const QDateTime& dateTime)
     return nx::vms::time::toString(dateTime, nx::vms::time::Format::dd_MM_yyyy_hh_mm_ss);
 }
 
+bool NxGlobalsObject::is24HoursTimeFormat() const
+{
+    return nx::vms::time::is24HoursTimeFormat();
+}
+
 QString NxGlobalsObject::highlightMatch(
     const QString& text, const QRegularExpression& rx, const QColor& color) const
 {

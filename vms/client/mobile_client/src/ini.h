@@ -30,6 +30,7 @@ struct Ini: public nx::kit::IniConfig
     NX_INI_INT(2000, softTriggerTooltipDurationMs,
         "Duration in milliseconds for the soft trigger action tooltip.");
     NX_INI_FLAG(1, enableTutorials, "Enable tutorials.");
+    NX_INI_FLAG(0, enableRedesignedCalendar, "Enable the redesigned archive calendar.");
 };
 
 Ini& ini();

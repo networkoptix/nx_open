@@ -2,6 +2,9 @@
 
 #include "calendar_utils.h"
 
+#include <QtCore/QDateTime>
+
+#include <nx/utils/log/assert.h>
 #include <utils/common/synctime.h>
 
 using namespace std::chrono;
@@ -66,6 +69,43 @@ NX_VMS_CLIENT_CORE_API QBitArray buildArchivePresence(
     }
 
     return result;
+}
+
+QDate dateFromTimestamp(milliseconds timestamp, const QTimeZone& timeZone)
+{
+    return QDateTime::fromMSecsSinceEpoch(timestamp.count(), timeZone).date();
+}
+
+milliseconds addDays(milliseconds timestamp, int days, const QTimeZone& timeZone)
+{
+    const auto dateTime = QDateTime::fromMSecsSinceEpoch(timestamp.count(), timeZone);
+    return milliseconds(dateTime.addDays(days).toMSecsSinceEpoch());
+}
+
+milliseconds addMonths(milliseconds timestamp, int months, const QTimeZone& timeZone)
+{
+    const auto dateTime = QDateTime::fromMSecsSinceEpoch(timestamp.count(), timeZone);
+    return milliseconds(dateTime.addMonths(months).toMSecsSinceEpoch());
+}
+
+milliseconds startOfMonth(milliseconds timestamp, int months, const QTimeZone& timeZone)
+{
+    const QDate date = dateFromTimestamp(timestamp, timeZone);
+    const QDate monthStart = QDate(date.year(), date.month(), 1).addMonths(months);
+    return milliseconds(monthStart.startOfDay(timeZone).toMSecsSinceEpoch());
+}
+
+milliseconds timeOfDay(milliseconds dayTimestamp, int hour, int minute, const QTimeZone& timeZone)
+{
+    const QTime time(hour, minute);
+    if (!NX_ASSERT(time.isValid(), "Invalid time %1:%2", hour, minute))
+        return dayTimestamp;
+
+    // The offset before a DST shift is used for the shifted time: a skipped time lands after the
+    // shift, a repeated time is the first one.
+    constexpr auto kResolution = QDateTime::TransitionResolution::RelativeToBefore;
+    const QDate date = dateFromTimestamp(dayTimestamp, timeZone);
+    return milliseconds(QDateTime(date, time, timeZone, kResolution).toMSecsSinceEpoch());
 }
 
 } // namespace nx::vms::client::core::calendar_utils

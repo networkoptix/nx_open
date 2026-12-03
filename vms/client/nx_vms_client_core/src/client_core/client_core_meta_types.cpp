@@ -84,7 +84,9 @@
 #include <nx/vms/client/core/system_context_accessor.h>
 #include <nx/vms/client/core/thumbnails/abstract_resource_thumbnail.h>
 #include <nx/vms/client/core/thumbnails/resource_id_thumbnail.h>
+#include <nx/vms/client/core/time/calendar_date.h>
 #include <nx/vms/client/core/time/calendar_model.h>
+#include <nx/vms/client/core/time/calendar_utils_object.h>
 #include <nx/vms/client/core/time/day_hours_model.h>
 #include <nx/vms/client/core/time/duration_formatter.h>
 #include <nx/vms/client/core/time/month_list_model.h>
@@ -209,7 +211,9 @@ void registerQmlTypesInternal()
     PersistentIndexWatcher::registerQmlType();
     FileIO::registerQmlType();
     OauthClient::registerQmlType();
+    CalendarDate::registerQmlType();
     CalendarModel::registerQmlType();
+    CalendarUtilsObject::registerQmlType();
     DayHoursModel::registerQmlType();
     DurationFormatter::registerQmlType();
     MonthListModel::registerQmlType();

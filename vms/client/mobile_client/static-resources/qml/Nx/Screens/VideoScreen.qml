@@ -67,6 +67,8 @@ Page
     // That screen must turn the search off by its back button.
     property Item activeToolBar: toolBar
 
+    readonly property Popup calendarPanel: calendarPanelLoader.item
+
     signal closeRequested()
 
     customBackHandler: d.handleBack
@@ -817,7 +819,7 @@ Page
             if (menu.opened || (actionSheet.externalMode && actionSheet.actionInProgress()))
                 return FullscreenControlsOverlay.ForceControlsVisible
 
-            if (calendarPanel.opened || actionSheet.opened)
+            if (calendarPanel?.opened || actionSheet.opened)
                 return FullscreenControlsOverlay.ForceControlsHidden
 
             return FullscreenControlsOverlay.NoControlsOverride
@@ -1485,27 +1487,74 @@ Page
             cameraChunkProvider.update()
     }
 
-    CalendarPanel
+    Loader
     {
-        id: calendarPanel
+        id: calendarPanelLoader
 
-        parent: mainWindow.contentItem
-        leftMargin: LayoutController.isCompact || LayoutController.isHorizontalCompact
-            ? 0
-            : StyleHints.navigationBarSize
+        sourceComponent: appContext.settings.iniConfigValue("enableRedesignedCalendar")
+            ? redesignedCalendarPanelComponent
+            : legacyCalendarPanelComponent
+    }
 
-        horizontal: true
-        position: timeline.startTimeMs
-        timeZone: controller.resourceHelper.timeZone
-        chunkProvider: cameraChunkProvider
+    Component
+    {
+        id: legacyCalendarPanelComponent
 
-        onPicked: (position) =>
+        CalendarPanel
         {
-            const oneHourMs = 60 * 60 * 1000
-            const oneDayMs = 24 * oneHourMs
+            parent: mainWindow.contentItem
+            leftMargin: LayoutController.isCompact || LayoutController.isHorizontalCompact
+                ? 0
+                : StyleHints.navigationBarSize
 
-            // Navigate to the day with one hour margins on each side.
-            timeline.setWindow(position - oneHourMs, oneDayMs + oneHourMs * 2)
+            horizontal: true
+            position: timeline.startTimeMs
+            timeZone: controller.resourceHelper.timeZone
+            chunkProvider: cameraChunkProvider
+
+            onPicked: (position) =>
+            {
+                const oneHourMs = 60 * 60 * 1000
+                const oneDayMs = 24 * oneHourMs
+
+                // Navigate to the day with one hour margins on each side.
+                timeline.setWindow(position - oneHourMs, oneDayMs + oneHourMs * 2)
+            }
+        }
+    }
+
+    Component
+    {
+        id: redesignedCalendarPanelComponent
+
+        RedesignedCalendarPanel
+        {
+            parent: mainWindow.contentItem
+            leftMargin: LayoutController.isCompact || LayoutController.isHorizontalCompact
+                ? 0
+                : StyleHints.navigationBarSize
+
+            // Only phones in portrait get the bottom sheet, other layouts fit the landscape one.
+            horizontal: !LayoutController.isCompact
+            maximumWidth: parent.width - leftMargin
+            maximumHeight: parent.height
+            position: timeline.positionMs
+            timeZone: controller.resourceHelper.timeZone
+            chunkProvider: cameraChunkProvider
+
+            onPeriodPicked: (startTimeMs, durationMs) =>
+            {
+                // Margins are 1 h per day, cut at the archive start not to shift the window.
+                const marginMs = durationMs / 24
+                const windowStartMs = Math.max(startTimeMs - marginMs, timeline.bottomBoundMs)
+                const windowEndMs = startTimeMs + durationMs + marginMs
+                if (windowEndMs > windowStartMs)
+                    timeline.setWindow(windowStartMs, windowEndMs - windowStartMs)
+                else
+                    timeline.setWindow(timeline.bottomBoundMs, durationMs + marginMs * 2)
+            }
+
+            onPositionPicked: (positionMs) => timeline.setPosition(positionMs)
         }
     }
 
