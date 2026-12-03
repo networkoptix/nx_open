@@ -173,11 +173,11 @@
     <message>
       <source>Log in to the site in %1</source>
       <comment>%1 is the desktop client name (like &apos;Nx Witness Client&apos;)</comment>
-      <translation type="unfinished">Log in to the site in %1</translation>
+      <translation>Melden Sie sich auf der Site an in %1</translation>
     </message>
     <message>
       <source>Follow the steps of wizard</source>
-      <translation type="unfinished">Follow the steps of wizard</translation>
+      <translation>Folgen Sie den Schritten des Assistenten.</translation>
     </message>
     <message>
       <source>OK</source>
@@ -186,7 +186,7 @@
     <message>
       <source>If the site is &lt;font color=&apos;%2&apos;&gt;not connected&lt;/a&gt; to %1</source>
       <comment>%1 is the cloud name (like &apos;Nx Cloud&apos;)</comment>
-      <translation type="unfinished">If the site is &lt;font color=&apos;%2&apos;&gt;not connected&lt;/a&gt; to %1</translation>
+      <translation>Wenn die Site &lt;font color=&apos;%2&apos;&gt;nicht mit&lt;/a&gt; und %1 verbunden ist</translation>
     </message>
     <message>
       <source>How to Connect?</source>
@@ -195,21 +195,21 @@
     <message>
       <source>Click &quot;Connect Site to %1&quot; in the %1 tab in Site Administration</source>
       <comment>%1 is the cloud name (like &apos;Nx Cloud&apos;)</comment>
-      <translation type="unfinished">Click &quot;Connect Site to %1&quot; in the %1 tab in Site Administration</translation>
+      <translation>Klicken Sie auf &quot;Site mit %1 verbinden&quot; in der Registerkarte %1 in der Site-Administration</translation>
     </message>
     <message>
       <source>If the site is &lt;font color=&apos;%2&apos;&gt;connected&lt;/a&gt; to %1</source>
       <comment>%1 is the cloud name (like &apos;Nx Cloud&apos;)</comment>
-      <translation type="unfinished">If the site is &lt;font color=&apos;%2&apos;&gt;connected&lt;/a&gt; to %1</translation>
+      <translation>Wenn die Site &lt;font color=&apos;%2&apos;&gt;mit&lt;/a&gt; und %1 verbunden ist</translation>
     </message>
     <message>
       <source>Connect to %1 by site owner’s account</source>
       <comment>%1 is the cloud name (like &apos;Nx Cloud&apos;)</comment>
-      <translation type="unfinished">Connect to %1 by site owner’s account</translation>
+      <translation>Verbinde dich mit dem Konto des Site-Inhabers zu %1</translation>
     </message>
     <message>
       <source>Open Site Settings page and click &quot;change&quot; link next to the owner&apos;s name</source>
-      <translation type="unfinished">Open Site Settings page and click &quot;change&quot; link next to the owner&apos;s name</translation>
+      <translation>Öffnen Sie die Seite „Site-Einstellungen“ und klicken Sie neben dem Namen des Besitzers auf den Link &quot;ändern&quot;</translation>
     </message>
   </context>
   <context>
@@ -235,7 +235,7 @@
     </message>
     <message>
       <source>Delete connection?</source>
-      <translation>Verbindung löschen?</translation>
+      <translation>Verbindungen löschen?</translation>
     </message>
     <message>
       <source>Enter server address</source>
@@ -362,7 +362,7 @@
     </message>
     <message>
       <source>Download next</source>
-      <translation type="unfinished">Download next</translation>
+      <translation>Als Nächstes herunterladen</translation>
     </message>
     <message>
       <source>Cancel</source>
