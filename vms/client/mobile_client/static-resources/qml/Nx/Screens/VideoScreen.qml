@@ -146,8 +146,15 @@ Page
                 // to the screen background, which reads as a taller navigation bar.
                 cameraSwitcher.height:
                     modernVideoScreen.contentItem.height - navigationBar.height
+
                 cameraSwitcher.y: 0
-                cameraSwitcher.width: modernVideoScreen.width - navigatorProxyItem.width
+
+                // Never negative, as it is while the screen is not sized yet: the switcher's list
+                // would lay out its items backwards and then scroll through all of them to the
+                // current one instead of showing it at once.
+                cameraSwitcher.width:
+                    Math.max(0, modernVideoScreen.width - navigatorProxyItem.width)
+
                 cameraSwitcher.backgroundColor: modernVideoScreen.backgroundColor
 
                 bottomBar.color: ColorTheme.colors.dark6
