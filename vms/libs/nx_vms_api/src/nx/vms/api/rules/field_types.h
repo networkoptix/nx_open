@@ -2,6 +2,8 @@
 
 #pragma once
 
+#include <type_traits>
+
 #include <QtCore/QSet>
 
 #include <nx/fusion/fusion/fusion_fwd.h>
@@ -24,7 +26,17 @@ struct UuidSelection
 };
 
 #define UuidSelection_Fields (ids)(all)
+
+/*
+ * Custom JSON serialization (both fusion and nx::reflect) writes the ids sorted. Deserialization
+ * is the default one.
+ */
 QN_FUSION_DECLARE_FUNCTIONS(UuidSelection, (json), NX_VMS_API);
 NX_REFLECTION_INSTRUMENT(UuidSelection, UuidSelection_Fields)
+
+/** A template to cover the nx::reflect contexts. */
+template<typename SerializationContext>
+    requires std::is_member_object_pointer_v<decltype(&SerializationContext::composer)>
+NX_VMS_API void serialize(SerializationContext* context, const UuidSelection& value);
 
 } // namespace nx::vms::api::rules

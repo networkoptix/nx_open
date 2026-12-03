@@ -150,6 +150,29 @@ TEST(VmsRulesSerialization, Action)
     EXPECT_EQ(sourceAction->m_message, resultAction->m_message);
 }
 
+TEST(VmsRulesSerialization, UuidSetIsSorted)
+{
+    // QSet iteration order depends on the per-process hash seed. The serialized order must not,
+    // since API ETags are computed from the serialized value.
+    const FieldDescriptor descriptor;
+    TestEventField field(&descriptor);
+
+    UuidList expected;
+    for (int i = 0; i < 32; ++i)
+    {
+        expected << nx::Uuid::createUuid();
+        field.idSet << expected.back();
+    }
+    std::ranges::sort(expected);
+
+    const auto propData = serializeProperties(&field, {"idSet"});
+    SCOPED_TRACE(QJson::serialized(propData).toStdString());
+
+    UuidList actual;
+    ASSERT_TRUE(QJson::deserialize(propData.value("idSet"), &actual));
+    EXPECT_EQ(expected, actual);
+}
+
 TEST(VmsRulesSerialization, VariantStringList)
 {
     {
