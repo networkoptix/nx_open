@@ -2,6 +2,9 @@
 
 #pragma once
 
+#include <optional>
+#include <set>
+
 #include <audit/audit_manager_fwd.h>
 #include <core/dataconsumer/abstract_data_receptor.h>
 #include <nx/media/annexb_to_mp4.h>
@@ -32,14 +35,25 @@ public:
 public: // Initialize.
     void setAuditHandle(const AuditHandle& handle) { m_auditHandle = handle; }
 
-    virtual bool addVideoTranscoder(
-        QnFfmpegVideoTranscoder::Config config,
-        const nx::core::transcoding::Settings& transcodingSettings) = 0;
-    virtual bool addAudioTranscoder(AVCodecID codec) = 0;
-    virtual bool isTranscodingEnabled(QnAbstractMediaData::DataType dataType) const = 0;
+    // What to transcode, and into what. Set once by the Session, before the stream starts; what
+    // is not transcoded goes as it is, and the consumer stops a codec it cannot send.
+    struct DeliveryRequirements
+    {
+        // Only when the client asked for a codec, a resolution or a filter.
+        bool transcodeVideo = false;
+        // Empty when transcoding is turned off in the server settings.
+        std::optional<QnFfmpegVideoTranscoder::Config> videoConfig;
+        nx::core::transcoding::Settings videoSettings;
+        // Audio is transcoded into `audioCodec` whenever its codec is not among these.
+        std::set<AVCodecID> audioCodecs;
+        AVCodecID audioCodec = AV_CODEC_ID_NONE;
+    };
+    virtual void setDeliveryRequirements(DeliveryRequirements requirements) = 0;
 
-    virtual CodecParametersConstPtr getVideoCodecParameters() const = 0;
-    virtual CodecParametersConstPtr getAudioCodecParameters() const = 0;
+    // Whether the Device has video and whether its audio is sent, as its resource and the request
+    // tell rather than its stream, so a track is there before the first frame comes.
+    virtual bool hasVideo() const = 0;
+    virtual bool hasAudio() const = 0;
 
     virtual void setStreamDataFilter(nx::vms::api::StreamDataFilters /*filter*/) = 0;
 
@@ -58,7 +72,7 @@ public: // Playback.
     /**
      * Stops data production until the next play(), keeping no state of its own: unlike pause(),
      * this leaves paused() and nextFrame() alone. Called when the client cannot decode what the
-     * Device produces any more, see Session::switchCodec().
+     * Device produces any more, see Consumer::encoderFor().
      */
     virtual void suspend() = 0;
 
@@ -69,6 +83,7 @@ protected:
 };
 
 using AbstractCameraDataProviderPtr = std::shared_ptr<AbstractCameraDataProvider>;
+
 using createDataProviderFactory = nx::MoveOnlyFunc<AbstractCameraDataProviderPtr(
     nx::Uuid /*deviceId*/,
     std::optional<std::chrono::milliseconds> /*positionMs*/,

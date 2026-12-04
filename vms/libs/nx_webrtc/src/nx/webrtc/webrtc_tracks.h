@@ -8,6 +8,7 @@
 #include <set>
 
 #include <nx/utils/uuid.h>
+#include <rtsp/rtp_universal_encoder.h>
 
 namespace nx::webrtc {
 
@@ -24,19 +25,18 @@ struct NX_WEBRTC_API Track
     std::string streamId;
     std::string trackId;
     int mid = -1;
-    // The payload type of the codec being streamed right now.
+    // The payload type of the codec being streamed; the first offered one until it starts.
     int payloadType = 0;
-    // Every payload type this m-line offers, and the ones of those that the client took in its
-    // answer. A video m-line offers each codec its Device may switch to, so that the switch
-    // changes nothing but the payload type of the packets -- see Session::switchCodec() --
-    // and a codec the client left out of its answer is one that cannot be streamed on it.
-    std::set<int> offeredPayloadTypes;
+    // The offered payload types the client took in its answer; only these can be streamed.
     std::set<int> negotiatedPayloadTypes;
     Purpose purpose = Purpose::sendrecv;
     nx::Uuid deviceId;
     TrackType trackType = TrackType::unknown;
 
     TrackState offerState{};
+
+    // Built on the first packet and rebuilt on a codec change, see Consumer::encoderFor().
+    QnUniversalRtpEncoderPtr encoder;
 
     // No Device holds this m-line. It is still offered, as a rejected one, and the next Device
     // that needs an m-line of this type takes it, see Tracks::addTrack().
@@ -55,8 +55,7 @@ public:
     // is never taken away: a later offer can gain m-lines, but cannot lose or reorder them.
     void addTrack(std::unique_ptr<Track> track);
 
-    // Hands the m-lines of `deviceId` back. They stay in the offer, rejected, until addTrack()
-    // gives one to another Device.
+    // Frees the m-lines of `deviceId`; they stay in the offer, rejected, until reused.
     void freeTracks(nx::Uuid deviceId);
 
     // Hands one m-line back, leaving the other m-lines of its Device alone: that Device goes on

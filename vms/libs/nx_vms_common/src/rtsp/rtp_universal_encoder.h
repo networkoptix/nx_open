@@ -64,21 +64,12 @@ public:
     AVCodecID sourceCodec() const { return m_sourceCodec; }
 
     /**
-     * Puts `payloadTypes` on the m-line next to the one this encoder streams, and `sdpAttributes`
-     * (their rtpmap and fmtp lines) after its own. They describe codecs that nothing streams
-     * yet: a WebRTC m-line offers every codec its Device may switch to, so that the switch
-     * itself needs no new SDP. See nx::webrtc::alternativeCodecSdp().
-     */
-    void setAlternativeCodecs(std::vector<int> payloadTypes, QStringList sdpAttributes);
-    const std::vector<int>& alternativePayloadTypes() const { return m_altPayloadTypes; }
-
-    /**
      * RTP state that has to outlive this encoder when another one takes over the same stream,
      * as happens when a Device changes codec and the encoder is rebuilt around the new one
      * without touching the SSRC. The receiver reads that as one continuous RTP stream, so the
      * numbering may not restart; and SRTP must never encrypt two packets with the same
      * (SSRC, index) under one key, which a fresh libsrtp session on an unchanged SSRC would do.
-     * See nx::webrtc::Session::switchCodec().
+     * See nx::webrtc::Consumer::encoderFor().
      */
     struct Continuity
     {
@@ -132,8 +123,6 @@ private:
     // Added to every RTP timestamp the muxer produces, which it numbers from zero.
     uint32_t m_rtpTimestampBase = 0;
     uint32_t m_lastRtpTimestamp = 0;
-    std::vector<int> m_altPayloadTypes;
-    QStringList m_altSdpAttributes;
 };
 
 using QnUniversalRtpEncoderPtr = std::unique_ptr<QnUniversalRtpEncoder>;

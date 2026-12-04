@@ -23,9 +23,8 @@ static const int kVideoPayloadType = 96;
 static const int kAudioPayloadType = 97;
 static const int kSecondaryStreamPayloadType = 98;
 
-// How far the RTP timestamps of a stream advance across an encoder switch, in the clock the
-// stream is sampled with: one frame at 30 fps of the 90 kHz video clock, 20 ms of the 8 kHz
-// clock the audio codecs here share. See takeContinuity().
+// How far RTP timestamps advance across an encoder switch, in the old encoder's clock: a frame
+// at 30 fps of 90 kHz video, 20 ms of 8 kHz audio. See takeContinuity().
 static constexpr uint32_t kVideoCodecSwitchRtpGap = 3000;
 static constexpr uint32_t kAudioCodecSwitchRtpGap = 160;
 
@@ -410,16 +409,10 @@ QString QnUniversalRtpEncoder::getSdpMedia(bool isVideo, int trackId, int port, 
         (ssl ? " UDP/TLS/RTP/SAVPF " : " RTP/AVP ") << m_payloadType;
     if (m_useSecondaryPayloadType)
         stream << ' ' << kSecondaryStreamPayloadType;
-    // The codec in use comes first: the format list is ordered by preference (RFC 3264 section
-    // 5.1), and the alternatives are there to be switched to, not to be chosen now.
-    for (const int payloadType: m_altPayloadTypes)
-        stream << ' ' << payloadType;
     stream << kEndl;
     stream << "a=control:trackID=" << trackId << kEndl;
-    QStringList attributes = m_sdpAttributes;
-    attributes.append(m_altSdpAttributes);
-    stream << attributes.join(kEndl);
-    if (!attributes.empty())
+    stream << m_sdpAttributes.join(kEndl);
+    if (!m_sdpAttributes.empty())
         stream << kEndl;
 
     return sdpMedia;
@@ -684,13 +677,6 @@ int QnUniversalRtpEncoder::payloadType() const
 QStringList QnUniversalRtpEncoder::sdpAttributes() const
 {
     return m_sdpAttributes;
-}
-
-void QnUniversalRtpEncoder::setAlternativeCodecs(
-    std::vector<int> payloadTypes, QStringList sdpAttributes)
-{
-    m_altPayloadTypes = std::move(payloadTypes);
-    m_altSdpAttributes = std::move(sdpAttributes);
 }
 
 QnUniversalRtpEncoder::Continuity QnUniversalRtpEncoder::takeContinuity()

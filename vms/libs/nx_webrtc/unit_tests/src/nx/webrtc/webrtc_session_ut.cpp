@@ -1,9 +1,11 @@
 // Copyright 2018-present Network Optix, Inc. Licensed under MPL 2.0: www.mozilla.org/MPL/2.0/
 
+#include <atomic>
 #include <future>
 #include <map>
 #include <ranges>
 #include <string_view>
+#include <thread>
 
 #include <gtest/gtest.h>
 
@@ -11,6 +13,7 @@
 #include <nx/network/ssl/context.h>
 #include <nx/utils/timer_manager.h>
 #include <nx/vms/common/test_support/test_context.h>
+#include <nx/webrtc/webrtc_codecs.h>
 #include <nx/webrtc/webrtc_session.h>
 #include <nx/webrtc/webrtc_session_pool.h>
 
@@ -43,15 +46,18 @@ CodecParametersConstPtr makeAudioParameters(AVCodecID codec)
     return result;
 }
 
-// A Device that has a video codec, and an audio one when `audioCodec` is given, but no frames
-// and no transcoder.
+// A Device with a video codec, and an audio one when `audioCodec` is given, but no frames. It
+// streams its codecs as they are: transcoding is up to the real one. The delivery requirements it
+// gets are written to `requirements`, which outlives it.
 class Device: public AbstractCameraDataProvider
 {
 public:
     Device(QnVirtualCameraResourcePtr camera,
+        std::optional<DeliveryRequirements>* requirements,
         AVCodecID codec,
         AVCodecID audioCodec = AV_CODEC_ID_NONE):
         m_camera(std::move(camera)),
+        m_requirements(requirements),
         m_video(makeVideoParameters(codec)),
         m_audio(audioCodec == AV_CODEC_ID_NONE ? nullptr : makeAudioParameters(audioCodec))
     {
@@ -66,15 +72,16 @@ public:
     void clearUnprocessedData() override {}
 
     bool isStarted() const override { return false; }
-    bool addVideoTranscoder(
-        QnFfmpegVideoTranscoder::Config, const nx::core::transcoding::Settings&) override
+    void setDeliveryRequirements(DeliveryRequirements requirements) override
     {
-        return false;
+        *m_requirements = std::move(requirements);
     }
-    bool addAudioTranscoder(AVCodecID) override { return false; }
-    bool isTranscodingEnabled(QnAbstractMediaData::DataType) const override { return false; }
-    CodecParametersConstPtr getVideoCodecParameters() const override { return m_video; }
-    CodecParametersConstPtr getAudioCodecParameters() const override { return m_audio; }
+    bool hasVideo() const override { return m_video != nullptr; }
+    bool hasAudio() const override { return m_audio != nullptr; }
+
+    // The parameters of what the Device streams now.
+    CodecParametersConstPtr videoParameters() const { return m_video; }
+    CodecParametersConstPtr audioParameters() const { return m_audio; }
     void setStreamDataFilter(nx::vms::api::StreamDataFilters) override {}
     QnVirtualCameraResourcePtr resource() override { return m_camera; }
 
@@ -86,12 +93,15 @@ public:
     bool resume() override { return true; }
     bool nextFrame() override { return true; }
     void stop() override {}
-    void suspend() override {}
+    void suspend() override { m_suspended = true; }
+    bool suspended() const { return m_suspended; }
 
 private:
     const QnVirtualCameraResourcePtr m_camera;
+    std::optional<DeliveryRequirements>* const m_requirements;
     CodecParametersConstPtr m_video;
     CodecParametersConstPtr m_audio;
+    std::atomic<bool> m_suspended = false;
 };
 
 // The space-separated values of every SDP line starting with `prefix`, in order.
@@ -186,9 +196,8 @@ std::string makeAnswer(const std::vector<std::string>& mids,
     return answer;
 }
 
-// A Session that streams Device `a`, and can be handed `b`, `c` or `d`. Only `b` is MJPEG and
-// needs a transcoder its Device lacks, so adding `b` always fails, while `a`, `c` and `d` stream
-// VP8 as is -- `d` with a G.711 audio track beside it, the only Device here that has two.
+// A Session that can be handed Devices `a` to `d`. `b` fails to initialize; `a`, `c` and `d`
+// stream VP8, `d` with a G.711 audio track beside it.
 class WebRtcSession: public ::testing::Test
 {
 protected:
@@ -197,25 +206,39 @@ protected:
         nx::network::ssl::Context::instance()->setDefaultCertificate(
             nx::network::ssl::makeCertificateAndKey({"Common Name", "US", "Organization"}));
 
+        m_pool = std::make_unique<SessionPool>(m_context.systemContext(),
+            &m_timerManager,
+            m_transcodePolicy,
+            /*defaultStunServers*/ std::vector<nx::network::SocketAddress>{});
+
         m_session = std::make_unique<Session>(
             m_context.systemContext(),
-            &m_pool,
-            [this](nx::Uuid id, auto&&...) -> AbstractCameraDataProviderPtr
+            m_pool.get(),
+            [this](nx::Uuid id,
+                std::optional<std::chrono::milliseconds>,
+                nx::vms::api::StreamIndex,
+                std::optional<float>,
+                std::string_view) -> AbstractCameraDataProviderPtr
             {
-                if (m_b->getId() == id)
-                    return std::make_shared<Device>(m_b, AV_CODEC_ID_MJPEG);
-
-                if (m_d->getId() == id)
+                auto device = [&]
                 {
-                    auto device =
-                        std::make_shared<Device>(m_d, AV_CODEC_ID_VP8, AV_CODEC_ID_PCM_MULAW);
-                    m_lastDevice = device.get();
-                    return device;
-                }
+                    if (m_b->getId() == id)
+                        return std::shared_ptr<Device>();
 
-                auto device =
-                    std::make_shared<Device>(m_c->getId() == id ? m_c : m_a, m_videoCodec);
-                m_lastDevice = device.get();
+                    if (m_d->getId() == id)
+                    {
+                        return std::make_shared<Device>(
+                            m_d, &m_requirements, AV_CODEC_ID_VP8, m_audioCodec);
+                    }
+
+                    return std::make_shared<Device>(m_c->getId() == id ? m_c : m_a,
+                        &m_requirements,
+                        m_videoCodec,
+                        AV_CODEC_ID_NONE);
+                }();
+
+                if (device)
+                    m_lastDevice = device.get();
                 return device;
             },
             Session::generateLocalUfrag(),
@@ -233,20 +256,60 @@ protected:
     nx::network::SocketGlobals::InitGuard m_socketGlobals;
     nx::vms::common::test::Context m_context;
     nx::utils::TimerManager m_timerManager;
-    SessionPool m_pool{m_context.systemContext(),
-        &m_timerManager,
-        /*transcodePolicy*/ {},
-        /*defaultStunServers*/ {}};
+    // Set before SetUp(), see WebRtcSessionWithoutVideoTranscoding.
+    QnFfmpegVideoTranscoder::TranscodePolicy m_transcodePolicy;
+    std::unique_ptr<SessionPool> m_pool;
     const QnVirtualCameraResourcePtr m_a = QnResourcePoolTestHelper::createCamera();
     const QnVirtualCameraResourcePtr m_b = QnResourcePoolTestHelper::createCamera();
     const QnVirtualCameraResourcePtr m_c = QnResourcePoolTestHelper::createCamera();
     const QnVirtualCameraResourcePtr m_d = QnResourcePoolTestHelper::createCamera();
     // The codec of Devices `a` and `c`, to be set before the Device is created.
     AVCodecID m_videoCodec = AV_CODEC_ID_VP8;
+    // The audio codec of Device `d`, set before it is created.
+    AVCodecID m_audioCodec = AV_CODEC_ID_PCM_MULAW;
+    // What the last Device was built with.
+    std::optional<AbstractCameraDataProvider::DeliveryRequirements> m_requirements;
     // The last of them created, so that a test can change what its media carries. The session
     // owns it and outlives every use of this.
     Device* m_lastDevice = nullptr;
     std::unique_ptr<Session> m_session;
+
+    // A packet of what the Device puts out now.
+    QnConstAbstractMediaDataPtr packetOf(nx::Uuid deviceId, QnAbstractMediaData::DataType type)
+    {
+        const auto device = std::dynamic_pointer_cast<Device>(m_session->provider(deviceId));
+        QnAbstractMediaDataPtr packet;
+        if (type == QnAbstractMediaData::VIDEO)
+        {
+            packet = std::make_shared<QnWritableCompressedVideoData>(
+                /*capacity*/ 0, device->videoParameters());
+        }
+        else
+        {
+            packet = std::make_shared<QnWritableCompressedAudioData>(
+                /*capacity*/ 0, device->audioParameters());
+        }
+        packet->compressionType = packet->context->getCodecId();
+        packet->deviceId = deviceId;
+        return packet;
+    }
+
+    // The encoder of the `type` track of `deviceId`, if the Device holds that track and the
+    // track has one.
+    const QnUniversalRtpEncoder* encoderOf(nx::Uuid deviceId, TrackType type) const
+    {
+        const Track* track = type == TrackType::video
+            ? m_session->tracks()->videoTrack(deviceId)
+            : m_session->tracks()->audioTrack(deviceId);
+        return track ? track->encoder.get() : nullptr;
+    }
+
+    // What such a packet does to its track, see Consumer::processNextData().
+    bool deliverPacket(nx::Uuid deviceId, QnAbstractMediaData::DataType type)
+    {
+        const auto encoder = m_session->consumer()->encoderFor(packetOf(deviceId, type));
+        return encoder && *encoder;
+    }
 };
 
 // Given: the Device that was streaming is removed.
@@ -264,8 +327,8 @@ TEST_F(WebRtcSession, DeviceRemoved)
     EXPECT_EQ(valuesOf(offer, "a=group:BUNDLE "), (std::vector<std::string>{"128"})) << offer;
 }
 
-// Given: Device A was removed, freeing its m-line (mid 0), and Device B takes that m-line but
-//     fails to initialize.
+// Given: Device A was removed, freeing its m-line (mid 0), and Device B, which could take that
+//     m-line, fails to initialize.
 // When: the next offer is built.
 // Expect: the m-line is offered as rejected again, and the BUNDLE group names only m-lines the
 //     offer carries -- a mid in the group with no m-line of its own makes
@@ -278,7 +341,7 @@ TEST_F(WebRtcSession, DeviceFailingOnRecycledMid)
 
     const std::string offer = m_session->constructSdp();
     const auto mids = valuesOf(offer, "a=mid:");
-    ASSERT_EQ(mids.size(), 2u) << offer; //< the m-line was taken over, not added to
+    ASSERT_EQ(mids.size(), 2u) << offer; //< no m-line was added for B
     EXPECT_EQ(mids.back(), "128") << offer;
     EXPECT_NE(offer.find("\r\nm=video 0 "), std::string::npos) << offer;
 
@@ -326,16 +389,18 @@ TEST_F(WebRtcSession, AnswerToAnOfferWithoutTracks)
 
 // Given: the Device that was streaming is removed.
 // When: whatever it left behind is looked for.
-// Expect: its encoder is gone with it. Left in place, it would be picked by
-//     getLastTimestamps() for the rest of the session, and would packetize whatever of the
-//     Device is still queued, under the ssrc of an m-line the Device no longer holds.
+// Expect: its encoder is gone with it, though its m-line stays. Left in place, the encoder would
+//     answer the RTCP sent to the ssrc of an m-line the Device no longer holds.
 TEST_F(WebRtcSession, RemovedDeviceLeavesNoEncoder)
 {
     ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
-    ASSERT_NE(m_session->muxer()->videoEncoder(m_a->getId()), nullptr);
+    ASSERT_TRUE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
+    const Track* track = m_session->tracks()->videoTrack(m_a->getId());
+    ASSERT_TRUE(track);
+    ASSERT_TRUE(track->encoder);
 
     ASSERT_TRUE(m_session->removeProvider(m_a->getId()));
-    EXPECT_EQ(m_session->muxer()->videoEncoder(m_a->getId()), nullptr);
+    EXPECT_FALSE(track->encoder);
 }
 
 // Given: a Device is added while the client is still answering the offer sent before it, so the
@@ -355,7 +420,7 @@ TEST_F(WebRtcSession, AnswerToAnEarlierOffer)
         (std::vector<std::string>{"0", "1", "128"}));
 
     EXPECT_TRUE(m_session->processSdpAnswer(makeAnswer(offered, offered)));
-    EXPECT_NE(m_session->muxer()->videoEncoder(m_c->getId()), nullptr);
+    EXPECT_TRUE(m_session->tracks()->videoTrack(m_c->getId()));
 }
 
 // Given: a Device that is already streaming is added once more, as a repeated `add` over the
@@ -370,7 +435,7 @@ TEST_F(WebRtcSession, DeviceAddedTwice)
     const auto mids = valuesOf(m_session->constructSdp(), "a=mid:");
 
     EXPECT_FALSE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
-    EXPECT_NE(m_session->muxer()->videoEncoder(m_a->getId()), nullptr);
+    EXPECT_TRUE(m_session->tracks()->videoTrack(m_a->getId()));
     EXPECT_EQ(valuesOf(m_session->constructSdp(), "a=mid:"), mids);
 }
 
@@ -412,7 +477,11 @@ TEST_F(WebRtcSession, RefusedTrackIsRetired)
     ASSERT_TRUE(m_session->createProvider(m_d->getId(), std::nullopt, {}, std::nullopt));
     const auto mids = valuesOf(m_session->constructSdp(), "a=mid:");
     ASSERT_EQ(mids, (std::vector<std::string>{"0", "1", "128"})); //< video, audio, data channel
-    ASSERT_NE(m_session->muxer()->audioEncoder(m_d->getId()), nullptr);
+    ASSERT_TRUE(deliverPacket(m_d->getId(), QnAbstractMediaData::VIDEO));
+    ASSERT_TRUE(deliverPacket(m_d->getId(), QnAbstractMediaData::AUDIO));
+    const Track* audio = m_session->tracks()->audioTrack(m_d->getId());
+    ASSERT_TRUE(audio);
+    ASSERT_TRUE(audio->encoder);
 
     ASSERT_TRUE(m_session->processSdpAnswer(makeAnswer(mids, {"0", "128"})));
 
@@ -420,8 +489,8 @@ TEST_F(WebRtcSession, RefusedTrackIsRetired)
     EXPECT_EQ(valuesOf(offer, "a=mid:"), mids) << offer; //< the client has seen it, it stays
     EXPECT_NE(offer.find("\r\nm=audio 0 "), std::string::npos) << offer;
     EXPECT_EQ(valuesOf(offer, "a=group:BUNDLE "), (std::vector<std::string>{"0", "128"})) << offer;
-    EXPECT_EQ(m_session->muxer()->audioEncoder(m_d->getId()), nullptr);
-    EXPECT_NE(m_session->muxer()->videoEncoder(m_d->getId()), nullptr);
+    EXPECT_FALSE(audio->encoder);
+    EXPECT_NE(encoderOf(m_d->getId(), TrackType::video), nullptr);
 }
 
 // Given: the client refused the audio m-line of a Device, and another Device is added, which is
@@ -605,19 +674,23 @@ TEST_F(WebRtcSession, CommandForUnknownDevice)
 
 // Given: a Device streaming H.264.
 // When: the offer is built.
-// Expect: its m-line offers every other video codec beside it, each under a payload type of its
-//     own and with feedback of its own, so that the Device can switch to one without a new
-//     offer. The audio m-line of a Device offers the other audio codecs the same way.
+// Expect: its m-line offers every video codec, each under a payload type and with feedback of
+//     its own. The audio m-line offers the audio codecs the same way.
 TEST_F(WebRtcSession, VideoMLineOffersEveryCodec)
 {
     m_videoCodec = AV_CODEC_ID_H264;
     ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
 
     const std::string offer = m_session->constructSdp();
-    EXPECT_NE(offer.find(" UDP/TLS/RTP/SAVPF 96 101 102 100\r\n"), std::string::npos) << offer;
+    EXPECT_NE(offer.find(" UDP/TLS/RTP/SAVPF 96 100 103 101\r\n"), std::string::npos) << offer;
+    EXPECT_NE(offer.find("a=fmtp:96 packetization-mode=1;level-asymmetry-allowed=1;"
+                         "profile-level-id=42e01f\r\n"),
+        std::string::npos)
+        << offer;
     EXPECT_NE(offer.find("a=rtpmap:100 H265/90000\r\n"), std::string::npos) << offer;
     EXPECT_NE(offer.find("a=rtpmap:101 VP8/90000\r\n"), std::string::npos) << offer;
-    EXPECT_NE(offer.find("a=rtpmap:102 VP9/90000\r\n"), std::string::npos) << offer;
+    EXPECT_NE(offer.find("a=rtpmap:103 AV1/90000\r\n"), std::string::npos) << offer;
+    EXPECT_EQ(offer.find("VP9"), std::string::npos) << offer;
     EXPECT_NE(offer.find("a=rtcp-fb:96 nack\r\n"), std::string::npos) << offer;
     EXPECT_NE(offer.find("a=rtcp-fb:100 nack\r\n"), std::string::npos) << offer;
 }
@@ -634,6 +707,7 @@ TEST_F(WebRtcSession, VideoCodecSwitchKeepsTheTrack)
     const auto mids = valuesOf(m_session->constructSdp(), "a=mid:");
     ASSERT_EQ(mids, (std::vector<std::string>{"0", "128"}));
     ASSERT_TRUE(m_session->processSdpAnswer(makeAnswer(mids, mids, {{"0", "96 100"}})));
+    ASSERT_TRUE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
 
     const Track* track = m_session->tracks()->videoTrack(m_a->getId());
     ASSERT_TRUE(track);
@@ -642,43 +716,48 @@ TEST_F(WebRtcSession, VideoCodecSwitchKeepsTheTrack)
 
     ASSERT_TRUE(m_lastDevice);
     m_lastDevice->setVideoCodec(AV_CODEC_ID_H265);
-    ASSERT_EQ(
-        m_session->switchCodec(m_a->getId(), QnAbstractMediaData::VIDEO), CodecSwitchResult::done);
+    ASSERT_TRUE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
 
     EXPECT_EQ(track->ssrc, ssrc);
     EXPECT_EQ(track->mid, mid);
     EXPECT_EQ(track->payloadType, 100);
 }
 
-// Given: the same Device, on an m-line the client took only H.264 of -- what a browser without
-//     H.265 answers.
-// When: it switches to H.265.
-// Expect: the switch is refused. No offer of ours can hand that client a codec it cannot decode,
-//     so the caller has nothing to renegotiate and has to stop the stream.
-TEST_F(WebRtcSession, VideoCodecSwitchToACodecTheClientRefused)
+// Given: a Device streaming VP8 on an m-line the client took only H.264 of -- what a browser
+//     without VP8 and H.265 answers.
+// When: its first packet arrives, then it switches to H.264, then to H.265.
+// Expect: a codec the client left out is refused, building no encoder or keeping the one that
+//     streams; the codec the client took goes through.
+TEST_F(WebRtcSession, CodecTheClientLeftOutIsRefused)
 {
-    m_videoCodec = AV_CODEC_ID_H264;
     ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
     const auto mids = valuesOf(m_session->constructSdp(), "a=mid:");
     ASSERT_TRUE(m_session->processSdpAnswer(makeAnswer(mids, mids, {{"0", "96"}})));
 
+    EXPECT_FALSE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
+    EXPECT_EQ(encoderOf(m_a->getId(), TrackType::video), nullptr);
+
     ASSERT_TRUE(m_lastDevice);
+    m_lastDevice->setVideoCodec(AV_CODEC_ID_H264);
+    ASSERT_TRUE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
+    const auto* encoder = encoderOf(m_a->getId(), TrackType::video);
+
     m_lastDevice->setVideoCodec(AV_CODEC_ID_H265);
-    EXPECT_EQ(m_session->switchCodec(m_a->getId(), QnAbstractMediaData::VIDEO),
-        CodecSwitchResult::notNegotiated);
+    EXPECT_FALSE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
+    EXPECT_EQ(encoderOf(m_a->getId(), TrackType::video), encoder);
 }
 
 // Given: a Device whose audio track streams G.711 mu-law on an m-line the client took every
 //     codec of.
 // When: its audio changes to A-law.
-// Expect: the switch goes through on the same ssrc. All three audio codecs here run at the same
-//     RTP clock rate, so one stream can carry any of them.
+// Expect: the switch goes through on the same ssrc, under the payload type of A-law.
 TEST_F(WebRtcSession, AudioCodecSwitchKeepsTheTrack)
 {
     ASSERT_TRUE(m_session->createProvider(m_d->getId(), std::nullopt, {}, std::nullopt));
     const auto mids = valuesOf(m_session->constructSdp(), "a=mid:");
     ASSERT_EQ(mids, (std::vector<std::string>{"0", "1", "128"}));
     ASSERT_TRUE(m_session->processSdpAnswer(makeAnswer(mids, mids, {{"1", "0 8 9"}})));
+    ASSERT_TRUE(deliverPacket(m_d->getId(), QnAbstractMediaData::AUDIO));
 
     const Track* track = m_session->tracks()->audioTrack(m_d->getId());
     ASSERT_TRUE(track);
@@ -686,71 +765,258 @@ TEST_F(WebRtcSession, AudioCodecSwitchKeepsTheTrack)
 
     ASSERT_TRUE(m_lastDevice);
     m_lastDevice->setAudioCodec(AV_CODEC_ID_PCM_ALAW);
-    ASSERT_EQ(
-        m_session->switchCodec(m_d->getId(), QnAbstractMediaData::AUDIO), CodecSwitchResult::done);
+    ASSERT_TRUE(deliverPacket(m_d->getId(), QnAbstractMediaData::AUDIO));
 
     EXPECT_EQ(track->ssrc, ssrc);
     EXPECT_EQ(track->payloadType, 8);
 }
 
-// Given: a Device streaming VP8, on an m-line that offers the other video codecs beside it.
-// When: the Device switches to H.264.
-// Expect: it goes out under the payload type the offer gave H.264. Sharing one number with VP8
-//     would leave the client decoding H.264 as VP8, which it accepted under that number.
-TEST_F(WebRtcSession, VideoCodecSwitchOffVp8)
-{
-    ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
-    const std::string offer = m_session->constructSdp();
-    EXPECT_NE(offer.find("a=rtpmap:101 VP8/90000"), std::string::npos) << offer;
-    EXPECT_NE(offer.find("a=rtpmap:96 H264/90000"), std::string::npos) << offer;
-
-    const auto mids = valuesOf(offer, "a=mid:");
-    ASSERT_TRUE(m_session->processSdpAnswer(makeAnswer(mids, mids, {{"0", "101 96 100 102"}})));
-
-    const Track* track = m_session->tracks()->videoTrack(m_a->getId());
-    ASSERT_TRUE(track);
-    ASSERT_EQ(track->payloadType, 101);
-    EXPECT_TRUE(m_session->isStreamedCodecNegotiated(m_a->getId()));
-
-    ASSERT_TRUE(m_lastDevice);
-    m_lastDevice->setVideoCodec(AV_CODEC_ID_H264);
-    ASSERT_EQ(
-        m_session->switchCodec(m_a->getId(), QnAbstractMediaData::VIDEO), CodecSwitchResult::done);
-    EXPECT_EQ(track->payloadType, 96);
-}
-
-// Given: an answer that takes the video track but lists only codecs the Device is not streaming,
-//     as a browser built without H.264 does to an m-line that offers it next to VP8.
-// When: the Device is asked whether what it streams was negotiated.
-// Expect: no. The m-line was accepted, so nothing stops the session, yet every packet would go
-//     out under a payload type the client never took and the receiver would drop it unread.
+// Given: a Device that started streaming VP8 before the answer, which takes the video track
+//     but not VP8.
+// When: the answer is applied, and the Device streams VP8 again, as after a seek.
+// Expect: the session goes on, and the Device is stopped, and stopped again by its next packet:
+//     the receiver would drop every one of them.
 TEST_F(WebRtcSession, StreamedCodecLeftOutOfTheAnswer)
 {
     ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
+    ASSERT_TRUE(m_lastDevice);
+    const Device* device = m_lastDevice;
 
     const auto mids = valuesOf(m_session->constructSdp(), "a=mid:");
+    ASSERT_TRUE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
     ASSERT_TRUE(m_session->processSdpAnswer(makeAnswer(mids, mids, {{"0", "96 100"}})));
 
-    const Track* track = m_session->tracks()->videoTrack(m_a->getId());
-    ASSERT_TRUE(track);
-    ASSERT_EQ(track->payloadType, 101); //< VP8, the one codec the answer leaves out.
-    EXPECT_FALSE(m_session->isStreamedCodecNegotiated(m_a->getId()));
+    // Consumer::stopDevice() runs in the session thread.
+    for (int i = 0; i < 1000 && !device->suspended(); ++i)
+        std::this_thread::sleep_for(10ms);
+    EXPECT_TRUE(device->suspended());
+
+    const auto encoder =
+        m_session->consumer()->encoderFor(packetOf(m_a->getId(), QnAbstractMediaData::VIDEO));
+    ASSERT_FALSE(encoder);
+    EXPECT_EQ(encoder.error(), Consumer::StreamStatus::codecNotSupported);
+}
+
+// Given: a streaming Device.
+// When: it is stopped from the session thread, as a provider does from inside its own locks.
+// Expect: the stop is posted, not run inline: suspend() would take those locks again.
+TEST_F(WebRtcSession, DeviceIsStoppedLater)
+{
+    ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
+    ASSERT_TRUE(m_lastDevice);
+    const Device* device = m_lastDevice;
+
+    std::promise<bool> suspendedInline;
+    m_session->consumer()->runInMuxingThread(
+        [&]()
+        {
+            m_session->consumer()->stopDevice(
+                m_a->getId(), Consumer::StreamStatus::codecNotSupported);
+            suspendedInline.set_value(device->suspended());
+        });
+    EXPECT_FALSE(suspendedInline.get_future().get());
+
+    for (int i = 0; i < 1000 && !device->suspended(); ++i)
+        std::this_thread::sleep_for(10ms);
+    EXPECT_TRUE(device->suspended());
 }
 
 // Given: a Device added mid-session, which streams before the client has answered the offer
 //     that carries its m-line.
 // When: it changes codec.
-// Expect: a reconnect rather than a refusal. What that m-line takes is not known yet, and a
-//     refusal stops the Device for good.
+// Expect: it goes through: the answer checks whatever is streamed by then.
 TEST_F(WebRtcSession, CodecSwitchBeforeTheAnswer)
 {
     ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
     (void) m_session->constructSdp();
+    ASSERT_TRUE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
 
     ASSERT_TRUE(m_lastDevice);
     m_lastDevice->setVideoCodec(AV_CODEC_ID_H264);
-    EXPECT_EQ(m_session->switchCodec(m_a->getId(), QnAbstractMediaData::VIDEO),
-        CodecSwitchResult::failed);
+    EXPECT_TRUE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
+    EXPECT_EQ(m_session->tracks()->videoTrack(m_a->getId())->payloadType, 96);
+}
+
+// Given: a Device just added to the session, which has sent nothing yet.
+// When: the offer is built.
+// Expect: its tracks are offered with every codec, with no encoder built yet.
+TEST_F(WebRtcSession, OfferNeedsNoEncoder)
+{
+    ASSERT_TRUE(m_session->createProvider(m_d->getId(), std::nullopt, {}, std::nullopt));
+    EXPECT_EQ(encoderOf(m_d->getId(), TrackType::video), nullptr);
+    EXPECT_EQ(encoderOf(m_d->getId(), TrackType::audio), nullptr);
+
+    const std::string offer = m_session->constructSdp();
+    EXPECT_NE(offer.find(" UDP/TLS/RTP/SAVPF 96 100 103 101\r\n"), std::string::npos) << offer;
+    EXPECT_NE(offer.find(" UDP/TLS/RTP/SAVPF 0 8 9 111\r\n"), std::string::npos) << offer;
+    EXPECT_EQ(offer.find("\r\nm=video 0 "), std::string::npos) << offer;
+    EXPECT_EQ(offer.find("\r\nm=audio 0 "), std::string::npos) << offer;
+}
+
+// Given: a Device streaming VP8 on an m-line the client took every codec of.
+// When: the first packet of its video track arrives.
+// Expect: a VP8 encoder is built under the offered payload type and ssrc; the audio track is
+//     left alone.
+TEST_F(WebRtcSession, FirstPacketBuildsTheEncoder)
+{
+    ASSERT_TRUE(m_session->createProvider(m_d->getId(), std::nullopt, {}, std::nullopt));
+    const auto mids = valuesOf(m_session->constructSdp(), "a=mid:");
+    ASSERT_TRUE(m_session->processSdpAnswer(
+        makeAnswer(mids, mids, {{"0", "96 100 103 101"}, {"1", "0 8 9 111"}})));
+
+    const Track* track = m_session->tracks()->videoTrack(m_d->getId());
+    ASSERT_TRUE(track);
+    const auto ssrc = track->ssrc;
+
+    ASSERT_TRUE(deliverPacket(m_d->getId(), QnAbstractMediaData::VIDEO));
+    const auto* encoder = encoderOf(m_d->getId(), TrackType::video);
+    ASSERT_TRUE(encoder);
+    EXPECT_FALSE(encoderOf(m_d->getId(), TrackType::audio));
+
+    // The next packet in the same codec goes on with the same encoder.
+    const auto next =
+        m_session->consumer()->encoderFor(packetOf(m_d->getId(), QnAbstractMediaData::VIDEO));
+    ASSERT_TRUE(next);
+    EXPECT_EQ(*next, encoder);
+
+    EXPECT_EQ(encoder->sourceCodec(), AV_CODEC_ID_VP8);
+    EXPECT_EQ(encoder->payloadType(), 101);
+    EXPECT_EQ(track->payloadType, 101);
+    EXPECT_EQ(track->ssrc, ssrc);
+}
+
+// Given: a session that asked for nothing.
+// When: a Device is added.
+// Expect: it is told to send its video as it is, and its audio as it is or in PCMU.
+TEST_F(WebRtcSession, RequirementsOfASessionThatAskedForNothing)
+{
+    ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
+    ASSERT_TRUE(m_requirements);
+
+    EXPECT_FALSE(m_requirements->transcodeVideo);
+
+    EXPECT_EQ(m_requirements->audioCodecs,
+        (std::set<AVCodecID>{AV_CODEC_ID_PCM_MULAW,
+            AV_CODEC_ID_PCM_ALAW,
+            AV_CODEC_ID_ADPCM_G722,
+            AV_CODEC_ID_OPUS}));
+    EXPECT_EQ(m_requirements->audioCodec, AV_CODEC_ID_PCM_MULAW);
+}
+
+// Given: a session that asked for a resolution.
+// When: a Device is added.
+// Expect: it is told to transcode its video, into VP8 within that resolution.
+TEST_F(WebRtcSession, RequirementsOfASessionThatAskedForAResolution)
+{
+    m_session->setTranscodingParams(
+        /*transcodingParams*/ {},
+        nx::vms::api::ResolutionData(QSize(320, 240)),
+        /*resolutionWhenTranscoding*/ std::nullopt);
+    ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
+    ASSERT_TRUE(m_requirements);
+
+    EXPECT_TRUE(m_requirements->transcodeVideo);
+    ASSERT_TRUE(m_requirements->videoConfig);
+    EXPECT_EQ(m_requirements->videoConfig->targetCodecId, AV_CODEC_ID_VP8);
+    EXPECT_EQ(m_requirements->videoConfig->outputResolutionLimit, QSize(320, 240));
+}
+
+// Given: a session that asked for a video codec.
+// When: a Device is added.
+// Expect: it is told to transcode into that codec. One that cannot be sent leaves nothing to
+//     transcode into, and the Device is refused rather than stream something else.
+TEST_F(WebRtcSession, RequirementsOfASessionThatAskedForACodec)
+{
+    m_session->setTranscodingParams(/*transcodingParams*/ {},
+        /*resolution*/ std::nullopt,
+        /*resolutionWhenTranscoding*/ std::nullopt,
+        QString("h264"));
+    ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
+    ASSERT_TRUE(m_requirements);
+    EXPECT_TRUE(m_requirements->transcodeVideo);
+    ASSERT_TRUE(m_requirements->videoConfig);
+    EXPECT_EQ(m_requirements->videoConfig->targetCodecId, AV_CODEC_ID_H264);
+
+    m_session->setTranscodingParams(/*transcodingParams*/ {},
+        /*resolution*/ std::nullopt,
+        /*resolutionWhenTranscoding*/ std::nullopt,
+        QString("vp9"));
+    EXPECT_FALSE(m_session->createProvider(m_c->getId(), std::nullopt, {}, std::nullopt));
+    EXPECT_FALSE(m_requirements->videoConfig);
+}
+
+// Given: a Device streaming MJPEG, which no m-line offers, in a session that asked for nothing.
+// When: it is added and its first packet arrives.
+// Expect: it is added, video not being transcoded unless asked for, and stopped at that packet.
+TEST_F(WebRtcSession, CodecNothingCanSendStopsTheDevice)
+{
+    m_videoCodec = AV_CODEC_ID_MJPEG;
+    ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
+
+    const auto encoder =
+        m_session->consumer()->encoderFor(packetOf(m_a->getId(), QnAbstractMediaData::VIDEO));
+    ASSERT_FALSE(encoder);
+    EXPECT_EQ(encoder.error(), Consumer::StreamStatus::codecNotSupported);
+}
+
+// Given: a Device with Opus audio.
+// When: its audio starts.
+// Expect: it goes as it is, under the payload type Opus is offered under.
+TEST_F(WebRtcSession, OpusAudioGoesAsItIs)
+{
+    m_audioCodec = AV_CODEC_ID_OPUS;
+    ASSERT_TRUE(m_session->createProvider(m_d->getId(), std::nullopt, {}, std::nullopt));
+
+    ASSERT_TRUE(deliverPacket(m_d->getId(), QnAbstractMediaData::AUDIO));
+    const Track* track = m_session->tracks()->audioTrack(m_d->getId());
+    ASSERT_TRUE(track);
+    EXPECT_EQ(track->payloadType, 111);
+}
+
+// Given: a Device streaming AV1.
+// When: its video starts.
+// Expect: it goes as it is, under the payload type AV1 is offered under.
+TEST_F(WebRtcSession, Av1VideoGoesAsItIs)
+{
+    m_videoCodec = AV_CODEC_ID_AV1;
+    ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
+
+    ASSERT_TRUE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
+    const Track* track = m_session->tracks()->videoTrack(m_a->getId());
+    ASSERT_TRUE(track);
+    EXPECT_EQ(track->payloadType, 103);
+}
+
+// The same session on a Server whose settings forbid transcoding.
+class WebRtcSessionWithoutVideoTranscoding: public WebRtcSession
+{
+protected:
+    WebRtcSessionWithoutVideoTranscoding() { m_transcodePolicy.disableTranscoding = true; }
+};
+
+// Given: a session that asked for a resolution, on a Server that may not transcode.
+// When: a Device is added.
+// Expect: it is refused before it gets any m-line: the video asked for cannot be made.
+TEST_F(WebRtcSessionWithoutVideoTranscoding, VideoAskedForIsRefused)
+{
+    m_session->setTranscodingParams(
+        /*transcodingParams*/ {},
+        nx::vms::api::ResolutionData(QSize(320, 240)),
+        /*resolutionWhenTranscoding*/ std::nullopt);
+    EXPECT_FALSE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
+    EXPECT_FALSE(m_session->provider(m_a->getId()));
+    EXPECT_EQ(valuesOf(m_session->constructSdp(), "a=mid:"), (std::vector<std::string>{"128"}));
+}
+
+// Given: a session that asked for nothing, on a Server that may not transcode.
+// When: a Device is added.
+// Expect: its audio is still transcoded when needed: the setting covers video only.
+TEST_F(WebRtcSessionWithoutVideoTranscoding, AudioIsTranscodedAnyway)
+{
+    ASSERT_TRUE(m_session->createProvider(m_d->getId(), std::nullopt, {}, std::nullopt));
+    ASSERT_TRUE(m_requirements);
+    EXPECT_FALSE(m_requirements->videoConfig);
+    EXPECT_EQ(m_requirements->audioCodec, AV_CODEC_ID_PCM_MULAW);
 }
 
 } // namespace

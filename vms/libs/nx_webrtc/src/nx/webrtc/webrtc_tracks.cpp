@@ -7,6 +7,7 @@
 #include <nx/utils/log/log.h>
 #include <nx/utils/random.h>
 
+#include "webrtc_codecs.h"
 #include "webrtc_receiver.h"
 #include "webrtc_session.h"
 #include "webrtc_twcc.h"
@@ -116,6 +117,7 @@ void Tracks::freeTrack(Track* track)
 {
     track->offerState = TrackState::inactive;
     track->deviceId = {};
+    track->encoder.reset();
 }
 
 Track* Tracks::track(uint32_t ssrc) const
@@ -245,18 +247,6 @@ std::string Tracks::getSdpForTrack(const Track* track, uint16_t /*port*/) const
     sdp += "a=setup:actpass" ENDL;
     // 'ssrc' of track used by Chromium's demuxer. Not sure about 'cname'.
     sdp += "a=ssrc:" + std::to_string(track->ssrc) + " cname:" + track->cname + ENDL;
-    // Generic RTCP feedbacks supported: https://www.rfc-editor.org/rfc/rfc4585.html#section-3.6.2
-    // Every codec the m-line offers gets the feedback, not only the one being streamed: the
-    // others are there to be switched to without a new offer, see Session::switchCodec().
-    if (track->offeredPayloadTypes.empty())
-    {
-        sdp += "a=rtcp-fb:" + std::to_string(track->payloadType) + " nack" ENDL;
-    }
-    else
-    {
-        for (const int payloadType: track->offeredPayloadTypes)
-            sdp += "a=rtcp-fb:" + std::to_string(payloadType) + " nack" ENDL;
-    }
 
     // Mid in RTP extension is not used now.
     //sdp += "a=extmap:1 urn:ietf:params:rtp-hdrext:sdes:mid" ENDL;
@@ -276,21 +266,11 @@ std::string Tracks::rejectedSdpForTrack(const Track* track) const
 
 std::string TracksForSend::getSdpForTrack(const Track* track, uint16_t port) const
 {
-    bool isVideo = track->trackType == TrackType::video;
-    auto encoder = isVideo
-        ? m_session->muxer()->videoEncoder(track->deviceId)
-        : m_session->muxer()->audioEncoder(track->deviceId);
-
-    if (!encoder)
-    {
-        NX_DEBUG(this, "Encoder is not initialized for track %1:%2, type: %3",
-            track->deviceId, track->ssrc, (int)track->trackType);
+    // A free m-line is offered rejected: RFC 8829 section 5.2.2 forbids reviving it.
+    if (track->isFree())
         return {};
-    }
 
-    return encoder->getSdpMedia(
-        isVideo, track->mid, port, /*ssl*/ true).toStdString()
-        + base_type::getSdpForTrack(track, port);
+    return offeredMediaSdp(track->trackType, port) + base_type::getSdpForTrack(track, port);
 }
 
 std::string TracksForRecv::getSdpForTrack(const Track* track, uint16_t port) const
@@ -351,6 +331,9 @@ std::string TracksForRecv::getSdpForTrack(const Track* track, uint16_t port) con
     {
         NX_DEBUG(this, "Unknown track type %1", (int) track->trackType);
     }
+
+    // Generic NACK: https://www.rfc-editor.org/rfc/rfc4585.html#section-4.2
+    sdp += "a=rtcp-fb:" + std::to_string(track->payloadType) + " nack\r\n";
 
     return sdp + base_type::getSdpForTrack(track, port);
 }

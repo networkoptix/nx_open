@@ -3,7 +3,6 @@
 #include "webrtc_session.h"
 
 #include <algorithm>
-#include <iterator>
 
 #include <core/resource/camera_resource.h>
 #include <nx/network/socket_global.h>
@@ -12,6 +11,7 @@
 #include <nx/utils/scope_guard.h>
 #include <nx/vms/common/system_context.h>
 
+#include "webrtc_codecs.h"
 #include "webrtc_ice_relay.h"
 #include "webrtc_ice_tcp.h"
 #include "webrtc_ice_udp.h"
@@ -59,11 +59,6 @@ static const AVCodecID kDefaultSrtpAudioCodec = AV_CODEC_ID_PCM_MULAW;
 // dynamic range (96-127). These are the values browsers use, which keeps the offer familiar.
 constexpr int kH264PayloadType = 96;
 constexpr int kOpusPayloadType = 111;
-
-AVCodecParameters* avCodecParameters(const CodecParametersConstPtr& parameters)
-{
-    return parameters ? parameters->getAvCodecParameters() : nullptr;
-}
 
 }
 
@@ -234,6 +229,7 @@ AbstractCameraDataProviderPtr Session::createProvider(
         NX_WARNING(this, "No data provider for device %1", deviceId);
         return nullptr;
     }
+    provider->setDeliveryRequirements(m_deliveryRequirements);
     provider->setStreamDataFilter(m_streamDataFilter);
 
     // The provider is keyed by the id of the resource the factory resolved, which is what the
@@ -247,16 +243,18 @@ AbstractCameraDataProviderPtr Session::createProvider(
         return nullptr;
     }
 
-    addProvider(provider);
-    if (!initializeMuxer(provider.get()))
+    // The video the client asked for cannot be made: transcoding is off in the server settings,
+    // or the codec asked for cannot be sent. Leave the session as it was, with no offer round
+    // spent on this Device.
+    if (provider->hasVideo() && m_deliveryRequirements.transcodeVideo
+        && !m_deliveryRequirements.videoConfig)
     {
-        NX_WARNING(this, "Can't create data provider for device %1", deviceId);
-        // Leave the session as it was: the already streaming Devices keep their offer, and this
-        // one is not advertised at all, so no offer round is spent on a Device that failed.
-        dropProvider(providerId);
-        return AbstractCameraDataProviderPtr();
+        NX_WARNING(this, "The video asked for can't be made for device %1", providerId);
+        return nullptr;
     }
 
+    // Encoders come with the first packet of each track, see Consumer::encoderFor().
+    addProvider(provider);
     sendOffer();
 
     return provider;
@@ -280,7 +278,7 @@ void Session::addDevice(nx::Uuid deviceId,
     if (!NX_ASSERT(m_consumer))
         return;
 
-    // Providers and the muxer belong to the session thread, which is not the caller's: the
+    // Providers and the consumer belong to the session thread, which is not the caller's: the
     // signaling connection the call arrives on lives in a thread of its own.
     m_consumer->runInMuxingThread(
         [this, deviceId, positionMs, stream, handler = std::move(handler)]()
@@ -320,141 +318,6 @@ void Session::removeDevice(nx::Uuid deviceId, Consumer::StatusHandler handler)
         });
 }
 
-CodecSwitchResult Session::switchCodec(nx::Uuid deviceId, QnAbstractMediaData::DataType mediaType)
-{
-    const bool isVideo = mediaType == QnAbstractMediaData::VIDEO;
-    if (!NX_ASSERT(isVideo || mediaType == QnAbstractMediaData::AUDIO))
-        return CodecSwitchResult::failed;
-
-    auto provider = this->provider(deviceId);
-    if (!provider)
-    {
-        NX_DEBUG(this, "No provider of device %1 to switch the codec of", deviceId);
-        return CodecSwitchResult::failed;
-    }
-
-    Track* track = isVideo ? m_tracks->videoTrack(deviceId) : m_tracks->audioTrack(deviceId);
-    if (!track || track->offerState != TrackState::active)
-    {
-        NX_DEBUG(this, "No %1 track of device %2 is being streamed", mediaType, deviceId);
-        return CodecSwitchResult::failed;
-    }
-
-    const auto* oldEncoder = encoderForTrack(track);
-    if (!oldEncoder)
-    {
-        NX_DEBUG(this, "No %1 encoder of device %2 to replace", mediaType, deviceId);
-        return CodecSwitchResult::failed;
-    }
-    const AVCodecID oldCodec = oldEncoder->sourceCodec();
-
-    auto continuity = m_muxer->takeContinuity(deviceId, mediaType);
-
-    // The old encoder has given up the SRTP context of the stream and must not packetize
-    // anything any more -- without one it would send the stream in the clear. Nothing but the
-    // encoder built right below may take its place.
-    nx::utils::ScopeGuard dropEncoder(
-        [this, deviceId, mediaType]() { m_muxer->removeEncoder(deviceId, mediaType); });
-
-    // One track only, so that the other one of the Device keeps the encoder it is streaming
-    // with, RTP sequence numbers included.
-    if (!initializeMuxer(provider.get(), mediaType))
-    {
-        NX_DEBUG(this, "No encoder for the new %1 codec of device %2", mediaType, deviceId);
-        return CodecSwitchResult::failed;
-    }
-
-    // An encoder still built around the codec that reported EOF means the provider has not
-    // caught up with its own media yet. Every packet would rebuild it again, so hand the Device
-    // over to a reconnect instead.
-    const auto* encoder = encoderForTrack(track);
-    if (!encoder || encoder->sourceCodec() == oldCodec)
-    {
-        NX_DEBUG(this,
-            "No encoder for the new %1 codec of device %2, codec %3 is still what its media "
-            "reports",
-            mediaType,
-            deviceId,
-            oldCodec);
-        return CodecSwitchResult::failed;
-    }
-
-    // A Device added mid-session streams before the client has answered the offer carrying its
-    // m-line, so what that m-line takes is not known yet. An accepted one always ends up with a
-    // payload type, see processSdpAnswer(), so an empty set means no answer rather than refusal.
-    if (track->negotiatedPayloadTypes.empty())
-    {
-        NX_DEBUG(this,
-            "Device %1 changed the %2 codec before the client answered its m-line",
-            deviceId,
-            mediaType);
-        return CodecSwitchResult::failed;
-    }
-
-    // What the m-line offers is the codec itself, not the number: a codec with no payload type
-    // of its own would go out under one the client reads as another codec. That is what an
-    // implicit transcode to the default WebRTC codec would do here.
-    const auto payloadType = rtpPayloadType(encoder->sourceCodec());
-    if (!payloadType || !track->negotiatedPayloadTypes.contains(*payloadType))
-    {
-        NX_DEBUG(this,
-            "The client took no payload type for codec %1 of device %2, stop streaming it",
-            encoder->sourceCodec(),
-            deviceId);
-        return CodecSwitchResult::notNegotiated;
-    }
-
-    // From here the new encoder owns the stream of the old one: its numbering, its timestamps
-    // and its SRTP context. Only the payload type of the packets changes.
-    m_muxer->restoreContinuity(deviceId, mediaType, std::move(continuity));
-    dropEncoder.disarm();
-
-    NX_DEBUG(this,
-        "Device %1 switched to codec %2 on track %3, payload type %4, ssrc %5",
-        deviceId,
-        encoder->sourceCodec(),
-        track->mid,
-        *payloadType,
-        track->ssrc);
-
-    return CodecSwitchResult::done;
-}
-
-bool Session::isStreamedCodecNegotiated(nx::Uuid deviceId)
-{
-    for (const auto& [_, track]: m_tracks->tracks())
-    {
-        if (track->deviceId != deviceId || track->offerState != TrackState::active)
-            continue;
-
-        // No answer has covered this track yet, so what it takes is not known, see switchCodec().
-        if (track->negotiatedPayloadTypes.empty())
-            continue;
-
-        if (!track->negotiatedPayloadTypes.contains(track->payloadType))
-        {
-            NX_DEBUG(this,
-                "The client did not take payload type %1 of track %2, device %3",
-                track->payloadType,
-                track->mid,
-                deviceId);
-            return false;
-        }
-    }
-    return true;
-}
-
-const QnUniversalRtpEncoder* Session::encoderForTrack(const Track* track) const
-{
-    if (!m_muxer)
-        return nullptr;
-
-    if (track->trackType == TrackType::audio)
-        return m_muxer->audioEncoder(track->deviceId);
-
-    return m_muxer->videoEncoder(track->deviceId);
-}
-
 std::shared_ptr<AbstractCameraDataProvider> Session::takeProvider(nx::Uuid deviceId)
 {
     std::shared_ptr<AbstractCameraDataProvider> provider;
@@ -476,23 +339,30 @@ bool Session::dropProvider(nx::Uuid deviceId)
         return false;
 
     // Nothing of this Device is to be sent any more: what it has left in the queue would be
-    // packetized under the ssrc of an m-line that is not its own by then, and its encoders would
-    // outlive it for the rest of the session.
+    // packetized under the ssrc of an m-line that is not its own by then.
     if (m_consumer)
         m_consumer->forgetDevice(deviceId);
-    if (m_muxer)
-        m_muxer->removeEncoders(deviceId);
 
     // The m-lines of the Device stay in the offer, rejected, until another Device takes them:
-    // the client has seen them and they cannot disappear. Dropping the Device off them keeps
-    // them from describing a Device that streams nothing, and from shadowing the real tracks if
-    // the client adds the same Device again.
+    // the client has seen them and they cannot disappear. Freed, they cannot shadow the tracks of
+    // the same Device if it is added again.
     // NOTE: Tracks belongs to the session AIO thread, which every caller of this runs in. The
     // lock only mirrors addProvider(), where these tracks were added.
     NX_MUTEX_LOCKER lock(&m_mutex);
     m_tracks->freeTracks(deviceId);
 
     return true;
+}
+
+std::unique_ptr<Track> Session::makeTrack(nx::Uuid deviceId, TrackType trackType) const
+{
+    // Every codec is offered; the first one stands until the Device starts streaming.
+    return std::make_unique<Track>(Track{
+        .payloadType = offeredPayloadTypes(trackType).front(),
+        .deviceId = deviceId,
+        .trackType = trackType,
+        .offerState = TrackState::active,
+    });
 }
 
 void Session::addProvider(std::shared_ptr<AbstractCameraDataProvider> provider)
@@ -503,23 +373,11 @@ void Session::addProvider(std::shared_ptr<AbstractCameraDataProvider> provider)
     if (m_stopped)
         return;
 
-    if (provider->getVideoCodecParameters())
-    {
-        auto video = std::make_unique<Track>(Track{
-            .deviceId = deviceId,
-            .trackType = TrackType::video,
-            });
-        m_tracks->addTrack(std::move(video));
-    }
+    if (provider->hasVideo())
+        m_tracks->addTrack(makeTrack(deviceId, TrackType::video));
 
-    if (provider->getAudioCodecParameters())
-    {
-        auto audio = std::make_unique<Track>(Track{
-            .deviceId = deviceId,
-            .trackType = TrackType::audio,
-            });
-        m_tracks->addTrack(std::move(audio));
-    }
+    if (provider->hasAudio())
+        m_tracks->addTrack(makeTrack(deviceId, TrackType::audio));
 
     m_providers.emplace(deviceId, provider);
     provider->setDataConsumer(m_consumer);
@@ -534,109 +392,78 @@ void Session::setTranscodingParams(const nx::core::transcoding::Settings& transc
     m_videoCodec = std::move(videoCodec);
     m_resolution = resolution;
     m_resolutionWhenTranscoding = resolutionWhenTranscoding;
-    m_muxer = std::make_unique<Transcoder>(this);
-}
 
-bool Session::initializeMuxer(
-    AbstractCameraDataProvider* provider, QnAbstractMediaData::DataType mediaType)
-{
     // Ignore aspect ratio if user specifies the full resolution.
     if (m_resolution && m_resolution->size.width() > 0)
         m_transcodingSettings.aspectRatio = QnAspectRatio();
 
-    // A single track is rebuilt on a codec change, so that the other one keeps the encoder it
-    // already streams with, RTP sequence numbers included. See switchCodec().
-    const bool doVideo = mediaType != QnAbstractMediaData::AUDIO;
-    const bool doAudio = mediaType != QnAbstractMediaData::VIDEO;
+    m_deliveryRequirements = makeDeliveryRequirements();
+}
 
-    auto videoCodecParamaters = doVideo ? provider->getVideoCodecParameters() : nullptr;
-    if (videoCodecParamaters)
+std::optional<QnFfmpegVideoTranscoder::Config> Session::videoTranscoderConfig() const
+{
+    QnFfmpegVideoTranscoder::Config config(m_sessionPool->transcodePolicy());
+    config.targetCodecId = kDefaultSrtpVideoCodec;
+
+    // The codec the request names wins over the default.
+    if (const auto& requested = m_videoCodec)
     {
-        bool videoTranscodingRequired = m_transcodingSettings.isTranscodingRequired()
-            || m_resolution || !m_muxer->isVideoCodecSupported(videoCodecParamaters->getCodecId());
+        const auto requestedCodecId = nx::transcoding::findEncoderCodecId(*requested);
+        if (requestedCodecId == AV_CODEC_ID_NONE)
+        {
+            NX_DEBUG(this, "No encoder for the requested video codec '%1'", *requested);
+            return std::nullopt;
+        }
 
-        const auto transcodePolicy = m_sessionPool->transcodePolicy();
-        if (transcodePolicy.disableTranscoding && videoTranscodingRequired)
+        if (!isCodecSupported(TrackType::video, requestedCodecId))
         {
             NX_DEBUG(this,
-                "Video transcoding is disabled(source codec: %1) in the server settings. "
-                "Feature unavailable",
-                videoCodecParamaters->getCodecId());
-            return false;
+                "The requested video codec %1 can't be delivered via SRTP",
+                requestedCodecId);
+            return std::nullopt;
         }
 
-        if (videoTranscodingRequired)
-        {
-            QnFfmpegVideoTranscoder::Config config(transcodePolicy);
-            config.targetCodecId = kDefaultSrtpVideoCodec;
-
-            // A request that names the codec gets that codec rather than the default: the client
-            // knows what it can decode and says so.
-            if (const auto& requested = m_videoCodec)
-            {
-                const auto requestedCodecId = nx::transcoding::findEncoderCodecId(*requested);
-                if (requestedCodecId == AV_CODEC_ID_NONE)
-                {
-                    NX_DEBUG(this, "No encoder for the requested video codec '%1'", *requested);
-                    return false;
-                }
-
-                if (!m_muxer->isVideoCodecSupported(requestedCodecId))
-                {
-                    NX_DEBUG(this,
-                        "The requested video codec %1 can't be delivered via SRTP",
-                        requestedCodecId);
-                    return false;
-                }
-
-                config.targetCodecId = requestedCodecId;
-            }
-
-            config.quality = Qn::StreamQuality::normal;
-            config.rtpContatiner = true;
-
-            if (m_resolution)
-                config.outputResolutionLimit = m_resolution->size;
-            else if (m_resolutionWhenTranscoding)
-                config.outputResolutionLimit = m_resolutionWhenTranscoding->size;
-            config.useMultiThreadEncode = nx::transcoding::useMultiThreadEncode(
-                config.targetCodecId, config.outputResolutionLimit);
-
-            config.params = suggestMediaStreamParams(config.targetCodecId, config.quality);
-            if (!provider->addVideoTranscoder(config, m_transcodingSettings))
-                return false;
-
-            // The encoder is created for the transcoder output, not for the source.
-            videoCodecParamaters = provider->getVideoCodecParameters();
-
-            NX_DEBUG(this, "Video transcoding started, target codec: %1", config.targetCodecId);
-        }
+        config.targetCodecId = requestedCodecId;
     }
 
-    auto audioCodecParamaters = doAudio ? provider->getAudioCodecParameters() : nullptr;
-    if (audioCodecParamaters)
+    config.quality = Qn::StreamQuality::normal;
+    config.rtpContatiner = true;
+
+    if (m_resolution)
+        config.outputResolutionLimit = m_resolution->size;
+    else if (m_resolutionWhenTranscoding)
+        config.outputResolutionLimit = m_resolutionWhenTranscoding->size;
+    config.useMultiThreadEncode =
+        nx::transcoding::useMultiThreadEncode(config.targetCodecId, config.outputResolutionLimit);
+
+    config.params = suggestMediaStreamParams(config.targetCodecId, config.quality);
+    return config;
+}
+
+AbstractCameraDataProvider::DeliveryRequirements Session::makeDeliveryRequirements() const
+{
+    AbstractCameraDataProvider::DeliveryRequirements requirements{
+        // Only for what the client asked for: a resolution, a codec, a filter.
+        .transcodeVideo = m_transcodingSettings.isTranscodingRequired() || m_resolution.has_value()
+            || m_videoCodec.has_value(),
+        .videoSettings = m_transcodingSettings,
+        .audioCodecs = supportedCodecs(TrackType::audio),
+        .audioCodec = kDefaultSrtpAudioCodec,
+    };
+
+    // The setting covers video only; audio is transcoded regardless.
+    if (m_sessionPool->transcodePolicy().disableTranscoding)
     {
-        bool audioTranscodingRequired =
-            !m_muxer->isAudioCodecSupported(audioCodecParamaters->getCodecId());
-        if (audioTranscodingRequired)
-        {
-            const auto audioCodecId = kDefaultSrtpAudioCodec;
-            if (!provider->addAudioTranscoder(audioCodecId))
-                return false;
-
-            audioCodecParamaters = provider->getAudioCodecParameters();
-
-            NX_DEBUG(this, "Audio transcoding started, target codec: %1", audioCodecId);
-        }
+        NX_DEBUG(this,
+            "Video transcoding is disabled in the server settings, so a Device can only stream "
+            "the video codecs SRTP takes as they are");
     }
-
-    if (!m_muxer->createEncoders(provider->resource()->getId(),
-            avCodecParameters(videoCodecParamaters),
-            avCodecParameters(audioCodecParamaters)))
+    else
     {
-        return false;
+        requirements.videoConfig = videoTranscoderConfig();
     }
-    return true;
+
+    return requirements;
 }
 
 Receiver* Session::receiver() const
@@ -816,12 +643,14 @@ bool Session::processSdpAnswer(const std::string& sdp)
 
     // There is no second offer to try, so the answer is the last word on every track. One the
     // client did not take is not offered as active any more, and nothing is packetized for it,
-    // see Transcoder::setDataPacket().
+    // see Consumer::encoderFor().
     //
     // How many of its offered tracks the client took, per Device: one that is in here with none
     // taken streams nothing at all.
     std::map<nx::Uuid, int> acceptedPerDevice;
     std::vector<Track*> refused;
+    // Devices streaming a codec the client did not take.
+    std::set<nx::Uuid> codecNotTaken;
     int offeredTracks = 0;
     int acceptedTracks = 0;
 
@@ -848,16 +677,17 @@ bool Session::processSdpAnswer(const std::string& sdp)
             ++acceptedTracks;
 
             // Of the codecs the m-line offers, the ones the client says it can decode. Only
-            // these can be streamed on it, now or after a codec change, see switchCodec().
+            // these can be streamed on it, now or after a codec change, see
+            // Consumer::encoderFor().
             std::set<int> negotiated;
             if (const auto answered = m_sdpParseResult.trackPayloadTypes.find(track->mid);
                 answered != m_sdpParseResult.trackPayloadTypes.end())
             {
-                std::set_intersection(track->offeredPayloadTypes.begin(),
-                    track->offeredPayloadTypes.end(),
-                    answered->second.begin(),
-                    answered->second.end(),
-                    std::inserter(negotiated, negotiated.end()));
+                for (const int payloadType: offeredPayloadTypes(track->trackType))
+                {
+                    if (answered->second.contains(payloadType))
+                        negotiated.insert(payloadType);
+                }
             }
 
             if (negotiated.empty())
@@ -873,6 +703,17 @@ bool Session::processSdpAnswer(const std::string& sdp)
             }
 
             track->negotiatedPayloadTypes = std::move(negotiated);
+
+            // A Device may have started streaming before the answer, see Consumer::encoderFor().
+            if (track->encoder && !track->negotiatedPayloadTypes.contains(track->payloadType))
+            {
+                NX_DEBUG(this,
+                    "The client did not take payload type %1 of track %2, device %3",
+                    track->payloadType,
+                    track->mid,
+                    track->deviceId);
+                codecNotTaken.insert(track->deviceId);
+            }
             continue;
         }
 
@@ -900,6 +741,13 @@ bool Session::processSdpAnswer(const std::string& sdp)
 
         NX_DEBUG(this, "No track of device %1 was taken by the client, drop it", deviceId);
         dropProvider(deviceId);
+        codecNotTaken.erase(deviceId);
+    }
+
+    for (const auto& deviceId: codecNotTaken)
+    {
+        if (m_consumer)
+            m_consumer->stopDevice(deviceId, Consumer::StreamStatus::codecNotSupported);
     }
 
     // A refused m-line is answered with port 0 and left out of the BUNDLE group, which stops the
@@ -912,15 +760,6 @@ bool Session::processSdpAnswer(const std::string& sdp)
     {
         if (track->deviceId.isNull())
             continue; //< Its Device took nothing of the offer and is gone, m-lines and all.
-
-        // Whatever is encoded for it is discarded on arrival, and the encoder would otherwise
-        // outlive the m-line, for getEncryptor() and getLastTimestamps() to pick.
-        if (m_muxer)
-        {
-            m_muxer->removeEncoder(track->deviceId,
-                track->trackType == TrackType::audio ? QnAbstractMediaData::AUDIO
-                                                     : QnAbstractMediaData::VIDEO);
-        }
 
         // NOTE: the lock mirrors the one in dropProvider(), see the note there.
         NX_MUTEX_LOCKER lock(&m_mutex);

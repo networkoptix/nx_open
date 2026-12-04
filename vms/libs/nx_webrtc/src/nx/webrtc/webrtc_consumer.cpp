@@ -9,6 +9,7 @@
 #include <nx/reflect/json/serializer.h>
 #include <nx/utils/log/log.h>
 
+#include "webrtc_codecs.h"
 #include "webrtc_session.h"
 #include "webrtc_streamer.h"
 
@@ -25,6 +26,32 @@ struct CannotDecryptMedia
 };
 NX_REFLECTION_INSTRUMENT(CannotDecryptMedia, (deviceId)(timestampMs))
 NX_REFLECTION_TAG_TYPE(CannotDecryptMedia, jsonSerializeChronoDurationAsNumber)
+
+// Leaves room for a VPN or other tunnel: fragmented RTP over UDP cannot be reassembled.
+constexpr int kWebrtcMtu = 1300;
+
+// The SRTP encoder of `track` for `parameters`; null if there is none.
+QnUniversalRtpEncoderPtr makeRtpEncoder(AVCodecParameters* parameters, const Track& track)
+{
+    QnUniversalRtpEncoder::Config config;
+    config.absoluteRtcpTimestamps = true;
+    config.addOnvifHeaderExtension = false;
+    config.useMultipleSdpPayloadTypes = false;
+    config.useRtcpNack = true;
+    // Sends the parameter sets in-band, the offer carries none, see offeredMediaSdp().
+    config.webRtcMode = true;
+    // A payload type of its own lets the codec share an m-line with the others.
+    config.payloadType = rtpPayloadType(parameters->codec_id);
+
+    auto encoder = std::make_unique<QnUniversalRtpEncoder>(config, nullptr);
+    encoder->setSsrc(track.ssrc);
+    encoder->setCName(track.cname);
+    encoder->setMtu(kWebrtcMtu);
+    if (!encoder->open(parameters))
+        return nullptr;
+
+    return encoder;
+}
 
 } // namespace
 
@@ -49,6 +76,28 @@ bool Consumer::canAcceptData() const
 void Consumer::forgetDevice(nx::Uuid deviceId)
 {
     m_mediaQueue.clearDataForDevice(deviceId);
+    if (deviceId == m_timestampDeviceId)
+    {
+        m_timestampDeviceId = nx::Uuid();
+        m_lastReportedTimestampUs = AV_NOPTS_VALUE;
+    }
+}
+
+void Consumer::stopDevice(nx::Uuid deviceId, StreamStatus status)
+{
+    // Never inline: a provider calls this under its own locks, which suspend() takes again, see
+    // CameraDataProvider::updateTranscoding().
+    m_pollable.post([this, deviceId, status]() { stopDeviceUnsafe(deviceId, status); });
+}
+
+void Consumer::stopDeviceUnsafe(nx::Uuid deviceId, StreamStatus status)
+{
+    NX_DEBUG(this, "Stop device %1 with status %2", deviceId, (int) status);
+    if (auto provider = m_session->provider(deviceId))
+        provider->suspend();
+    forgetDevice(deviceId);
+    if (m_streamer)
+        m_streamer->handleStreamStatus(deviceId, status);
 }
 
 void Consumer::startStream(Streamer* streamer)
@@ -135,20 +184,6 @@ void Consumer::seek(nx::Uuid deviceId, int64_t timestampUs, StatusHandler handle
                     return;
                 }
 
-                if (provider && !m_session->isStreamedCodecNegotiated(id))
-                {
-                    // The client took the track but not the codec the Device streams on it, and
-                    // no offer of ours can hand it one it cannot decode. Every packet would go
-                    // out under a payload type the receiver drops, so the Device stops here and
-                    // the client is told why, as it is when a codec change ends up outside the
-                    // answer, see Session::switchCodec().
-                    NX_WARNING(
-                        this, "The client did not take the codec device %1 streams, stop it", id);
-                    provider->suspend();
-                    handler(id, StreamStatus::codecNotSupported);
-                    return;
-                }
-
                 auto status = provider && provider->play(timestampUs) ? StreamStatus::success
                                                                       : StreamStatus::nodata;
                 handler(id, status);
@@ -224,7 +259,7 @@ void Consumer::handleSrtp(std::vector<uint8_t> buffer)
 void Consumer::handleRtcp(uint8_t* data, int size)
 {
     // Should decrypt packet first, due to 'ssrc' field is in encrypted part of packet.
-    auto decryptor = m_session->muxer()->getDecryptor();
+    auto decryptor = m_decryptor.get();
     const auto decryptResult =
         decryptor ? decryptor->decryptPacket(data, &size) : rtsp::SrtpDecryptor::Result::success;
     if (decryptResult != rtsp::SrtpDecryptor::Result::success)
@@ -245,13 +280,12 @@ void Consumer::handleRtcp(uint8_t* data, int size)
         // length of the RTCP packet in 32-bit words minus one,
         // including the header and any padding.
         int packetLength = std::min((length + 1) * 4, size);
-        uint32_t ssrc = nx::rtp::getRtcpSsrc(data, size);
-        auto encoder = m_session->muxer()->encoderBySsrc(ssrc);
-        if (encoder)
+        const Track* track = m_session->tracks()->track(nx::rtp::getRtcpSsrc(data, size));
+        if (track && track->encoder)
         {
-            encoder->setRtcpPacket(data, packetLength);
+            track->encoder->setRtcpPacket(data, packetLength);
             nx::utils::ByteArray buffer;
-            while (encoder->getNextNackPacket(buffer))
+            while (track->encoder->getNextNackPacket(buffer))
             {
                 m_streamer->ice()->writePacket(buffer.data(), buffer.size(), /*foreground*/ false);
                 buffer.clear();
@@ -308,6 +342,32 @@ void Consumer::sendCannotDecryptMedia(const QnConstCompressedMetadataPtr& metada
     m_streamer->ice()->writeDataChannelString(ctx.composer.take());
 }
 
+void Consumer::reportTimestamp(
+    const QnConstAbstractMediaDataPtr& media, const QnUniversalRtpEncoder& rtpEncoder)
+{
+    // The client matches the RTP timestamp against the video it shows, so audio reports one only
+    // for a Device without video.
+    if (media->dataType != QnAbstractMediaData::VIDEO
+        && m_session->tracks()->videoTrack(media->deviceId))
+    {
+        return;
+    }
+    if (m_timestampDeviceId.isNull())
+        m_timestampDeviceId = media->deviceId;
+    if (media->deviceId != m_timestampDeviceId)
+        return;
+
+    const auto timestamps = rtpEncoder.getLastTimestamps();
+    if (m_lastReportedTimestampUs != AV_NOPTS_VALUE
+        && std::abs(timestamps.ntpTimestamp - m_lastReportedTimestampUs)
+            <= m_sendTimestampInterval.count() * 1000)
+    {
+        return;
+    }
+    m_lastReportedTimestampUs = timestamps.ntpTimestamp;
+    m_streamer->sendTimestamp(timestamps.ntpTimestamp, timestamps.rtpTimestamp);
+}
+
 void Consumer::processNextData()
 {
     while (!m_needStop)
@@ -335,14 +395,28 @@ void Consumer::processNextData()
             continue;
         }
 
-        const auto deviceId = media->deviceId;
+        const auto encoder = encoderFor(media);
+        if (!encoder)
+        {
+            NX_WARNING(this,
+                "Device %1 streams %2 in a codec that cannot be sent to the client, stop it",
+                media->deviceId,
+                media->dataType);
+            // Its queued packets are dropped with it; those of the other Devices go on, as
+            // nothing may come to send them later.
+            stopDeviceUnsafe(media->deviceId, encoder.error());
+            continue;
+        }
 
-        auto rtpEncoder = m_session->muxer()->setDataPacket(deviceId, media);
+        m_lastTimestampMs = media->timestamp / 1000;
+        QnUniversalRtpEncoder* const rtpEncoder = *encoder;
         if (!rtpEncoder)
         {
             NX_VERBOSE(this, "Skip data: %1", media);
             continue;
         }
+
+        rtpEncoder->setDataPacket(media);
 
         nx::utils::ByteArray buffer;
         std::deque<nx::Buffer> mediaBuffers;
@@ -352,66 +426,7 @@ void Consumer::processNextData()
             buffer.clear();
         }
 
-        // In case with changed codec, encoder will report with EOF.
-        // Maybe need to make additional check for extradata: for example, some high h.264 profiles
-        // can be unsupported by browser.
-        if (rtpEncoder->isEof())
-        {
-            // The m-line offers every codec its Device may switch to, so a codec change costs no
-            // SDP at all: the encoder is rebuilt around the new codec and goes on streaming on
-            // the same m-line, under a payload type the client has already accepted.
-            switch (m_session->switchCodec(deviceId, media->dataType))
-            {
-                case CodecSwitchResult::done:
-                    // This packet is the first one of the new codec, and a key frame: it is what
-                    // the client needs to start decoding, so packetize it after all.
-                    rtpEncoder = m_session->muxer()->setDataPacket(deviceId, media);
-                    if (!rtpEncoder)
-                        continue;
-
-                    mediaBuffers.clear();
-                    while (!m_needStop && rtpEncoder->getNextPacket(buffer))
-                    {
-                        mediaBuffers.emplace_back(buffer.data(), buffer.size());
-                        buffer.clear();
-                    }
-                    break;
-
-                case CodecSwitchResult::notNegotiated:
-                    // No offer of ours can hand the client a codec it cannot decode, so there
-                    // is nothing left to try: this Device stops and the client is told why.
-                    // Anything still queued for it would only be dropped.
-                    NX_WARNING(this,
-                        "Device %1 switched to a codec the client did not take, stop it",
-                        deviceId);
-                    if (auto provider = m_session->provider(deviceId))
-                        provider->suspend();
-                    forgetDevice(deviceId);
-                    m_streamer->handleStreamStatus(deviceId, StreamStatus::codecNotSupported);
-                    return;
-
-                case CodecSwitchResult::failed:
-                    NX_WARNING(this,
-                        "Failed to switch the %1 codec of device %2, ask the client to reconnect",
-                        media->dataType,
-                        deviceId);
-                    m_streamer->handleStreamStatus(deviceId, StreamStatus::reconnect);
-                    return;
-            }
-        }
-
-        if (media->dataType == QnAbstractMediaData::VIDEO ||
-            media->dataType == QnAbstractMediaData::AUDIO)
-        {
-            auto timestamps = m_session->muxer()->getLastTimestamps();
-            if (m_lastReportedTimestampUs == AV_NOPTS_VALUE ||
-                std::abs(timestamps.ntpTimestamp - m_lastReportedTimestampUs) > m_sendTimestampInterval.count() * 1000)
-            {
-
-                m_lastReportedTimestampUs = timestamps.ntpTimestamp;
-                m_streamer->sendTimestamp(timestamps.ntpTimestamp, timestamps.rtpTimestamp);
-            }
-        }
+        reportTimestamp(media, *rtpEncoder);
 
         if (!mediaBuffers.empty())
         {
@@ -424,6 +439,104 @@ void Consumer::processNextData()
             m_sendInProgress = true;
             break;
         }
+    }
+}
+
+Track* Consumer::trackOf(const QnConstAbstractMediaDataPtr& media) const
+{
+    if (media->dataType == QnAbstractMediaData::VIDEO)
+        return m_session->tracks()->videoTrack(media->deviceId);
+    if (media->dataType == QnAbstractMediaData::AUDIO)
+        return m_session->tracks()->audioTrack(media->deviceId);
+    return nullptr;
+}
+
+std::expected<QnUniversalRtpEncoder*, Consumer::StreamStatus> Consumer::encoderFor(
+    const QnConstAbstractMediaDataPtr& media)
+{
+    // Nothing is sent for a track the client did not take, or that lost its Device.
+    Track* track = trackOf(media);
+    if (!track || track->offerState != TrackState::active)
+        return nullptr;
+
+    // An encoder built before the answer may be for a codec the answer left out: the Device is
+    // stopped then, but a seek or play starts it again, so it goes through switchCodec(), which
+    // refuses it, see Session::processSdpAnswer().
+    if (track->encoder && track->encoder->sourceCodec() == media->compressionType
+        && (track->negotiatedPayloadTypes.empty()
+            || track->negotiatedPayloadTypes.contains(track->payloadType)))
+    {
+        return track->encoder.get();
+    }
+
+    if (!media->context)
+    {
+        NX_VERBOSE(this, "No codec parameters to build an encoder from: %1", media);
+        return nullptr;
+    }
+
+    if (!switchCodec(track, media))
+        return std::unexpected(StreamStatus::codecNotSupported);
+
+    return track->encoder.get();
+}
+
+bool Consumer::switchCodec(Track* track, const QnConstAbstractMediaDataPtr& media)
+{
+    const auto deviceId = media->deviceId;
+    const auto codec = media->compressionType;
+
+    if (!isCodecSupported(track->trackType, codec))
+    {
+        NX_DEBUG(this, "Codec %1 of device %2 can't be delivered via SRTP", codec, deviceId);
+        return false;
+    }
+
+    // Before the answer any offered codec goes; Session::processSdpAnswer() checks it then.
+    if (!track->negotiatedPayloadTypes.empty()
+        && !track->negotiatedPayloadTypes.contains(*rtpPayloadType(codec)))
+    {
+        NX_DEBUG(
+            this, "The client took no payload type for codec %1 of device %2", codec, deviceId);
+        return false;
+    }
+
+    auto encoder = makeRtpEncoder(media->context->getAvCodecParameters(), *track);
+    if (!encoder)
+    {
+        NX_DEBUG(this, "Can't create an encoder for codec %1 of device %2", codec, deviceId);
+        return false;
+    }
+
+    // Go on with the stream of the old encoder: the receiver sees only the payload type change.
+    if (m_encryptionData)
+        encoder->setSrtpEncryptionData(*m_encryptionData);
+    if (track->encoder)
+        encoder->restoreContinuity(track->encoder->takeContinuity());
+
+    track->payloadType = encoder->payloadType();
+    track->encoder = std::move(encoder);
+
+    NX_DEBUG(this,
+        "Device %1 streams codec %2 on track %3, payload type %4, ssrc %5",
+        deviceId,
+        codec,
+        track->mid,
+        track->payloadType,
+        track->ssrc);
+    return true;
+}
+
+void Consumer::setSrtpEncryptionData(const rtsp::EncryptionData& data)
+{
+    m_encryptionData = data;
+    m_decryptor = std::make_unique<rtsp::SrtpDecryptor>();
+    if (!m_decryptor->init(data.client))
+        m_decryptor.reset();
+    for (const auto& [_, track]: m_session->tracks()->tracks())
+    {
+        if (track->encoder)
+            track->encoder->setSrtpEncryptionData(data);
     }
 }
 

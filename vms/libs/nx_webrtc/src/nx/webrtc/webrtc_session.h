@@ -12,18 +12,10 @@
 #include "webrtc_ice.h"
 #include "webrtc_reader.h"
 #include "webrtc_tracks.h"
-#include "webrtc_transcoder.h"
 
 namespace nx::webrtc {
 
 static const int kDataChannelMid = 128;
-
-enum class CodecSwitchResult
-{
-    done, //< The encoder now streams the new codec, on the same m-line and the same SSRC.
-    notNegotiated, //< The client did not take this codec, nothing can be sent to it any more.
-    failed, //< No encoder for the new codec; the caller should fall back to a reconnect.
-};
 
 class SessionPool;
 class Tracker;
@@ -102,7 +94,6 @@ public:
     Receiver* receiver() const;
     Demuxer* demuxer() { return m_demuxer.get(); }
     Tracks* tracks() { return m_tracks.get(); }
-    Transcoder* muxer() { return m_muxer.get(); }
     std::shared_ptr<AbstractCameraDataProvider> provider(nx::Uuid deviceId) const;
     std::vector<std::shared_ptr<AbstractCameraDataProvider>> allProviders() const;
     Consumer* consumer() { return m_consumer.get(); }
@@ -119,7 +110,7 @@ public:
     /**
      * Adds a Device to the session and starts streaming it: the asynchronous counterpart of
      * createProvider(), for a caller that is not in the session thread. The work is posted to
-     * aioThread(), the one that owns the providers and the muxer, and `handler` -- which may be
+     * aioThread(), the one that owns the providers and the consumer, and `handler` -- which may be
      * empty -- is called there with `success`, or with `nodata` for a Device that could not be
      * added, an unknown one and one the session already has among them.
      */
@@ -149,50 +140,19 @@ public:
 
     bool removeProvider(nx::Uuid deviceId);
 
-    /**
-     * Rebuilds the `mediaType` encoder of a streaming Device around the codec its media now
-     * carries -- a live-to-archive seek, a camera reconfiguration -- and leaves everything the
-     * client knows about the track untouched: the m-line, its mid and its SSRC stay as they are,
-     * and so do the sequence numbers, the timestamps and the SRTP context of the stream, which
-     * goes on as one continuous RTP stream whose packets merely carry another payload type from
-     * here on. No SDP is exchanged, which is what the m-line offering every codec at once buys
-     * (see Transcoder::createRtpEncoder()): the client has already accepted the payload type,
-     * so there is nothing left to ask it.
-     *
-     * @return notNegotiated if the client left this codec out of its answer -- the only thing
-     *     left then is to tell it so, since no offer of ours can add a codec it cannot decode;
-     *     failed if the encoder could not be built at all, which leaves a reconnect.
-     */
-    CodecSwitchResult switchCodec(nx::Uuid deviceId, QnAbstractMediaData::DataType mediaType);
-
-    /**
-     * Whether the client took the payload type every active track of `deviceId` streams under.
-     * An answer accepts an m-line as a whole, formats of its own and all, so it may well take
-     * the track and leave out the very codec the Device streams on it -- and a packet sent
-     * under a payload type the answer does not list is dropped by the receiver unread. A track
-     * no answer has covered yet counts as negotiated, as it does in switchCodec().
-     */
-    bool isStreamedCodecNegotiated(nx::Uuid deviceId);
-
     std::string idForToStringFromPtr() const;
 
 private:
     std::string dataChannelSdp(bool isBundleTag) const;
     std::string constructFingerprint() const;
-    // Builds the encoders of one provider, and of a single track of it unless UNKNOWN is passed.
-    // `provider` has to be in the session already: the encoders are built around the tracks that
-    // addProvider() made for it. Not to be called twice for the same provider unless its encoders
-    // are meant to be rebuilt -- it re-opens the transcoder of the Device, which is what a codec
-    // change asks for and what an ordinary caller does not.
-    bool initializeMuxer(AbstractCameraDataProvider* provider,
-        QnAbstractMediaData::DataType mediaType = QnAbstractMediaData::UNKNOWN);
-    const QnUniversalRtpEncoder* encoderForTrack(const Track* track) const;
+    AbstractCameraDataProvider::DeliveryRequirements makeDeliveryRequirements() const;
+    // Empty when the codec asked for has no encoder or cannot be delivered.
+    std::optional<QnFfmpegVideoTranscoder::Config> videoTranscoderConfig() const;
+    std::unique_ptr<Track> makeTrack(nx::Uuid deviceId, TrackType trackType) const;
     void addProvider(std::shared_ptr<AbstractCameraDataProvider> provider);
     // Detaches the provider of `deviceId` from the session and stops it, leaving its tracks alone.
     std::shared_ptr<AbstractCameraDataProvider> takeProvider(nx::Uuid deviceId);
-    // Undoes createProvider() for a Device that never reached an offer: no SDP is sent and
-    // nothing of the Device is left to describe, unlike removeProvider(), which retires the
-    // m-lines the client has already seen.
+    // Takes the Device out of the session, with its queue and m-lines, sending no offer.
     bool dropProvider(nx::Uuid deviceId);
     void sendOffer();
     SessionDescription describeUnsafe() const;
@@ -207,8 +167,8 @@ private:
     Purpose m_purpose = Purpose::send;
     std::unique_ptr<Tracks> m_tracks;
     std::unique_ptr<AbstractIceDelegate> m_transceiver;
-    std::map<nx::Uuid, std::shared_ptr<AbstractCameraDataProvider>> m_providers; //< Streaming side. Can be null.
-    std::unique_ptr<Transcoder> m_muxer; //< Streaming side. Can be null.
+    std::map<nx::Uuid, std::shared_ptr<AbstractCameraDataProvider>>
+        m_providers; //< Streaming side. Can be null.
     std::shared_ptr<Consumer> m_consumer; //< Streaming side. Can be null.
     std::unique_ptr<Demuxer> m_demuxer; //< Receiving side. Can be null.
     SdpParseResult m_sdpParseResult;
@@ -230,11 +190,11 @@ private:
 
     // Transcoding output stream.
     nx::core::transcoding::Settings m_transcodingSettings;
-    // The video codec the request asked for, if any; it wins over the default. Unlike the
-    // settings above it names an encoder, not a filter, so it is kept apart.
+    // The video codec the request asked for, if any.
     std::optional<QString> m_videoCodec;
     std::optional<nx::vms::api::ResolutionData> m_resolution;
     std::optional<nx::vms::api::ResolutionData> m_resolutionWhenTranscoding;
+    AbstractCameraDataProvider::DeliveryRequirements m_deliveryRequirements;
 
     bool m_stopped = false;
     nx::vms::api::StreamDataFilters m_streamDataFilter{nx::vms::api::StreamDataFilter::media};

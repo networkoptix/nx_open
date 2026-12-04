@@ -33,14 +33,14 @@ bool Streamer::start(Ice* ice, Dtls* dtls)
     m_iceType = ice->type();
     updateMetrics(1);
 
-    // m_ice and the muxer belong to the session thread, which is not this one when the stream
+    // m_ice and the consumer belong to the session thread, which is not this one when the stream
     // runs over IceTcp. The seek() calls below are posted to that thread from here as well, so
     // they run after this.
     m_session->consumer()->runInMuxingThread(
         [this, ice, encryptionData = dtls->encryptionData()]()
         {
             m_ice = ice;
-            m_session->muxer()->setSrtpEncryptionData(encryptionData);
+            m_session->consumer()->setSrtpEncryptionData(encryptionData);
         });
 
     m_session->consumer()->startStream(this);
@@ -69,18 +69,6 @@ bool Streamer::onSrtp(std::vector<uint8_t> buffer)
 {
     m_session->consumer()->handleSrtp(std::move(buffer));
     return true;
-}
-
-static nx::Uuid parseDeviceId(const rapidjson::Value& obj)
-{
-    if (!obj.IsObject())
-        return {};
-
-    auto it = obj.FindMember("deviceId");
-    if (it == obj.MemberEnd() || !it->value.IsString())
-        return {};
-
-    return nx::Uuid::fromStringSafe(it->value.GetString());
 }
 
 static std::optional<int64_t> parseSeekMs(const rapidjson::Value& v)
@@ -119,7 +107,9 @@ void Streamer::onDataChannelString(const std::string& data, int /*streamId*/)
     if (!d.IsObject())
         return;
 
-    nx::Uuid deviceId = parseDeviceId(d); // TODO https://networkoptix.atlassian.net/browse/VMS-61664
+    // A command of the data channel applies to every Device of the Session. Addressing a single
+    // Device is up to the JSON-RPC signaling, so a `deviceId` sent here is ignored.
+    const nx::Uuid deviceId;
     if (d.HasMember("seek"))
     {
         int64_t timestamp = 0;
@@ -158,15 +148,6 @@ void Streamer::onDataChannelString(const std::string& data, int /*streamId*/)
     }
     else if (d.HasMember("pause"))
     {
-        const auto& pauseValue = d["pause"];
-        if (!pauseValue.IsString())
-        {
-            NX_DEBUG(this, "Invalid pause method: %1", data);
-            return;
-        }
-
-        if (deviceId.isNull())
-            deviceId = nx::Uuid::fromStringSafe(d["pause"].GetString());
         m_session->consumer()->pause(
             deviceId,
             [this](nx::Uuid deviceId, Consumer::StreamStatus result)
@@ -176,8 +157,6 @@ void Streamer::onDataChannelString(const std::string& data, int /*streamId*/)
     }
     else if (d.HasMember("resume"))
     {
-        if (deviceId.isNull())
-            deviceId = nx::Uuid::fromStringSafe(d["resume"].GetString());
         m_session->consumer()->resume(
             deviceId,
             [this](nx::Uuid deviceId, Consumer::StreamStatus result)
@@ -187,8 +166,6 @@ void Streamer::onDataChannelString(const std::string& data, int /*streamId*/)
     }
     else if (d.HasMember("nextFrame"))
     {
-        if (deviceId.isNull())
-            deviceId = nx::Uuid::fromStringSafe(d["nextFrame"].GetString());
         m_session->consumer()->nextFrame(
             deviceId,
             [this](nx::Uuid deviceId, Consumer::StreamStatus result)
@@ -235,7 +212,7 @@ void Streamer::handleStreamStatus(nx::Uuid deviceId, Consumer::StreamStatus resu
         : provider->getPosition() / 1000;
 
     if (result == Consumer::StreamStatus::reconnect) //< If reconnect send timestamp to reconnect.
-        positionMs = m_session->muxer()->getLastTimestampMs();
+        positionMs = m_session->consumer()->lastTimestampMs();
 
     message.AddMember(
         "deviceId",
