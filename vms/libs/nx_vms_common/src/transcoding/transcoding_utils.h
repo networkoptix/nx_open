@@ -2,6 +2,7 @@
 
 #pragma once
 
+#include <string>
 #include <stdint.h>
 
 #include <QtCore/QIODevice>
@@ -30,11 +31,13 @@ constexpr char kHwScaler[] = "scale_vaapi";
 constexpr char kHwTransposer[] = "transpose_vaapi";
 #endif
 
-// Server's hardware acceleration setting; off in the client.
+// Server's hardware acceleration settings; off in the client. Set the device before any use.
 NX_VMS_COMMON_API void setHwAccelerationEnabled(bool value);
 NX_VMS_COMMON_API bool isHwAccelerationEnabled();
+NX_VMS_COMMON_API void setHwAccelerationDevice(const std::string& value);
 
-// The device `hwTranscodingDevice` selects, or null if it doesn't open.
+// The device setting, or for an empty one on VAAPI, the first render node that encodes. Null if
+// it doesn't open.
 NX_VMS_COMMON_API AVBufferRef* createHwDevice();
 
 enum class Error

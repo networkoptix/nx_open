@@ -221,7 +221,7 @@ struct HwAcceleration
     ~HwAcceleration() { nx::transcoding::setHwAccelerationEnabled(false); }
 };
 
-// The device hwTranscodingDevice selects, so that the tests run on another GPU with that set.
+// The device the transcoder opens.
 std::shared_ptr<AVBufferRef> hwDevice()
 {
     AVBufferRef* device = nx::transcoding::createHwDevice();

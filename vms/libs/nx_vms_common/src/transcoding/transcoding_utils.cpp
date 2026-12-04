@@ -15,7 +15,6 @@
 #include <nx/streaming/abstract_stream_data_provider.h>
 #include <nx/utils/log/log.h>
 #include <nx/utils/math/math.h>
-#include <nx/vms/common/nx_vms_common_ini.h>
 #include <transcoding/video_encoder.h>
 
 namespace nx::transcoding {
@@ -26,6 +25,7 @@ constexpr int kWidthAlign = 16;
 constexpr int kHeightAlign = 4;
 
 std::atomic<bool> hwAccelerationEnabled = false;
+std::string hwAccelerationDeviceSetting;
 
 // FFmpeg's default is the first render node that opens, even one whose VA driver doesn't encode,
 // such as NVIDIA's next to an Intel GPU.
@@ -92,9 +92,14 @@ bool isHwAccelerationEnabled()
     return hwAccelerationEnabled;
 }
 
+void setHwAccelerationDevice(const std::string& value)
+{
+    hwAccelerationDeviceSetting = value;
+}
+
 AVBufferRef* createHwDevice()
 {
-    std::string name = nx::vms::common::ini().hwTranscodingDevice;
+    std::string name = hwAccelerationDeviceSetting;
     if (name.empty() && kHwDeviceType == AV_HWDEVICE_TYPE_VAAPI)
     {
         static const std::string node = findEncodingRenderNode();
