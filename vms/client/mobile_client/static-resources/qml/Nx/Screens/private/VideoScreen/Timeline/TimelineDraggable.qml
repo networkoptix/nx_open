@@ -114,8 +114,8 @@ Item
             // Becoming active again after a cancellation doesn't restart positioning: no effect.
             if (d.pullingIn)
                 d.updatePullIn()
-            else if (active && d.positioning)
-                d.emitDragged()
+            else if (active)
+                d.emitDraggedIfPositioning()
         }
 
         onGrabChanged: (transition, eventPoint) =>
@@ -147,19 +147,20 @@ Item
 
     // While positioning, the time window may move under the pointer (e.g. following live): the
     // drag is re-applied, from the press position until the drag threshold is passed.
+    // `enabled` is not bound to `positioning`: as the signal handling order is arbitrary,
+    // such a binding may be updated too late.
     Connections
     {
         target: draggable.timeScale
-        enabled: d.positioning
 
         function onStartTimeMsChanged()
         {
-            d.emitDragged()
+            d.emitDraggedIfPositioning()
         }
 
         function onDurationMsChanged()
         {
-            d.emitDragged()
+            d.emitDraggedIfPositioning()
         }
     }
 
@@ -178,9 +179,10 @@ Item
             return draggable.timeScale.mapFromItem(null, dragHandler.centroid.scenePosition).y
         }
 
-        function emitDragged()
+        function emitDraggedIfPositioning()
         {
-            draggable.dragged(dragHandler.active ? pointerY() : pressY)
+            if (positioning)
+                draggable.dragged(dragHandler.active ? pointerY() : pressY)
         }
 
         function updatePullIn()

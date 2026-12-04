@@ -593,40 +593,45 @@ void Player::Private::presentNextFrame()
         return; //< Just to update timer on 'filler' frame. Do nothing.
     }
 
-    FrameMetadata metadata = FrameMetadata::deserialize(videoFrameToRender);
-
     if (videoSurfaces.isEmpty())
         return;
 
+    // The signal handlers may seek or stop the player, clearing the frame to render, so a local
+    // reference is used. The frame is presented to the end anyway.
+    const VideoFramePtr frame = videoFrameToRender;
+
+    FrameMetadata metadata = FrameMetadata::deserialize(frame);
+
     if (metadata.videoChannel == videoSurfaces.firstKey())
-        updateCurrentResolution(videoFrameToRender->size());
+        updateCurrentResolution(frame->size());
 
-    auto videoSurface = videoSurfaces.value(metadata.videoChannel);
+    const auto videoSurface = videoSurfaces.value(metadata.videoChannel);
 
-    bool isLivePacket = metadata.flags.testFlag(QnAbstractMediaData::MediaFlags_LIVE);
-    bool skipFrame = (isLivePacket != liveMode && !isLocalFile)
-        || (state != State::Previewing
-            && metadata.displayHint == DisplayHint::obsolete);
+    const bool isLivePacket = metadata.flags.testFlag(QnAbstractMediaData::MediaFlags_LIVE);
+    const bool skipFrame = (isLivePacket != liveMode && !isLocalFile)
+        || (state != State::Previewing && metadata.displayHint == DisplayHint::obsolete);
 
     if (videoSurface && !skipFrame)
     {
         setMediaStatus(MediaStatus::Loaded);
         isHwAccelerated = metadata.flags.testFlag(QnAbstractMediaData::MediaFlags_HWDecodingUsed);
         codecName = metadata.codecName;
-        videoSurface->setVideoFrame(*scaleFrame(videoFrameToRender));
+
+        if (videoSurface) //< Theoretically may be destroyed by a handler of the status change.
+            videoSurface->setVideoFrame(*scaleFrame(frame));
 
         if (dataConsumer)
         {
-            qint64 timeUs = liveMode ? DATETIME_NOW : videoFrameToRender->startTime() * 1000;
+            qint64 timeUs = liveMode ? DATETIME_NOW : frame->startTime() * 1000;
             dataConsumer->setDisplayedTimeUs(timeUs);
         }
 
         if (metadata.displayHint != DisplayHint::obsolete)
-            setPosition(videoFrameToRender->startTime());
+            setPosition(frame->startTime());
 
-        setAspectRatio(videoFrameToRender->width() * metadata.sar / videoFrameToRender->height());
+        setAspectRatio(frame->width() * metadata.sar / frame->height());
 
-        displayedPositionMs = videoFrameToRender->startTime();
+        displayedPositionMs = frame->startTime();
         emit q->displayedPositionChanged();
     }
 
