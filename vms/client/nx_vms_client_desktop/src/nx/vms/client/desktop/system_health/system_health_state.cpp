@@ -230,7 +230,7 @@ SystemHealthState::Private::Private(SystemHealthState* q):
         q,
         updateSlot(saasPromo));
 
-    connect(&systemContext()->localSettings()->saasPromoClosed,
+    connect(&systemContext()->localSettings()->saasPromoClosedUserIds,
         &SystemSpecificLocalSettings::BaseProperty::changed,
         q,
         updateSlot(saasPromo));
@@ -523,7 +523,8 @@ bool SystemHealthState::Private::calculateState(SystemHealthIndex index) const
                 && systemSettings()->organizationId().isNull()
                 && !saas::saasInitialized(systemContext()->saasServiceManager())
                 && !nx::branding::saasPromoUrl().isEmpty()
-                && !systemContext()->localSettings()->saasPromoClosed();
+                && !systemContext()->localSettings()->saasPromoClosedUserIds().contains(
+                    user()->getId());
 
         default:
             NX_ASSERT(false, "This system health index is not handled by SystemHealthState");

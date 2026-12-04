@@ -6,6 +6,7 @@
 
 #include <client/client_globals.h>
 #include <core/resource/resource.h>
+#include <core/resource/user_resource.h>
 #include <nx/utils/metatypes.h>
 #include <nx/vms/client/desktop/event_search/right_panel_globals.h>
 #include <nx/vms/client/desktop/menu/action_manager.h>
@@ -166,10 +167,17 @@ bool SystemHealthListModel::removeRows(int row, int count, const QModelIndex& pa
         }
         else if (messageType == MessageType::saasPromo)
         {
-            if (system()->systemHealthState()->state(messageType))
+            const auto user = system()->user();
+            if (user && system()->systemHealthState()->state(messageType))
             {
                 executeLater(
-                    [this]() { system()->localSettings()->saasPromoClosed = true; }, this);
+                    [this, userId = user->getId()]()
+                    {
+                        auto userIds = system()->localSettings()->saasPromoClosedUserIds();
+                        userIds.insert(userId);
+                        system()->localSettings()->saasPromoClosedUserIds = userIds;
+                    },
+                    this);
             }
             break;
         }

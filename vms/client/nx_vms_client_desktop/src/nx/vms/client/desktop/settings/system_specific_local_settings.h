@@ -59,8 +59,8 @@ public:
     Property<bool> channelPartnerUserNotificationClosed{this,
         "channelPartnerUserNotificationClosed"};
 
-    /** SaaS Promo informer on a site was closed by user. */
-    Property<bool> saasPromoClosed{this, "saasPromoClosed"};
+    /** Users who closed the SaaS Promo informer on a site. */
+    Property<std::set<nx::Uuid>> saasPromoClosedUserIds{this, "saasPromoClosedUserIds"};
 
     Property<RadassModeByLayoutItemIdHash> localLayoutItemRadassModes{this,
         "localLayoutItemRadassModes"};

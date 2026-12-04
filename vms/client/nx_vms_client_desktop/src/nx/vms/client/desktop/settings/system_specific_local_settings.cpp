@@ -41,7 +41,7 @@ void SystemSpecificLocalSettings::resetWarningsForAllSystems()
     {
         std::unique_ptr<FileSystemBackend> backend(new FileSystemBackend(path));
         backend->writeValue(channelPartnerUserNotificationClosed.name, "false");
-        backend->writeValue(saasPromoClosed.name, "false");
+        backend->removeValue(saasPromoClosedUserIds.name);
     }
 
     // Update the current instance. The changed() signals are sent inside.
