@@ -937,7 +937,7 @@
     <name>QnOnlineServerPolicy</name>
     <message>
       <source>Online servers</source>
-      <translation type="unfinished">Online servers</translation>
+      <translation>Online-Server</translation>
     </message>
   </context>
   <context>
@@ -1303,9 +1303,9 @@
     <message numerus="yes">
       <source>Weeks</source>
       <comment>Numerus: Capitalized full suffix for displaying weeks</comment>
-      <translation type="unfinished">
-        <numerusform>Weeks</numerusform>
-        <numerusform>Weeks</numerusform>
+      <translation>
+        <numerusform>Woche</numerusform>
+        <numerusform>Wochen</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -1920,7 +1920,7 @@
     </message>
     <message>
       <source>Enable deprecated HTTP Basic and Digest Authentications (insecure).</source>
-      <translation type="unfinished">Enable deprecated HTTP Basic and Digest Authentications (insecure).</translation>
+      <translation>Aktivieren Sie die veralteten HTTP-Basis- und Digest-Authentifizierungen (unsicher).</translation>
     </message>
     <message>
       <source>Expose IP addresses for autodiscovery.</source>
@@ -1964,7 +1964,7 @@
     </message>
     <message>
       <source>JSON RPC subscription update interval (milliseconds, 0 = disabled).</source>
-      <translation type="unfinished">JSON RPC subscription update interval (milliseconds, 0 = disabled).</translation>
+      <translation>Aktualisierungsintervall für JSON-RPC-Abonnements (Millisekunden, 0 = deaktiviert).</translation>
     </message>
   </context>
 </TS>
