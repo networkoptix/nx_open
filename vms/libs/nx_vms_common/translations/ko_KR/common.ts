@@ -534,13 +534,6 @@
     </message>
   </context>
   <context>
-    <name>QnCameraNamesWatcher</name>
-    <message>
-      <source>Removed camera</source>
-      <translation>제거된 카메라</translation>
-    </message>
-  </context>
-  <context>
     <name>QnCameraOutputPolicy</name>
     <message numerus="yes">
       <source>%1 have no output relays</source>

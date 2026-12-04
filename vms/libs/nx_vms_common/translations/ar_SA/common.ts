@@ -383,19 +383,19 @@
     </message>
     <message>
       <source>Cannot establish an encrypted connection to %1.</source>
-      <translation type="unfinished">Cannot establish an encrypted connection to %1.</translation>
+      <translation>لا يمكن إنشاء اتصال مشفر بـ %1.</translation>
     </message>
     <message>
       <source>Cannot establish an encrypted connection to the device.</source>
-      <translation type="unfinished">Cannot establish an encrypted connection to the device.</translation>
+      <translation>لا يمكن إنشاء اتصال مشفر بالجهاز.</translation>
     </message>
     <message>
       <source>Details: &quot;%1&quot;.</source>
-      <translation type="unfinished">Details: &quot;%1&quot;.</translation>
+      <translation>التفاصيل: &quot;%1&quot;.</translation>
     </message>
     <message>
       <source>Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</source>
-      <translation type="unfinished">Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</translation>
+      <translation>تأكد من تفعيل الاتصالات المشفرة على الجهاز، أو اسمح باتصالات الأجهزة غير الآمنة في إعدادات الموقع.</translation>
     </message>
     <message>
       <source>Parameters:</source>
@@ -586,13 +586,6 @@
     <message>
       <source>Recording or motion detection is disabled for %1</source>
       <translation>Recording or motion detection is disabled for %1</translation>
-    </message>
-  </context>
-  <context>
-    <name>QnCameraNamesWatcher</name>
-    <message>
-      <source>Removed camera</source>
-      <translation>تمت إزالة الكاميرا</translation>
     </message>
   </context>
   <context>

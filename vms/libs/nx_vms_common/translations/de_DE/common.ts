@@ -545,13 +545,6 @@
     </message>
   </context>
   <context>
-    <name>QnCameraNamesWatcher</name>
-    <message>
-      <source>Removed camera</source>
-      <translation>Entfernte Kamera</translation>
-    </message>
-  </context>
-  <context>
     <name>QnCameraOutputPolicy</name>
     <message numerus="yes">
       <source>%1 have no output relays</source>
@@ -953,7 +946,7 @@
     <name>QnOnlineServerPolicy</name>
     <message>
       <source>Online servers</source>
-      <translation type="unfinished">Online servers</translation>
+      <translation>Online-Server</translation>
     </message>
   </context>
   <context>
@@ -1319,9 +1312,9 @@
     <message numerus="yes">
       <source>Weeks</source>
       <comment>Numerus: Capitalized full suffix for displaying weeks</comment>
-      <translation type="unfinished">
-        <numerusform>Weeks</numerusform>
-        <numerusform>Weeks</numerusform>
+      <translation>
+        <numerusform>Woche</numerusform>
+        <numerusform>Wochen</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -1394,7 +1387,7 @@
     </message>
     <message>
       <source>Weeks</source>
-      <translation type="unfinished">Weeks</translation>
+      <translation>Wochen</translation>
     </message>
     <message>
       <source>Months</source>
@@ -2004,7 +1997,7 @@
     </message>
     <message>
       <source>Enable deprecated HTTP Basic and Digest Authentications (insecure).</source>
-      <translation type="unfinished">Enable deprecated HTTP Basic and Digest Authentications (insecure).</translation>
+      <translation>Aktivieren Sie die veralteten HTTP-Basis- und Digest-Authentifizierungen (unsicher).</translation>
     </message>
     <message>
       <source>Expose IP addresses for autodiscovery.</source>
@@ -2040,7 +2033,7 @@
     </message>
     <message>
       <source>Controls how integrations are loaded. Possible values are: &quot;manifestControlled&quot;, &quot;forceLoadingInSeparateProcess&quot;,&quot;forceLoadingInCurrentProcess&quot;</source>
-      <translation type="unfinished">Controls how integrations are loaded. Possible values are: &quot;manifestControlled&quot;, &quot;forceLoadingInSeparateProcess&quot;,&quot;forceLoadingInCurrentProcess&quot;</translation>
+      <translation>Steuert, wie Integrationen geladen werden. Mögliche Werte sind: &quot;manifestControlled&quot;, &quot;forceLoadingInSeparateProcess&quot;,&quot;forceLoadingInCurrentProcess&quot;</translation>
     </message>
     <message>
       <source>HTTP header: Access-Control-Allow-Origin.</source>
@@ -2052,7 +2045,7 @@
     </message>
     <message>
       <source>JSON RPC subscription update interval (milliseconds, 0 = disabled).</source>
-      <translation type="unfinished">JSON RPC subscription update interval (milliseconds, 0 = disabled).</translation>
+      <translation>Aktualisierungsintervall für JSON-RPC-Abonnements (Millisekunden, 0 = deaktiviert).</translation>
     </message>
   </context>
 </TS>

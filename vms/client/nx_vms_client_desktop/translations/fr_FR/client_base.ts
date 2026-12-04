@@ -1770,9 +1770,13 @@ Clé de licence : %2</translation>
       <source>Incorrect</source>
       <translation>Incorrecte</translation>
     </message>
-    <message>
-      <source>Password should contain different types of symbols</source>
-      <translation>Le mot de passe doit contenir différents types de symboles</translation>
+    <message numerus="yes">
+      <source>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</source>
+      <comment>Numerus: %n is the number of required categories, 2 or more</comment>
+      <translation type="unfinished">
+        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
+        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
+      </translation>
     </message>
     <message numerus="yes">
       <source>Password must be at least %n characters long</source>
@@ -7426,6 +7430,13 @@ Si vous avez l'intention de déplacer les données d'analyse vers un autre empla
     <message>
       <source>Choose a motion detection sensitivity and select some areas on the preview to set it for</source>
       <translation>Choisissez une sensibilité de détection de mouvement et sélectionnez certaines zones de l'aperçu pour le définir</translation>
+    </message>
+  </context>
+  <context>
+    <name>nx::vms::client::desktop::CameraNameWatcher</name>
+    <message>
+      <source>Removed camera</source>
+      <translation type="unfinished">Removed camera</translation>
     </message>
   </context>
   <context>

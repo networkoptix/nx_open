@@ -115,39 +115,39 @@
     </message>
     <message>
       <source>Connecting clients will be updated to version %1 on %2.</source>
-      <translation type="unfinished">Connecting clients will be updated to version %1 on %2.</translation>
+      <translation>سيتم تحديث العملاء المتصلين إلى الإصدار %1 في %2.</translation>
     </message>
     <message>
       <source>Check for updates</source>
-      <translation type="unfinished">Check for updates</translation>
+      <translation>التحقق من وجود تحديثات</translation>
     </message>
     <message>
       <source>Speed up this update</source>
-      <translation type="unfinished">Speed up this update</translation>
+      <translation>سرّع هذا التحديث</translation>
     </message>
     <message>
       <source>You are using a custom client. Please contact %1 to get the update instructions.</source>
-      <translation type="unfinished">You are using a custom client. Please contact %1 to get the update instructions.</translation>
+      <translation>أنت تستخدم عميل مخصص. الرجاء الاتصال ب %1 للحصول على تعليمات التحديث.</translation>
     </message>
     <message>
       <source>Offline client updates</source>
-      <translation type="unfinished">Offline client updates</translation>
+      <translation>تحديثات العميل دون اتصال</translation>
     </message>
     <message>
       <source>Offline updates are enabled and files are stored on servers.</source>
-      <translation type="unfinished">Offline updates are enabled and files are stored on servers.</translation>
+      <translation>التحديثات دون اتصال مفعلة والملفات مخزنة على الخوادم.</translation>
     </message>
     <message>
       <source>Turning this option on will enable downloading of additional files to servers which can be used to update connecting clients even without internet access.</source>
-      <translation type="unfinished">Turning this option on will enable downloading of additional files to servers which can be used to update connecting clients even without internet access.</translation>
+      <translation>سيؤدي تشغيل هذا الخيار إلى تمكين تنزيل ملفات إضافية إلى الخوادم، ويمكن استخدام هذه الملفات لتحديث العملاء المتصلين حتى من دون اتصال بالإنترنت.</translation>
     </message>
     <message>
       <source>This will delete all update files on servers.</source>
-      <translation type="unfinished">This will delete all update files on servers.</translation>
+      <translation>سيؤدي ذلك إلى حذف جميع ملفات التحديث من الخوادم.</translation>
     </message>
     <message>
       <source>Proceed anyway?</source>
-      <translation type="unfinished">Proceed anyway?</translation>
+      <translation>هل تريد المتابعة على أي حال؟</translation>
     </message>
     <message>
       <source>Yes</source>
@@ -169,14 +169,14 @@
     <name>AnalyticsFilters</name>
     <message>
       <source>Object Type</source>
-      <translation type="unfinished">Object Type</translation>
+      <translation>نوع الكائن</translation>
     </message>
   </context>
   <context>
     <name>AnalyticsObjectAttributesSelector</name>
     <message>
       <source>Select / Deselect All</source>
-      <translation type="unfinished">Select / Deselect All</translation>
+      <translation>تحديد / إلغاء تحديد الكل</translation>
     </message>
   </context>
   <context>
@@ -195,18 +195,18 @@
     </message>
     <message>
       <source>No objects</source>
-      <translation type="unfinished">No objects</translation>
+      <translation>لا توجد كائنات</translation>
     </message>
     <message>
       <source>Try changing the filters or configure object detection in the camera plugin settings</source>
-      <translation type="unfinished">Try changing the filters or configure object detection in the camera plugin settings</translation>
+      <translation>جرّب تغيير عوامل التصفية أو تكوين اكتشاف الكائنات في إعدادات المكوّن الإضافي للكاميرا</translation>
     </message>
   </context>
   <context>
     <name>AnalyticsSearchDialog</name>
     <message>
       <source>Advanced Object Search</source>
-      <translation type="unfinished">Advanced Object Search</translation>
+      <translation>البحث المتقدم عن الكائنات</translation>
     </message>
     <message>
       <source>Select area</source>
@@ -222,26 +222,26 @@
     </message>
     <message numerus="yes">
       <source>%n new results</source>
-      <translation type="unfinished">
-        <numerusform>%n new results</numerusform>
-        <numerusform>%n new results</numerusform>
-        <numerusform>%n new results</numerusform>
-        <numerusform>%n new results</numerusform>
-        <numerusform>%n new results</numerusform>
-        <numerusform>%n new results</numerusform>
+      <translation>
+        <numerusform>%n نتائج جديدة</numerusform>
+        <numerusform>%n نتائج جديدة</numerusform>
+        <numerusform>%n نتائج جديدة</numerusform>
+        <numerusform>%n نتائج جديدة</numerusform>
+        <numerusform>%n نتائج جديدة</numerusform>
+        <numerusform>%n نتائج جديدة</numerusform>
       </translation>
     </message>
     <message>
       <source>To the top</source>
-      <translation type="unfinished">To the top</translation>
+      <translation>انتقل إلى الأعلى</translation>
     </message>
     <message>
       <source>No objects</source>
-      <translation type="unfinished">No objects</translation>
+      <translation>لا توجد كائنات</translation>
     </message>
     <message>
       <source>Try changing the filters or configure object detection in the camera plugin settings</source>
-      <translation type="unfinished">Try changing the filters or configure object detection in the camera plugin settings</translation>
+      <translation>جرّب تغيير عوامل التصفية أو إعداد اكتشاف الكائنات في إعدادات المكوّن الإضافي للكاميرا</translation>
     </message>
     <message>
       <source>Any plugin</source>
@@ -253,53 +253,53 @@
     </message>
     <message>
       <source>Tile Settings</source>
-      <translation type="unfinished">Tile Settings</translation>
+      <translation>إعدادات المربعات / البلاطات</translation>
     </message>
     <message>
       <source>Table Settings</source>
-      <translation type="unfinished">Table Settings</translation>
+      <translation>إعدادات الجدول</translation>
     </message>
     <message>
       <source>Switch to table view</source>
-      <translation type="unfinished">Switch to table view</translation>
+      <translation>التبديل إلى عرض الجدول</translation>
     </message>
     <message>
       <source>Switch to card view</source>
-      <translation type="unfinished">Switch to card view</translation>
+      <translation>التبديل إلى عرض البطاقات</translation>
     </message>
   </context>
   <context>
     <name>AnalyticsSettings</name>
     <message>
       <source>Camera analytics will work only when camera is being viewed. Enable recording to make it work all the time.</source>
-      <translation type="unfinished">Camera analytics will work only when camera is being viewed. Enable recording to make it work all the time.</translation>
+      <translation>لن تعمل تحليلات الكاميرا إلا عند مشاهدة الكاميرا. فعّل التسجيل لتعمل طوال الوقت.</translation>
     </message>
     <message>
       <source>Check Camera Settings to configure this plugin.</source>
-      <translation type="unfinished">Check Camera Settings to configure this plugin.</translation>
+      <translation>راجع إعدادات الكاميرا لتهيئة هذه الإضافة.</translation>
     </message>
     <message>
       <source>This plugin has no settings for this camera.</source>
-      <translation type="unfinished">This plugin has no settings for this camera.</translation>
+      <translation>لا يتضمن هذا المكوّن الإضافي أي إعدادات لهذه الكاميرا.</translation>
     </message>
     <message>
       <source>Check Site Administration settings to configure this plugin.</source>
-      <translation type="unfinished">Check Site Administration settings to configure this plugin.</translation>
+      <translation>تحقق من إعدادات إدارة الموقع لتهيئة هذه الإضافة.</translation>
     </message>
     <message>
       <source>This plugin has no settings at the Site level.</source>
-      <translation type="unfinished">This plugin has no settings at the Site level.</translation>
+      <translation>لا توجد إعدادات لهذا المكوّن الإضافي على مستوى الموقع.</translation>
     </message>
   </context>
   <context>
     <name>AnalyticsSettingsMenu</name>
     <message>
       <source>Plugins</source>
-      <translation type="unfinished">Plugins</translation>
+      <translation>المكونات الإضافية</translation>
     </message>
     <message>
       <source>API Integrations</source>
-      <translation type="unfinished">API Integrations</translation>
+      <translation>تكاملات واجهة برمجة التطبيقات</translation>
     </message>
   </context>
   <context>
@@ -307,31 +307,31 @@
     <message>
       <source>Integrations allow the seamless utilization of video analytics on various devices from the VMS.
 Select an Integration to begin configuring its parameters.</source>
-      <translation type="unfinished">Integrations allow the seamless utilization of video analytics on various devices from the VMS.
-Select an Integration to begin configuring its parameters.</translation>
+      <translation>تتيح عمليات التكامل الاستفادة بسلاسة من تحليلات الفيديو على أجهزة متنوعة من نظام إدارة الفيديو (VMS).
+حدّد تكاملاً لبدء ضبط معلماته.</translation>
     </message>
   </context>
   <context>
     <name>ApiIntegrations</name>
     <message>
       <source>API Integrations</source>
-      <translation type="unfinished">API Integrations</translation>
+      <translation>تكاملات واجهة برمجة التطبيقات</translation>
     </message>
     <message>
       <source>API Integrations interact with %1 Server via REST API and exchange metadata</source>
-      <translation type="unfinished">API Integrations interact with %1 Server via REST API and exchange metadata</translation>
+      <translation>تتفاعل تكاملات API مع الخادم %1 عبر واجهة REST API وتتبادل البيانات الوصفية</translation>
     </message>
     <message>
       <source>New requests</source>
-      <translation type="unfinished">New requests</translation>
+      <translation>طلبات جديدة</translation>
     </message>
     <message>
       <source>API Integration may be enabled after verifying the code received from Integration provider. New requests may be disabled to prevent unwanted interaction.</source>
-      <translation type="unfinished">API Integration may be enabled after verifying the code received from Integration provider. New requests may be disabled to prevent unwanted interaction.</translation>
+      <translation>يمكن تفعيل تكامل واجهة برمجة التطبيقات بعد التحقق من الرمز المستلم من موفر التكامل. ويمكن تعطيل الطلبات الجديدة لمنع التفاعل غير المرغوب فيه.</translation>
     </message>
     <message>
       <source>Enable %1?</source>
-      <translation type="unfinished">Enable %1?</translation>
+      <translation>هل تريد تفعيل %1؟</translation>
     </message>
     <message>
       <source>This Integration will be able to:
@@ -339,23 +339,23 @@ Select an Integration to begin configuring its parameters.</translation>
  • get access to archive
  • process video streams
  • exchange metadata over the network</source>
-      <translation type="unfinished">This Integration will be able to:
- • change settings on cameras
- • get access to archive
- • process video streams
- • exchange metadata over the network</translation>
+      <translation>سيتمكن هذا التكامل من:
+ • تغيير إعدادات الكاميرات
+ • الوصول إلى الأرشيف
+ • معالجة تدفقات الفيديو
+ • تبادل البيانات الوصفية عبر الشبكة</translation>
     </message>
     <message>
       <source>Enable Integration</source>
-      <translation type="unfinished">Enable Integration</translation>
+      <translation>تمكين التكامل</translation>
     </message>
     <message>
       <source>Remove %1?</source>
-      <translation type="unfinished">Remove %1?</translation>
+      <translation>إزالة %1؟</translation>
     </message>
     <message>
       <source>This will remove Integration request</source>
-      <translation type="unfinished">This will remove Integration request</translation>
+      <translation>سيؤدي هذا إلى إزالة طلب التكامل</translation>
     </message>
     <message>
       <source>Remove</source>
@@ -363,14 +363,14 @@ Select an Integration to begin configuring its parameters.</translation>
     </message>
     <message>
       <source>Remove Request</source>
-      <translation type="unfinished">Remove Request</translation>
+      <translation>إزالة الطلب</translation>
     </message>
   </context>
   <context>
     <name>AuthCode</name>
     <message>
       <source>Wrong pairing code</source>
-      <translation type="unfinished">Wrong pairing code</translation>
+      <translation>رمز الاقتران غير صحيح</translation>
     </message>
     <message>
       <source>Paste</source>
@@ -381,7 +381,7 @@ Select an Integration to begin configuring its parameters.</translation>
     <name>AutoTextField</name>
     <message>
       <source>This field cannot be empty</source>
-      <translation type="unfinished">This field cannot be empty</translation>
+      <translation>لا يمكن أن يكون هذا الحقل فارغًا</translation>
     </message>
     <message>
       <source>Auto</source>
@@ -392,13 +392,13 @@ Select an Integration to begin configuring its parameters.</translation>
     <name>BatchUserEditDialog</name>
     <message numerus="yes">
       <source>Batch Edit - %n Users</source>
-      <translation type="unfinished">
-        <numerusform>Batch Edit - %n Users</numerusform>
-        <numerusform>Batch Edit - %n Users</numerusform>
-        <numerusform>Batch Edit - %n Users</numerusform>
-        <numerusform>Batch Edit - %n Users</numerusform>
-        <numerusform>Batch Edit - %n Users</numerusform>
-        <numerusform>Batch Edit - %n Users</numerusform>
+      <translation>
+        <numerusform>تحرير جماعي - %n المستخدمون</numerusform>
+        <numerusform>تحرير دفعة - %n مستخدم</numerusform>
+        <numerusform>تحرير جماعي - %n المستخدمون</numerusform>
+        <numerusform>تحرير جماعي - %n المستخدمون</numerusform>
+        <numerusform>تحرير دفعة - %n مستخدم</numerusform>
+        <numerusform>تحرير جماعي - %n المستخدمون</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -415,7 +415,7 @@ Select an Integration to begin configuring its parameters.</translation>
     <message>
       <source>User status</source>
       <comment>Whether users are enabled or disabled</comment>
-      <translation type="unfinished">User status</translation>
+      <translation>حالة المستخدم</translation>
     </message>
     <message>
       <source>Enabled</source>
@@ -427,11 +427,11 @@ Select an Integration to begin configuring its parameters.</translation>
     </message>
     <message>
       <source>Insecure (digest) authentication</source>
-      <translation type="unfinished">Insecure (digest) authentication</translation>
+      <translation>المصادقة غير الآمنة (Digest)</translation>
     </message>
     <message>
       <source>keep current value</source>
-      <translation type="unfinished">keep current value</translation>
+      <translation>الاحتفاظ بالقيمة الحالية</translation>
     </message>
   </context>
   <context>
@@ -442,7 +442,7 @@ Select an Integration to begin configuring its parameters.</translation>
     </message>
     <message>
       <source>Select a time span on the timeline and right-click the highlighted section to create a bookmark</source>
-      <translation type="unfinished">Select a time span on the timeline and right-click the highlighted section to create a bookmark</translation>
+      <translation>حدد نطاقًا زمنيًا على المخطط الزمني وانقر بزر الفأرة الأيمن على القسم المميز لإنشاء إشارة مرجعية</translation>
     </message>
   </context>
   <context>
@@ -460,49 +460,49 @@ Select an Integration to begin configuring its parameters.</translation>
     <name>ButtonSettingsDelegate</name>
     <message>
       <source>Hotkey %1</source>
-      <translation type="unfinished">Hotkey %1</translation>
+      <translation>مفتاح الاختصار %1</translation>
     </message>
   </context>
   <context>
     <name>Buttons</name>
     <message>
       <source>Press each button several times and write the names of these buttons in the table below.</source>
-      <translation type="unfinished">Press each button several times and write the names of these buttons in the table below.</translation>
+      <translation>اضغط على كل زر عدة مرات واكتب أسماء هذه الأزرار في الجدول أدناه.</translation>
     </message>
   </context>
   <context>
     <name>CameraSelector</name>
     <message>
       <source>Any device</source>
-      <translation type="unfinished">Any device</translation>
+      <translation>أي جهاز</translation>
     </message>
     <message>
       <source>Any camera</source>
-      <translation type="unfinished">Any camera</translation>
+      <translation>أي كاميرا</translation>
     </message>
     <message>
       <source>Devices on layout</source>
-      <translation type="unfinished">Devices on layout</translation>
+      <translation>الأجهزة في التخطيط</translation>
     </message>
     <message>
       <source>Cameras on layout</source>
-      <translation type="unfinished">Cameras on layout</translation>
+      <translation>الكاميرات في التخطيط</translation>
     </message>
     <message>
       <source>Selected device</source>
-      <translation type="unfinished">Selected device</translation>
+      <translation>الجهاز المحدد</translation>
     </message>
     <message>
       <source>Selected camera</source>
-      <translation type="unfinished">Selected camera</translation>
+      <translation>الكاميرا المحددة</translation>
     </message>
     <message>
       <source>Choose devices...</source>
-      <translation type="unfinished">Choose devices...</translation>
+      <translation>اختر الأجهزة...</translation>
     </message>
     <message>
       <source>Choose cameras...</source>
-      <translation type="unfinished">Choose cameras...</translation>
+      <translation>اختر الكاميرات...</translation>
     </message>
     <message>
       <source>none</source>
@@ -510,33 +510,33 @@ Select an Integration to begin configuring its parameters.</translation>
     </message>
     <message numerus="yes">
       <source>%n chosen devices</source>
-      <translation type="unfinished">
-        <numerusform>%n chosen devices</numerusform>
-        <numerusform>%n chosen devices</numerusform>
-        <numerusform>%n chosen devices</numerusform>
-        <numerusform>%n chosen devices</numerusform>
-        <numerusform>%n chosen devices</numerusform>
-        <numerusform>%n chosen devices</numerusform>
+      <translation>
+        <numerusform>الأجهزة المختارة %n</numerusform>
+        <numerusform>الأجهزة المختارة %n</numerusform>
+        <numerusform>الأجهزة المختارة %n</numerusform>
+        <numerusform>الأجهزة المختارة %n</numerusform>
+        <numerusform>الأجهزة المختارة %n</numerusform>
+        <numerusform>الأجهزة المختارة %n</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>%n chosen cameras</source>
-      <translation type="unfinished">
-        <numerusform>%n chosen cameras</numerusform>
-        <numerusform>%n chosen cameras</numerusform>
-        <numerusform>%n chosen cameras</numerusform>
-        <numerusform>%n chosen cameras</numerusform>
-        <numerusform>%n chosen cameras</numerusform>
-        <numerusform>%n chosen cameras</numerusform>
+      <translation>
+        <numerusform>%n الكاميرات المختارة</numerusform>
+        <numerusform>%n الكاميرات المختارة</numerusform>
+        <numerusform>%n الكاميرات المختارة</numerusform>
+        <numerusform>%n الكاميرات المختارة</numerusform>
+        <numerusform>%n الكاميرات المختارة</numerusform>
+        <numerusform>%n الكاميرات المختارة</numerusform>
       </translation>
     </message>
     <message>
       <source>Chosen device</source>
-      <translation type="unfinished">Chosen device</translation>
+      <translation>الجهاز المختار</translation>
     </message>
     <message>
       <source>Chosen camera</source>
-      <translation type="unfinished">Chosen camera</translation>
+      <translation>الكاميرا المختارة</translation>
     </message>
   </context>
   <context>
@@ -547,7 +547,7 @@ Select an Integration to begin configuring its parameters.</translation>
     </message>
     <message>
       <source>Unreachable</source>
-      <translation type="unfinished">Unreachable</translation>
+      <translation>يتعذّر الوصول إليه</translation>
     </message>
     <message>
       <source>Incompatible</source>
@@ -563,7 +563,7 @@ Select an Integration to begin configuring its parameters.</translation>
     </message>
     <message>
       <source>Shut Down</source>
-      <translation type="unfinished">Shut Down</translation>
+      <translation>غلق</translation>
     </message>
     <message>
       <source>New</source>
@@ -595,7 +595,7 @@ Select an Integration to begin configuring its parameters.</translation>
     <name>ConnectionSettingsDialog</name>
     <message>
       <source>LDAP - Connection Settings</source>
-      <translation type="unfinished">LDAP - Connection Settings</translation>
+      <translation>LDAP - إعدادات الاتصال</translation>
     </message>
     <message>
       <source>Host</source>
@@ -603,7 +603,7 @@ Select an Integration to begin configuring its parameters.</translation>
     </message>
     <message>
       <source>Login DN</source>
-      <translation type="unfinished">Login DN</translation>
+      <translation>DN تسجيل الدخول</translation>
     </message>
     <message>
       <source>Password</source>
@@ -611,7 +611,7 @@ Select an Integration to begin configuring its parameters.</translation>
     </message>
     <message>
       <source>Ignore LDAP server certificate errors</source>
-      <translation type="unfinished">Ignore LDAP server certificate errors</translation>
+      <translation>تجاهل أخطاء شهادة خادم LDAP</translation>
     </message>
     <message>
       <source>Test</source>
@@ -623,15 +623,15 @@ Select an Integration to begin configuring its parameters.</translation>
     </message>
     <message>
       <source>Use StartTLS</source>
-      <translation type="unfinished">Use StartTLS</translation>
+      <translation>استخدم StartTLS</translation>
     </message>
     <message>
       <source>Host cannot be empty</source>
-      <translation type="unfinished">Host cannot be empty</translation>
+      <translation>لا يمكن أن يكون المضيف فارغًا</translation>
     </message>
     <message>
       <source>Login DN cannot be empty</source>
-      <translation type="unfinished">Login DN cannot be empty</translation>
+      <translation>لا يمكن أن يكون حقل DN لتسجيل الدخول فارغًا</translation>
     </message>
     <message>
       <source>Password cannot be empty</source>
@@ -639,14 +639,14 @@ Select an Integration to begin configuring its parameters.</translation>
     </message>
     <message>
       <source>To allow LDAP users to log in to %1, it is necessary to establish a connection between %1 and a corporate LDAP server.</source>
-      <translation type="unfinished">To allow LDAP users to log in to %1, it is necessary to establish a connection between %1 and a corporate LDAP server.</translation>
+      <translation>لتمكين مستخدمي LDAP من تسجيل الدخول إلى %1، يجب إنشاء اتصال بين %1 وخادم LDAP الخاص بالشركة.</translation>
     </message>
   </context>
   <context>
     <name>ContextHintButton</name>
     <message>
       <source>Click on the icon to read more</source>
-      <translation type="unfinished">Click on the icon to read more</translation>
+      <translation>انقر على الأيقونة لقراءة المزيد</translation>
     </message>
   </context>
   <context>
@@ -660,26 +660,26 @@ Select an Integration to begin configuring its parameters.</translation>
     <name>CounterBlock</name>
     <message>
       <source>Hide information</source>
-      <translation type="unfinished">Hide information</translation>
+      <translation>إخفاء المعلومات</translation>
     </message>
     <message>
       <source>Show information</source>
-      <translation type="unfinished">Show information</translation>
+      <translation>إظهار المعلومات</translation>
     </message>
     <message>
       <source>Hide thumbnails</source>
-      <translation type="unfinished">Hide thumbnails</translation>
+      <translation>إخفاء الصور المصغرة</translation>
     </message>
     <message>
       <source>Show thumbnails</source>
-      <translation type="unfinished">Show thumbnails</translation>
+      <translation>إظهار الصور المصغّرة</translation>
     </message>
   </context>
   <context>
     <name>CustomHttpHeadersDialog</name>
     <message>
       <source>Custom HTTP headers</source>
-      <translation type="unfinished">Custom HTTP headers</translation>
+      <translation>رؤوس HTTP مخصصة</translation>
     </message>
     <message>
       <source>Add</source>
@@ -710,7 +710,7 @@ Select an Integration to begin configuring its parameters.</translation>
     </message>
     <message>
       <source>360° Equirectangular</source>
-      <translation type="unfinished">360° Equirectangular</translation>
+      <translation>متساوي المستطيلات بزاوية 360°</translation>
     </message>
   </context>
   <context>
@@ -736,11 +736,11 @@ Select an Integration to begin configuring its parameters.</translation>
     <name>EditLookupListDialog</name>
     <message>
       <source>List Settings</source>
-      <translation type="unfinished">List Settings</translation>
+      <translation>إعدادات القوائم</translation>
     </message>
     <message>
       <source>New List</source>
-      <translation type="unfinished">New List</translation>
+      <translation>قائمة جديدة</translation>
     </message>
     <message>
       <source>Name</source>
@@ -748,7 +748,7 @@ Select an Integration to begin configuring its parameters.</translation>
     </message>
     <message>
       <source>Column Name</source>
-      <translation type="unfinished">Column Name</translation>
+      <translation>اسم العمود</translation>
     </message>
     <message>
       <source>OK</source>
@@ -776,29 +776,29 @@ Select an Integration to begin configuring its parameters.</translation>
     </message>
     <message>
       <source>Select type</source>
-      <translation type="unfinished">Select type</translation>
+      <translation>حدد النوع</translation>
     </message>
     <message>
       <source>Removing attributes will delete all associated data</source>
-      <translation type="unfinished">Removing attributes will delete all associated data</translation>
+      <translation>ستؤدي إزالة السمات إلى حذف جميع البيانات المرتبطة بها</translation>
     </message>
     <message>
       <source>Deleting the list will erase all the data inside it.</source>
-      <translation type="unfinished">Deleting the list will erase all the data inside it.</translation>
+      <translation>سيؤدي حذف القائمة إلى محو جميع البيانات الموجودة بداخلها.</translation>
     </message>
     <message>
       <source>Delete List?</source>
-      <translation type="unfinished">Delete List?</translation>
+      <translation>حذف القائمة؟</translation>
     </message>
     <message numerus="yes">
       <source>This list is associated with %n Event Rules. Are you sure you want to delete it?</source>
-      <translation type="unfinished">
-        <numerusform>This list is associated with %n Event Rules. Are you sure you want to delete it?</numerusform>
-        <numerusform>This list is associated with %n Event Rules. Are you sure you want to delete it?</numerusform>
-        <numerusform>This list is associated with %n Event Rules. Are you sure you want to delete it?</numerusform>
-        <numerusform>This list is associated with %n Event Rules. Are you sure you want to delete it?</numerusform>
-        <numerusform>This list is associated with %n Event Rules. Are you sure you want to delete it?</numerusform>
-        <numerusform>This list is associated with %n Event Rules. Are you sure you want to delete it?</numerusform>
+      <translation>
+        <numerusform>هذه القائمة مرتبطة بقواعد الحدث %n . هل أنت متأكد من أنك تريد حذفها؟</numerusform>
+        <numerusform>هذه القائمة مرتبطة بـ %n قاعدة من قواعد الأحداث. هل أنت متأكد من رغبتك في حذفها؟</numerusform>
+        <numerusform>هذه القائمة مرتبطة بقواعد الحدث %n . هل أنت متأكد من أنك تريد حذفها؟</numerusform>
+        <numerusform>هذه القائمة مرتبطة بقواعد الحدث %n . هل أنت متأكد من رغبتك في حذفها؟</numerusform>
+        <numerusform>هذه القائمة مرتبطة بقواعد الحدث %n . هل أنت متأكد من رغبتك في حذفها؟</numerusform>
+        <numerusform>هذه القائمة مرتبطة بقواعد الحدث %n . هل أنت متأكد من رغبتك في حذفها؟</numerusform>
       </translation>
     </message>
     <message>
@@ -810,7 +810,7 @@ Select an Integration to begin configuring its parameters.</translation>
     <name>EventTestDialog</name>
     <message>
       <source>Event Test</source>
-      <translation type="unfinished">Event Test</translation>
+      <translation>اختبار الحدث</translation>
     </message>
     <message>
       <source>Test</source>
@@ -832,22 +832,22 @@ Select an Integration to begin configuring its parameters.</translation>
     </message>
     <message>
       <source>Try changing the filters or create an Event Rule</source>
-      <translation type="unfinished">Try changing the filters or create an Event Rule</translation>
+      <translation>جرّب تغيير عوامل التصفية أو إنشاء قاعدة أحداث</translation>
     </message>
   </context>
   <context>
     <name>ExportEntriesProgressDialog</name>
     <message>
       <source>Export Lists</source>
-      <translation type="unfinished">Export Lists</translation>
+      <translation>تصدير القوائم</translation>
     </message>
     <message>
       <source>Exporting</source>
-      <translation type="unfinished">Exporting</translation>
+      <translation>جارٍ التصدير</translation>
     </message>
     <message>
       <source>Open File Folder...</source>
-      <translation type="unfinished">Open File Folder...</translation>
+      <translation>فتح مجلد الملفات...</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -866,11 +866,11 @@ Select an Integration to begin configuring its parameters.</translation>
     </message>
     <message>
       <source>Click to add</source>
-      <translation type="unfinished">Click to add</translation>
+      <translation>انقر للإضافة</translation>
     </message>
     <message>
       <source>Display on video</source>
-      <translation type="unfinished">Display on video</translation>
+      <translation>العرض على الفيديو</translation>
     </message>
   </context>
   <context>
@@ -892,7 +892,7 @@ Select an Integration to begin configuring its parameters.</translation>
     <name>FigureView</name>
     <message>
       <source>NO PREVIEW</source>
-      <translation type="unfinished">NO PREVIEW</translation>
+      <translation>لا توجد معاينة</translation>
     </message>
   </context>
   <context>
@@ -903,11 +903,11 @@ Select an Integration to begin configuring its parameters.</translation>
     </message>
     <message>
       <source>Base DN</source>
-      <translation type="unfinished">Base DN</translation>
+      <translation>الاسم المميز (DN) الأساسي</translation>
     </message>
     <message>
       <source>Base DN cannot be empty</source>
-      <translation type="unfinished">Base DN cannot be empty</translation>
+      <translation>لا يمكن أن يكون حقل DN الأساسي فارغًا</translation>
     </message>
     <message>
       <source>Filter</source>
@@ -915,15 +915,15 @@ Select an Integration to begin configuring its parameters.</translation>
     </message>
     <message>
       <source>The Base DN sets the starting point for LDAP searches and synchronization.</source>
-      <translation type="unfinished">The Base DN sets the starting point for LDAP searches and synchronization.</translation>
+      <translation>يحدد DN الأساسي نقطة البداية لعمليات البحث والمزامنة عبر LDAP.</translation>
     </message>
     <message>
       <source>Edit Search Base</source>
-      <translation type="unfinished">Edit Search Base</translation>
+      <translation>تعديل قاعدة البحث</translation>
     </message>
     <message>
       <source>Filters help control access to the site and synchronization by specifying which users and/or groups from the Base DN are allowed.</source>
-      <translation type="unfinished">Filters help control access to the site and synchronization by specifying which users and/or groups from the Base DN are allowed.</translation>
+      <translation>تساعد عوامل التصفية في التحكم في الوصول إلى الموقع والمزامنة من خلال تحديد المستخدمين و/أو المجموعات المسموح لهم من DN الأساسي.</translation>
     </message>
   </context>
   <context>

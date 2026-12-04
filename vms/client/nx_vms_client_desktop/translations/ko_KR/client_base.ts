@@ -1755,9 +1755,12 @@ License Key: %2</source>
       <source>Incorrect</source>
       <translation>사용불가</translation>
     </message>
-    <message>
-      <source>Password should contain different types of symbols</source>
-      <translation>암호는 다양한 유형의 기호를 포함 해야 합니다.</translation>
+    <message numerus="yes">
+      <source>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</source>
+      <comment>Numerus: %n is the number of required categories, 2 or more</comment>
+      <translation type="unfinished">
+        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
+      </translation>
     </message>
     <message numerus="yes">
       <source>Password must be at least %n characters long</source>
@@ -7309,6 +7312,13 @@ If you intended to move analytics data to another storage location, please conta
     <message>
       <source>Choose a motion detection sensitivity and select some areas on the preview to set it for</source>
       <translation>모션 감지 감도를 선택하고 미리보기에서 설정할 일부 영역을 선택합니다</translation>
+    </message>
+  </context>
+  <context>
+    <name>nx::vms::client::desktop::CameraNameWatcher</name>
+    <message>
+      <source>Removed camera</source>
+      <translation type="unfinished">Removed camera</translation>
     </message>
   </context>
   <context>

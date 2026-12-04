@@ -1035,6 +1035,41 @@
     </message>
   </context>
   <context>
+    <name>QuickIntervals</name>
+    <message>
+      <source>Last 7 days</source>
+      <translation type="unfinished">Last 7 days</translation>
+    </message>
+    <message>
+      <source>Last 14 days</source>
+      <translation type="unfinished">Last 14 days</translation>
+    </message>
+    <message>
+      <source>Last 30 days</source>
+      <translation type="unfinished">Last 30 days</translation>
+    </message>
+    <message>
+      <source>Last 3 months</source>
+      <translation type="unfinished">Last 3 months</translation>
+    </message>
+    <message>
+      <source>Last 12 months</source>
+      <translation type="unfinished">Last 12 months</translation>
+    </message>
+    <message>
+      <source>Month to date</source>
+      <translation type="unfinished">Month to date</translation>
+    </message>
+    <message>
+      <source>Quarter to date</source>
+      <translation type="unfinished">Quarter to date</translation>
+    </message>
+    <message>
+      <source>All time</source>
+      <translation type="unfinished">All time</translation>
+    </message>
+  </context>
+  <context>
     <name>RangeSelector</name>
     <message>
       <source>From</source>
@@ -1640,6 +1675,14 @@
     <message>
       <source>Close</source>
       <translation>סגירה</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation type="unfinished">Cancel</translation>
+    </message>
+    <message>
+      <source>Confirm</source>
+      <translation type="unfinished">Confirm</translation>
     </message>
   </context>
   <context>

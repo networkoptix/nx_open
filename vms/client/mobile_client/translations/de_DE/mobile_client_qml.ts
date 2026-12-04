@@ -271,7 +271,7 @@
     </message>
     <message>
       <source>Search by %1</source>
-      <translation type="unfinished">Search by %1</translation>
+      <translation>Suche nach %1</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -286,15 +286,15 @@
     </message>
     <message>
       <source>Copy Client ID</source>
-      <translation type="unfinished">Copy Client ID</translation>
+      <translation>Client-ID kopieren</translation>
     </message>
     <message>
       <source>Copy log ID</source>
-      <translation type="unfinished">Copy log ID</translation>
+      <translation>Protokoll-ID kopieren</translation>
     </message>
     <message>
       <source>Force Crash</source>
-      <translation type="unfinished">Force Crash</translation>
+      <translation>Absturz erzwingen</translation>
     </message>
     <message>
       <source>Log Level</source>
@@ -348,7 +348,7 @@
     <message>
       <source>Enter your %1 account password to connect to the Site</source>
       <comment>%1 is the short cloud name (like &apos;Cloud&apos;)</comment>
-      <translation type="unfinished">Enter your %1 account password to connect to the Site</translation>
+      <translation>Geben Sie Ihr %1 Kontopasswort ein, um sich mit der Site zu verbinden.</translation>
     </message>
   </context>
   <context>
@@ -381,7 +381,7 @@
     <name>EventSearchMenu</name>
     <message>
       <source>Looking for</source>
-      <translation type="unfinished">Looking for</translation>
+      <translation>Suche nach</translation>
     </message>
     <message>
       <source>Bookmarks</source>
@@ -420,7 +420,7 @@
     </message>
     <message>
       <source>Filters</source>
-      <translation type="unfinished">Filters</translation>
+      <translation>Filter</translation>
     </message>
     <message>
       <source>Details</source>
@@ -428,7 +428,7 @@
     </message>
     <message>
       <source>Reset All</source>
-      <translation type="unfinished">Reset All</translation>
+      <translation>Alles zurücksetzen</translation>
     </message>
     <message>
       <source>Reset</source>
@@ -439,15 +439,15 @@
     <name>Feed</name>
     <message>
       <source>Notifications Off</source>
-      <translation type="unfinished">Notifications Off</translation>
+      <translation>Benachrichtigungen deaktiviert</translation>
     </message>
     <message>
       <source>Notifications are currently disabled for this app. To enable notifications use your phone&apos;s settings</source>
-      <translation type="unfinished">Notifications are currently disabled for this app. To enable notifications use your phone&apos;s settings</translation>
+      <translation>Benachrichtigungen sind derzeit für diese App deaktiviert. Um Benachrichtigungen zu aktivieren, verwenden Sie die Einstellungen Ihres Telefons&apos;s</translation>
     </message>
     <message>
       <source>You disabled push notifications for this site. To enable them, go to the Settings page.</source>
-      <translation type="unfinished">You disabled push notifications for this site. To enable them, go to the Settings page.</translation>
+      <translation>Sie haben Push-Benachrichtigungen für diese Site deaktiviert. Um sie zu aktivieren, gehen Sie zur Seite „Einstellungen“.</translation>
     </message>
     <message>
       <source>Settings</source>
@@ -455,11 +455,11 @@
     </message>
     <message>
       <source>No Notifications</source>
-      <translation type="unfinished">No Notifications</translation>
+      <translation>Keine Benachrichtigungen</translation>
     </message>
     <message>
       <source>No push notifications were found.</source>
-      <translation type="unfinished">No push notifications were found.</translation>
+      <translation>Es wurden keine Push-Benachrichtigungen gefunden.</translation>
     </message>
     <message>
       <source>Nothing found</source>
@@ -471,23 +471,23 @@
     </message>
     <message>
       <source>No New Notifications</source>
-      <translation type="unfinished">No New Notifications</translation>
+      <translation>Keine neuen Benachrichtigungen</translation>
     </message>
     <message>
       <source>No new push notifications were found, but you can view your full notification history.</source>
-      <translation type="unfinished">No new push notifications were found, but you can view your full notification history.</translation>
+      <translation>Es wurden keine neuen Push-Benachrichtigungen gefunden, aber Sie können Ihren vollständigen Benachrichtigungsverlauf einsehen.</translation>
     </message>
     <message>
       <source>View All</source>
-      <translation type="unfinished">View All</translation>
+      <translation>Alle anzeigen</translation>
     </message>
     <message>
       <source>Unviewed</source>
-      <translation type="unfinished">Unviewed</translation>
+      <translation>Nicht angesehen</translation>
     </message>
     <message>
       <source>Viewed</source>
-      <translation type="unfinished">Viewed</translation>
+      <translation>Angesehen</translation>
     </message>
     <message>
       <source>All</source>
@@ -495,14 +495,14 @@
     </message>
     <message>
       <source>Feed</source>
-      <translation type="unfinished">Feed</translation>
+      <translation>Feed</translation>
     </message>
   </context>
   <context>
     <name>FeedScreen</name>
     <message>
       <source>Unviewed</source>
-      <translation type="unfinished">Unviewed</translation>
+      <translation>Nicht angesehen</translation>
     </message>
     <message>
       <source>All</source>
@@ -517,18 +517,18 @@
     <name>FiltersItem</name>
     <message>
       <source>Search Filters</source>
-      <translation type="unfinished">Search Filters</translation>
+      <translation>Suchfilter</translation>
     </message>
     <message>
       <source>Shared Only</source>
-      <translation type="unfinished">Shared Only</translation>
+      <translation>Nur freigegebene</translation>
     </message>
   </context>
   <context>
     <name>FullscreenControlsOverlay</name>
     <message>
       <source>You are in Live Mode</source>
-      <translation type="unfinished">You are in Live Mode</translation>
+      <translation>Sie befinden sich im Live-Modus.</translation>
     </message>
   </context>
   <context>
@@ -598,7 +598,7 @@
     </message>
     <message>
       <source>Live Previews</source>
-      <translation type="unfinished">Live Previews</translation>
+      <translation>Live-Vorschau</translation>
     </message>
     <message>
       <source>Show previews in the cameras list</source>
@@ -610,7 +610,7 @@
     </message>
     <message>
       <source>Allows to show server time for the camera</source>
-      <translation type="unfinished">Allows to show server time for the camera</translation>
+      <translation>Ermöglicht die Anzeige der Serverzeit für die Kamera</translation>
     </message>
     <message>
       <source>Tutorials</source>
@@ -644,7 +644,7 @@
     </message>
     <message>
       <source>Open external link in browser?</source>
-      <translation type="unfinished">Open external link in browser?</translation>
+      <translation>Externen Link im Browser öffnen?</translation>
     </message>
   </context>
   <context>
@@ -679,14 +679,14 @@
     <message>
       <source>Disconnect %1 from %2?</source>
       <comment>%1 is a user, %2 is a system</comment>
-      <translation type="unfinished">Disconnect %1 from %2?</translation>
+      <translation>Trenne %1 von %2?</translation>
     </message>
   </context>
   <context>
     <name>MenuScreen</name>
     <message>
       <source>App Settings</source>
-      <translation type="unfinished">App Settings</translation>
+      <translation>App-Einstellungen</translation>
     </message>
     <message>
       <source>Disconnect</source>
@@ -699,28 +699,28 @@
     </message>
     <message>
       <source>Add Server</source>
-      <translation type="unfinished">Add Server</translation>
+      <translation>Server hinzufügen</translation>
     </message>
   </context>
   <context>
     <name>MoveOnTapBanner</name>
     <message>
       <source>Tap anywhere on video to center view there</source>
-      <translation type="unfinished">Tap anywhere on video to center view there</translation>
+      <translation>Tippen Sie irgendwo im Video, um die Ansicht zu zentrieren.</translation>
     </message>
   </context>
   <context>
     <name>MoveOnTapPage</name>
     <message>
       <source>Tap anywhere on video to center view there</source>
-      <translation type="unfinished">Tap anywhere on video to center view there</translation>
+      <translation>Tippen Sie irgendwo im Video, um die Ansicht zu zentrieren.</translation>
     </message>
   </context>
   <context>
     <name>Notification</name>
     <message>
       <source>Show more</source>
-      <translation type="unfinished">Show more</translation>
+      <translation>Mehr anzeigen</translation>
     </message>
     <message>
       <source>No data</source>
@@ -746,7 +746,7 @@
     </message>
     <message>
       <source>Select what to share</source>
-      <translation type="unfinished">Select what to share</translation>
+      <translation>Wählen Sie aus, was Sie teilen möchten.</translation>
     </message>
     <message>
       <source>Download</source>
@@ -754,7 +754,7 @@
     </message>
     <message>
       <source>Select what to download</source>
-      <translation type="unfinished">Select what to download</translation>
+      <translation>Wählen Sie aus, was Sie herunterladen möchten.</translation>
     </message>
     <message>
       <source>Edit sharing</source>
@@ -866,45 +866,45 @@
     </message>
     <message>
       <source>Hardware Acceleration</source>
-      <translation type="unfinished">Hardware Acceleration</translation>
+      <translation>Hardwarebeschleunigung</translation>
     </message>
     <message>
       <source>Can improve performance and battery life</source>
-      <translation type="unfinished">Can improve performance and battery life</translation>
+      <translation>Kann die Leistung und die Akkulaufzeit verbessern</translation>
     </message>
   </context>
   <context>
     <name>Placeholder</name>
     <message>
       <source>No Bookmarks</source>
-      <translation type="unfinished">No Bookmarks</translation>
+      <translation>Keine Lesezeichen</translation>
     </message>
     <message>
       <source>No Objects</source>
-      <translation type="unfinished">No Objects</translation>
+      <translation>Keine Objekte</translation>
     </message>
     <message>
       <source>No Motion</source>
-      <translation type="unfinished">No Motion</translation>
+      <translation>Keine Bewegung</translation>
     </message>
     <message>
       <source>No bookmarks have been created on this timeline</source>
-      <translation type="unfinished">No bookmarks have been created on this timeline</translation>
+      <translation>Für diese Zeitleiste wurden keine Lesezeichen erstellt.</translation>
     </message>
     <message>
       <source>No objects have been detected on this timeline</source>
-      <translation type="unfinished">No objects have been detected on this timeline</translation>
+      <translation>Auf dieser Zeitleiste wurden keine Objekte erkannt.</translation>
     </message>
     <message>
       <source>No motion has been detected on this timeline</source>
-      <translation type="unfinished">No motion has been detected on this timeline</translation>
+      <translation>Auf dieser Zeitleiste wurde keine Bewegung festgestellt.</translation>
     </message>
   </context>
   <context>
     <name>PluginSelector</name>
     <message>
       <source>Plugin</source>
-      <translation type="unfinished">Plugin</translation>
+      <translation>Plugin</translation>
     </message>
   </context>
   <context>
@@ -922,14 +922,14 @@
     <name>PresetSwitch</name>
     <message>
       <source>Select Preset</source>
-      <translation type="unfinished">Select Preset</translation>
+      <translation>Preset auswählen</translation>
     </message>
   </context>
   <context>
     <name>Presets</name>
     <message>
       <source>Select Preset</source>
-      <translation type="unfinished">Select Preset</translation>
+      <translation>Preset auswählen</translation>
     </message>
   </context>
   <context>
@@ -940,7 +940,7 @@
     </message>
     <message>
       <source>Cancel Re-Centering</source>
-      <translation type="unfinished">Cancel Re-Centering</translation>
+      <translation>Neuzentrierung abbrechen</translation>
     </message>
     <message>
       <source>PTZ Presets</source>
@@ -967,11 +967,11 @@
     </message>
     <message>
       <source>Log in to the cloud to receive notifications</source>
-      <translation type="unfinished">Log in to the cloud to receive notifications</translation>
+      <translation>Melden Sie sich in der Cloud an, um Benachrichtigungen zu erhalten.</translation>
     </message>
     <message>
       <source>Notifications are turned off in the device settings</source>
-      <translation type="unfinished">Notifications are turned off in the device settings</translation>
+      <translation>Benachrichtigungen sind in den Geräteeinstellungen deaktiviert.</translation>
     </message>
     <message>
       <source>All Sites</source>
@@ -979,7 +979,7 @@
     </message>
     <message>
       <source>Selected Sites</source>
-      <translation type="unfinished">Selected Sites</translation>
+      <translation>Ausgewählte Sites</translation>
     </message>
     <message>
       <source>Yes</source>
@@ -995,11 +995,11 @@
     </message>
     <message>
       <source>SELECTED %1/%2</source>
-      <translation type="unfinished">SELECTED %1/%2</translation>
+      <translation>AUSGEWÄHLT %1/%2</translation>
     </message>
     <message>
       <source>Please select at least one site</source>
-      <translation type="unfinished">Please select at least one site</translation>
+      <translation>Bitte wählen Sie mindestens eine Site aus</translation>
     </message>
   </context>
   <context>
@@ -1026,11 +1026,46 @@
     </message>
     <message>
       <source>Transcoding is disabled by the Server.</source>
-      <translation type="unfinished">Transcoding is disabled by the Server.</translation>
+      <translation>Die Transkodierung ist serverseitig deaktiviert.</translation>
     </message>
     <message>
       <source>Transcoding is not supported for Servers with version lower than 3.0.</source>
-      <translation type="unfinished">Transcoding is not supported for Servers with version lower than 3.0.</translation>
+      <translation>Transkodierung wird für Server mit einer Version unter 3.0 nicht unterstützt.</translation>
+    </message>
+  </context>
+  <context>
+    <name>QuickIntervals</name>
+    <message>
+      <source>Last 7 days</source>
+      <translation type="unfinished">Last 7 days</translation>
+    </message>
+    <message>
+      <source>Last 14 days</source>
+      <translation type="unfinished">Last 14 days</translation>
+    </message>
+    <message>
+      <source>Last 30 days</source>
+      <translation type="unfinished">Last 30 days</translation>
+    </message>
+    <message>
+      <source>Last 3 months</source>
+      <translation type="unfinished">Last 3 months</translation>
+    </message>
+    <message>
+      <source>Last 12 months</source>
+      <translation type="unfinished">Last 12 months</translation>
+    </message>
+    <message>
+      <source>Month to date</source>
+      <translation type="unfinished">Month to date</translation>
+    </message>
+    <message>
+      <source>Quarter to date</source>
+      <translation type="unfinished">Quarter to date</translation>
+    </message>
+    <message>
+      <source>All time</source>
+      <translation type="unfinished">All time</translation>
     </message>
   </context>
   <context>
@@ -1074,7 +1109,7 @@
     </message>
     <message>
       <source>Stop Connecting</source>
-      <translation type="unfinished">Stop Connecting</translation>
+      <translation>Verbindungsaufbau beenden</translation>
     </message>
     <message>
       <source>Resources</source>
@@ -1639,6 +1674,14 @@
     <message>
       <source>Close</source>
       <translation>Schließen</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation type="unfinished">Cancel</translation>
+    </message>
+    <message>
+      <source>Confirm</source>
+      <translation type="unfinished">Confirm</translation>
     </message>
   </context>
   <context>

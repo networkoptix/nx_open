@@ -1800,9 +1800,15 @@ Licencijos raktas: %2</translation>
       <source>Incorrect</source>
       <translation>Neteisingas</translation>
     </message>
-    <message>
-      <source>Password should contain different types of symbols</source>
-      <translation>Slaptažodyje turėtų būti įvairių tipų simbolių</translation>
+    <message numerus="yes">
+      <source>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</source>
+      <comment>Numerus: %n is the number of required categories, 2 or more</comment>
+      <translation type="unfinished">
+        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
+        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
+        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
+        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
+      </translation>
     </message>
     <message numerus="yes">
       <source>Password must be at least %n characters long</source>
@@ -7661,6 +7667,13 @@ Jei ketinote perkelti analizės duomenis į kitą saugyklos vietą, prieš tęsd
     <message>
       <source>Choose a motion detection sensitivity and select some areas on the preview to set it for</source>
       <translation>Pasirinkite judesio aptikimo jautrumą ir peržiūros lange pasirinkite tam tikras sritis, kurioms jį norite nustatyti.</translation>
+    </message>
+  </context>
+  <context>
+    <name>nx::vms::client::desktop::CameraNameWatcher</name>
+    <message>
+      <source>Removed camera</source>
+      <translation type="unfinished">Removed camera</translation>
     </message>
   </context>
   <context>

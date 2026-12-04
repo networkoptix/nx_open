@@ -408,7 +408,7 @@
     </message>
     <message>
       <source>Lifetime</source>
-      <translation type="unfinished">Lifetime</translation>
+      <translation>Gültigkeitsdauer</translation>
     </message>
     <message>
       <source>Password protection</source>

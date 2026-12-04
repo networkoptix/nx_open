@@ -1755,9 +1755,12 @@ Khóa giấy phép: %2</translation>
       <source>Incorrect</source>
       <translation>Không đúng</translation>
     </message>
-    <message>
-      <source>Password should contain different types of symbols</source>
-      <translation>Mật khẩu phải chứa các loại ký tự khác nhau</translation>
+    <message numerus="yes">
+      <source>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</source>
+      <comment>Numerus: %n is the number of required categories, 2 or more</comment>
+      <translation type="unfinished">
+        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
+      </translation>
     </message>
     <message numerus="yes">
       <source>Password must be at least %n characters long</source>
@@ -7309,6 +7312,13 @@ Nếu bạn có ý định di chuyển dữ liệu phân tích đến một vị
     <message>
       <source>Choose a motion detection sensitivity and select some areas on the preview to set it for</source>
       <translation>Chọn độ nhạy phát hiện chuyển động và chọn một số khu vực trên bản xem trước để đặt độ nhạy đó</translation>
+    </message>
+  </context>
+  <context>
+    <name>nx::vms::client::desktop::CameraNameWatcher</name>
+    <message>
+      <source>Removed camera</source>
+      <translation type="unfinished">Removed camera</translation>
     </message>
   </context>
   <context>

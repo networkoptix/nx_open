@@ -1288,7 +1288,7 @@
     </message>
     <message>
       <source>Archive Index Damaged at %1</source>
-      <translation type="unfinished">Archive Index Damaged at %1</translation>
+      <translation>فهرس الأرشيف تالف في %1</translation>
     </message>
     <message>
       <source>HDD/SSD disk &quot;%1&quot; is full. Disk contains too much data that is not managed by VMS.</source>
@@ -1368,7 +1368,7 @@
     </message>
     <message>
       <source>The archive index on &quot;%1&quot; is damaged. The recordings on this storage will be indexed again. Check the storage for errors.</source>
-      <translation type="unfinished">The archive index on &quot;%1&quot; is damaged. The recordings on this storage will be indexed again. Check the storage for errors.</translation>
+      <translation>فهرس الأرشيف على &quot;%1&quot; تالف. ستتم إعادة فهرسة التسجيلات على هذه الوحدة التخزينية. يرجى التحقق من وجود أخطاء في الوحدة التخزينية.</translation>
     </message>
   </context>
   <context>
