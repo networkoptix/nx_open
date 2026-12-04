@@ -7431,6 +7431,13 @@ If you intended to move analytics data to another storage location, please conta
     </message>
 </context>
 <context>
+    <name>nx::vms::client::desktop::CameraNameWatcher</name>
+    <message>
+        <source>Removed camera</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>nx::vms::client::desktop::CameraReplacementDialog</name>
     <message>
         <source>Failed to replace camera</source>
