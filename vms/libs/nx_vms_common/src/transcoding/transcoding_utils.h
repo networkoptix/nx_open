@@ -30,6 +30,10 @@ constexpr char kHwScaler[] = "scale_vaapi";
 constexpr char kHwTransposer[] = "transpose_vaapi";
 #endif
 
+// Server's hardware acceleration setting; off in the client.
+NX_VMS_COMMON_API void setHwAccelerationEnabled(bool value);
+NX_VMS_COMMON_API bool isHwAccelerationEnabled();
+
 // The device `hwTranscodingDevice` selects, or null if it doesn't open.
 NX_VMS_COMMON_API AVBufferRef* createHwDevice();
 

@@ -21,7 +21,6 @@ extern "C" {
 #include <nx/utils/log/log.h>
 #include <nx/utils/math/math.h>
 #include <nx/utils/scope_guard.h>
-#include <nx/vms/common/nx_vms_common_ini.h>
 #include <transcoding/transcoding_utils.h>
 #include <transcoding/video_processor.h>
 #include <utils/common/util.h>
@@ -166,7 +165,7 @@ bool QnFfmpegVideoTranscoder::open(const QnConstCompressedVideoDataPtr& video)
     if (!prepareFilters(m_config.targetCodecId, video))
         return false;
 
-    if (nx::vms::common::ini().enableHwTranscoding)
+    if (nx::transcoding::isHwAccelerationEnabled())
         m_hwDevice = nx::transcoding::createHwDevice();
 
     m_processor = std::make_unique<nx::transcoding::VideoProcessor>(

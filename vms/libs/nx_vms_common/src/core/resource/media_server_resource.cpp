@@ -45,7 +45,7 @@ namespace {
 
 const QString protoVersionPropertyName = lit("protoVersion");
 const bool kWebCamerasDiscoveryEnabledDefaultValue = false;
-const bool kHardwareDecodingEnabledDefaultValue = false;
+const bool kHardwareAccelerationEnabledDefaultValue = false;
 
 } // namespace
 
@@ -90,9 +90,9 @@ void QnMediaServerResource::atPropertyChanged(const QnResourcePtr& /*self*/, con
     {
         emit webCamerasDiscoveryChanged();
     }
-    else if (key == ResourcePropertyKey::Server::kHardwareDecodingEnabled)
+    else if (key == ResourcePropertyKey::Server::kHardwareAccelerationEnabled)
     {
-        emit hardwareDecodingChanged();
+        emit hardwareAccelerationChanged();
     }
     else if (key == nx::analytics::kDescriptorsProperty)
     {
@@ -839,18 +839,19 @@ void QnMediaServerResource::setWebCamerasDiscoveryEnabled(bool value)
     );
 }
 
-bool QnMediaServerResource::isHardwareDecodingEnabled() const
+bool QnMediaServerResource::isHardwareAccelerationEnabled() const
 {
     return QnLexical::deserialized(
-        getProperty(ResourcePropertyKey::Server::kHardwareDecodingEnabled),
-        kHardwareDecodingEnabledDefaultValue);
+        getProperty(ResourcePropertyKey::Server::kHardwareAccelerationEnabled),
+        kHardwareAccelerationEnabledDefaultValue);
 }
 
-void QnMediaServerResource::setHardwareDecodingEnabled(bool value)
+void QnMediaServerResource::setHardwareAccelerationEnabled(bool value)
 {
-    setProperty(ResourcePropertyKey::Server::kHardwareDecodingEnabled,
-        value == kHardwareDecodingEnabledDefaultValue ? QString() : QnLexical::serialized(value)
-    );
+    setProperty(ResourcePropertyKey::Server::kHardwareAccelerationEnabled,
+        value == kHardwareAccelerationEnabledDefaultValue
+            ? QString()
+            : QnLexical::serialized(value));
 }
 
 bool QnMediaServerResource::hasActiveBackupStorages(bool cloudOnly) const

@@ -179,7 +179,7 @@
          </widget>
         </item>
         <item row="5" column="1">
-         <widget class="QCheckBox" name="serverHardwareDecodingCheckBox">
+         <widget class="QCheckBox" name="serverHardwareAccelerationCheckBox">
           <property name="sizePolicy">
            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
             <horstretch>0</horstretch>
@@ -187,7 +187,7 @@
            </sizepolicy>
           </property>
           <property name="text">
-           <string>Enable hardware decoding</string>
+           <string>Enable hardware acceleration</string>
           </property>
          </widget>
         </item>

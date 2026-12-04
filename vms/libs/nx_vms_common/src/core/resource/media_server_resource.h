@@ -176,8 +176,8 @@ public:
     void setWebCamerasDiscoveryEnabled(bool value);
     bool isGuidConflictDetected() const;
     void setGuidConflictDetected(bool value);
-    bool isHardwareDecodingEnabled() const;
-    void setHardwareDecodingEnabled(bool value);
+    bool isHardwareAccelerationEnabled() const;
+    void setHardwareAccelerationEnabled(bool value);
 
     bool hasActiveBackupStorages(bool cloudOnly = false) const;
 
@@ -206,7 +206,7 @@ signals:
     void backupBitrateLimitsChanged(const QnResourcePtr& resource);
     void webCamerasDiscoveryChanged();
     void analyticsDescriptorsChanged();
-    void hardwareDecodingChanged();
+    void hardwareAccelerationChanged();
 
 protected:
     virtual void setSystemContext(nx::vms::common::SystemContext* systemContext) override;

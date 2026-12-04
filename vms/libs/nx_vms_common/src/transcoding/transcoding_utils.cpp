@@ -3,6 +3,7 @@
 #include "transcoding_utils.h"
 
 #include <array>
+#include <atomic>
 
 #include <core/resource/camera_media_stream_info.h>
 #include <core/resource/camera_resource.h>
@@ -23,6 +24,8 @@ namespace {
 
 constexpr int kWidthAlign = 16;
 constexpr int kHeightAlign = 4;
+
+std::atomic<bool> hwAccelerationEnabled = false;
 
 // FFmpeg's default is the first render node that opens, even one whose VA driver doesn't encode,
 // such as NVIDIA's next to an Intel GPU.
@@ -79,6 +82,16 @@ QSize roundSize(const QSize& size)
     return QSize(width, height);
 }
 
+void setHwAccelerationEnabled(bool value)
+{
+    hwAccelerationEnabled = value;
+}
+
+bool isHwAccelerationEnabled()
+{
+    return hwAccelerationEnabled;
+}
+
 AVBufferRef* createHwDevice()
 {
     std::string name = nx::vms::common::ini().hwTranscodingDevice;
@@ -126,7 +139,7 @@ AVCodecID findEncoderCodecId(const QString& codecName)
     static const std::map<QString, AVCodecID> kHardwareOnly{
         {"hevc", AV_CODEC_ID_HEVC}, {"h265", AV_CODEC_ID_HEVC}, {"av1", AV_CODEC_ID_AV1}};
     if (const auto it = kHardwareOnly.find(codecLower);
-        it != kHardwareOnly.end() && nx::vms::common::ini().enableHwTranscoding)
+        it != kHardwareOnly.end() && isHwAccelerationEnabled())
     {
         return it->second;
     }

@@ -21,10 +21,8 @@ extern "C" {
 #include <core/resource/resource_property_key.h>
 #include <decoders/video/ffmpeg_video_decoder.h>
 #include <nx/fusion/model_functions.h>
-#include <nx/kit/ini_config.h>
 #include <nx/media/ffmpeg/demuxer.h>
 #include <nx/streaming/abstract_stream_data_provider.h>
-#include <nx/vms/common/nx_vms_common_ini.h>
 #include <transcoding/ffmpeg_video_transcoder.h>
 #include <transcoding/transcoding_utils.h>
 #include <transcoding/video_processor.h>
@@ -216,6 +214,12 @@ TEST(FfmpegVideoTranscoder, FlushBFrames)
 }
 
 namespace {
+
+struct HwAcceleration
+{
+    explicit HwAcceleration(bool value) { nx::transcoding::setHwAccelerationEnabled(value); }
+    ~HwAcceleration() { nx::transcoding::setHwAccelerationEnabled(false); }
+};
 
 // The device hwTranscodingDevice selects, so that the tests run on another GPU with that set.
 std::shared_ptr<AVBufferRef> hwDevice()
@@ -426,8 +430,7 @@ TEST(FfmpegVideoTranscoder, Hardware)
     if (!hasHwDevice())
         GTEST_SKIP() << "No hardware device";
 
-    nx::kit::IniConfig::Tweaks tweaks;
-    tweaks.set(&nx::vms::common::ini().enableHwTranscoding, true);
+    const HwAcceleration hwAcceleration(true);
 
     for (const AVCodecID codec: {AV_CODEC_ID_H264, AV_CODEC_ID_HEVC})
     {
@@ -567,8 +570,7 @@ TEST(FfmpegVideoTranscoder, HardwareEncodesAfterSoftwareFilters)
     if (!hasHwDevice())
         GTEST_SKIP() << "No hardware device";
 
-    nx::kit::IniConfig::Tweaks tweaks;
-    tweaks.set(&nx::vms::common::ini().enableHwTranscoding, true);
+    const HwAcceleration hwAcceleration(true);
 
     QnFfmpegVideoTranscoder::Config config;
     config.targetCodecId = AV_CODEC_ID_H264;
@@ -589,8 +591,7 @@ TEST(FfmpegVideoTranscoder, HardwareFiltersBeforeSoftwareEncoder)
     if (!hasHwDevice())
         GTEST_SKIP() << "No hardware device";
 
-    nx::kit::IniConfig::Tweaks tweaks;
-    tweaks.set(&nx::vms::common::ini().enableHwTranscoding, true);
+    const HwAcceleration hwAcceleration(true);
 
     QnFfmpegVideoTranscoder::Config config;
     config.targetCodecId = AV_CODEC_ID_MJPEG;
@@ -608,8 +609,7 @@ TEST(FfmpegVideoTranscoder, FlushTwoChannels)
     for (const bool hardware: {false, hasHwDevice()})
     {
         SCOPED_TRACE(hardware ? "hardware" : "software");
-        nx::kit::IniConfig::Tweaks tweaks;
-        tweaks.set(&nx::vms::common::ini().enableHwTranscoding, hardware);
+        const HwAcceleration hwAcceleration(hardware);
 
         QnFfmpegVideoTranscoder::Config config;
         config.targetCodecId = AV_CODEC_ID_H264;
@@ -629,8 +629,7 @@ TEST(FfmpegVideoTranscoder, FlushPastDroppedFrame)
     if (!hasHwDevice())
         GTEST_SKIP() << "No hardware device";
 
-    nx::kit::IniConfig::Tweaks tweaks;
-    tweaks.set(&nx::vms::common::ini().enableHwTranscoding, true);
+    const HwAcceleration hwAcceleration(true);
 
     const QByteArray media = readFile(":/test_b_frames.mkv");
     QnFfmpegVideoTranscoder::Config config;
@@ -666,8 +665,7 @@ TEST(FfmpegVideoTranscoder, DISABLED_HardwareBenchmark)
 
     for (const bool hardware: {false, hasHwDevice()})
     {
-        nx::kit::IniConfig::Tweaks tweaks;
-        tweaks.set(&nx::vms::common::ini().enableHwTranscoding, hardware);
+        const HwAcceleration hwAcceleration(hardware);
         const auto cpuStart = cpuTime();
         const auto wallStart = std::chrono::steady_clock::now();
         const auto result = transcode(media, config);
