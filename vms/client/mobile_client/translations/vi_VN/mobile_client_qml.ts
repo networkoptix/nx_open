@@ -9,7 +9,7 @@
     </message>
     <message>
       <source>Disabled by schedule</source>
-      <translation>Tắt theo lịch trình</translation>
+      <translation>Lịch trình bị vô hiêu hóa</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -931,7 +931,7 @@
     </message>
     <message>
       <source>Notifications</source>
-      <translation>Thông báo</translation>
+      <translation>thông báo</translation>
     </message>
     <message>
       <source>Done</source>

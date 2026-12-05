@@ -1201,15 +1201,15 @@
     </message>
     <message>
       <source>Failed to access site</source>
-      <translation type="unfinished">Failed to access site</translation>
+      <translation>Falha ao acessar o sistema</translation>
     </message>
     <message>
       <source>Failed to access channel partner</source>
-      <translation type="unfinished">Failed to access channel partner</translation>
+      <translation>Falha ao acessar o parceiro de canal</translation>
     </message>
     <message>
       <source>Failed to access organization</source>
-      <translation type="unfinished">Failed to access organization</translation>
+      <translation>Falha ao acessar a organização</translation>
     </message>
     <message>
       <source>Partners</source>

@@ -355,11 +355,11 @@
     <message numerus="yes">
       <source>%n minutes</source>
       <comment>Number of minutes</comment>
-      <translation type="unfinished">
+      <translation>
         <numerusform>%n минут(ы)</numerusform>
-        <numerusform>%n minutes</numerusform>
-        <numerusform>%n minutes</numerusform>
-        <numerusform>%n minutes</numerusform>
+        <numerusform>%n минут(ы)</numerusform>
+        <numerusform>%n минут(ы)</numerusform>
+        <numerusform>%n минут(ы)</numerusform>
       </translation>
     </message>
     <message>

@@ -9,7 +9,7 @@
     </message>
     <message>
       <source>Disabled by schedule</source>
-      <translation>Désactivé par l'horaire</translation>
+      <translation>Désactivé selon l'horaire</translation>
     </message>
     <message>
       <source>Cancel</source>

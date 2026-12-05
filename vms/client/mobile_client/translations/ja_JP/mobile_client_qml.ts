@@ -50,7 +50,7 @@
     </message>
     <message>
       <source>No Archive</source>
-      <translation>アーカイブなし</translation>
+      <translation>アーカイブがありません</translation>
     </message>
     <message>
       <source>You do not have permission to view the archive</source>

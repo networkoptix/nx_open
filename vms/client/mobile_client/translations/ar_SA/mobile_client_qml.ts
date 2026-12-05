@@ -9,7 +9,7 @@
     </message>
     <message>
       <source>Disabled by schedule</source>
-      <translation>معطل حسب الجدول</translation>
+      <translation>Disabled by schedule</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -400,7 +400,7 @@
     </message>
     <message>
       <source>No objects</source>
-      <translation type="unfinished">No objects</translation>
+      <translation>لا توجد كائنات</translation>
     </message>
     <message>
       <source>No bookmarks</source>
@@ -408,7 +408,7 @@
     </message>
     <message>
       <source>Try changing the filters or configure object detection in the camera plugin settings</source>
-      <translation type="unfinished">Try changing the filters or configure object detection in the camera plugin settings</translation>
+      <translation>جرّب تغيير عوامل التصفية أو تكوين اكتشاف الكائنات في إعدادات المكوّن الإضافي للكاميرا</translation>
     </message>
     <message>
       <source>Try changing the filters to display the results</source>
