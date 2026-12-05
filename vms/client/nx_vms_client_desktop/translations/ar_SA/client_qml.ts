@@ -1367,11 +1367,11 @@ Select an Integration to begin configuring its parameters.</source>
     <name>IntegrationsTab</name>
     <message>
       <source>This plugin has no settings at the Site level.</source>
-      <translation type="unfinished">This plugin has no settings at the Site level.</translation>
+      <translation>لا توجد إعدادات لهذا المكوّن الإضافي على مستوى الموقع.</translation>
     </message>
     <message>
       <source>Check Camera Settings to configure this plugin.</source>
-      <translation type="unfinished">Check Camera Settings to configure this plugin.</translation>
+      <translation>راجع إعدادات الكاميرا لتهيئة هذه الإضافة.</translation>
     </message>
   </context>
   <context>
@@ -1715,7 +1715,7 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>New List...</source>
-      <translation type="unfinished">New List...</translation>
+      <translation>قائمة جديدة...</translation>
     </message>
     <message>
       <source>Could not save file</source>
@@ -2063,7 +2063,7 @@ Select an Integration to begin configuring its parameters.</source>
     <name>Plugins</name>
     <message>
       <source>Plugins</source>
-      <translation type="unfinished">Plugins</translation>
+      <translation>المكونات الإضافية</translation>
     </message>
     <message>
       <source>Plugins are programs that run on the %1 Server to enable seamless video analytics integrations.</source>
@@ -2271,7 +2271,7 @@ Press Alt + Click to follow object</translation>
     <name>RecursiveObjectTypeSelector</name>
     <message>
       <source>Object Type</source>
-      <translation type="unfinished">Object Type</translation>
+      <translation>نوع الكائن</translation>
     </message>
     <message>
       <source>Subtype</source>
