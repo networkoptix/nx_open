@@ -1037,15 +1037,15 @@
     <name>QuickIntervals</name>
     <message>
       <source>Last 7 days</source>
-      <translation type="unfinished">Last 7 days</translation>
+      <translation>Siste 7 dager</translation>
     </message>
     <message>
       <source>Last 14 days</source>
-      <translation type="unfinished">Last 14 days</translation>
+      <translation>Siste 14 dager</translation>
     </message>
     <message>
       <source>Last 30 days</source>
-      <translation type="unfinished">Last 30 days</translation>
+      <translation>Siste 30 dager</translation>
     </message>
     <message>
       <source>Last 3 months</source>
@@ -1061,11 +1061,11 @@
     </message>
     <message>
       <source>Quarter to date</source>
-      <translation type="unfinished">Quarter to date</translation>
+      <translation>Kvartal til dato</translation>
     </message>
     <message>
       <source>All time</source>
-      <translation type="unfinished">All time</translation>
+      <translation>Hele tiden</translation>
     </message>
   </context>
   <context>
@@ -1677,11 +1677,11 @@
     </message>
     <message>
       <source>Cancel</source>
-      <translation type="unfinished">Cancel</translation>
+      <translation>Avbryt</translation>
     </message>
     <message>
       <source>Confirm</source>
-      <translation type="unfinished">Confirm</translation>
+      <translation>Bekreft</translation>
     </message>
   </context>
   <context>

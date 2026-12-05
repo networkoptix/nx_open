@@ -7436,7 +7436,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     <name>nx::vms::client::desktop::CameraNameWatcher</name>
     <message>
       <source>Removed camera</source>
-      <translation type="unfinished">Removed camera</translation>
+      <translation>Câmara removida</translation>
     </message>
   </context>
   <context>

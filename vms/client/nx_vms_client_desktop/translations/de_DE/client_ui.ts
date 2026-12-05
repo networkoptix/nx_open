@@ -2376,8 +2376,8 @@ und klicken Sie auf die Schaltfläche &quot;Suchen&quot;</translation>
       <translation>Fernzugriff</translation>
     </message>
     <message>
-      <source>Enable hardware decoding</source>
-      <translation>Hardware-Dekodierung aktivieren</translation>
+      <source>Enable hardware acceleration</source>
+      <translation type="unfinished">Enable hardware acceleration</translation>
     </message>
   </context>
   <context>

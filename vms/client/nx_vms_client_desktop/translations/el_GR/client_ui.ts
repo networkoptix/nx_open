@@ -2376,8 +2376,8 @@ and click on the &quot;Search&quot; button</source>
       <translation>Απομακρυσμένη Πρόσβαση</translation>
     </message>
     <message>
-      <source>Enable hardware decoding</source>
-      <translation>Ενεργοποίηση αποκωδικοποίησης υλικού</translation>
+      <source>Enable hardware acceleration</source>
+      <translation type="unfinished">Enable hardware acceleration</translation>
     </message>
   </context>
   <context>

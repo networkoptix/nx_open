@@ -1037,35 +1037,35 @@
     <name>QuickIntervals</name>
     <message>
       <source>Last 7 days</source>
-      <translation type="unfinished">Last 7 days</translation>
+      <translation>Letzte 7 Tage</translation>
     </message>
     <message>
       <source>Last 14 days</source>
-      <translation type="unfinished">Last 14 days</translation>
+      <translation>Letzte 14 Tage</translation>
     </message>
     <message>
       <source>Last 30 days</source>
-      <translation type="unfinished">Last 30 days</translation>
+      <translation>Letzte 30 Tage</translation>
     </message>
     <message>
       <source>Last 3 months</source>
-      <translation type="unfinished">Last 3 months</translation>
+      <translation>Letzte 3 Monate</translation>
     </message>
     <message>
       <source>Last 12 months</source>
-      <translation type="unfinished">Last 12 months</translation>
+      <translation>Letzte 12 Monate</translation>
     </message>
     <message>
       <source>Month to date</source>
-      <translation type="unfinished">Month to date</translation>
+      <translation>Monat bisher</translation>
     </message>
     <message>
       <source>Quarter to date</source>
-      <translation type="unfinished">Quarter to date</translation>
+      <translation>Quartal bisher</translation>
     </message>
     <message>
       <source>All time</source>
-      <translation type="unfinished">All time</translation>
+      <translation>Die ganze Zeit</translation>
     </message>
   </context>
   <context>
@@ -1677,11 +1677,11 @@
     </message>
     <message>
       <source>Cancel</source>
-      <translation type="unfinished">Cancel</translation>
+      <translation>Abbrechen</translation>
     </message>
     <message>
       <source>Confirm</source>
-      <translation type="unfinished">Confirm</translation>
+      <translation>Bestätigen</translation>
     </message>
   </context>
   <context>

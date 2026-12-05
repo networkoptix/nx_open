@@ -2376,8 +2376,8 @@ and click on the &quot;Search&quot; button</translation>
       <translation type="unfinished">Remote Access</translation>
     </message>
     <message>
-      <source>Enable hardware decoding</source>
-      <translation type="unfinished">Enable hardware decoding</translation>
+      <source>Enable hardware acceleration</source>
+      <translation type="unfinished">Enable hardware acceleration</translation>
     </message>
   </context>
   <context>

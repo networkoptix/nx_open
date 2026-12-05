@@ -2376,8 +2376,8 @@ et cliquez sur le bouton &quot;Rechercher&quot;</translation>
       <translation>Accès à distance</translation>
     </message>
     <message>
-      <source>Enable hardware decoding</source>
-      <translation>Activer le décodage matériel</translation>
+      <source>Enable hardware acceleration</source>
+      <translation type="unfinished">Enable hardware acceleration</translation>
     </message>
   </context>
   <context>

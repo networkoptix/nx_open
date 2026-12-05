@@ -7436,7 +7436,7 @@ Jos aiot siirtää analytiikkatietoja toiseen tallennuspaikkaan, ota yhteyttä t
     <name>nx::vms::client::desktop::CameraNameWatcher</name>
     <message>
       <source>Removed camera</source>
-      <translation type="unfinished">Removed camera</translation>
+      <translation>Poistettu kamera</translation>
     </message>
   </context>
   <context>

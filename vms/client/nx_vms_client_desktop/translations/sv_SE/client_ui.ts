@@ -2376,8 +2376,8 @@ och klicka på &quot;Sök&quot; knappen</translation>
       <translation>Fjärråtkomst</translation>
     </message>
     <message>
-      <source>Enable hardware decoding</source>
-      <translation>Aktivera hårdvaruavkodning</translation>
+      <source>Enable hardware acceleration</source>
+      <translation type="unfinished">Enable hardware acceleration</translation>
     </message>
   </context>
   <context>

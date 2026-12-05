@@ -2376,8 +2376,8 @@ and click on the &quot;Search&quot; button</source>
       <translation>遠端存取</translation>
     </message>
     <message>
-      <source>Enable hardware decoding</source>
-      <translation>啟用硬體解碼</translation>
+      <source>Enable hardware acceleration</source>
+      <translation type="unfinished">Enable hardware acceleration</translation>
     </message>
   </context>
   <context>

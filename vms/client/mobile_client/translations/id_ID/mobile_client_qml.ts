@@ -1036,15 +1036,15 @@
     <name>QuickIntervals</name>
     <message>
       <source>Last 7 days</source>
-      <translation type="unfinished">Last 7 days</translation>
+      <translation>7 Hari terakhir</translation>
     </message>
     <message>
       <source>Last 14 days</source>
-      <translation type="unfinished">Last 14 days</translation>
+      <translation>14 Hari terakhir</translation>
     </message>
     <message>
       <source>Last 30 days</source>
-      <translation type="unfinished">Last 30 days</translation>
+      <translation>30 Hari terakhir</translation>
     </message>
     <message>
       <source>Last 3 months</source>
@@ -1056,15 +1056,15 @@
     </message>
     <message>
       <source>Month to date</source>
-      <translation type="unfinished">Month to date</translation>
+      <translation>Bulan hingga saat ini</translation>
     </message>
     <message>
       <source>Quarter to date</source>
-      <translation type="unfinished">Quarter to date</translation>
+      <translation>Kuartal hingga saat ini</translation>
     </message>
     <message>
       <source>All time</source>
-      <translation type="unfinished">All time</translation>
+      <translation>Semua waktu</translation>
     </message>
   </context>
   <context>
@@ -1676,11 +1676,11 @@
     </message>
     <message>
       <source>Cancel</source>
-      <translation type="unfinished">Cancel</translation>
+      <translation>Batal</translation>
     </message>
     <message>
       <source>Confirm</source>
-      <translation type="unfinished">Confirm</translation>
+      <translation>Konfirmasi</translation>
     </message>
   </context>
   <context>

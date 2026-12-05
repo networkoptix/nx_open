@@ -1037,15 +1037,15 @@
     <name>QuickIntervals</name>
     <message>
       <source>Last 7 days</source>
-      <translation type="unfinished">Last 7 days</translation>
+      <translation>Últimos 7 dias</translation>
     </message>
     <message>
       <source>Last 14 days</source>
-      <translation type="unfinished">Last 14 days</translation>
+      <translation>Últimos 14 dias</translation>
     </message>
     <message>
       <source>Last 30 days</source>
-      <translation type="unfinished">Last 30 days</translation>
+      <translation>Últimos 30 dias</translation>
     </message>
     <message>
       <source>Last 3 months</source>
@@ -1263,15 +1263,15 @@
     </message>
     <message>
       <source>Failed to access site</source>
-      <translation type="unfinished">Failed to access site</translation>
+      <translation>Falha ao acessar o sistema</translation>
     </message>
     <message>
       <source>Failed to access channel partner</source>
-      <translation type="unfinished">Failed to access channel partner</translation>
+      <translation>Falha ao acessar o parceiro de canal</translation>
     </message>
     <message>
       <source>Failed to access organization</source>
-      <translation type="unfinished">Failed to access organization</translation>
+      <translation>Falha ao acessar a organização</translation>
     </message>
     <message>
       <source>Partners</source>
@@ -1677,11 +1677,11 @@
     </message>
     <message>
       <source>Cancel</source>
-      <translation type="unfinished">Cancel</translation>
+      <translation>Cancelar</translation>
     </message>
     <message>
       <source>Confirm</source>
-      <translation type="unfinished">Confirm</translation>
+      <translation>Confirmar</translation>
     </message>
   </context>
   <context>

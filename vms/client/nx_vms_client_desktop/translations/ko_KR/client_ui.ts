@@ -2376,8 +2376,8 @@ and click on the &quot;Search&quot; button</source>
       <translation>원격 액세스</translation>
     </message>
     <message>
-      <source>Enable hardware decoding</source>
-      <translation>하드웨어 디코딩 활성화</translation>
+      <source>Enable hardware acceleration</source>
+      <translation type="unfinished">Enable hardware acceleration</translation>
     </message>
   </context>
   <context>

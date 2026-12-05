@@ -1036,15 +1036,15 @@
     <name>QuickIntervals</name>
     <message>
       <source>Last 7 days</source>
-      <translation type="unfinished">Last 7 days</translation>
+      <translation>지난 7 일</translation>
     </message>
     <message>
       <source>Last 14 days</source>
-      <translation type="unfinished">Last 14 days</translation>
+      <translation>지난 14 일</translation>
     </message>
     <message>
       <source>Last 30 days</source>
-      <translation type="unfinished">Last 30 days</translation>
+      <translation>지난 30 일</translation>
     </message>
     <message>
       <source>Last 3 months</source>
@@ -1056,15 +1056,15 @@
     </message>
     <message>
       <source>Month to date</source>
-      <translation type="unfinished">Month to date</translation>
+      <translation>월별일</translation>
     </message>
     <message>
       <source>Quarter to date</source>
-      <translation type="unfinished">Quarter to date</translation>
+      <translation>분기 누계</translation>
     </message>
     <message>
       <source>All time</source>
-      <translation type="unfinished">All time</translation>
+      <translation>모든 시간</translation>
     </message>
   </context>
   <context>
@@ -1676,11 +1676,11 @@
     </message>
     <message>
       <source>Cancel</source>
-      <translation type="unfinished">Cancel</translation>
+      <translation>취소</translation>
     </message>
     <message>
       <source>Confirm</source>
-      <translation type="unfinished">Confirm</translation>
+      <translation>확인</translation>
     </message>
   </context>
   <context>

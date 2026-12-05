@@ -1773,9 +1773,9 @@ Lizenzschlüssel: %2</translation>
     <message numerus="yes">
       <source>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</source>
       <comment>Numerus: %n is the number of required categories, 2 or more</comment>
-      <translation type="unfinished">
-        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
-        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
+      <translation>
+        <numerusform>Das Passwort muss mindestens %n der folgenden Zeichen enthalten: Kleinbuchstaben, Großbuchstaben, Ziffern, Sonderzeichen</numerusform>
+        <numerusform>Die Passworte müssen mindestens %n der folgenden Zeichen enthalten: Kleinbuchstaben, Großbuchstaben, Ziffern, Sonderzeichen</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -7436,7 +7436,7 @@ Wenn Sie Analysedaten an einen anderen Speicherort verschieben möchten, wenden 
     <name>nx::vms::client::desktop::CameraNameWatcher</name>
     <message>
       <source>Removed camera</source>
-      <translation type="unfinished">Removed camera</translation>
+      <translation>Entfernte Kamera</translation>
     </message>
   </context>
   <context>

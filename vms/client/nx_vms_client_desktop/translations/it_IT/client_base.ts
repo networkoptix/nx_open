@@ -7436,7 +7436,7 @@ Se si intende spostare i dati di analisi in un'altra posizione di memoria, conta
     <name>nx::vms::client::desktop::CameraNameWatcher</name>
     <message>
       <source>Removed camera</source>
-      <translation type="unfinished">Removed camera</translation>
+      <translation>Telecamera rimossa</translation>
     </message>
   </context>
   <context>

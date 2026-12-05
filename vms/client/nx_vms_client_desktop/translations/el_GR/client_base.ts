@@ -1773,9 +1773,9 @@ License Key: %2</source>
     <message numerus="yes">
       <source>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</source>
       <comment>Numerus: %n is the number of required categories, 2 or more</comment>
-      <translation type="unfinished">
-        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
-        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
+      <translation>
+        <numerusform>Ο κωδικός πρόσβασης πρέπει να περιέχει τουλάχιστον %n από τα εξής: πεζά γράμματα, κεφαλαία γράμματα, ψηφία, ειδικούς χαρακτήρες</numerusform>
+        <numerusform>Ο κωδικός πρόσβασης πρέπει να περιέχει τουλάχιστον %n από τα ακόλουθα: πεζά γράμματα, κεφαλαία γράμματα, ψηφία, ειδικούς χαρακτήρες</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -7436,7 +7436,7 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::CameraNameWatcher</name>
     <message>
       <source>Removed camera</source>
-      <translation type="unfinished">Removed camera</translation>
+      <translation>Η κάμερα αφαιρέθηκε</translation>
     </message>
   </context>
   <context>

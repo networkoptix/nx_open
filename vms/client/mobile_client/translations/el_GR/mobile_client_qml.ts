@@ -1037,35 +1037,35 @@
     <name>QuickIntervals</name>
     <message>
       <source>Last 7 days</source>
-      <translation type="unfinished">Last 7 days</translation>
+      <translation>Τελευταίες 7 ημέρες</translation>
     </message>
     <message>
       <source>Last 14 days</source>
-      <translation type="unfinished">Last 14 days</translation>
+      <translation>Τελευταίες 14 ημέρες</translation>
     </message>
     <message>
       <source>Last 30 days</source>
-      <translation type="unfinished">Last 30 days</translation>
+      <translation>Τελευταίες 30 ημέρες</translation>
     </message>
     <message>
       <source>Last 3 months</source>
-      <translation type="unfinished">Last 3 months</translation>
+      <translation>Τελευταίοι 3 μήνες</translation>
     </message>
     <message>
       <source>Last 12 months</source>
-      <translation type="unfinished">Last 12 months</translation>
+      <translation>Τελευταίοι 12 μήνες</translation>
     </message>
     <message>
       <source>Month to date</source>
-      <translation type="unfinished">Month to date</translation>
+      <translation>Μήνας έως σήμερα</translation>
     </message>
     <message>
       <source>Quarter to date</source>
-      <translation type="unfinished">Quarter to date</translation>
+      <translation>Τρίμηνο μέχρι σήμερα</translation>
     </message>
     <message>
       <source>All time</source>
-      <translation type="unfinished">All time</translation>
+      <translation>Όλη την ώρα</translation>
     </message>
   </context>
   <context>
@@ -1677,11 +1677,11 @@
     </message>
     <message>
       <source>Cancel</source>
-      <translation type="unfinished">Cancel</translation>
+      <translation>Ακύρωση</translation>
     </message>
     <message>
       <source>Confirm</source>
-      <translation type="unfinished">Confirm</translation>
+      <translation>Επιβεβαίωση</translation>
     </message>
   </context>
   <context>

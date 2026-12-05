@@ -2378,8 +2378,8 @@ and click on the &quot;Search&quot; button</source>
       <translation>Acceso Remoto</translation>
     </message>
     <message>
-      <source>Enable hardware decoding</source>
-      <translation>Activar a descodificación por hardware</translation>
+      <source>Enable hardware acceleration</source>
+      <translation type="unfinished">Enable hardware acceleration</translation>
     </message>
   </context>
   <context>

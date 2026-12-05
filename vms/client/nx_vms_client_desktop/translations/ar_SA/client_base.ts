@@ -4419,7 +4419,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Plugins</source>
-      <translation type="unfinished">Plugins</translation>
+      <translation>المكونات الإضافية</translation>
     </message>
     <message>
       <source>PoE</source>
@@ -5076,7 +5076,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Plugins</source>
-      <translation type="unfinished">Plugins</translation>
+      <translation>المكونات الإضافية</translation>
     </message>
     <message>
       <source>Advanced</source>
@@ -6864,19 +6864,19 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::AbstractSearchWidgetPrivate</name>
     <message>
       <source>Hide information</source>
-      <translation type="unfinished">Hide information</translation>
+      <translation>إخفاء المعلومات</translation>
     </message>
     <message>
       <source>Show information</source>
-      <translation type="unfinished">Show information</translation>
+      <translation>إظهار المعلومات</translation>
     </message>
     <message>
       <source>Hide thumbnails</source>
-      <translation type="unfinished">Hide thumbnails</translation>
+      <translation>إخفاء الصور المصغرة</translation>
     </message>
     <message>
       <source>Show thumbnails</source>
-      <translation type="unfinished">Show thumbnails</translation>
+      <translation>إظهار الصور المصغّرة</translation>
     </message>
     <message>
       <source>Last day</source>
@@ -6900,35 +6900,35 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Devices on layout</source>
-      <translation type="unfinished">Devices on layout</translation>
+      <translation>الأجهزة في التخطيط</translation>
     </message>
     <message>
       <source>Cameras on layout</source>
-      <translation type="unfinished">Cameras on layout</translation>
+      <translation>الكاميرات في التخطيط</translation>
     </message>
     <message>
       <source>Selected device</source>
-      <translation type="unfinished">Selected device</translation>
+      <translation>الجهاز المحدد</translation>
     </message>
     <message>
       <source>Selected camera</source>
-      <translation type="unfinished">Selected camera</translation>
+      <translation>الكاميرا المحددة</translation>
     </message>
     <message>
       <source>Choose devices...</source>
-      <translation type="unfinished">Choose devices...</translation>
+      <translation>اختر الأجهزة...</translation>
     </message>
     <message>
       <source>Choose cameras...</source>
-      <translation type="unfinished">Choose cameras...</translation>
+      <translation>اختر الكاميرات...</translation>
     </message>
     <message>
       <source>Any device</source>
-      <translation type="unfinished">Any device</translation>
+      <translation>أي جهاز</translation>
     </message>
     <message>
       <source>Any camera</source>
-      <translation type="unfinished">Any camera</translation>
+      <translation>أي كاميرا</translation>
     </message>
     <message>
       <source>Selected media</source>
@@ -6941,33 +6941,33 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message numerus="yes">
       <source>%n chosen devices</source>
-      <translation type="unfinished">
-        <numerusform>%n chosen devices</numerusform>
-        <numerusform>%n chosen devices</numerusform>
-        <numerusform>%n chosen devices</numerusform>
-        <numerusform>%n chosen devices</numerusform>
-        <numerusform>%n chosen devices</numerusform>
-        <numerusform>%n chosen devices</numerusform>
+      <translation>
+        <numerusform>الأجهزة المختارة %n</numerusform>
+        <numerusform>الأجهزة المختارة %n</numerusform>
+        <numerusform>الأجهزة المختارة %n</numerusform>
+        <numerusform>الأجهزة المختارة %n</numerusform>
+        <numerusform>الأجهزة المختارة %n</numerusform>
+        <numerusform>الأجهزة المختارة %n</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>%n chosen cameras</source>
-      <translation type="unfinished">
-        <numerusform>%n chosen cameras</numerusform>
-        <numerusform>%n chosen cameras</numerusform>
-        <numerusform>%n chosen cameras</numerusform>
-        <numerusform>%n chosen cameras</numerusform>
-        <numerusform>%n chosen cameras</numerusform>
-        <numerusform>%n chosen cameras</numerusform>
+      <translation>
+        <numerusform>%n الكاميرات المختارة</numerusform>
+        <numerusform>%n الكاميرات المختارة</numerusform>
+        <numerusform>%n الكاميرات المختارة</numerusform>
+        <numerusform>%n الكاميرات المختارة</numerusform>
+        <numerusform>%n الكاميرات المختارة</numerusform>
+        <numerusform>%n الكاميرات المختارة</numerusform>
       </translation>
     </message>
     <message>
       <source>Chosen device</source>
-      <translation type="unfinished">Chosen device</translation>
+      <translation>الجهاز المختار</translation>
     </message>
     <message>
       <source>Chosen camera</source>
-      <translation type="unfinished">Chosen camera</translation>
+      <translation>الكاميرا المختارة</translation>
     </message>
   </context>
   <context>
@@ -7065,7 +7065,7 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::AnalyticsSearchWidget</name>
     <message>
       <source>No objects</source>
-      <translation type="unfinished">No objects</translation>
+      <translation>لا توجد كائنات</translation>
     </message>
     <message numerus="yes">
       <source>%n objects</source>
@@ -7080,7 +7080,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Try changing the filters or configure object detection in the camera plugin settings</source>
-      <translation type="unfinished">Try changing the filters or configure object detection in the camera plugin settings</translation>
+      <translation>جرّب تغيير عوامل التصفية أو تكوين اكتشاف الكائنات في إعدادات المكوّن الإضافي للكاميرا</translation>
     </message>
   </context>
   <context>
@@ -7518,7 +7518,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Select a time span on the timeline and right-click the highlighted section to create a bookmark</source>
-      <translation type="unfinished">Select a time span on the timeline and right-click the highlighted section to create a bookmark</translation>
+      <translation>حدد نطاقًا زمنيًا على المخطط الزمني وانقر بزر الفأرة الأيمن على القسم المميز لإنشاء إشارة مرجعية</translation>
     </message>
   </context>
   <context>
@@ -7908,7 +7908,7 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::CameraNameWatcher</name>
     <message>
       <source>Removed camera</source>
-      <translation type="unfinished">Removed camera</translation>
+      <translation>تمت إزالة الكاميرا</translation>
     </message>
   </context>
   <context>
@@ -8174,7 +8174,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Plugins</source>
-      <translation type="unfinished">Plugins</translation>
+      <translation>المكونات الإضافية</translation>
     </message>
     <message>
       <source>Hotspots</source>
@@ -9394,7 +9394,7 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::HintButton</name>
     <message>
       <source>Click on the icon to read more</source>
-      <translation type="unfinished">Click on the icon to read more</translation>
+      <translation>انقر على الأيقونة لقراءة المزيد</translation>
     </message>
   </context>
   <context>
@@ -10552,7 +10552,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>You are using a custom client. Please contact %1 to get the update instructions.</source>
-      <translation type="unfinished">You are using a custom client. Please contact %1 to get the update instructions.</translation>
+      <translation>أنت تستخدم عميل مخصص. الرجاء الاتصال ب %1 للحصول على تعليمات التحديث.</translation>
     </message>
     <message>
       <source>There is not enough space on your computer to download the Client update. Please free up some space on your hard drive and try again.</source>
@@ -11606,7 +11606,7 @@ Caution: This password cannot be reset. If you lose it, the archive will be unre
     <name>nx::vms::client::desktop::SelectAnalyticsObjectTypesButton</name>
     <message>
       <source>No objects</source>
-      <translation type="unfinished">No objects</translation>
+      <translation>لا توجد كائنات</translation>
     </message>
     <message numerus="yes">
       <source>%n objects selected</source>
@@ -12924,7 +12924,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>Try changing the filters or create an Event Rule</source>
-      <translation type="unfinished">Try changing the filters or create an Event Rule</translation>
+      <translation>جرّب تغيير عوامل التصفية أو إنشاء قاعدة أحداث</translation>
     </message>
     <message numerus="yes">
       <source>%n events</source>
@@ -13125,7 +13125,7 @@ This web page presented an untrusted certificate. It is not recommended to open 
     </message>
     <message>
       <source>Object Type</source>
-      <translation type="unfinished">Object Type</translation>
+      <translation>نوع الكائن</translation>
     </message>
   </context>
   <context>

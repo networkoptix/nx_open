@@ -2376,8 +2376,8 @@ và nhấp vào nút &quot;Tìm kiếm&quot;</translation>
       <translation>Truy cập từ xa</translation>
     </message>
     <message>
-      <source>Enable hardware decoding</source>
-      <translation>Bật giải mã phần cứng</translation>
+      <source>Enable hardware acceleration</source>
+      <translation type="unfinished">Enable hardware acceleration</translation>
     </message>
   </context>
   <context>

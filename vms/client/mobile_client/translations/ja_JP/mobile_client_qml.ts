@@ -1036,35 +1036,35 @@
     <name>QuickIntervals</name>
     <message>
       <source>Last 7 days</source>
-      <translation type="unfinished">Last 7 days</translation>
+      <translation>直近 7 日間</translation>
     </message>
     <message>
       <source>Last 14 days</source>
-      <translation type="unfinished">Last 14 days</translation>
+      <translation>直近 14 日間</translation>
     </message>
     <message>
       <source>Last 30 days</source>
-      <translation type="unfinished">Last 30 days</translation>
+      <translation>直近 30 日間</translation>
     </message>
     <message>
       <source>Last 3 months</source>
-      <translation type="unfinished">Last 3 months</translation>
+      <translation>直近 3 か月間</translation>
     </message>
     <message>
       <source>Last 12 months</source>
-      <translation type="unfinished">Last 12 months</translation>
+      <translation>直近 12 か月間</translation>
     </message>
     <message>
       <source>Month to date</source>
-      <translation type="unfinished">Month to date</translation>
+      <translation>今月</translation>
     </message>
     <message>
       <source>Quarter to date</source>
-      <translation type="unfinished">Quarter to date</translation>
+      <translation>今四半期</translation>
     </message>
     <message>
       <source>All time</source>
-      <translation type="unfinished">All time</translation>
+      <translation>全期間</translation>
     </message>
   </context>
   <context>
@@ -1676,11 +1676,11 @@
     </message>
     <message>
       <source>Cancel</source>
-      <translation type="unfinished">Cancel</translation>
+      <translation>キャンセル</translation>
     </message>
     <message>
       <source>Confirm</source>
-      <translation type="unfinished">Confirm</translation>
+      <translation>確認</translation>
     </message>
   </context>
   <context>

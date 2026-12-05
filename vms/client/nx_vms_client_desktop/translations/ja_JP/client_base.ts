@@ -1758,8 +1758,8 @@ License Key: %2</source>
     <message numerus="yes">
       <source>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</source>
       <comment>Numerus: %n is the number of required categories, 2 or more</comment>
-      <translation type="unfinished">
-        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
+      <translation>
+        <numerusform>パスワードには、大文字、小文字、数字、記号のうち少なくとも %n 種類を含める必要があります。</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -7323,7 +7323,7 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::CameraNameWatcher</name>
     <message>
       <source>Removed camera</source>
-      <translation type="unfinished">Removed camera</translation>
+      <translation>削除されたカメラ</translation>
     </message>
   </context>
   <context>

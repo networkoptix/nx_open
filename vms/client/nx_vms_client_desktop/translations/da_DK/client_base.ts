@@ -1773,9 +1773,9 @@ Licensnøgle: %2</translation>
     <message numerus="yes">
       <source>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</source>
       <comment>Numerus: %n is the number of required categories, 2 or more</comment>
-      <translation type="unfinished">
-        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
-        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
+      <translation>
+        <numerusform>Adgangskoden skal indeholde mindst %n af følgende: små bogstaver, store bogstaver, cifre, specialtegn</numerusform>
+        <numerusform>Adgangskoden skal indeholde mindst %n af følgende: små bogstaver, store bogstaver, cifre, specialtegn</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -7436,7 +7436,7 @@ Hvis du havde til hensigt at flytte analysedata til en anden lagringsplacering, 
     <name>nx::vms::client::desktop::CameraNameWatcher</name>
     <message>
       <source>Removed camera</source>
-      <translation type="unfinished">Removed camera</translation>
+      <translation>Fjernet kamera</translation>
     </message>
   </context>
   <context>

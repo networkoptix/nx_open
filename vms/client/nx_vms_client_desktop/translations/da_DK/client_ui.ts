@@ -2376,8 +2376,8 @@ og klik på &quot;Søg&quot; knappen</translation>
       <translation>Fjernadgang</translation>
     </message>
     <message>
-      <source>Enable hardware decoding</source>
-      <translation>Aktiver hardwareafkodning</translation>
+      <source>Enable hardware acceleration</source>
+      <translation type="unfinished">Enable hardware acceleration</translation>
     </message>
   </context>
   <context>

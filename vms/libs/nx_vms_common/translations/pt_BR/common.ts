@@ -155,15 +155,15 @@
     <name>PredefinedUserGroups</name>
     <message>
       <source>Administrators</source>
-      <translation type="unfinished">Administrators</translation>
+      <translation>Administradores</translation>
     </message>
     <message>
       <source>Power Users</source>
-      <translation type="unfinished">Power Users</translation>
+      <translation>Usuários Avançados</translation>
     </message>
     <message>
       <source>Advanced Viewers</source>
-      <translation type="unfinished">Advanced Viewers</translation>
+      <translation>Visualizadores avançados</translation>
     </message>
     <message>
       <source>Viewers</source>
@@ -175,15 +175,15 @@
     </message>
     <message>
       <source>Members of this group can view live videos, I/O modules and web pages.</source>
-      <translation type="unfinished">Members of this group can view live videos, I/O modules and web pages.</translation>
+      <translation>Os membros deste grupo podem visualizar vídeos ao vivo, módulos E/S e páginas Web.</translation>
     </message>
     <message>
       <source>Members of this group can, in addition to the permissions granted by the Viewers group, see and activate PTZ positions and PTZ tours, use 2-way audio, operate I/O module buttons, create and edit bookmarks, and view the Event Log.</source>
-      <translation type="unfinished">Members of this group can, in addition to the permissions granted by the Viewers group, see and activate PTZ positions and PTZ tours, use 2-way audio, operate I/O module buttons, create and edit bookmarks, and view the Event Log.</translation>
+      <translation>Membros deste grupo podem, além das permissões concedidas pelo grupo de Visualizadores, visualizar e ativar posições PTZ, patrulhas de PTZ, usar áudio 2-bidirecional, operar os botões de módulos E/S, criar e editar marcadores e visualizar o Log de eventos.</translation>
     </message>
     <message>
       <source>Members of this group can, in addition to the permissions granted by the Live Viewers group, view and export archive and Bookmarks.</source>
-      <translation type="unfinished">Members of this group can, in addition to the permissions granted by the Live Viewers group, view and export archive and Bookmarks.</translation>
+      <translation>Membros deste grupo podem, além das permissões concedidas pelo grupo de Visualizadores ao vivo, visualizar e exportar gravações e marcadores.</translation>
     </message>
     <message>
       <source>Site Health Viewers</source>
@@ -192,15 +192,15 @@
     <message>
       <source>Members of this group have unlimited Site privileges. Administrators can create and modify Power Users, merge Sites and connect or disconnect Site to %1.</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">Members of this group have unlimited Site privileges. Administrators can create and modify Power Users, merge Sites and connect or disconnect Site to %1.</translation>
+      <translation>Membros deste grupo tem permissões ilimitadas no sistema. Administradores podem criar e modificar Usuários avançados, mesclar sistemas e conectar ou desconectar o sistema de %1.</translation>
     </message>
     <message>
       <source>Members of this group can, in addition to the permissions granted by the Advanced Viewers group, control most of the Site configuration, but are not allowed to change any Administrator related settings, like delete or change their own groups and permissions, and cannot create or edit other Power Users.</source>
-      <translation type="unfinished">Members of this group can, in addition to the permissions granted by the Advanced Viewers group, control most of the Site configuration, but are not allowed to change any Administrator related settings, like delete or change their own groups and permissions, and cannot create or edit other Power Users.</translation>
+      <translation>Membros deste grupo podem, além das permissões concedidas pelo grupo Visualizadores Avançados, controlar a maior parte das configurações do sistema. Porém, não podem alterar nenhuma configuração relacionada ao administrador, como excluir ou alterar os próprios grupos e permissões, nem criar ou editar outros usuários avançados.</translation>
     </message>
     <message>
       <source>Members of this group can view Site Health Monitoring information and server processor load in real-time (Server Monitoring).</source>
-      <translation type="unfinished">Members of this group can view Site Health Monitoring information and server processor load in real-time (Server Monitoring).</translation>
+      <translation>Os membros deste grupo podem visualizar informações de monitoramento da integridade do sistema e a carga do processador do servidor em tempo real (Monitoramento do servidor).</translation>
     </message>
   </context>
   <context>
@@ -1252,7 +1252,7 @@
     <message>
       <source>Days</source>
       <comment>Numerus: Capitalized long suffix for displaying days</comment>
-      <translation type="unfinished">Days</translation>
+      <translation>Dias</translation>
     </message>
     <message>
       <source>Wks</source>
@@ -1383,7 +1383,7 @@
     </message>
     <message>
       <source>Days</source>
-      <translation type="unfinished">Days</translation>
+      <translation>Dias</translation>
     </message>
     <message>
       <source>Weeks</source>
@@ -1458,7 +1458,7 @@
     <name>SystemHelpers</name>
     <message>
       <source>New Site</source>
-      <translation type="unfinished">New Site</translation>
+      <translation>Novo sistema</translation>
     </message>
   </context>
   <context>

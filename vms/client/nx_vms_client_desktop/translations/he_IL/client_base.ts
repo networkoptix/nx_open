@@ -7554,7 +7554,7 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::CameraNameWatcher</name>
     <message>
       <source>Removed camera</source>
-      <translation type="unfinished">Removed camera</translation>
+      <translation>מצלמה שהוסרה</translation>
     </message>
   </context>
   <context>

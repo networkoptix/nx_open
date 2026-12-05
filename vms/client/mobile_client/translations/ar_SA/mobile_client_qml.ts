@@ -408,7 +408,7 @@
     </message>
     <message>
       <source>No objects</source>
-      <translation type="unfinished">No objects</translation>
+      <translation>لا توجد كائنات</translation>
     </message>
     <message>
       <source>No bookmarks</source>
@@ -416,7 +416,7 @@
     </message>
     <message>
       <source>Try changing the filters or configure object detection in the camera plugin settings</source>
-      <translation type="unfinished">Try changing the filters or configure object detection in the camera plugin settings</translation>
+      <translation>جرّب تغيير عوامل التصفية أو تكوين اكتشاف الكائنات في إعدادات المكوّن الإضافي للكاميرا</translation>
     </message>
     <message>
       <source>Try changing the filters to display the results</source>
@@ -1041,15 +1041,15 @@
     <name>QuickIntervals</name>
     <message>
       <source>Last 7 days</source>
-      <translation type="unfinished">Last 7 days</translation>
+      <translation>آخر 7 أيام</translation>
     </message>
     <message>
       <source>Last 14 days</source>
-      <translation type="unfinished">Last 14 days</translation>
+      <translation>آخر 14 يوم</translation>
     </message>
     <message>
       <source>Last 30 days</source>
-      <translation type="unfinished">Last 30 days</translation>
+      <translation>آخر 30 يوم</translation>
     </message>
     <message>
       <source>Last 3 months</source>
@@ -1061,15 +1061,15 @@
     </message>
     <message>
       <source>Month to date</source>
-      <translation type="unfinished">Month to date</translation>
+      <translation>من بداية الشهر حتى الآن</translation>
     </message>
     <message>
       <source>Quarter to date</source>
-      <translation type="unfinished">Quarter to date</translation>
+      <translation>من بداية الربع حتى الآن</translation>
     </message>
     <message>
       <source>All time</source>
-      <translation type="unfinished">All time</translation>
+      <translation>طوال الوقت</translation>
     </message>
   </context>
   <context>
@@ -1681,11 +1681,11 @@
     </message>
     <message>
       <source>Cancel</source>
-      <translation type="unfinished">Cancel</translation>
+      <translation>إلغاء</translation>
     </message>
     <message>
       <source>Confirm</source>
-      <translation type="unfinished">Confirm</translation>
+      <translation>تأكيد</translation>
     </message>
   </context>
   <context>

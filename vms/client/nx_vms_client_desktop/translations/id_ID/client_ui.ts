@@ -2378,8 +2378,8 @@ and click on the &quot;Search&quot; button</source>
       <translation>Akses Remote</translation>
     </message>
     <message>
-      <source>Enable hardware decoding</source>
-      <translation>Aktifkan decoding hardware</translation>
+      <source>Enable hardware acceleration</source>
+      <translation type="unfinished">Enable hardware acceleration</translation>
     </message>
   </context>
   <context>
