@@ -2375,8 +2375,8 @@ and click on the &quot;Search&quot; button</source>
         <translation></translation>
     </message>
     <message>
-        <source>Enable hardware decoding</source>
-        <translation></translation>
+        <source>Enable hardware acceleration</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
