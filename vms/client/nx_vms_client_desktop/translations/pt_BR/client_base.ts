@@ -4368,7 +4368,7 @@ Chave de licença: %2</translation>
     </message>
     <message>
       <source>2FA DISABLED</source>
-      <translation type="unfinished">2FA DISABLED</translation>
+      <translation>2FA DESATIVADA</translation>
     </message>
   </context>
   <context>
@@ -4725,7 +4725,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>Adaptive</source>
-      <translation type="unfinished">Adaptive</translation>
+      <translation>Adaptável</translation>
     </message>
   </context>
   <context>
