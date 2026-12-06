@@ -2377,7 +2377,7 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Enable hardware acceleration</source>
-      <translation type="unfinished">Enable hardware acceleration</translation>
+      <translation>Donanım hızlandırmayı etkinleştir</translation>
     </message>
   </context>
   <context>

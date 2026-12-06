@@ -2377,7 +2377,7 @@ và nhấp vào nút &quot;Tìm kiếm&quot;</translation>
     </message>
     <message>
       <source>Enable hardware acceleration</source>
-      <translation type="unfinished">Enable hardware acceleration</translation>
+      <translation>Kích hoạt Gia tốc Phần cứng</translation>
     </message>
   </context>
   <context>

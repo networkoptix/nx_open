@@ -2377,7 +2377,7 @@ og klikk på &quot;Søk&quot; knappen</translation>
     </message>
     <message>
       <source>Enable hardware acceleration</source>
-      <translation type="unfinished">Enable hardware acceleration</translation>
+      <translation>Aktiver maskinvareakselerasjon</translation>
     </message>
   </context>
   <context>

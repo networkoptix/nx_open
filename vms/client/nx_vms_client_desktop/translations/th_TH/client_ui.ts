@@ -2377,7 +2377,7 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Enable hardware acceleration</source>
-      <translation type="unfinished">Enable hardware acceleration</translation>
+      <translation>เปิดใช้งานการเร่งด้วยฮาร์ดแวร์</translation>
     </message>
   </context>
   <context>

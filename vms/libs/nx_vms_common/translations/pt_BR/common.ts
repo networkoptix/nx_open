@@ -1304,9 +1304,9 @@
     <message numerus="yes">
       <source>Days</source>
       <comment>Numerus: Capitalized full suffix for displaying days</comment>
-      <translation type="unfinished">
-        <numerusform>Days</numerusform>
-        <numerusform>Days</numerusform>
+      <translation>
+        <numerusform>Dias</numerusform>
+        <numerusform>Dias</numerusform>
       </translation>
     </message>
     <message numerus="yes">

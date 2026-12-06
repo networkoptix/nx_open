@@ -1046,7 +1046,7 @@
     </message>
     <message>
       <source>Connect to Site</source>
-      <translation type="unfinished">Connect to Site</translation>
+      <translation>Conectar ao sistema</translation>
     </message>
     <message>
       <source>Site Administration...</source>
@@ -1066,7 +1066,7 @@
     </message>
     <message>
       <source>Merge Sites...</source>
-      <translation type="unfinished">Merge Sites...</translation>
+      <translation>Mesclar sistemas...</translation>
     </message>
     <message>
       <source>Open in</source>
@@ -1615,7 +1615,7 @@ Chave de licença: %2</translation>
     <name>OauthLoginDialog</name>
     <message>
       <source>Connect to Site</source>
-      <translation type="unfinished">Connect to Site</translation>
+      <translation>Conectar ao sistema</translation>
     </message>
   </context>
   <context>
@@ -1953,7 +1953,7 @@ Chave de licença: %2</translation>
     </message>
     <message>
       <source>Phones</source>
-      <translation type="unfinished">Phones</translation>
+      <translation>Telefones</translation>
     </message>
     <message>
       <source>Emails</source>
@@ -2820,7 +2820,7 @@ Chave de licença: %2</translation>
     </message>
     <message>
       <source>Recording will stop and all Service Subscriptions will be removed</source>
-      <translation type="unfinished">Recording will stop and all Service Subscriptions will be removed</translation>
+      <translation>A gravação será interrompida e todas as assinaturas de serviço serão removidas</translation>
     </message>
     <message>
       <source>All %1 users will be removed from the site</source>
@@ -2837,7 +2837,7 @@ Chave de licença: %2</translation>
     </message>
     <message>
       <source>Existing data (site settings and archive) will be preserved</source>
-      <translation type="unfinished">Existing data (site settings and archive) will be preserved</translation>
+      <translation>Os dados existentes (definições do sistema e gravações) serão preservados</translation>
     </message>
     <message>
       <source>This action cannot be undone</source>
@@ -4595,7 +4595,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>Exclusive</source>
-      <translation type="unfinished">Exclusive</translation>
+      <translation>Exclusivo</translation>
     </message>
     <message>
       <source>Shared</source>
@@ -4603,7 +4603,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>Isolated</source>
-      <translation type="unfinished">Isolated</translation>
+      <translation>Isolado</translation>
     </message>
     <message>
       <source>The Site Servers have different read-write policies for the storage</source>
@@ -4767,11 +4767,11 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>Isolated</source>
-      <translation type="unfinished">Isolated</translation>
+      <translation>Isolado</translation>
     </message>
     <message>
       <source>Exclusive</source>
-      <translation type="unfinished">Exclusive</translation>
+      <translation>Exclusivo</translation>
     </message>
     <message>
       <source>Shared</source>
@@ -4799,7 +4799,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>Read-Write Policy</source>
-      <translation type="unfinished">Read-Write Policy</translation>
+      <translation>Política de Leitura-Escrita</translation>
     </message>
     <message>
       <source>Adaptive</source>
@@ -5804,7 +5804,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>Delete layout?</source>
-      <translation type="unfinished">Delete layout?</translation>
+      <translation>Excluir mosaico?</translation>
     </message>
     <message>
       <source>Delete user?</source>
@@ -7107,7 +7107,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     <name>nx::vms::client::desktop::CameraBookmarkSharingLinkDialog</name>
     <message>
       <source>Never expires</source>
-      <translation type="unfinished">Never expires</translation>
+      <translation>Nunca expira</translation>
     </message>
     <message>
       <source>Expired</source>
@@ -7123,30 +7123,30 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>No password protection</source>
-      <translation type="unfinished">No password protection</translation>
+      <translation>Sem proteção por senha</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::CameraBookmarkSharingSettingsDialog</name>
     <message>
       <source>No password protection</source>
-      <translation type="unfinished">No password protection</translation>
+      <translation>Sem proteção por senha</translation>
     </message>
     <message>
       <source>Expires in an hour</source>
-      <translation type="unfinished">Expires in an hour</translation>
+      <translation>Expira em uma hora</translation>
     </message>
     <message>
       <source>Expires in a day</source>
-      <translation type="unfinished">Expires in a day</translation>
+      <translation>Expira em um dia</translation>
     </message>
     <message>
       <source>Expires in a month</source>
-      <translation type="unfinished">Expires in a month</translation>
+      <translation>Expira em um mês</translation>
     </message>
     <message>
       <source>Never expires</source>
-      <translation type="unfinished">Never expires</translation>
+      <translation>Nunca expira</translation>
     </message>
   </context>
   <context>
@@ -8073,7 +8073,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>New Site</source>
-      <translation type="unfinished">New Site</translation>
+      <translation>Novo sistema</translation>
     </message>
   </context>
   <context>
@@ -9543,7 +9543,7 @@ Site performance is degraded.</translation>
     </message>
     <message>
       <source>Merge Sites</source>
-      <translation type="unfinished">Merge Sites</translation>
+      <translation>Mesclar sistemas</translation>
     </message>
     <message>
       <source>Enter your account password to merge Sites</source>
@@ -9623,7 +9623,7 @@ Site performance is degraded.</translation>
     </message>
     <message>
       <source>New Site</source>
-      <translation type="unfinished">New Site</translation>
+      <translation>Novo sistema</translation>
     </message>
     <message>
       <source>Site was not found.</source>
@@ -11794,7 +11794,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>Full Name</source>
-      <translation type="unfinished">Full Name</translation>
+      <translation>Nome completo</translation>
     </message>
     <message>
       <source>There is another user with this login. To avoid issues it is required for all users to have a unique login.</source>
@@ -12450,7 +12450,7 @@ This web page presented an untrusted certificate. It is not recommended to open 
     <name>nx::vms::client::desktop::entity_resource_tree::ResourceTreeEntityBuilder</name>
     <message>
       <source>New Site</source>
-      <translation type="unfinished">New Site</translation>
+      <translation>Novo sistema</translation>
     </message>
   </context>
   <context>
@@ -12501,7 +12501,7 @@ This web page presented an untrusted certificate. It is not recommended to open 
     </message>
     <message>
       <source>Other Sites</source>
-      <translation type="unfinished">Other Sites</translation>
+      <translation>Outros sistemas</translation>
     </message>
   </context>
   <context>
@@ -13046,7 +13046,7 @@ This web page presented an untrusted certificate. It is not recommended to open 
     </message>
     <message>
       <source>From</source>
-      <translation type="unfinished">From</translation>
+      <translation>De</translation>
     </message>
     <message>
       <source>Not contains keywords</source>

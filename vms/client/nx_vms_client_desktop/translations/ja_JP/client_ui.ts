@@ -2377,7 +2377,7 @@ and click on the &quot;Search&quot; button</source>
     </message>
     <message>
       <source>Enable hardware acceleration</source>
-      <translation type="unfinished">Enable hardware acceleration</translation>
+      <translation>ハードウェアアクセラレーションを有効化</translation>
     </message>
   </context>
   <context>

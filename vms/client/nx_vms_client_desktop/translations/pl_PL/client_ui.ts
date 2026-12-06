@@ -2377,7 +2377,7 @@ i kliknij przycisk &quot;Szukaj&quot;</translation>
     </message>
     <message>
       <source>Enable hardware acceleration</source>
-      <translation type="unfinished">Enable hardware acceleration</translation>
+      <translation>Włącz akcelerację sprzętową</translation>
     </message>
   </context>
   <context>
