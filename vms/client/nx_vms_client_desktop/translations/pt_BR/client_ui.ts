@@ -1583,7 +1583,7 @@
     </message>
     <message>
       <source>Merge Sites...</source>
-      <translation type="unfinished">Merge Sites...</translation>
+      <translation>Mesclar sistemas...</translation>
     </message>
     <message>
       <source>Take system name and settings from</source>
@@ -2234,7 +2234,7 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Administrators</source>
-      <translation type="unfinished">Administrators</translation>
+      <translation>Administradores</translation>
     </message>
     <message>
       <source>Available to</source>
@@ -2242,7 +2242,7 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Power Users</source>
-      <translation type="unfinished">Power Users</translation>
+      <translation>Usuários Avançados</translation>
     </message>
   </context>
   <context>
