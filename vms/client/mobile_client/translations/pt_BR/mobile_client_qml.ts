@@ -80,7 +80,7 @@
     <name>BetaFeaturesPage</name>
     <message>
       <source>Beta Features</source>
-      <translation type="unfinished">Beta Features</translation>
+      <translation>Recursos Beta</translation>
     </message>
     <message>
       <source>Video Download</source>
@@ -165,7 +165,7 @@
     <name>ChannelPartner</name>
     <message>
       <source>Channel Partner</source>
-      <translation type="unfinished">Channel Partner</translation>
+      <translation>Parceiro de canal</translation>
     </message>
   </context>
   <context>
@@ -177,7 +177,7 @@
     </message>
     <message>
       <source>Follow the steps of wizard</source>
-      <translation type="unfinished">Follow the steps of wizard</translation>
+      <translation>Siga as etapas do assistente</translation>
     </message>
     <message>
       <source>OK</source>
@@ -205,7 +205,7 @@
     <message>
       <source>Connect to %1 by site owner’s account</source>
       <comment>%1 is the cloud name (like &apos;Nx Cloud&apos;)</comment>
-      <translation type="unfinished">Connect to %1 by site owner’s account</translation>
+      <translation>Conecte-se a %1 com a conta de proprietário do sistema</translation>
     </message>
     <message>
       <source>Open Site Settings page and click &quot;change&quot; link next to the owner&apos;s name</source>
@@ -412,7 +412,7 @@
     </message>
     <message>
       <source>Filters</source>
-      <translation type="unfinished">Filters</translation>
+      <translation>Filtros</translation>
     </message>
     <message>
       <source>Details</source>
@@ -895,14 +895,14 @@
     <name>PresetSwitch</name>
     <message>
       <source>Select Preset</source>
-      <translation type="unfinished">Select Preset</translation>
+      <translation>Selecionar predefinição</translation>
     </message>
   </context>
   <context>
     <name>Presets</name>
     <message>
       <source>Select Preset</source>
-      <translation type="unfinished">Select Preset</translation>
+      <translation>Selecionar predefinição</translation>
     </message>
   </context>
   <context>
@@ -1010,7 +1010,7 @@
     <name>RangeSelector</name>
     <message>
       <source>From</source>
-      <translation type="unfinished">From</translation>
+      <translation>De</translation>
     </message>
     <message>
       <source>To</source>
@@ -1181,7 +1181,7 @@
     </message>
     <message>
       <source>Organizations</source>
-      <translation type="unfinished">Organizations</translation>
+      <translation>Organizações</translation>
     </message>
     <message>
       <source>Sites</source>
@@ -1193,7 +1193,7 @@
     </message>
     <message>
       <source>No Organizations</source>
-      <translation type="unfinished">No Organizations</translation>
+      <translation>Nenhuma organização</translation>
     </message>
     <message>
       <source>Log In</source>
@@ -1217,7 +1217,7 @@
     </message>
     <message>
       <source>No Sites</source>
-      <translation type="unfinished">No Sites</translation>
+      <translation>Nenhum sistema</translation>
     </message>
     <message>
       <source>How to connect?</source>
@@ -1225,7 +1225,7 @@
     </message>
     <message>
       <source>Folder is empty</source>
-      <translation type="unfinished">Folder is empty</translation>
+      <translation>Pasta está vazia</translation>
     </message>
     <message>
       <source>Access to Resources Denied</source>
@@ -1283,7 +1283,7 @@
     </message>
     <message>
       <source>Bookmark created</source>
-      <translation type="unfinished">Bookmark created</translation>
+      <translation>Marcador criado</translation>
     </message>
     <message>
       <source>Cannot share bookmark</source>
@@ -1322,19 +1322,19 @@
     </message>
     <message>
       <source>Expires in an hour</source>
-      <translation type="unfinished">Expires in an hour</translation>
+      <translation>Expira em uma hora</translation>
     </message>
     <message>
       <source>Expires in a day</source>
-      <translation type="unfinished">Expires in a day</translation>
+      <translation>Expira em um dia</translation>
     </message>
     <message>
       <source>Expires in a month</source>
-      <translation type="unfinished">Expires in a month</translation>
+      <translation>Expira em um mês</translation>
     </message>
     <message>
       <source>Never expires</source>
-      <translation type="unfinished">Never expires</translation>
+      <translation>Nunca expira</translation>
     </message>
     <message>
       <source>Shared link options</source>
@@ -1361,7 +1361,7 @@
     <name>SiteConnectionSheet</name>
     <message>
       <source>Connect to Site</source>
-      <translation type="unfinished">Connect to Site</translation>
+      <translation>Conectar ao sistema</translation>
     </message>
     <message>
       <source>Login</source>
@@ -1447,7 +1447,7 @@
     </message>
     <message>
       <source>PENDING</source>
-      <translation type="unfinished">PENDING</translation>
+      <translation>Pendente</translation>
     </message>
   </context>
   <context>
