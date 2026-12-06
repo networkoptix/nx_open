@@ -2899,7 +2899,7 @@ Press Alt + Click to follow object</translation>
     </message>
     <message>
       <source>Full Name</source>
-      <translation type="unfinished">Full Name</translation>
+      <translation>Nome completo</translation>
     </message>
     <message>
       <source>Email</source>
@@ -3005,7 +3005,7 @@ Press Alt + Click to follow object</translation>
     </message>
     <message>
       <source>Full Name</source>
-      <translation type="unfinished">Full Name</translation>
+      <translation>Nome completo</translation>
     </message>
     <message>
       <source>Account Settings</source>
@@ -3117,7 +3117,7 @@ Press Alt + Click to follow object</translation>
     </message>
     <message>
       <source>Duplicate</source>
-      <translation type="unfinished">Duplicate</translation>
+      <translation>Duplicar</translation>
     </message>
     <message>
       <source>Delete</source>
