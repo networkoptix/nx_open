@@ -3,17 +3,14 @@
 #include "nal_extradata.h"
 
 #include <nx/codec/h265/hevc_decoder_configuration_record.h>
-#include <nx/codec/nal_units.h>
 #include <nx/utils/log/log.h>
 
 namespace nx::media::nal {
 
 namespace {
 
-int getNalSize(const uint8_t* ptr)
-{
-    return (ptr[0] << 8) | ptr[1];
-}
+// avcC header: version, profile, profile compatibility, level, NAL length size.
+constexpr int kAvccHeaderSize = 5;
 
 void appendNalUnit(std::vector<uint8_t>& result, const uint8_t* data, int size)
 {
@@ -23,18 +20,51 @@ void appendNalUnit(std::vector<uint8_t>& result, const uint8_t* data, int size)
 
 } // namespace
 
-// TODO: Code duplication with "h264_utils.cpp".
+std::vector<NalUnitInfo> readH264NalUnitsFromExtraData(const uint8_t* extraData, int extraDataSize)
+{
+    std::vector<NalUnitInfo> result;
+    // Header, SPS count and PPS count.
+    if (!extraData || extraDataSize < kAvccHeaderSize + 2 || extraData[0] != 1)
+        return result;
+
+    const uint8_t* p = extraData + kAvccHeaderSize;
+    const uint8_t* const end = extraData + extraDataSize;
+
+    // Reads `count` NAL units, each prefixed by a 16-bit size. Empty units are skipped, so every
+    // returned unit has at least its header byte.
+    const auto readNalUnits = [&](int count)
+    {
+        for (int i = 0; i < count; ++i)
+        {
+            if (end - p < 2)
+                return false;
+            const int nalSize = (p[0] << 8) | p[1];
+            p += 2;
+            if (nalSize > end - p)
+                return false;
+            if (nalSize > 0)
+                result.push_back(NalUnitInfo{p, nalSize});
+            p += nalSize;
+        }
+        return true;
+    };
+
+    const int spsCount = *(p++) & 0x1f;
+    if (!readNalUnits(spsCount) || p >= end)
+        return result;
+
+    const int ppsCount = *(p++);
+    readNalUnits(ppsCount);
+    return result;
+}
+
 std::vector<uint8_t> readH264SeqHeaderFromExtraData(const uint8_t* extraData, int extraDataSize)
 {
     std::vector<uint8_t> result;
-    if (!extraData || extraDataSize < 8 || extraData[0] != 1)
+    if (!extraData || extraDataSize < kAvccHeaderSize || extraData[0] != 1)
         return result;
 
-    const uint8_t* p = extraData;
-    //sps & pps is in the extradata, parsing it...
-    //following code has been taken from libavcodec/h264.c
-
-    int lengthSizeMinusOne = (extraData[4] & 0x03);
+    const int lengthSizeMinusOne = extraData[4] & 0x03;
     if (lengthSizeMinusOne != 3)
     {
         NX_WARNING(NX_SCOPE_TAG, "Unsupported NAL length size: %1, TODO impl this",
@@ -42,32 +72,8 @@ std::vector<uint8_t> readH264SeqHeaderFromExtraData(const uint8_t* extraData, in
         return result;
     }
 
-    // Decode sps from avcC
-    int cnt = *(p + 5) & 0x1f; // Number of sps
-    p += 6;
-
-    for (int i = 0; i < cnt; i++)
-    {
-        const int nalsize = getNalSize(p);
-        p += 2; //skipping nalusize
-        if (nalsize > extraDataSize - (p - extraData))
-            break;
-        appendNalUnit(result, p, nalsize);
-        p += nalsize;
-    }
-
-    // Decode pps from avcC
-    cnt = *(p++); // Number of pps
-    for (int i = 0; i < cnt; ++i)
-    {
-        const int nalsize = getNalSize(p);
-        p += 2;
-        if (nalsize > extraDataSize - (p - extraData))
-            break;
-
-        appendNalUnit(result, p, nalsize);
-        p += nalsize;
-    }
+    for (const auto& nalUnit: readH264NalUnitsFromExtraData(extraData, extraDataSize))
+        appendNalUnit(result, nalUnit.data, nalUnit.size);
     return result;
 }
 

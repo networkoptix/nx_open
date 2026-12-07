@@ -2,22 +2,18 @@
 
 #include "h264_utils.h"
 
-#include <nx/codec/h264/sequence_parameter_set.h>
 #include <nx/codec/h264/picture_parameter_set.h>
+#include <nx/codec/h264/sequence_parameter_set.h>
+#include <nx/codec/nal_extradata.h>
 #include <nx/codec/nal_units.h>
-#include <nx/utils/string.h>
 #include <nx/utils/log/log.h>
+#include <nx/utils/string.h>
 
 namespace nx::media::h264 {
 
 namespace {
 
 constexpr int kMaxHexDumpLength = 128;
-
-int getNalSize(const uint8_t* ptr)
-{
-    return (ptr[0] << 8) | ptr[1];
-}
 
 int parseSpsId(const uint8_t* data, int size)
 {
@@ -59,53 +55,6 @@ void truncateMap(std::map<int, nal::NalUnitInfo>* nals, int maxSize, const char*
 
 } // namespace
 
-// TODO: Code duplication with "h264_mp4_to_annexb.cpp".
-/**
- * @param data data->context should not be null.
- */
-std::vector<nal::NalUnitInfo> readNalUnitsFromExtraData(
-    const uint8_t* extradata, int extradataSize)
-{
-    std::vector<nal::NalUnitInfo> result;
-    const uint8_t* p = extradata;
-
-    //sps & pps is in the extradata, parsing it...
-    //following code has been taken from libavcodec/h264.c
-
-    // prefix is unit len
-    //const int reqUnitSize = (data->context->ctx()->extradata[4] & 0x03) + 1;
-    /* sps and pps in the avcC always have length coded with 2 bytes,
-    * so put a fake nal_length_size = 2 while parsing them */
-    //int nal_length_size = 2;
-
-    // Decode sps from avcC
-    int cnt = *(p + 5) & 0x1f; // Number of sps
-    p += 6;
-
-    for (int i = 0; i < cnt; i++)
-    {
-        const int nalsize = getNalSize(p);
-        p += 2; //skipping nalusize
-        if (nalsize > extradataSize - (p - extradata))
-            break;
-        result.emplace_back(nal::NalUnitInfo{p, nalsize});
-        p += nalsize;
-    }
-
-    // Decode pps from avcC
-    cnt = *(p++); // Number of pps
-    for (int i = 0; i < cnt; ++i)
-    {
-        const int nalsize = getNalSize(p);
-        p += 2;
-        if (nalsize > extradataSize - (p - extradata))
-            break;
-        result.emplace_back(nal::NalUnitInfo{p, nalsize});
-        p += nalsize;
-    }
-    return result;
-}
-
 bool isExtradataInMp4Format(const QnCompressedVideoData* data)
 {
     return data->context &&
@@ -117,7 +66,10 @@ bool extractSps(const QnCompressedVideoData* data, SequenceParameterSet& sps)
 {
     std::vector<nal::NalUnitInfo> nalUnits;
     if (isExtradataInMp4Format(data))
-        nalUnits = readNalUnitsFromExtraData(data->context->getExtradata(), data->context->getExtradataSize());
+    {
+        nalUnits = nal::readH264NalUnitsFromExtraData(
+            data->context->getExtradata(), data->context->getExtradataSize());
+    }
     else
         nalUnits = nal::findNalUnitsAnnexB((const uint8_t*)data->data(), data->dataSize());
 
