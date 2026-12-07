@@ -477,20 +477,20 @@ void ScheduleSettingsWidget::setupRecordingAndMetadataTypeControls(
         case MetadataRadioButton::objects:
             ui->objectsMetadataRadioButton->setChecked(true);
             ui->labelMetadataOnly->setText(tr("Objects Only"));
-            ui->labelMetadataPlusLQ->setText(tr("Objects\n + Low-Res"));
+            ui->labelMetadataPlusLQ->setText(tr("Objects\n + Lo-Res"));
             break;
 
         case MetadataRadioButton::both:
             ui->motionAndObjectsMetadataRadioButton->setChecked(true);
             ui->labelMetadataOnly->setText(tr("Motion, Objects"));
-            ui->labelMetadataPlusLQ->setText(tr("Motion, Objects\n + Low-Res"));
+            ui->labelMetadataPlusLQ->setText(tr("Motion, Objects\n + Lo-Res"));
             break;
 
         case MetadataRadioButton::motion:
         default:
             ui->motionMetadataRadioButton->setChecked(true);
             ui->labelMetadataOnly->setText(tr("Motion Only"));
-            ui->labelMetadataPlusLQ->setText(tr("Motion\n + Low-Res"));
+            ui->labelMetadataPlusLQ->setText(tr("Motion\n + Lo-Res"));
             break;
     }
 
