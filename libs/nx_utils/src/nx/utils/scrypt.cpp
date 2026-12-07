@@ -83,7 +83,9 @@ std::string encodeOrThrow(
     if (EVP_PKEY_CTX_set1_pbe_pass(context.get(), password.c_str(), password.size()) <= 0)
         throw Exception("Unable to set SCrypt password");
 
-    if (EVP_PKEY_CTX_set1_scrypt_salt(context.get(), salt.c_str(), salt.size()) <= 0)
+    if (EVP_PKEY_CTX_set1_scrypt_salt(
+            context.get(), reinterpret_cast<const unsigned char*>(salt.data()), salt.size())
+        <= 0)
         throw Exception("Unable to set SCrypt salt");
 
     size_t size = options.keySize;

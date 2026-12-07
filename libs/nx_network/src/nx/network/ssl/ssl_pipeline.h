@@ -115,6 +115,7 @@ private:
     bool m_readThirsty = false;
     bool m_writeThirsty = false;
     bool m_eof = false;
+    bool m_inputEof = false;
     bool m_failed = false;
     VerifyCertificateChainCallback m_verifyCertificateChainCallback;
     std::atomic<bool> m_isPausePending = false;

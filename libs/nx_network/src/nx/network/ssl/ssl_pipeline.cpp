@@ -185,6 +185,10 @@ void Pipeline::initSslBio(std::shared_ptr<SSL_CTX> context)
 
     m_context->configure(m_ssl.get());
 
+    // Since OpenSSL 3, a connection closed without close_notify is an error by default. Many peers
+    // (e.g. devices) do not send close_notify, so it is still taken for the end of data.
+    SSL_set_options(m_ssl.get(), SSL_OP_IGNORE_UNEXPECTED_EOF);
+
     SSL_set_ex_data(m_ssl.get(), kSslExDataThisIndex, this);
 
     SSL_set0_rbio(m_ssl.get(), rbio); //< SSL will free bio when freed.
@@ -247,6 +251,8 @@ int Pipeline::bioRead(void* buffer, unsigned int bufferLen)
 {
     const auto resultCode = m_inputStream->read(buffer, bufferLen);
     m_readThirsty = (resultCode == utils::bstream::StreamIoError::wouldBlock) || (resultCode == 0);
+    if (resultCode == 0)
+        m_inputEof = true;
     return resultCode;
 }
 
@@ -356,17 +362,12 @@ void Pipeline::analyzeSslErrorQueue(bool* fatalErrorFound)
     {
         ERR_error_string_n(errCode, errText, sizeof(errText));
 
-        // NOTE: During handshake considering every error to be fatal since re-handshake is not
-        // implemented and is pretty much useless.
-        if (ERR_FATAL_ERROR(errCode) || m_state < State::handshakeDone)
-        {
-            NX_DEBUG(this, "SSL fatal error %1. %2", errCode, errText);
-            *fatalErrorFound = true;
-        }
-        else
-        {
-            NX_VERBOSE(this, "SSL non fatal error %1. %2", errCode, errText);
-        }
+        // SSL_ERROR_SSL is non-recoverable (see SSL_get_error(3)), so every queued error is
+        // fatal. ERR_FATAL_ERROR() cannot be used to tell otherwise: since OpenSSL 3 it is set
+        // only for internal errors like a malloc failure, so e.g. "protocol is shutdown" or
+        // "unexpected eof while reading" would be treated as recoverable and eof never reported.
+        NX_DEBUG(this, "SSL fatal error %1. %2", errCode, errText);
+        *fatalErrorFound = true;
     }
 }
 
@@ -376,14 +377,14 @@ void Pipeline::analyzeSslErrorQueue(bool* fatalErrorFound)
 int Pipeline::bioRead(BIO* b, char* out, int outl)
 {
     Pipeline* sslSock = static_cast<Pipeline*>(BIO_get_app_data(b));
+    // A retry flag left from a previous call would make OpenSSL ignore the result, e.g. EOF.
+    BIO_clear_retry_flags(b);
     int resultCode = sslSock->bioRead(out, outl);
     if (resultCode >= 0)
         return resultCode;
 
     if (resultCode == utils::bstream::StreamIoError::wouldBlock)
         BIO_set_retry_read(b);
-    else if (resultCode < 0)
-        BIO_clear_retry_flags(b);
 
     return -1;
 }
@@ -391,14 +392,14 @@ int Pipeline::bioRead(BIO* b, char* out, int outl)
 int Pipeline::bioWrite(BIO* b, const char* in, int inl)
 {
     Pipeline* sslSock = static_cast<Pipeline*>(BIO_get_app_data(b));
+    // A retry flag left from a previous call would make OpenSSL ignore the result, e.g. EOF.
+    BIO_clear_retry_flags(b);
     int resultCode = sslSock->bioWrite(in, inl);
     if (resultCode >= 0)
         return resultCode;
 
     if (resultCode == utils::bstream::StreamIoError::wouldBlock)
         BIO_set_retry_write(b);
-    else if (resultCode < 0)
-        BIO_clear_retry_flags(b);
 
     return -1;
 }
@@ -430,6 +431,12 @@ long Pipeline::bioCtrl(BIO* bio, int cmd, long num, void* /*ptr*/)
         case BIO_CTRL_FLUSH:
             resultCode = 1;
             break;
+        case BIO_CTRL_EOF:
+        {
+            const auto pipeline = static_cast<Pipeline*>(BIO_get_app_data(bio));
+            resultCode = pipeline && pipeline->m_inputEof ? 1 : 0;
+            break;
+        }
         default:
             resultCode = 0;
             break;

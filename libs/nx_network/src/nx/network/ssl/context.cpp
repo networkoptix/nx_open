@@ -4,17 +4,17 @@
 
 #ifdef ENABLE_SSL
 
-#include <memory>
-#include <mutex>
+    #include <memory>
+    #include <mutex>
 
-#include <openssl/ssl.h>
+    #include <openssl/ssl.h>
 
-#include <nx/network/nx_network_ini.h>
-#include <nx/utils/log/assert.h>
-#include <nx/utils/log/log.h>
-#include <nx/utils/std/algorithm.h>
-#include <nx/utils/std/cppnx.h>
-#include <nx/utils/string.h>
+    #include <nx/network/nx_network_ini.h>
+    #include <nx/utils/log/assert.h>
+    #include <nx/utils/log/log.h>
+    #include <nx/utils/std/algorithm.h>
+    #include <nx/utils/std/cppnx.h>
+    #include <nx/utils/string.h>
 
 namespace nx::network::ssl {
 
@@ -93,7 +93,7 @@ Context::Context():
     m_clientContext = std::shared_ptr<SSL_CTX>(
         SSL_CTX_new(SSLv23_client_method()),
         &SSL_CTX_free);
-    SSL_CTX_set_options(m_clientContext.get(), 0);
+    SSL_CTX_set_options(m_clientContext.get(), SSL_OP_LEGACY_SERVER_CONNECT);
     auto verifyParam = nx::wrapUnique(X509_VERIFY_PARAM_new(), &X509_VERIFY_PARAM_free);
     X509_VERIFY_PARAM_set_flags(verifyParam.get(), X509_V_FLAG_PARTIAL_CHAIN);
     SSL_CTX_set1_param(m_clientContext.get(), verifyParam.get());

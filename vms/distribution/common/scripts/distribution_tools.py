@@ -120,7 +120,7 @@ def ffmpeg_files(source_dir):
 
 def openssl_files(source_dir):
     if is_windows():
-        templates = ['libcrypto-1_1-x64', 'libssl-1_1-x64']
+        templates = ['libcrypto-3-x64', 'libssl-3-x64']
     else:
         templates = ['crypto*', 'ssl*']
 

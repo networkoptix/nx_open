@@ -276,14 +276,13 @@ static bool getSubjectAltNamesText(const X509* x509, std::string* result)
     if (!buf)
         return false;
 
-    if (buf->length < 3)
-    {
-        *result = "";
-        return true;
-    }
+    std::string_view text(buf->data, buf->length);
+    // Before OpenSSL 3, GENERAL_NAME_print() appended '\n' after an IPv6 address.
+    if (text.ends_with('\n'))
+        text.remove_suffix(1);
 
-    // Remove leading comma and tailing '\n'.
-    *result = std::string(buf->data + 2, buf->length - 3);
+    // Remove the leading comma.
+    *result = text.size() > 2 ? std::string(text.substr(2)) : std::string();
     return true;
 }
 

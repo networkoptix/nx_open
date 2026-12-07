@@ -8,8 +8,8 @@
         <ComponentGroup Id="OpenSslLibrariesComponentGroup"
                 Source="${bin_source_dir}"
                 Directory="InstallDirRoot">
-            <Component><File Name="libcrypto-1_1-x64.dll" KeyPath="yes" DiskId="2"/></Component>
-            <Component><File Name="libssl-1_1-x64.dll" KeyPath="yes" DiskId="2"/></Component>
+            <Component><File Name="libcrypto-3-x64.dll" KeyPath="yes" DiskId="2"/></Component>
+            <Component><File Name="libssl-3-x64.dll" KeyPath="yes" DiskId="2"/></Component>
         </ComponentGroup>
     </Fragment>
 </Wix>

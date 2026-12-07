@@ -179,8 +179,8 @@ copyLibs()
         libswscale.so.9
         libswresample.so.6
 
-        libcrypto.so.1.1
-        libssl.so.1.1
+        libcrypto.so.3
+        libssl.so.3
 
         libicuuc.so.74
         libicudata.so.74

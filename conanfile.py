@@ -198,9 +198,9 @@ class NxOpenConan(ConanFile):
     def build_requirements(self):
         self.tool_requires("qt-host/6.11.1" "#7a3afd05696cd10e405f0bd38a7c4a09")
         self.tool_requires("protobuf/5.27.0" "#56d591557e0fc6a4356fc1dbc6ffbe56")
-        self.tool_requires("grpc/1.67.1" "#af343deb43728d9f31d2a7c9fc0728f5")
+        self.tool_requires("grpc/1.67.1" "#9ec6c393593dbf37a63241e09660d019")
         self.tool_requires("abseil/20240116.2" "#129b9a5c87da55d656811cb53e915b41")
-        self.tool_requires("openssl/1.1.1q" "#3e617c7677392516b6e617f698692fc4")
+        self.tool_requires("openssl/3.5.9" "#2cecfaf104cbf0db3bf84575e8317a90")
 
         if not self.isEmscripten:
             self.tool_requires("apidoctool/3.0" "#02ae3ddf972d89e3bcff43e0f35926d9")
@@ -242,19 +242,19 @@ class NxOpenConan(ConanFile):
 
             self.requires("prometheus-cpp/1.1.0" "#ea9b101cb785943adb40ad82eda7856c")
 
-            self.requires("opentelemetry-cpp/1.17.0" "#183f60506ee6fae5b404f14ecd9d52b8")
+            self.requires("opentelemetry-cpp/1.17.0" "#5a883e779a8df35630eced9f447d8521")
             # OpenTelemetry dependencies.
             self.requires("c-ares/1.34.3" "#1f1b2f929424608c837837ea6379ae15")
             self.requires("protobuf/5.27.0" "#56d591557e0fc6a4356fc1dbc6ffbe56")
-            self.requires("grpc/1.67.1" "#af343deb43728d9f31d2a7c9fc0728f5")
+            self.requires("grpc/1.67.1" "#9ec6c393593dbf37a63241e09660d019")
             self.requires("abseil/20240116.2" "#daa8cf35bf7547e3f64ad99a2cbbc02f")
             self.requires("re2/20230301" "#5504bfc6731b5c7a12ff524a6b2205c1")
             self.requires("opentelemetry-proto/1.3.2" "#14665af6359f2a239e81925285e5b654")
 
         self.requires("boost/1.89.0" "#130a884f1529433238f4f2dc98d94ac8")
         self.requires(f"ffmpeg/{self.ffmpeg_version_and_revision}")
-        self.requires("openssl/1.1.1q" "#3e617c7677392516b6e617f698692fc4")
-        self.requires("qt/6.11.1" "#ba4200c04a2d6964e682e19d6f750847")
+        self.requires("openssl/3.5.9" "#2cecfaf104cbf0db3bf84575e8317a90")
+        self.requires("qt/6.11.1" "#2a2349ff8770927839f976b74015126b")
         self.requires("rapidjson/cci.20230929" "#9d79a3f161df66fa32001bb500c0898d")
         self.requires("zlib/1.3.1" "#a5b1285cce3a94ea5d51b5d60c1a1fbe")
 
@@ -266,7 +266,7 @@ class NxOpenConan(ConanFile):
             self.requires("libmp3lame/3.100" "#da13ecbaf0d06421ae586b7226d985ad")
             self.requires("roboto-fonts/1.0" "#1bff09c31c4d334f27795653e0f4b2bb")
             self.requires("perfetto/47.0" "#fefcb910df242e7dca2a309cac9396cb")
-            self.requires("crashpad/cci.20250729" "#9858832f924a8a2391757fb3045dd2d6")
+            self.requires("crashpad/cci.20250729" "#a97d5dd7b81db94ff78c018d2b2657cc")
 
         if self.settings.os not in ("Android", "iOS", "Emscripten"):
             # FFmpeg dependencies.

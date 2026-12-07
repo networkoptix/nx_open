@@ -1298,7 +1298,7 @@ private:
 
         ClientSyncSslSocket sslSocket(std::move(tcpSocket));
         SSL_set_min_proto_version(sslSocket.ssl(), protocol);
-        SSL_set_max_proto_version(sslSocket.ssl(), protocol + 1);
+        SSL_set_max_proto_version(sslSocket.ssl(), protocol);
 
         return sslSocket.performHandshake();
     }
@@ -1308,11 +1308,13 @@ TEST_F(SslSocketProtocolSet, protocol_list_can_be_modified_in_runtime)
 {
     // Server is already listening.
 
-    setServerProtocolList("tls1_1|tls1_2");
-    assertConnectionCanBeEstablishedUsingProtocol(TLS1_VERSION);
+    // TLS 1.0 and 1.1 are not used here: since OpenSSL 3 they are rejected at the default
+    // security level regardless of the protocol list.
+    setServerProtocolList("tls1_2|tls1_3");
+    assertConnectionCanBeEstablishedUsingProtocol(TLS1_2_VERSION);
 
-    setServerProtocolList("tls1_2");
-    assertConnectionCannotBeEstablishedUsingProtocol(TLS1_VERSION);
+    setServerProtocolList("tls1_3");
+    assertConnectionCannotBeEstablishedUsingProtocol(TLS1_2_VERSION);
 }
 
 //-------------------------------------------------------------------------------------------------

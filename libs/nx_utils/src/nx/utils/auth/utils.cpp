@@ -4,11 +4,63 @@
 
 #include <QCryptographicHash>
 
-#include <openssl/hmac.h>
+#include <openssl/core_names.h>
+#include <openssl/evp.h>
 
 #include <nx/utils/std/cppnx.h>
 
 namespace nx::utils::auth {
+
+namespace {
+
+/** @return Empty buffer on failure. */
+Buffer hmac(const char* digestName,
+    std::string_view key,
+    const std::vector<std::string_view>& messageParts)
+{
+    // Fetching an algorithm is relatively expensive in OpenSSL 3, so it is done only once.
+    static const auto mac =
+        nx::wrapUnique(EVP_MAC_fetch(nullptr, OSSL_MAC_NAME_HMAC, nullptr), &EVP_MAC_free);
+    if (!mac)
+        return {};
+
+    const auto ctx = nx::wrapUnique(EVP_MAC_CTX_new(mac.get()), &EVP_MAC_CTX_free);
+    if (!ctx)
+        return {};
+
+    const OSSL_PARAM params[] = {
+        OSSL_PARAM_construct_utf8_string(
+            OSSL_MAC_PARAM_DIGEST, const_cast<char*>(digestName), /*bsize*/ 0),
+        OSSL_PARAM_construct_end(),
+    };
+    if (!EVP_MAC_init(
+            ctx.get(), reinterpret_cast<const unsigned char*>(key.data()), key.size(), params))
+    {
+        return {};
+    }
+
+    for (const auto& part: messageParts)
+    {
+        if (!EVP_MAC_update(
+                ctx.get(), reinterpret_cast<const unsigned char*>(part.data()), part.size()))
+        {
+            return {};
+        }
+    }
+
+    Buffer result(EVP_MAX_MD_SIZE, 0);
+    size_t len = 0;
+    if (!EVP_MAC_final(
+            ctx.get(), reinterpret_cast<unsigned char*>(result.data()), &len, result.size()))
+    {
+        return {};
+    }
+
+    result.resize(len);
+    return result;
+}
+
+} // namespace
 
 char encodeFiveBits(const char c)
 {
@@ -140,31 +192,12 @@ Buffer hmacSha1(
     std::string_view key,
     const std::vector<std::string_view>& messageParts)
 {
-    unsigned int len = 0;
-    Buffer result(20, 0);
-
-    auto ctx = nx::wrapUnique(HMAC_CTX_new(), &HMAC_CTX_free);
-    HMAC_Init_ex(ctx.get(), key.data(), key.size(), EVP_sha1(), nullptr);
-    for (const auto& part: messageParts)
-        HMAC_Update(ctx.get(), (const unsigned char*) part.data(), part.size());
-    HMAC_Final(ctx.get(), (unsigned char*) result.data(), &len);
-
-    result.resize(len);
-    return result;
+    return hmac(OSSL_DIGEST_NAME_SHA1, key, messageParts);
 }
 
 Buffer hmacSha256(std::string_view key, std::string_view baseString)
 {
-    unsigned int len;
-    Buffer result(32, 0);
-
-    auto ctx = nx::wrapUnique(HMAC_CTX_new(), &HMAC_CTX_free);
-    HMAC_Init_ex(ctx.get(), key.data(), key.size(), EVP_sha256(), nullptr);
-    HMAC_Update(ctx.get(), (const unsigned char*) baseString.data(), baseString.size());
-    HMAC_Final(ctx.get(), (unsigned char*) &*result.begin(), &len);
-
-    result.resize(len);
-    return result;
+    return hmac(OSSL_DIGEST_NAME_SHA2_256, key, {baseString});
 }
 
 
