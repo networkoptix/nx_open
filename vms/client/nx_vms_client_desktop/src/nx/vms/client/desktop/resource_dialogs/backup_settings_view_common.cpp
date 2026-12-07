@@ -69,7 +69,7 @@ public:
                 return tr("High-Res");
 
             case CameraBackupLowQuality:
-                return tr("Low-Res");
+                return tr("Lo-Res");
 
             case CameraBackupBoth:
                 return tr("All streams");
