@@ -244,7 +244,7 @@ EventPanel::Private::Private(EventPanel* q):
                 if (isActive)
                     m_tabs->setCurrentWidget(data.tab);
                 else if (m_tabs->currentWidget() == data.tab)
-                    setCurrentTab(Tab::notifications, /*updateRequestedTab=*/false);
+                    setCurrentTab(Tab::notifications);
             });
     }
 
