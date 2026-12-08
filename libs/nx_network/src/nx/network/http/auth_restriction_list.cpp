@@ -31,6 +31,11 @@ AuthMethods AuthMethodRestrictionList::getAllowedAuthMethods(
             allowedMethods &= ~rule.methods;
     }
 
+    // A REST handler executes the method named by X-Method-Override, not the one of the request
+    // line matched by the rules above, so such a request is never let in without credentials.
+    if (request.headers.contains("X-Method-Override"))
+        allowedMethods.setFlag(AuthMethod::noAuth, false);
+
     // Allow auth without csrf for all requests proxied by server to the camera (see: VMS-16773).
     if (!request.getCookieValue(Qn::CAMERA_GUID_HEADER_NAME).empty())
         allowedMethods |= AuthMethod::allowWithoutCsrf;
