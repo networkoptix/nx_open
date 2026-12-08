@@ -10427,30 +10427,12 @@ Anda masih dapat mengubah kualitas dan FPS langsung di kamera.</translation>
       <translation>Gerakan, Objek</translation>
     </message>
     <message>
-      <source>Motion, Objects
- + Low-Res</source>
-      <translation>Gerakan, Objek
- + Resolusi Rendah</translation>
-    </message>
-    <message>
       <source>Objects Only</source>
       <translation>Hanya Objek</translation>
     </message>
     <message>
-      <source>Objects
- + Low-Res</source>
-      <translation>Objek
- + Resolusi Rendah</translation>
-    </message>
-    <message>
       <source>Motion Only</source>
       <translation>Motion Only</translation>
-    </message>
-    <message>
-      <source>Motion
- + Low-Res</source>
-      <translation>Gerakan
- + Resolusi Rendah</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected devices</source>
@@ -10503,6 +10485,24 @@ Anda masih dapat mengubah kualitas dan FPS langsung di kamera.</translation>
     <message>
       <source>Motion detection is disabled for this I/O module</source>
       <translation>Deteksi gerakan dinonaktifkan untuk modul I/O ini</translation>
+    </message>
+    <message>
+      <source>Objects
+ + Lo-Res</source>
+      <translation type="unfinished">Objects
+ + Lo-Res</translation>
+    </message>
+    <message>
+      <source>Motion, Objects
+ + Lo-Res</source>
+      <translation type="unfinished">Motion, Objects
+ + Lo-Res</translation>
+    </message>
+    <message>
+      <source>Motion
+ + Lo-Res</source>
+      <translation type="unfinished">Motion
+ + Lo-Res</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected I/O modules</source>
@@ -12091,8 +12091,8 @@ Kami menyarankan Anda untuk tidak membuka halaman web ini. Jika Anda memahami ri
       <translation>Resolusi Tinggi</translation>
     </message>
     <message>
-      <source>Low-Res</source>
-      <translation>Resolusi Rendah</translation>
+      <source>Lo-Res</source>
+      <translation type="unfinished">Lo-Res</translation>
     </message>
     <message>
       <source>All streams</source>

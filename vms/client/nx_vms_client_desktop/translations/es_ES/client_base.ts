@@ -10584,29 +10584,12 @@ Aún puedes cambiar calidad y FPS directamente en la cámara.</translation>
       <translation>Movimiento, objetos</translation>
     </message>
     <message>
-      <source>Motion, Objects
- + Low-Res</source>
-      <translation>Movimiento, objetos
- + baja resolución</translation>
-    </message>
-    <message>
       <source>Objects Only</source>
       <translation>Solo objetos</translation>
     </message>
     <message>
-      <source>Objects
- + Low-Res</source>
-      <translation>Objetos
- + Baja Res</translation>
-    </message>
-    <message>
       <source>Motion Only</source>
       <translation>Sólo con Movimiento</translation>
-    </message>
-    <message>
-      <source>Motion
- + Low-Res</source>
-      <translation>Movimiento + Baja-Res</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected devices</source>
@@ -10659,6 +10642,24 @@ Aún puedes cambiar calidad y FPS directamente en la cámara.</translation>
     <message>
       <source>Motion detection is disabled for this I/O module</source>
       <translation>La detección de movimiento está desactivada para este módulo de E/S</translation>
+    </message>
+    <message>
+      <source>Objects
+ + Lo-Res</source>
+      <translation type="unfinished">Objects
+ + Lo-Res</translation>
+    </message>
+    <message>
+      <source>Motion, Objects
+ + Lo-Res</source>
+      <translation type="unfinished">Motion, Objects
+ + Lo-Res</translation>
+    </message>
+    <message>
+      <source>Motion
+ + Lo-Res</source>
+      <translation type="unfinished">Motion
+ + Lo-Res</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected I/O modules</source>
@@ -12269,8 +12270,8 @@ Le recomendamos que no abra esta página web. Si comprende los riesgos, puede ab
       <translation>Alta Resolución</translation>
     </message>
     <message>
-      <source>Low-Res</source>
-      <translation>Baja resolución</translation>
+      <source>Lo-Res</source>
+      <translation type="unfinished">Lo-Res</translation>
     </message>
     <message>
       <source>All streams</source>

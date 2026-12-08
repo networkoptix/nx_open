@@ -10427,30 +10427,12 @@ Bạn vẫn có thể thay đổi chất lượng và FPS trực tiếp trên ca
       <translation>Chuyển động, Đối tượng</translation>
     </message>
     <message>
-      <source>Motion, Objects
- + Low-Res</source>
-      <translation>Chuyển động, Đối tượng
- + Độ phân giải thấp</translation>
-    </message>
-    <message>
       <source>Objects Only</source>
       <translation>Chỉ đối tượng</translation>
     </message>
     <message>
-      <source>Objects
- + Low-Res</source>
-      <translation>Đối tượng
- + Độ phân giải thấp</translation>
-    </message>
-    <message>
       <source>Motion Only</source>
       <translation>Chỉ chuyển động</translation>
-    </message>
-    <message>
-      <source>Motion
- + Low-Res</source>
-      <translation>Chuyển động
- + Độ phân giải thấp</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected devices</source>
@@ -10503,6 +10485,24 @@ Bạn vẫn có thể thay đổi chất lượng và FPS trực tiếp trên ca
     <message>
       <source>Motion detection is disabled for this I/O module</source>
       <translation>Tính năng phát hiện chuyển động bị tắt đối với mô-đun I/O này</translation>
+    </message>
+    <message>
+      <source>Objects
+ + Lo-Res</source>
+      <translation type="unfinished">Objects
+ + Lo-Res</translation>
+    </message>
+    <message>
+      <source>Motion, Objects
+ + Lo-Res</source>
+      <translation type="unfinished">Motion, Objects
+ + Lo-Res</translation>
+    </message>
+    <message>
+      <source>Motion
+ + Lo-Res</source>
+      <translation type="unfinished">Motion
+ + Lo-Res</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected I/O modules</source>
@@ -12091,8 +12091,8 @@ Chúng tôi khuyến nghị bạn không nên mở trang web này. Nếu bạn h
       <translation>Độ phân giải cao</translation>
     </message>
     <message>
-      <source>Low-Res</source>
-      <translation>Độ phân giải thấp</translation>
+      <source>Lo-Res</source>
+      <translation type="unfinished">Lo-Res</translation>
     </message>
     <message>
       <source>All streams</source>
