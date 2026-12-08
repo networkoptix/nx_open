@@ -5,6 +5,7 @@
 #include <chrono>
 #include <map>
 #include <string>
+#include <string_view>
 
 #include <nx/json_rpc/messages.h>
 #include <nx/reflect/json.h>
@@ -73,6 +74,12 @@ struct Context
 
 } // namespace json_rpc
 
+/**
+ * Names the method a request executes when the client cannot send it as the method of the
+ * request line. A server applies it to the request line before authentication.
+ */
+constexpr std::string_view kMethodOverrideHeader = "X-Method-Override";
+
 // TODO: Either make it movable, or `enable_shared_from_this`.
 struct NX_NETWORK_REST_API Request
 {
@@ -129,9 +136,8 @@ public:
     Request& operator=(Request&&) = delete;
 
     /**
-     * Method from request, may be overwritten by:
-     * - X-Method-Override header.
-     * - method_ URL param if ini config allows it.
+     * Method of the request line, unless the X-Method-Override header names another one, or the
+     * method the JSON-RPC request stands for.
      */
     const nx::network::http::Method& method() const;
 
