@@ -2,12 +2,12 @@
 
 #include "experimental_tunnel_client.h"
 
+#include <nx/network/separate_up_down_channel_delegate.h>
 #include <nx/network/url/url_builder.h>
 #include <nx/utils/uuid.h>
 
 #include "../../rest/http_rest_client.h"
 #include "request_paths.h"
-#include "separate_up_down_channel_delegate.h"
 
 namespace nx::network::http::tunneling::detail {
 

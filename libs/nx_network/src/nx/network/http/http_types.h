@@ -545,6 +545,7 @@ namespace header {
 inline constexpr char kAccept[] = "Accept";
 inline constexpr char kAcceptLanguage[] = "Accept-Language";
 inline constexpr char kAuthorization[] = "Authorization";
+inline constexpr char kCacheControl[] = "Cache-Control";
 inline constexpr char kConnection[] = "Connection";
 inline constexpr char kContentDisposition[] = "Content-Disposition";
 inline constexpr char kContentLength[] = "Content-Length";
@@ -554,6 +555,7 @@ inline constexpr char kHost[] = "Host";
 inline constexpr char kIfMatch[] = "If-Match";
 inline constexpr char kIfNoneMatch[] = "If-None-Match";
 inline constexpr char kKeepAlive[] = "Keep-Alive";
+inline constexpr char kPragma[] = "Pragma";
 inline constexpr char kUserAgent[] = "User-Agent";
 
 inline constexpr char kAmznTraceId[] = "X-Amzn-Trace-Id";

@@ -8,6 +8,7 @@
 
 #include <nx/network/aio/repetitive_timer.h>
 #include <nx/network/debug/object_instance_counter.h>
+#include <nx/network/separate_up_down_channel_delegate.h>
 #include <nx/network/url/url_parse_helper.h>
 #include <nx/utils/elapsed_timer_pool.h>
 #include <nx/utils/log/log.h>
@@ -21,7 +22,6 @@
 #include "../abstract_tunnel_authorizer.h"
 #include "basic_custom_tunnel_server.h"
 #include "request_paths.h"
-#include "separate_up_down_channel_delegate.h"
 
 namespace nx::network::http::tunneling::detail {
 
