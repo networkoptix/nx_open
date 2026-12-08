@@ -12,12 +12,12 @@ public:
     /**
      * Construct crop filter with fixed size
      */
-    QnCropImageFilter(const QRect& rect, bool alignSize = true, bool deepCopy = true);
+    QnCropImageFilter(const QRect& rect, bool alignSize = true);
 
     /**
      * Construct crop filter with dynamic size, measured in parts [0..1] of a source frame size
      */
-    QnCropImageFilter(const QRectF& rect, bool alignSize = true, bool deepCopy = true);
+    QnCropImageFilter(const QRectF& rect, bool alignSize = true);
 
     virtual CLVideoDecoderOutputPtr updateImage(const CLVideoDecoderOutputPtr& frame) override;
 
@@ -27,10 +27,8 @@ public:
     QRect rect(const QSize& srcSize) const;
 
 private:
-    const bool m_deepCopy;
     bool m_alignSize;
     QRectF m_rectF;
     QRect m_rect;
     QSize m_size;
-    CLVideoDecoderOutputPtr m_tmpRef;
 };

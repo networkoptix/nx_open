@@ -7,16 +7,6 @@
 #include <nx/utils/log/log.h>
 #include <transcoding/transcoding_utils.h>
 
-extern "C" {
-#ifdef WIN32
-    #define AVPixFmtDescriptor __declspec(dllimport) AVPixFmtDescriptor
-#endif
-#include <libavutil/pixdesc.h>
-#ifdef WIN32
-#undef AVPixFmtDescriptor
-#endif
-};
-
 static QRectF cwiseMul(const QRectF &l, const QSizeF &r)
 {
     return QRectF(
@@ -27,15 +17,13 @@ static QRectF cwiseMul(const QRectF &l, const QSizeF &r)
         );
 }
 
-QnCropImageFilter::QnCropImageFilter(const QRectF& rect, bool alignSize, bool deepCopy):
-    m_deepCopy(deepCopy),
+QnCropImageFilter::QnCropImageFilter(const QRectF& rect, bool alignSize):
     m_alignSize(alignSize),
     m_rectF(rect)
 {
 }
 
-QnCropImageFilter::QnCropImageFilter(const QRect& rect, bool alignSize, bool deepCopy):
-    m_deepCopy(deepCopy),
+QnCropImageFilter::QnCropImageFilter(const QRect& rect, bool alignSize):
     m_alignSize(alignSize),
     m_rect(rect)
 {
@@ -54,41 +42,26 @@ CLVideoDecoderOutputPtr QnCropImageFilter::updateImage(const CLVideoDecoderOutpu
             return frame;
     }
 
+    // Shares the source buffers by reference: no copy, and the result outlives this filter.
     CLVideoDecoderOutputPtr result(new CLVideoDecoderOutput());
-    if (m_deepCopy)
+    if (const auto status = av_frame_ref(result.get(), frame.get()); status < 0)
     {
-        result->copyFrom(frame.get());
-        result->crop_left = m_rect.left();
-        result->crop_top = m_rect.top();
-        result->crop_right = frame->width - m_rect.x() - m_rect.width();
-        result->crop_bottom = frame->height - m_rect.y() - m_rect.height();
-        if (const auto status = av_frame_apply_cropping(result.get(), 0); status < 0)
-        {
-            NX_WARNING(this, "Failed to crop frame, Ffmpeg error %1",
-                nx::media::ffmpeg::avErrorToString(status));
-        }
+        NX_WARNING(this,
+            "Failed to reference frame, Ffmpeg error %1",
+            nx::media::ffmpeg::avErrorToString(status));
+        return frame;
     }
-    else
+    result->assignMiscData(frame.get());
+    result->crop_left = m_rect.left();
+    result->crop_top = m_rect.top();
+    result->crop_right = result->width - m_rect.x() - m_rect.width();
+    result->crop_bottom = result->height - m_rect.y() - m_rect.height();
+    if (const auto status = av_frame_apply_cropping(result.get(), AV_FRAME_CROP_UNALIGNED);
+        status < 0)
     {
-        result.reset(new CLVideoDecoderOutput());
-        result->setUseExternalData(true);
-        m_tmpRef = frame; // keep object undeleted
-        const AVPixFmtDescriptor* descr = av_pix_fmt_desc_get((AVPixelFormat) frame->format);
-        for (int i = 0; i < descr->nb_components && frame->data[i]; ++i)
-        {
-            int w = m_rect.left();
-            int h = m_rect.top();
-            if (i > 0) {
-                w >>= descr->log2_chroma_w;
-                h >>= descr->log2_chroma_h;
-            }
-            result->data[i] = frame->data[i] + w + h * frame->linesize[i];
-            result->linesize[i] = frame->linesize[i];
-        }
-        result->format = frame->format;
-        result->width = m_rect.width();
-        result->height = m_rect.height();
-        result->assignMiscData(frame.data());
+        NX_WARNING(this,
+            "Failed to crop frame, Ffmpeg error %1",
+            nx::media::ffmpeg::avErrorToString(status));
     }
     return result;
 }
