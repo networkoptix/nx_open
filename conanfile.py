@@ -254,7 +254,7 @@ class NxOpenConan(ConanFile):
         self.requires("boost/1.89.0" "#130a884f1529433238f4f2dc98d94ac8")
         self.requires(f"ffmpeg/{self.ffmpeg_version_and_revision}")
         self.requires("openssl/3.5.9" "#2cecfaf104cbf0db3bf84575e8317a90")
-        self.requires("qt/6.11.1" "#2a2349ff8770927839f976b74015126b")
+        self.requires("qt/6.11.1" "#4ff6d64ad0b218039139d28c634d16f0")
         self.requires("rapidjson/cci.20230929" "#9d79a3f161df66fa32001bb500c0898d")
         self.requires("zlib/1.3.1" "#a5b1285cce3a94ea5d51b5d60c1a1fbe")
 
