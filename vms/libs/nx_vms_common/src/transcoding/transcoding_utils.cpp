@@ -4,6 +4,12 @@
 
 #include <array>
 #include <atomic>
+#include <charconv>
+
+#if defined(_WIN32)
+    #include <dxgi.h>
+    #include <wrl/client.h>
+#endif
 
 #include <core/resource/camera_media_stream_info.h>
 #include <core/resource/camera_resource.h>
@@ -47,6 +53,37 @@ std::string findEncodingRenderNode()
     }
     NX_WARNING(NX_SCOPE_TAG, "No render node encodes H.264");
     return {};
+}
+
+#if defined(_WIN32)
+// FFmpeg opens the default adapter for an index that doesn't exist.
+bool adapterExists(const std::string& index)
+{
+    UINT i = 0;
+    const char* end = index.data() + index.size();
+    if (const auto [last, error] = std::from_chars(index.data(), end, i);
+        error != std::errc() || last != end)
+    {
+        return false;
+    }
+    Microsoft::WRL::ComPtr<IDXGIFactory1> factory;
+    Microsoft::WRL::ComPtr<IDXGIAdapter> adapter;
+    return SUCCEEDED(CreateDXGIFactory1(IID_PPV_ARGS(&factory)))
+        && SUCCEEDED(factory->EnumAdapters(i, &adapter));
+}
+#endif
+
+// HEVC has no software encoder. Checked once, as the device is set once at startup.
+bool deviceEncodesHevc()
+{
+    static const bool encodes = []()
+    {
+        AVBufferRef* device = createHwDevice();
+        const bool result = device && VideoEncoder::canEncode(device, AV_CODEC_ID_HEVC);
+        av_buffer_unref(&device);
+        return result;
+    }();
+    return encodes;
 }
 
 } // namespace
@@ -108,6 +145,14 @@ AVBufferRef* createHwDevice()
         name = node;
     }
 
+#if defined(_WIN32)
+    if (!name.empty() && !adapterExists(name))
+    {
+        NX_WARNING(NX_SCOPE_TAG, "No GPU adapter \"%1\"", name);
+        return nullptr;
+    }
+#endif
+
     AVBufferRef* device = nullptr;
     if (const int status = av_hwdevice_ctx_create(
             &device, kHwDeviceType, name.empty() ? nullptr : name.c_str(), nullptr, 0);
@@ -143,8 +188,10 @@ AVCodecID findEncoderCodecId(const QString& codecName)
     // Only the hardware encoders are configured for these.
     static const std::map<QString, AVCodecID> kHardwareOnly{
         {"hevc", AV_CODEC_ID_HEVC}, {"h265", AV_CODEC_ID_HEVC}, {"av1", AV_CODEC_ID_AV1}};
-    if (const auto it = kHardwareOnly.find(codecLower);
-        it != kHardwareOnly.end() && isHwAccelerationEnabled())
+    if (const auto it = kHardwareOnly.find(codecLower); it != kHardwareOnly.end()
+        && isHwAccelerationEnabled()
+        // Refused here, as at the first frame the response is already sent.
+        && (it->second != AV_CODEC_ID_HEVC || deviceEncodesHevc()))
     {
         return it->second;
     }

@@ -21,6 +21,18 @@ TEST(TranscodingUtils, findEncoderCodecIdTest)
     ASSERT_EQ(nx::transcoding::findEncoderCodecId("mpeg2video"), AV_CODEC_ID_MPEG2VIDEO);
 }
 
+#if defined(_WIN32)
+TEST(TranscodingUtils, noDeviceForMissingAdapter)
+{
+    for (const char* index: {"9999", "abc", "1x"})
+    {
+        nx::transcoding::setHwAccelerationDevice(index);
+        EXPECT_EQ(nx::transcoding::createHwDevice(), nullptr) << index;
+    }
+    nx::transcoding::setHwAccelerationDevice({});
+}
+#endif
+
 TEST(TranscodingUtils, adjustCodecRestrictions)
 {
     ASSERT_EQ(nx::transcoding::adjustCodecRestrictions(AV_CODEC_ID_H263P, QSize(640, 480)), QSize(640, 480));

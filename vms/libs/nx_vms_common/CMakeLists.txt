@@ -87,6 +87,7 @@ target_include_directories(nx_vms_common
 
 if(WINDOWS)
     target_link_libraries(nx_vms_common PUBLIC Winmm)
+    target_link_libraries(nx_vms_common PRIVATE dxgi)
 endif()
 
 if(MACOSX)

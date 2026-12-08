@@ -64,13 +64,13 @@ bool VideoEncoder::open(
     return openCodec(codec, size, /*device*/ nullptr, configure);
 }
 
-bool VideoEncoder::canEncode(AVBufferRef* device)
+bool VideoEncoder::canEncode(AVBufferRef* device, AVCodecID codecId)
 {
     const auto configure = [](AVCodecContext* context, nx::media::ffmpeg::AvOptions&)
     {
         context->time_base = {1, 25};
     };
-    const std::string name = hardwareEncoderName(AV_CODEC_ID_H264);
+    const std::string name = hardwareEncoderName(codecId);
     const AVCodec* codec = avcodec_find_encoder_by_name(name.c_str());
     VideoEncoder encoder;
     return codec && encoder.openCodec(codec, QSize(256, 256), device, configure);
