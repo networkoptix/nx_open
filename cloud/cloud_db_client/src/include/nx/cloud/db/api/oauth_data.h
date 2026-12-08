@@ -176,14 +176,15 @@ struct TokenIntrospectionRequest
     /**%apidoc The token to introspect.*/
     std::string token;
 
-    /**%apidoc Ids of systems to fetch user roles from. */
+    /**%apidoc[opt] Ids of systems to fetch user roles from. */
     std::optional<std::vector<std::string>> system_ids;
 
-    /**%apidoc Skip non-shared systems from system_ids in response.*/
+    /**%apidoc[opt] Skip non-shared systems from system_ids in response.*/
     bool skip_non_shared = false;
 
-    // For cross service requests only. Skip MFA state check.
-    // Required for token validation during MFA confirmation
+    /**%apidoc[unused] For cross service requests only. Skip MFA state check.
+     * Required for token validation during MFA confirmation.
+     */
     bool ignore_mfa_state = false;
 };
 
