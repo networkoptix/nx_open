@@ -2,6 +2,12 @@
 
 #include "avframe_memory_buffer.h"
 
+extern "C" {
+#include <libavutil/pixdesc.h>
+} // extern "C"
+
+#include <nx/media/ffmpeg_helper.h>
+
 namespace nx::media {
 
 AvFrameMemoryBuffer::AvFrameMemoryBuffer(AVFrame* frame, bool ownsFrame):
@@ -23,7 +29,7 @@ AvFrameMemoryBuffer::MapData AvFrameMemoryBuffer::map(QVideoFrame::MapMode mode)
     if (mode != QVideoFrame::ReadOnly)
         return data;
 
-    const auto pixelFormat = toQtPixelFormat((AVPixelFormat)m_frame->format);
+    const AVPixFmtDescriptor* descriptor = av_pix_fmt_desc_get((AVPixelFormat) m_frame->format);
 
     int planes = 0;
 
@@ -32,18 +38,12 @@ AvFrameMemoryBuffer::MapData AvFrameMemoryBuffer::map(QVideoFrame::MapMode mode)
         ++planes;
         data.data[i] = m_frame->data[i];
         data.bytesPerLine[i] = m_frame->linesize[i];
-        int bytesPerPlane = data.bytesPerLine[i] * m_frame->height;
 
-        // Secondary planes of 4:2:0 formats (8- and 10-bit) are half-height.
-        if (i > 0
-            && (pixelFormat == QVideoFrameFormat::Format_YUV420P
-                || pixelFormat == QVideoFrameFormat::Format_YUV420P10
-                || pixelFormat == QVideoFrameFormat::Format_P010))
-        {
-            bytesPerPlane /= 2;
-        }
+        int height = m_frame->height;
+        if (QnFfmpegHelper::isChromaPlane(i, descriptor))
+            height = AV_CEIL_RSHIFT(height, descriptor->log2_chroma_h);
 
-        data.dataSize[i] = bytesPerPlane;
+        data.dataSize[i] = data.bytesPerLine[i] * height;
     }
     data.planeCount = planes;
 

@@ -2,8 +2,7 @@
 
 #include "texture_size_helper.h"
 
-#include <QtGui/QOpenGLContext>
-#include <QtGui/QOpenGLFunctions>
+#include <QtGui/rhi/qrhi.h>
 #include <QtQuick/QQuickWindow>
 
 QnTextureSizeHelper::QnTextureSizeHelper(QQuickWindow *window, QObject *parent)
@@ -18,12 +17,12 @@ QnTextureSizeHelper::QnTextureSizeHelper(QQuickWindow *window, QObject *parent)
             {
                 disconnect(window, nullptr, this, nullptr);
 
-                QOpenGLContext *context = QOpenGLContext::currentContext();
-                if (!context)
+                const auto rhi = window->rhi();
+                if (!rhi)
                     return;
 
                 NX_MUTEX_LOCKER lock(&m_mutex);
-                context->functions()->glGetIntegerv(GL_MAX_TEXTURE_SIZE, &m_maxTextureSize);
+                m_maxTextureSize = rhi->resourceLimit(QRhi::TextureSizeMax);
             },
             Qt::DirectConnection);
     }
