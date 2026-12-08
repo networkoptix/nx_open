@@ -10733,30 +10733,12 @@ Vous pouvez toujours changer la qualité et le FPS directement sur la caméra.</
       <translation>Mouvement, objets</translation>
     </message>
     <message>
-      <source>Motion, Objects
- + Low-Res</source>
-      <translation>Mouvement, Objets
- + Bas Res</translation>
-    </message>
-    <message>
       <source>Objects Only</source>
       <translation>Objets uniquement</translation>
     </message>
     <message>
-      <source>Objects
- + Low-Res</source>
-      <translation>Objets
- + Bas-Res</translation>
-    </message>
-    <message>
       <source>Motion Only</source>
       <translation>Mouv. Seul</translation>
-    </message>
-    <message>
-      <source>Motion
- + Low-Res</source>
-      <translation>Mouvement
- + Bas Res</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected devices</source>
@@ -10809,6 +10791,24 @@ Vous pouvez toujours changer la qualité et le FPS directement sur la caméra.</
     <message>
       <source>Motion detection is disabled for this I/O module</source>
       <translation>La détection de mouvements est désactivée pour ce module d'E/S</translation>
+    </message>
+    <message>
+      <source>Objects
+ + Lo-Res</source>
+      <translation type="unfinished">Objects
+ + Lo-Res</translation>
+    </message>
+    <message>
+      <source>Motion, Objects
+ + Lo-Res</source>
+      <translation type="unfinished">Motion, Objects
+ + Lo-Res</translation>
+    </message>
+    <message>
+      <source>Motion
+ + Lo-Res</source>
+      <translation type="unfinished">Motion
+ + Lo-Res</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected I/O modules</source>
@@ -12432,8 +12432,8 @@ This web page presented an untrusted certificate. It is not recommended to open 
       <translation>Haut Res</translation>
     </message>
     <message>
-      <source>Low-Res</source>
-      <translation>Bas Res</translation>
+      <source>Lo-Res</source>
+      <translation type="unfinished">Lo-Res</translation>
     </message>
     <message>
       <source>All streams</source>

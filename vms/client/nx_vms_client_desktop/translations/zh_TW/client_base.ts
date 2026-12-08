@@ -10575,27 +10575,12 @@ You can still change quality and FPS directly on the camera.</source>
       <translation>位移與物件偵測</translation>
     </message>
     <message>
-      <source>Motion, Objects
- + Low-Res</source>
-      <translation>主串流位移、物件偵測+次串流全時錄影</translation>
-    </message>
-    <message>
       <source>Objects Only</source>
       <translation>僅物件偵測</translation>
     </message>
     <message>
-      <source>Objects
- + Low-Res</source>
-      <translation>主串流物件偵測+次串流全時錄影</translation>
-    </message>
-    <message>
       <source>Motion Only</source>
       <translation>僅位移偵測</translation>
-    </message>
-    <message>
-      <source>Motion
- + Low-Res</source>
-      <translation>主串流位移偵測 + 次串流全時錄影</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected devices</source>
@@ -10648,6 +10633,24 @@ You can still change quality and FPS directly on the camera.</source>
     <message>
       <source>Motion detection is disabled for this I/O module</source>
       <translation>已停用此I/O模組的位移偵測</translation>
+    </message>
+    <message>
+      <source>Objects
+ + Lo-Res</source>
+      <translation type="unfinished">Objects
+ + Lo-Res</translation>
+    </message>
+    <message>
+      <source>Motion, Objects
+ + Lo-Res</source>
+      <translation type="unfinished">Motion, Objects
+ + Lo-Res</translation>
+    </message>
+    <message>
+      <source>Motion
+ + Lo-Res</source>
+      <translation type="unfinished">Motion
+ + Lo-Res</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected I/O modules</source>
@@ -12248,8 +12251,8 @@ This web page presented an untrusted certificate. It is not recommended to open 
       <translation>高解析度</translation>
     </message>
     <message>
-      <source>Low-Res</source>
-      <translation>低解析度</translation>
+      <source>Lo-Res</source>
+      <translation type="unfinished">Lo-Res</translation>
     </message>
     <message>
       <source>All streams</source>
