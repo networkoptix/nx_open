@@ -44,7 +44,7 @@ directory `conan_cache/` next to the repository root and the build directories.
 
 ### Windows
 
-**Python 3.10+** should be installed and available on `PATH` as `python`. A possible installation
+**Python 3.12+** should be installed and available on `PATH` as `python`. A possible installation
 procedure of Python 3.12 could look like the following:
 - Disable the Python alias that opens Microsoft Store: go to "Start" ->
     "Manage app execution aliases" and disable all python-related aliases for App Installer
@@ -87,12 +87,20 @@ Take the `<version>` value from `requirements.txt`.
 
 ### Linux
 
-**Python 3.10+** should be installed and available on `PATH` as both `python` and `python3`. A
+**Python 3.12+** should be installed and available on `PATH` as both `python` and `python3`. A
 possible installation procedure could look like the following:
-- **Ubuntu 22.04, 24.04, 26.04**: the system Python (3.10, 3.12 and 3.14 respectively) is
-    suitable. Make `python` command equivalent to `python3`:
+- **Ubuntu 22.04, 24.04, 26.04**: the system Python of 24.04 and 26.04 (3.12 and 3.14
+    respectively) is suitable. Make `python` command equivalent to `python3`:
     ```
     sudo apt install python-is-python3
+    ```
+    The system Python of 22.04 (3.10) is too old; install Python 3.12 from a third-party PPA (e.g.
+    deadsnakes) and create the virtual environment with it:
+    ```
+    sudo add-apt-repository ppa:deadsnakes/ppa
+    sudo apt update
+    sudo apt install python3.12 python3.12-venv
+    python3.12 -m venv venv
     ```
 - If you have Python 2 installed on your machine and you need it for some reason, you can run
     ```
@@ -131,7 +139,7 @@ compilers installed in the Linux system (if any) are not used.
 
 ### macOS
 
-**Python 3.10+** should be installed and available on `PATH` as both `python` and `python3`. A
+**Python 3.12+** should be installed and available on `PATH` as both `python` and `python3`. A
 possible installation procedure for Python 3.12 could look like the following:
 - Install Homebrew:
   ```
