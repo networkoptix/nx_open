@@ -5,15 +5,18 @@
 #include <utility>
 
 #include <QtCore/QObject>
+#include <QtCore/QSet>
 #include <QtCore/QString>
 
 #include <core/resource/resource_fwd.h>
-#include <nx/utils/impl_ptr.h>
+#include <core/resource_access/resource_access_manager.h>
+#include <nx/analytics/taxonomy/abstract_state_watcher.h>
+#include <nx/analytics/taxonomy/object_type.h>
 #include <nx/utils/uuid.h>
+#include <nx/vms/api/data/pixelation_settings.h>
+#include <nx/vms/common/system_settings.h>
 
 namespace nx::vms::common {
-
-class SystemContext;
 
 /**
  * Pixelation Settings takes into account the current taxonomy, settings and permissions.
@@ -23,8 +26,10 @@ class NX_VMS_COMMON_API PixelationSettings: public QObject
     Q_OBJECT
 
 public:
-    PixelationSettings(SystemContext* context, QObject* parent = nullptr);
-    ~PixelationSettings();
+    PixelationSettings(const SystemSettings* globalSettings,
+        const QnResourceAccessManager* resourceAccessManager,
+        const nx::analytics::taxonomy::AbstractStateWatcher* analyticsTaxonomyStateWatcher,
+        QObject* parent = nullptr);
 
     bool isPixelationRequired(
         const QnUserResourcePtr& user,
@@ -41,8 +46,14 @@ signals:
     void settingsChanged();
 
 private:
-    struct Private;
-    nx::utils::ImplPtr<Private> d;
+    void updateObjectTypes();
+    void addObjectTypes(nx::analytics::taxonomy::ObjectType* objectType);
+
+private:
+    const QnResourceAccessManager* const m_resourceAccessManager;
+    const nx::analytics::taxonomy::AbstractStateWatcher* const m_analyticsTaxonomyStateWatcher;
+    QSet<QString> m_objectTypeIds;
+    nx::vms::api::PixelationSettings m_settings;
 };
 
 } // namespace nx::vms::common

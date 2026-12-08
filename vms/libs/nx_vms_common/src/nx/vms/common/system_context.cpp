@@ -55,7 +55,9 @@ SystemContext::SystemContext(Mode mode, nx::Uuid peerId, QObject* parent):
 
     d->metrics = std::make_shared<nx::metric::Storage>();
     d->lookupListManager = std::make_unique<LookupListManager>();
-    d->pixelationSettings = std::make_unique<PixelationSettings>(this);
+    d->pixelationSettings = std::make_unique<PixelationSettings>(d->globalSettings.get(),
+        d->resourceAccessManager.get(),
+        d->analyticsTaxonomyStateWatcher.get());
 
     // Some tests do not use network. It is OK to not initialize the pool for them.
     if (nx::network::SocketGlobals::isInitialized())

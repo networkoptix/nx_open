@@ -5,45 +5,27 @@
 #include <core/resource_access/resource_access_manager.h>
 #include <core/resource_access/resource_access_subject.h>
 #include <nx/analytics/taxonomy/abstract_state_watcher.h>
-#include <nx/vms/api/data/pixelation_settings.h>
-#include <nx/vms/common/system_context.h>
 #include <nx/vms/common/system_settings.h>
 
 namespace nx::vms::common {
 
-struct PixelationSettings::Private:
-    public QObject,
-    public SystemContextAware
+void PixelationSettings::updateObjectTypes()
 {
-    QSet<QString> objectTypeIds;
-    nx::vms::api::PixelationSettings settings;
-
-    Private(SystemContext* context);
-    void updateObjectTypes();
-    void addObjectTypes(analytics::taxonomy::ObjectType* objectType);
-};
-
-PixelationSettings::Private::Private(SystemContext* context):
-    SystemContextAware(context)
-{
-}
-
-void PixelationSettings::Private::updateObjectTypes()
-{
-    if (settings.isAllObjectTypes)
+    if (m_settings.isAllObjectTypes)
     {
-        objectTypeIds.clear();
+        m_objectTypeIds.clear();
         return;
     }
 
     std::shared_ptr<analytics::taxonomy::AbstractState> state =
-        systemContext()->analyticsTaxonomyState();
+        m_analyticsTaxonomyStateWatcher->state();
 
-    objectTypeIds.clear();
+    m_objectTypeIds.clear();
 
-    for (const QString& objectTypeId: settings.objectTypeIds)
+    for (const QString& objectTypeId: m_settings.objectTypeIds)
     {
-        analytics::taxonomy::ObjectType* objectType = state->objectTypeById(objectTypeId.toStdString());
+        analytics::taxonomy::ObjectType* objectType =
+            state->objectTypeById(objectTypeId.toStdString());
         if (!NX_ASSERT(objectType))
             continue;
 
@@ -51,42 +33,41 @@ void PixelationSettings::Private::updateObjectTypes()
     }
 }
 
-void PixelationSettings::Private::addObjectTypes(
-    analytics::taxonomy::ObjectType* objectType)
+void PixelationSettings::addObjectTypes(analytics::taxonomy::ObjectType* objectType)
 {
-    objectTypeIds.insert(QString::fromStdString(objectType->id()));
+    m_objectTypeIds.insert(QString::fromStdString(objectType->id()));
     for (const auto& derivedTypeId: objectType->derivedTypes())
         addObjectTypes(derivedTypeId);
 }
 
-PixelationSettings::PixelationSettings(SystemContext* context, QObject* parent):
+PixelationSettings::PixelationSettings(const SystemSettings* globalSettings,
+    const QnResourceAccessManager* resourceAccessManager,
+    const nx::analytics::taxonomy::AbstractStateWatcher* analyticsTaxonomyStateWatcher,
+    QObject* parent):
     QObject(parent),
-    d(new Private(context))
+    m_resourceAccessManager(resourceAccessManager),
+    m_analyticsTaxonomyStateWatcher(analyticsTaxonomyStateWatcher)
 {
-    d->updateObjectTypes();
+    updateObjectTypes();
 
-    connect(context->globalSettings(), &common::SystemSettings::pixelationSettingsChanged,
-        d.get(),
-        [this, context]
+    connect(globalSettings,
+        &common::SystemSettings::pixelationSettingsChanged,
+        this,
+        [this, globalSettings]
         {
-            d->settings = context->globalSettings()->pixelationSettings();
-            d->updateObjectTypes();
+            m_settings = globalSettings->pixelationSettings();
+            updateObjectTypes();
             emit settingsChanged();
         });
 
-    connect(
-        context->analyticsTaxonomyStateWatcher(),
+    connect(analyticsTaxonomyStateWatcher,
         &nx::analytics::taxonomy::AbstractStateWatcher::stateChanged,
-        d.get(),
+        this,
         [this]
         {
-            d->updateObjectTypes();
+            updateObjectTypes();
             emit settingsChanged();
         });
-}
-
-PixelationSettings::~PixelationSettings()
-{
 }
 
 bool PixelationSettings::isPixelationRequired(
@@ -95,34 +76,31 @@ bool PixelationSettings::isPixelationRequired(
     const QString& objectTypeId) const
 {
     const bool canViewUnredacted =
-        d->resourceAccessManager()->hasGlobalPermission(
-            user, GlobalPermission::viewUnredactedVideo);
+        m_resourceAccessManager->hasGlobalPermission(user, GlobalPermission::viewUnredactedVideo);
 
-    const bool pixelateObject = objectTypeId.isNull() || d->settings.contains(objectTypeId);
+    const bool pixelateObject = objectTypeId.isNull() || m_settings.contains(objectTypeId);
 
-    return !canViewUnredacted
-        && !d->settings.excludeCameraIds.contains(cameraId)
-        && pixelateObject;
+    return !canViewUnredacted && !m_settings.excludeCameraIds.contains(cameraId) && pixelateObject;
 }
 
 bool PixelationSettings::isAllTypes() const
 {
-    return d->settings.isAllObjectTypes;
+    return m_settings.isAllObjectTypes;
 }
 
 QSet<QString> PixelationSettings::objectTypeIds() const
 {
-    return d->objectTypeIds;
+    return m_objectTypeIds;
 }
 
 double PixelationSettings::intensity() const
 {
-    return d->settings.intensity;
+    return m_settings.intensity;
 }
 
 void PixelationSettings::resetPixelationSettings()
 {
-    d->settings = {};
+    m_settings = {};
 }
 
 } // namespace nx::vms::common
