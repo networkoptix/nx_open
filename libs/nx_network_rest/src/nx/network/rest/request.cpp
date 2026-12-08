@@ -337,7 +337,7 @@ std::optional<size_t> Request::apiVersionOrThrow(const QString& path)
 
 http::Method Request::calculateMethod() const
 {
-    const auto h = http::getHeaderValue(m_httpRequest->headers, "X-Method-Override");
+    const auto h = http::getHeaderValue(m_httpRequest->headers, kMethodOverrideHeader);
     if (!h.empty())
         return h;
 

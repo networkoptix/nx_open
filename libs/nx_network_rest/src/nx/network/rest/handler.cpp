@@ -121,6 +121,20 @@ Response Handler::executeRequestOrThrow(Request* request, http::HttpHeaders* hea
     if (!NX_ASSERT(request))
         throw Exception::internalServerError("Request is nullptr");
 
+    // Authentication was decided on the method of the request line, so the handler of another
+    // method must not run.
+    // TODO: #skolesnik Ad hoc: unreachable while applyMethodOverride() in media_server_process.cpp
+    // applies the header before authentication. Remove the header handling from
+    // Request::calculateMethod() and this check.
+    if (const http::Request* httpRequest = request->httpRequest();
+        httpRequest && httpRequest->headers.contains(kMethodOverrideHeader))
+    {
+        const QString error =
+            nx::format("%1 is not applied to the request line", kMethodOverrideHeader);
+        NX_ASSERT(false, error);
+        throw Exception::internalServerError(error);
+    }
+
     validateAndAmend(request, headers);
     Response response = executeAnyMethod(*request);
     if (response.content && response.content->type.value == http::header::ContentType::kJson.value
