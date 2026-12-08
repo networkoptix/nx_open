@@ -432,9 +432,12 @@ void SecuritySettingsWidget::openPixelationConfigurationDialog()
 
 void SecuritySettingsWidget::openExcludeCameraSelectionDialog()
 {
+    auto& excludeCameraIds = m_pixelationSettings.excludeCameraIds;
+    UuidSet selectedCameras(excludeCameraIds.begin(), excludeCameraIds.end());
     if (CameraSelectionDialog::selectCameras<CameraSelectionDialog::DummyPolicy>(
-        systemContext(), m_pixelationSettings.excludeCameraIds, this))
+            systemContext(), selectedCameras, this))
     {
+        excludeCameraIds = {selectedCameras.begin(), selectedCameras.end()};
         updatePixelationSettings();
         emit hasChangesChanged();
     }

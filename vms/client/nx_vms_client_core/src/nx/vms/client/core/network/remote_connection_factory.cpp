@@ -103,7 +103,7 @@ nx::Uuid deductServerId(const std::vector<nx::vms::api::ServerInformationV1>& in
     return {};
 }
 
-nx::Url mainServerUrl(const QSet<QString>& remoteAddresses, int port)
+nx::Url mainServerUrl(const std::set<QString>& remoteAddresses, int port)
 {
     std::vector<nx::Url> addresses;
     for (const auto& addressString: remoteAddresses)

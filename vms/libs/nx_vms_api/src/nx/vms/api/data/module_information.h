@@ -3,8 +3,8 @@
 #pragma once
 
 #include <chrono>
+#include <set>
 
-#include <QtCore/QSet>
 #include <QtCore/QString>
 
 #include <nx/fusion/model_functions_fwd.h>
@@ -120,7 +120,7 @@ struct NX_VMS_API ModuleInformationWithAddresses: ModuleInformation
     /**%apidoc:stringArray
      * If any of these addresses don't contain port, ModuleInformation::port must be used.
      */
-    QSet<QString> remoteAddresses;
+    std::set<QString> remoteAddresses;
 
     ModuleInformationWithAddresses() = default;
     ModuleInformationWithAddresses& operator=(const ModuleInformationWithAddresses&) = default;
@@ -154,7 +154,7 @@ struct NX_VMS_API ServerInformationBase: ModuleInformationBase
     /**%apidoc:stringArray
      * If any of these addresses don't contain port, port must be used.
      */
-    QSet<QString> remoteAddresses;
+    std::set<QString> remoteAddresses;
     /**%apidoc
      * The content of a user-provided file `cert.pem` on the Server file system in PEM format
      * without private key. Empty if not provided or can't be loaded and parsed. It is used by

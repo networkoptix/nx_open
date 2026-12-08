@@ -16,7 +16,7 @@ static const QString dns("test.com");
 TEST(ServerHostPriority, mainServerUrl)
 {
     using namespace nx::vms::common;
-    QSet<QString> remoteAddresses;
+    std::set<QString> remoteAddresses;
 
     remoteAddresses.insert(cloud);
     ASSERT_EQ(mainServerUrl(remoteAddresses).host(), cloud);

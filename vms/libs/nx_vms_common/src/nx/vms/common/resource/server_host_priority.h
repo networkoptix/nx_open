@@ -2,7 +2,9 @@
 
 #pragma once
 
-#include <QtCore/QSet>
+#include <functional>
+#include <set>
+
 #include <QtCore/QString>
 
 #include <nx/utils/url.h>
@@ -26,8 +28,7 @@ enum class ServerHostPriority
 
 NX_VMS_COMMON_API ServerHostPriority serverHostPriority(const nx::network::HostAddress& host);
 
-NX_VMS_COMMON_API nx::Url mainServerUrl(
-    const QSet<QString>& remoteAddresses,
+NX_VMS_COMMON_API nx::Url mainServerUrl(const std::set<QString>& remoteAddresses,
     std::function<int(const nx::Url&)> priority = nullptr);
 
 } // namespace nx::vms::common

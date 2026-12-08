@@ -28,8 +28,10 @@ requires std::is_member_object_pointer_v<decltype(&SerializationContext::compose
 void serialize(SerializationContext* context, const QSet<T>& value)
 {
     context->composer.startArray();
-    for (const auto& element: value)
-        nx::reflect::BasicSerializer::serializeAdl(context, element);
+    nx::reflect::BasicSerializer::forEachSortedByKey(
+        value,
+        [](const auto& it) -> const auto& { return *it; },
+        [context](const auto& it) { nx::reflect::BasicSerializer::serializeAdl(context, *it); });
     context->composer.endArray(value.size());
 }
 
@@ -79,16 +81,34 @@ struct IsQtAssociativeContainer<QVariantMap>: std::false_type {};
 template<typename... Args>
 inline constexpr bool IsQtAssociativeContainerV = IsQtAssociativeContainer<Args...>::value;
 
+template<typename T>
+inline constexpr bool IsQHashV = false;
+
+template<typename... Args>
+inline constexpr bool IsQHashV<QHash<Args...>> = true;
+
 template<typename SerializationContext, typename Container>
 requires IsQtAssociativeContainerV<Container>
 void serialize(SerializationContext* context, const Container& value)
 {
-    context->composer.startObject();
-    for (auto it = value.begin(); it != value.end(); ++it)
+    const auto writeEntry = [context](const auto& it)
     {
         // NOTE: Supporting only string keys.
         context->composer.writeAttributeName(nx::reflect::toString(it.key()));
         nx::reflect::BasicSerializer::serializeAdl(context, it.value());
+    };
+
+    context->composer.startObject();
+    if constexpr (IsQHashV<Container>)
+    {
+        // QHash iterates in hash order, which differs between processes.
+        nx::reflect::BasicSerializer::forEachSortedByKey(
+            value, [](const auto& it) -> const auto& { return it.key(); }, writeEntry);
+    }
+    else
+    {
+        for (auto it = value.begin(); it != value.end(); ++it)
+            writeEntry(it);
     }
     context->composer.endObject(value.size());
 }

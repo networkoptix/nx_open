@@ -98,11 +98,9 @@ void DirectSystemFinder::updateServerData(const nx::vms::discovery::ModuleEndpoi
 
     if (m_searchAddressManager)
     {
-        m_searchAddressManager->updateServerRemoteAddresses(
-            localSystemId,
+        m_searchAddressManager->updateServerRemoteAddresses(localSystemId,
             module.id,
-            module.remoteAddresses
-        );
+            QSet<QString>(module.remoteAddresses.begin(), module.remoteAddresses.end()));
     }
 
     if (const auto systemIt = getSystemItByServer(module.id); systemIt != m_systems.end())

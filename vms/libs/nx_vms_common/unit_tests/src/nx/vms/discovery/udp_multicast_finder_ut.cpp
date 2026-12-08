@@ -75,7 +75,7 @@ TEST_F(DiscoveryUdpMulticastFinder, Base)
         {
             for (const auto& interface: interfaces)
             {
-                if (information->remoteAddresses.remove(interface))
+                if (information->remoteAddresses.erase(interface))
                     return true;
             }
             return false;

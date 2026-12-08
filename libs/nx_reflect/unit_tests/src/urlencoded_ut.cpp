@@ -4,6 +4,7 @@
 
 #include <array>
 #include <set>
+#include <unordered_set>
 
 #include <QUuid>
 
@@ -324,6 +325,27 @@ TEST(Urlencoded, std_set_is_represented_as_array)
     //ASSERT_EQ(
     //    std::make_tuple(expected, true),
     //    urlencoded::deserialize<FooSet>("bar[]=1one,bar[]=2two,bar[]=3three"));
+}
+
+struct FooUnorderedSet
+{
+    std::unordered_set<std::string> bar;
+};
+
+NX_REFLECTION_INSTRUMENT(FooUnorderedSet, (bar))
+
+TEST(Urlencoded, std_unordered_set_is_serialized_in_key_order)
+{
+    FooSet ordered;
+    FooUnorderedSet unordered;
+    for (int i = 0; i < 64; ++i)
+    {
+        const auto value = std::to_string(i * 7919 % 100003);
+        ordered.bar.insert(value);
+        unordered.bar.insert(value);
+    }
+
+    ASSERT_EQ(urlencoded::serialize(ordered), urlencoded::serialize(unordered));
 }
 
 TEST(Urlencoded, detail_trimBrackets)

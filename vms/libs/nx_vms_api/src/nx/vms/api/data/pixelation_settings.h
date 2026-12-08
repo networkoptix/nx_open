@@ -2,6 +2,8 @@
 
 #pragma once
 
+#include <set>
+
 #include <QStringList>
 
 #include <nx/fusion/model_functions_fwd.h>
@@ -31,7 +33,7 @@ QN_FUSION_DECLARE_FUNCTIONS(ObjectTypeSettings, (json), NX_VMS_API)
 struct NX_VMS_API PixelationSettings: public ObjectTypeSettings
 {
     double intensity = 1.0; /**<%apidoc[opt]:float */
-    QSet<nx::Uuid> excludeCameraIds; /**<%apidoc:uuidArray */
+    std::set<nx::Uuid> excludeCameraIds; /**<%apidoc:uuidArray */
 
     bool operator==(const PixelationSettings& other) const;
     QByteArray toString() const;
