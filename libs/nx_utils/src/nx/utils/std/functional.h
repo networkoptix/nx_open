@@ -8,6 +8,11 @@
 
 namespace nx::utils {
 
+inline constexpr auto nonNull = [](const auto& value)
+{
+    return value != nullptr;
+};
+
 #if defined __cpp_lib_bind_back
     using std::bind_back;
 #else
