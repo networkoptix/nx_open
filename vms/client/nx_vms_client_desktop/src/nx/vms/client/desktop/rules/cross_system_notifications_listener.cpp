@@ -83,12 +83,12 @@ public:
                 http::HttpHeaders httpHeaders;
                 websocket::addClientHeaders(&httpHeaders,
                     websocket::kWebsocketProtocolName,
-                    websocket::CompressionType::none);
+                    websocket::CompressionType::perMessageDeflate);
 
                 auto const credentials = qnCloudStatusWatcher->credentials();
 
-                httpClient =
-                    std::make_unique<http::AsyncClient>(nx::network::ssl::kAcceptAnyCertificate);
+                httpClient = std::make_unique<http::AsyncClient>(
+                    nx::network::ssl::kDefaultCertificateCheck);
                 httpClient->bindToAioThread(reconnectTimer.getAioThread());
                 httpClient->setAdditionalHeaders(httpHeaders);
                 httpClient->setCredentials(credentials);

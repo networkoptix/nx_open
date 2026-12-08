@@ -183,8 +183,8 @@ void CloudServiceChecker::Private::requestCloudFeatures()
 
     const auto address = nx::network::SocketAddress::fromUrl(urlCloud, true);
 
-    httpClient =
-        std::make_unique<nx::network::http::AsyncClient>(nx::network::ssl::kAcceptAnyCertificate);
+    httpClient = std::make_unique<nx::network::http::AsyncClient>(
+        nx::network::ssl::kDefaultCertificateCheck);
     httpClient->setCredentials(lastUsedCredentials);
 
     nx::network::url::Builder url;

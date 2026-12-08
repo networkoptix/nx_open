@@ -6,14 +6,15 @@
 #include <QtCore/QTimer>
 #include <QtCore/QXmlStreamReader>
 
+#include <nx/network/app_info.h>
+#include <nx/network/cloud/cloud_connect_controller.h>
 #include <nx/network/http/buffer_source.h>
 #include <nx/network/http/http_async_client.h>
-#include <nx/network/url/url_builder.h>
+#include <nx/network/socket_global.h>
 #include <nx/utils/async_handler_executor.h>
 #include <nx/utils/json/qjson.h>
 #include <nx/utils/pending_operation.h>
 #include <nx/utils/url.h>
-#include <nx/vms/client/core/common/utils/cloud_url_helper.h>
 #include <nx/vms/client/core/system_context.h>
 #include <nx/vms/common/system_settings.h>
 
@@ -25,7 +26,6 @@ static const QString kElementSet = "set";
 static const QString kAttributeResName = "resName";
 static const QString kAttributeResValue = "resValue";
 static const QString kResNameValueRelay = "relay";
-static const QString kCloudModulesPath = "/discovery/v2/cloud_modules.xml";
 
 class TrafficRelayUrlWatcher::Private
 {
@@ -72,22 +72,11 @@ public:
         if (cloudSystemId.isEmpty())
             return;
 
-        const core::CloudUrlHelper cloudUrlHelper(
-            nx::vms::utils::SystemUri::ReferralSource::DesktopClient,
-            nx::vms::utils::SystemUri::ReferralContext::None);
-
-        const auto urlCloud = nx::Url::fromQUrl(cloudUrlHelper.mainUrl());
-
-        const auto address = nx::network::SocketAddress::fromUrl(urlCloud, true);
-
         httpClient = std::make_shared<nx::network::http::AsyncClient>(
-            nx::network::ssl::kAcceptAnyCertificate);
+            nx::network::ssl::kDefaultCertificateCheck);
 
-        const auto url = nx::network::url::Builder()
-            .setScheme(urlCloud.scheme().toStdString())
-            .setEndpoint(address)
-            .setPath(kCloudModulesPath)
-            .toUrl();
+        const nx::Url url(nx::network::AppInfo::defaultCloudModulesXmlUrl(
+            nx::network::SocketGlobals::cloud().cloudHost()));
 
         auto handler = nx::utils::AsyncHandlerExecutor(q).bind(
             [this, url, httpClientWeak = std::weak_ptr(httpClient)]()
