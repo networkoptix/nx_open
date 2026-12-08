@@ -10574,26 +10574,11 @@ You can still change quality and FPS directly on the camera.</source>
         <translation></translation>
     </message>
     <message>
-        <source>Motion, Objects
- + Low-Res</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Objects Only</source>
         <translation></translation>
     </message>
     <message>
-        <source>Objects
- + Low-Res</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Motion Only</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Motion
- + Low-Res</source>
         <translation></translation>
     </message>
     <message>
@@ -10647,6 +10632,21 @@ You can still change quality and FPS directly on the camera.</source>
     <message>
         <source>Motion detection is disabled for this I/O module</source>
         <translation></translation>
+    </message>
+    <message>
+        <source>Objects
+ + Lo-Res</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Motion, Objects
+ + Lo-Res</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Motion
+ + Lo-Res</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Motion detection is disabled for some of the selected I/O modules</source>
@@ -12248,8 +12248,8 @@ We recommend you not to open this web page. If you understand the risks, you can
         <translation></translation>
     </message>
     <message>
-        <source>Low-Res</source>
-        <translation></translation>
+        <source>Lo-Res</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>All streams</source>
