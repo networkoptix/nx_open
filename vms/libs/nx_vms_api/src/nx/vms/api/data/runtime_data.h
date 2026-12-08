@@ -2,7 +2,8 @@
 
 #pragma once
 
-#include <QtCore/QSet>
+#include <set>
+
 #include <QtCore/QString>
 #include <QtCore/QVector>
 #include <QtCore/QtGlobal>
@@ -52,7 +53,7 @@ struct NX_VMS_API RuntimeData
     RuntimeFlags flags = {};
 
     /**%apidoc:uuidArray */
-    QSet<nx::Uuid> activeAnalyticsEngines;
+    std::set<nx::Uuid> activeAnalyticsEngines;
 
     /**%apidoc Video Wall license expiration time in milliseconds. */
     qint64 prematureVideoWallLicenseExpirationDate = 0;
@@ -64,7 +65,7 @@ struct NX_VMS_API RuntimeData
     std::chrono::milliseconds tierGracePeriodExpirationDateMs{0};
 
     /**%apidoc:uuidArray */
-    QSet<nx::Uuid> activeIntegrations;
+    std::set<nx::Uuid> activeIntegrations;
 
     /**
     * This operator must not be replaced with reflection implementation as it skips brand and

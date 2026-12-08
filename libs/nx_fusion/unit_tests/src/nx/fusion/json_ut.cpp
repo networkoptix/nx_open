@@ -1015,6 +1015,47 @@ TEST_F(QnJsonTextFixture, deserializeMapWithIncorrectJsonAsKeyFails)
     ASSERT_FALSE(QJson::deserialize(kSerializedMap, &result));
 }
 
+TEST_F(QnJsonTextFixture, QSetIsSerializedInSortedOrder)
+{
+    QSet<int> unordered;
+    std::set<int> ordered;
+    for (int i = 0; i < 64; ++i)
+    {
+        unordered.insert(i * 7919 % 100003);
+        ordered.insert(i * 7919 % 100003);
+    }
+
+    ASSERT_EQ(QJson::serialized(ordered), QJson::serialized(unordered));
+}
+
+TEST_F(QnJsonTextFixture, QHashWithUuidKeysIsSerializedInKeyOrder)
+{
+    QHash<nx::Uuid, int> unordered;
+    QMap<nx::Uuid, int> ordered;
+    for (int i = 0; i < 64; ++i)
+    {
+        const auto id = nx::Uuid::createUuid();
+        unordered.insert(id, i);
+        ordered.insert(id, i);
+    }
+
+    ASSERT_EQ(QJson::serialized(ordered), QJson::serialized(unordered));
+}
+
+TEST_F(QnJsonTextFixture, QHashWithStringKeysIsSerializedInKeyOrder)
+{
+    QHash<QString, int> unordered;
+    QMap<QString, int> ordered;
+    for (int i = 0; i < 64; ++i)
+    {
+        const auto key = QString::number(i * 7919 % 100003);
+        unordered.insert(key, i);
+        ordered.insert(key, i);
+    }
+
+    ASSERT_EQ(QJson::serialized(ordered), QJson::serialized(unordered));
+}
+
 //-------------------------------------------------------------------------------------------------
 
 namespace {

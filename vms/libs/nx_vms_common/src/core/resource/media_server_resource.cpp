@@ -125,7 +125,8 @@ QSet<nx::Uuid> QnMediaServerResource::activeAnalyticsEngineIds() const
         return {};
 
     const auto runtimeInfo = runtimeInfoManager->item(getId());
-    return runtimeInfo.data.activeAnalyticsEngines;
+    const auto& engines = runtimeInfo.data.activeAnalyticsEngines;
+    return {engines.begin(), engines.end()};
 }
 
 QString QnMediaServerResource::getName() const

@@ -31,8 +31,8 @@ ServerHostPriority serverHostPriority(const nx::network::HostAddress& host)
     return ServerHostPriority::dns;
 }
 
-nx::Url mainServerUrl(const QSet<QString>& remoteAddresses,
-    std::function<int(const nx::Url&)> priority)
+nx::Url mainServerUrl(
+    const std::set<QString>& remoteAddresses, std::function<int(const nx::Url&)> priority)
 {
     std::map<nx::Url, int> addresses;
     for (const auto& addressString: remoteAddresses)

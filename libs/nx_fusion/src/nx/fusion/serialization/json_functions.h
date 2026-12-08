@@ -31,6 +31,7 @@
 #include <QtCore/QUrl>
 #include <QtCore/QtNumeric>
 
+#include <nx/reflect/basic_serializer.h>
 #include <nx/reflect/from_string.h>
 #include <nx/reflect/to_string.h>
 #include <nx/reflect/type_utils.h>
@@ -129,20 +130,59 @@ namespace QJsonDetail {
         *target = map;
     }
 
+    /** Hash containers, whose iteration order differs between processes. */
     template<class Collection>
-    void serialize_collection(QnJsonContext *ctx, const Collection &value, QJsonValue *target) {
-        QJsonArray result;
+    constexpr bool isHashCollection = false;
 
-        for(auto pos = boost::begin(value); pos != boost::end(value); ++pos) {
+    template<class T>
+    constexpr bool isHashCollection<QSet<T>> = true;
+
+    template<class Key, class T>
+    constexpr bool isHashCollection<QHash<Key, T>> = true;
+
+    /**
+     * Elements of hash containers are written in the order of their keys rather than in the
+     * iteration order.
+     *
+     * NOTE: The signature is forward-declared and befriended in nx/vms/api/data/audit.h, keep it
+     * in sync.
+     */
+    template<class Collection>
+    void serialize_collection(QnJsonContext* ctx, const Collection& value, QJsonValue* target)
+    {
+        using Tag = typename QnCollection::collection_category<Collection>::type;
+        using Iterator = typename boost::range_const_iterator<Collection>::type;
+
+        QJsonArray result;
+        const auto writeElement = [ctx, &result](const Iterator& pos)
+        {
             QJsonValue element;
-            serialize_collection_element(ctx, *pos, &element, typename QnCollection::collection_category<Collection>::type());
+            serialize_collection_element(ctx, *pos, &element, Tag());
             result.push_back(element);
+        };
+
+        if constexpr (isHashCollection<Collection>)
+        {
+            nx::reflect::BasicSerializer::forEachSortedByKey(
+                value,
+                [](const auto& it) -> const auto&
+                {
+                    if constexpr (std::is_same_v<Tag, QnCollection::map_tag>)
+                        return it.key();
+                    else
+                        return *it;
+                },
+                [&writeElement](const auto& it) { writeElement(Iterator(it)); });
+        }
+        else
+        {
+            for (auto pos = boost::begin(value); pos != boost::end(value); ++pos)
+                writeElement(pos);
         }
 
         if (result.isEmpty() && ctx->isOptionalDefaultSerialization<Collection>())
         {
             using Item = std::decay_t<decltype(*boost::begin(value))>;
-            using Tag = typename QnCollection::collection_category<Collection>::type;
             ctx->addTypeToProcessed<Collection>();
             if constexpr (std::is_same_v<Tag, QnCollection::map_tag>)
             {

@@ -2,7 +2,9 @@
 
 #pragma once
 
+#include <algorithm>
 #include <chrono>
+#include <functional>
 #include <map>
 #include <optional>
 #include <string>
@@ -10,6 +12,7 @@
 #include <type_traits>
 #include <utility>
 #include <variant>
+#include <vector>
 
 #include <nx/reflect/generic_visitor.h>
 #include <nx/reflect/instrument.h>
@@ -136,24 +139,63 @@ void serializeAdl(SerializationContext* ctx, const Data& data)
     ctx->afterSerialize(data, std::move(state));
 }
 
+namespace detail {
+
+template<typename SerializationContext, typename Key, typename Value>
+void serializeMapEntry(SerializationContext* ctx, const Key& key, const Value& value)
+{
+    constexpr bool hasSpecificToStringForKey =
+        requires(const SerializationContext& c, const Key& v) { c.toString(v); };
+
+    if constexpr (hasSpecificToStringForKey)
+        ctx->composer.writeAttributeName(ctx->toString(key));
+    else
+        ctx->composer.writeAttributeName(nx::reflect::toString(key));
+    nx::reflect::BasicSerializer::serializeAdl(ctx, value);
+}
+
+} // namespace detail
+
 template<typename Composer>
 struct VisitorDeclarator
 {
     template<typename... Args> using type = Visitor<Composer, Args...>;
 };
 
-template<
-    typename SerializationContext,
-    typename Container
->
-void serialize(
-    SerializationContext* ctx,
+/**
+ * Invokes f(iterator) for every element of an unordered (hash) container in the order of
+ * std::less applied to keyOf(iterator), i.e. in the same order as the ordered equivalent
+ * (std::map, std::set, QMap) would iterate. Used to make serialized output independent of the
+ * hash order, which differs between processes.
+ */
+template<typename Container, typename KeyOf, typename Func>
+void forEachSortedByKey(const Container& data, const KeyOf& keyOf, const Func& f)
+{
+    if (data.size() <= 1)
+    {
+        for (auto it = data.begin(); it != data.end(); ++it)
+            f(it);
+        return;
+    }
+
+    using Iterator = decltype(data.begin());
+    std::vector<Iterator> sorted;
+    sorted.reserve(data.size());
+    for (auto it = data.begin(); it != data.end(); ++it)
+        sorted.push_back(it);
+
+    using Key = std::decay_t<decltype(keyOf(data.begin()))>;
+    std::ranges::sort(sorted, std::less<Key>{}, keyOf);
+
+    for (const auto& it: sorted)
+        f(it);
+}
+
+template<typename SerializationContext, typename Container>
+void serialize(SerializationContext* ctx,
     const Container& data,
-    std::enable_if_t<IsArrayV<Container>
-        || IsSequenceContainerV<Container>
-        || IsSetContainerV<Container>
-        || IsUnorderedSetContainerV<Container>
-    >* = nullptr)
+    std::enable_if_t<IsArrayV<Container> || IsSequenceContainerV<Container>
+        || IsSetContainerV<Container>>* = nullptr)
 {
     ctx->composer.startArray();
     for (auto it = data.begin(); it != data.end(); ++it)
@@ -161,30 +203,41 @@ void serialize(
     ctx->composer.endArray(data.size());
 }
 
-template<
-    typename SerializationContext,
-    typename C
->
-void serialize(
-    SerializationContext* ctx,
-    const C& data,
-    std::enable_if_t<
-        (IsAssociativeContainerV<C> && !IsSetContainerV<C>)
-            || (IsUnorderedAssociativeContainerV<C> && !IsUnorderedSetContainerV<C>)
-    >* = nullptr)
+template<typename SerializationContext, typename Container>
+void serialize(SerializationContext* ctx,
+    const Container& data,
+    std::enable_if_t<IsUnorderedSetContainerV<Container>>* = nullptr)
 {
-    constexpr bool hasSpecificToStringForKey =
-        requires(const SerializationContext& c, const typename C::key_type& v) { c.toString(v); };
+    ctx->composer.startArray();
+    forEachSortedByKey(
+        data,
+        [](const auto& it) -> const auto& { return *it; },
+        [ctx](const auto& it) { serializeAdl(ctx, *it); });
+    ctx->composer.endArray(data.size());
+}
 
+template<typename SerializationContext, typename C>
+void serialize(SerializationContext* ctx,
+    const C& data,
+    std::enable_if_t<IsAssociativeContainerV<C> && !IsSetContainerV<C>>* = nullptr)
+{
     ctx->composer.startObject();
     for (auto it = data.begin(); it != data.end(); ++it)
-    {
-        if constexpr (hasSpecificToStringForKey)
-            ctx->composer.writeAttributeName(ctx->toString(it->first));
-        else
-            ctx->composer.writeAttributeName(nx::reflect::toString(it->first));
-        serializeAdl(ctx, it->second);
-    }
+        detail::serializeMapEntry(ctx, it->first, it->second);
+    ctx->composer.endObject(data.size());
+}
+
+template<typename SerializationContext, typename C>
+void serialize(SerializationContext* ctx,
+    const C& data,
+    std::enable_if_t<IsUnorderedAssociativeContainerV<C> && !IsUnorderedSetContainerV<C>>* =
+        nullptr)
+{
+    ctx->composer.startObject();
+    forEachSortedByKey(
+        data,
+        [](const auto& it) -> const auto& { return it->first; },
+        [ctx](const auto& it) { detail::serializeMapEntry(ctx, it->first, it->second); });
     ctx->composer.endObject(data.size());
 }
 

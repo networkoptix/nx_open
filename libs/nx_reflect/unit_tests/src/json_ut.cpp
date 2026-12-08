@@ -1,15 +1,17 @@
 // Copyright 2018-present Network Optix, Inc. Licensed under MPL 2.0: www.mozilla.org/MPL/2.0/
 
+#include <algorithm>
 #include <chrono>
 #include <iostream>
-#include <map>
 #include <list>
+#include <map>
 #include <optional>
+#include <random>
+#include <set>
 #include <unordered_map>
 #include <unordered_set>
 #include <variant>
 #include <vector>
-#include <set>
 
 #include <gtest/gtest.h>
 
@@ -960,6 +962,46 @@ TEST_F(Json, DepthLimit)
         document.Parse<rapidjson::kParseIterativeFlag>(message.data(), message.size());
         ASSERT_FALSE(document.HasParseError());
     }
+}
+
+namespace {
+
+/** Distinct keys spread over a wide range, in shuffled order, so that hash order is scattered. */
+std::vector<int> scatteredKeys()
+{
+    std::vector<int> keys;
+    for (int i = 0; i < 64; ++i)
+        keys.push_back(i * 7919 % 100003);
+    std::shuffle(keys.begin(), keys.end(), std::mt19937(/*seed*/ 42));
+    return keys;
+}
+
+} // namespace
+
+TEST_F(Json, unordered_map_is_serialized_in_key_order)
+{
+    std::unordered_map<std::string, int> unordered;
+    std::map<std::string, int> ordered;
+    for (const int key: scatteredKeys())
+    {
+        unordered.emplace(std::to_string(key), key);
+        ordered.emplace(std::to_string(key), key);
+    }
+
+    ASSERT_EQ(json::serialize(ordered), json::serialize(unordered));
+}
+
+TEST_F(Json, unordered_set_is_serialized_in_key_order)
+{
+    std::unordered_set<std::string> unordered;
+    std::set<std::string> ordered;
+    for (const int key: scatteredKeys())
+    {
+        unordered.insert("key" + std::to_string(key));
+        ordered.insert("key" + std::to_string(key));
+    }
+
+    ASSERT_EQ(json::serialize(ordered), json::serialize(unordered));
 }
 
 } // namespace nx::reflect::test

@@ -1,5 +1,7 @@
 // Copyright 2018-present Network Optix, Inc. Licensed under MPL 2.0: www.mozilla.org/MPL/2.0/
 
+#include <set>
+
 #include <gtest/gtest.h>
 
 #include <QtCore/QHash>
@@ -10,6 +12,7 @@
 #include <nx/reflect/json.h>
 #include <nx/utils/json/qt_containers_reflect.h>
 #include <nx/utils/string.h>
+#include <nx/utils/uuid.h>
 
 namespace test {
 
@@ -85,24 +88,23 @@ TEST_F(QtContainersNxReflectSupport, QSet)
 {
     FooSet foo{{"3", "1", "2"}};
 
-    std::string expected;
-    // NOTE: QSet is actually a hash-table so the order of its elements is undefined.
-    expected += "{\"v\":";
+    // QSet is a hash table, but its elements are written in sorted order.
+    assertWorks(foo, R"({"v":["1","2","3"]})");
+    assertWorks(foo.v, R"(["1","2","3"])");
+}
 
-    std::string setStr;
-    setStr += "[";
-    for (const auto& v: foo.v)
-        setStr += "\"" + v.toStdString() + "\",";
-    if (!foo.v.empty())
-        setStr.pop_back();
-    setStr += "]";
+TEST_F(QtContainersNxReflectSupport, QSet_of_uuids_is_serialized_in_sorted_order)
+{
+    QSet<nx::Uuid> unordered;
+    std::set<nx::Uuid> ordered;
+    for (int i = 0; i < 64; ++i)
+    {
+        const auto id = nx::Uuid::createUuid();
+        unordered.insert(id);
+        ordered.insert(id);
+    }
 
-    expected += setStr;
-    expected += "}";
-
-    // Elements are expected to be sorted in the resulting json.
-    assertWorks(foo, expected);
-    assertWorks(foo.v, setStr);
+    ASSERT_EQ(nx::reflect::json::serialize(ordered), nx::reflect::json::serialize(unordered));
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -127,23 +129,26 @@ using FooHash = Foo<QHash<QString, QString>>;
 
 TEST_F(QtContainersNxReflectSupport, QHash)
 {
-    FooHash foo{{{"1", "v1"}, {"2", "v2"}, {"3", "v3"}}};
+    FooHash foo{{{"3", "v3"}, {"1", "v1"}, {"2", "v2"}}};
 
-    // NOTE: QHash is a hash-table so the order of its elements is undefined.
-    std::string hashStr;
-    hashStr += "{";
-    for (auto it = foo.v.begin(); it != foo.v.end(); ++it)
-    {
-        hashStr += "\"" + it.key().toStdString() + "\":";
-        hashStr += "\"" + it.value().toStdString() + "\"";
-        hashStr += ",";
-    }
-    if (!foo.v.empty())
-        hashStr.pop_back();
-    hashStr += "}";
-
+    // QHash is a hash table, but its entries are written in key order.
+    const std::string hashStr = R"({"1":"v1","2":"v2","3":"v3"})";
     assertWorks(foo.v, hashStr);
     assertWorks(foo, "{\"v\":" + hashStr + "}");
+}
+
+TEST_F(QtContainersNxReflectSupport, QHash_is_serialized_in_key_order)
+{
+    QHash<QString, int> unordered;
+    QMap<QString, int> ordered;
+    for (int i = 0; i < 64; ++i)
+    {
+        const auto key = QString::number(i * 7919 % 100003);
+        unordered.insert(key, i);
+        ordered.insert(key, i);
+    }
+
+    ASSERT_EQ(nx::reflect::json::serialize(ordered), nx::reflect::json::serialize(unordered));
 }
 
 } // namespace test

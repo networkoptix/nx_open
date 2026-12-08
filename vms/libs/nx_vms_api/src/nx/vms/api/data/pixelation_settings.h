@@ -2,6 +2,8 @@
 
 #pragma once
 
+#include <set>
+
 #include <QStringList>
 
 #include <nx/fusion/model_functions_fwd.h>
@@ -16,7 +18,7 @@ struct NX_VMS_API PixelationSettings
     bool isAllObjectTypes = false;
     QStringList objectTypeIds;
     double intensity = 1.0; /**<%apidoc[opt]:float */
-    QSet<nx::Uuid> excludeCameraIds; /**<%apidoc:uuidArray */
+    std::set<nx::Uuid> excludeCameraIds; /**<%apidoc:uuidArray */
 
     bool operator==(const PixelationSettings& other) const;
     QByteArray toString() const;

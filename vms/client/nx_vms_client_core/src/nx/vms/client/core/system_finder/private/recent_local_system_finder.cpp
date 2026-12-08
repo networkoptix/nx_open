@@ -76,7 +76,10 @@ void RecentLocalSystemFinder::updateSystems()
         if (it != searchAddresses.end())
         {
             for (const QSet<QString>& serverAddresses: it.value())
-                fakeServerInfo.remoteAddresses += serverAddresses;
+            {
+                fakeServerInfo.remoteAddresses.insert(
+                    serverAddresses.begin(), serverAddresses.end());
+            }
         }
         system->addServer(fakeServerInfo, /*online*/ false);
         system->setServerHost(fakeServerInfo.id, connection.urls.first());
