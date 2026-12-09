@@ -12252,7 +12252,7 @@ Integrasi ini menampilkan sertifikat yang tidak tepercaya. Tidak disarankan untu
     </message>
     <message>
       <source>Lo-Res</source>
-      <translation type="unfinished">Lo-Res</translation>
+      <translation>Resolusi Rendah</translation>
     </message>
     <message>
       <source>All streams</source>

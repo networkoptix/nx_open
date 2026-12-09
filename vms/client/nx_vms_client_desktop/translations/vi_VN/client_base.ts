@@ -12252,7 +12252,7 @@ Trang web này hiển thị chứng chỉ không đáng tin cậy. Không nên m
     </message>
     <message>
       <source>Lo-Res</source>
-      <translation type="unfinished">Lo-Res</translation>
+      <translation>Độ phân giải thấp</translation>
     </message>
     <message>
       <source>All streams</source>

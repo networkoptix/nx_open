@@ -1773,9 +1773,9 @@ Licensnyckel: %2</translation>
     <message numerus="yes">
       <source>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</source>
       <comment>Numerus: %n is the number of required categories, 2 or more</comment>
-      <translation type="unfinished">
-        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
-        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
+      <translation>
+        <numerusform>Lösenordet måste innehålla minst %n av följande: gemener, versaler, siffror, specialtecken</numerusform>
+        <numerusform>Lösenordet måste innehålla minst %n av följande: gemener, versaler, siffror, specialtecken</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -10795,20 +10795,19 @@ Du kan fortfarande ändra kvalitet och FPS direkt på kameran.</translation>
     <message>
       <source>Objects
  + Lo-Res</source>
-      <translation type="unfinished">Objects
- + Lo-Res</translation>
+      <translation>Objekt
+ + Låg upplösning</translation>
     </message>
     <message>
       <source>Motion, Objects
  + Lo-Res</source>
-      <translation type="unfinished">Motion, Objects
- + Lo-Res</translation>
+      <translation>Rörelse, Objekt
+ + Låg upplösning</translation>
     </message>
     <message>
       <source>Motion
  + Lo-Res</source>
-      <translation type="unfinished">Motion
- + Lo-Res</translation>
+      <translation>Rörelse + Låg uppl</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected I/O modules</source>
@@ -12432,7 +12431,7 @@ Den här webbsidan presenterade ett opålitligt certifikat. Det är inte rekomme
     </message>
     <message>
       <source>Lo-Res</source>
-      <translation type="unfinished">Lo-Res</translation>
+      <translation>Låg-Upl</translation>
     </message>
     <message>
       <source>All streams</source>

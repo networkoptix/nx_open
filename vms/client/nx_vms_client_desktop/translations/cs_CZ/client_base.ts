@@ -12792,7 +12792,7 @@ This web page presented an untrusted certificate. It is not recommended to open 
     </message>
     <message>
       <source>Lo-Res</source>
-      <translation type="unfinished">Lo-Res</translation>
+      <translation>Nízké rozlišení</translation>
     </message>
     <message>
       <source>All streams</source>

@@ -10795,20 +10795,20 @@ Du kan stadig ændre kvalitet og FPS direkte på kameraet.</translation>
     <message>
       <source>Objects
  + Lo-Res</source>
-      <translation type="unfinished">Objects
- + Lo-Res</translation>
+      <translation>Objekter
+ + Lav opløsning</translation>
     </message>
     <message>
       <source>Motion, Objects
  + Lo-Res</source>
-      <translation type="unfinished">Motion, Objects
- + Lo-Res</translation>
+      <translation>Bevægelse, Objekter
+ + Lav opløsning</translation>
     </message>
     <message>
       <source>Motion
  + Lo-Res</source>
-      <translation type="unfinished">Motion
- + Lo-Res</translation>
+      <translation>Bevægelse
+ + Lav opløsning</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected I/O modules</source>
@@ -12432,7 +12432,7 @@ Denne webside præsenterede et certifikat, der ikke er tillid til. Det anbefales
     </message>
     <message>
       <source>Lo-Res</source>
-      <translation type="unfinished">Lo-Res</translation>
+      <translation>Lav Opløsning</translation>
     </message>
     <message>
       <source>All streams</source>

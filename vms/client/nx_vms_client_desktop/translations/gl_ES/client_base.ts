@@ -12432,7 +12432,7 @@ Esta páxina web presentou un certificado non fiable. Non se recomenda abrir est
     </message>
     <message>
       <source>Lo-Res</source>
-      <translation type="unfinished">Lo-Res</translation>
+      <translation>Baixa resolución</translation>
     </message>
     <message>
       <source>All streams</source>

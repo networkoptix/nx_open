@@ -1804,7 +1804,7 @@ Klucz licencyjny: %2</translation>
       <source>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</source>
       <comment>Numerus: %n is the number of required categories, 2 or more</comment>
       <translation type="unfinished">
-        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
+        <numerusform>Hasło musi zawierać co najmniej %n z następujących kategorii: małe litery, wielkie litery, cyfry, znaki specjalne</numerusform>
         <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
         <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
         <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
@@ -11110,20 +11110,20 @@ Nadal możesz zmienić jakość i FPS bezpośrednio w kamerze.</translation>
     <message>
       <source>Objects
  + Lo-Res</source>
-      <translation type="unfinished">Objects
- + Lo-Res</translation>
+      <translation>Obiekty
+ + Niska rozdzielczość</translation>
     </message>
     <message>
       <source>Motion, Objects
  + Lo-Res</source>
-      <translation type="unfinished">Motion, Objects
- + Lo-Res</translation>
+      <translation>Ruch, obiekty
+ + niska rozdzielczość</translation>
     </message>
     <message>
       <source>Motion
  + Lo-Res</source>
-      <translation type="unfinished">Motion
- + Lo-Res</translation>
+      <translation>Ruch
+ + Niska rozdzielczość</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected I/O modules</source>
@@ -12791,7 +12791,7 @@ Ta strona internetowa przedstawiła niezaufany certyfikat. Nie zaleca się otwie
     </message>
     <message>
       <source>Lo-Res</source>
-      <translation type="unfinished">Lo-Res</translation>
+      <translation>Niska rozdzielczość</translation>
     </message>
     <message>
       <source>All streams</source>

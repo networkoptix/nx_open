@@ -1049,11 +1049,11 @@
     </message>
     <message>
       <source>Last 3 months</source>
-      <translation type="unfinished">Last 3 months</translation>
+      <translation>Senaste 3 månaderna</translation>
     </message>
     <message>
       <source>Last 12 months</source>
-      <translation type="unfinished">Last 12 months</translation>
+      <translation>Senaste 12 månaderna</translation>
     </message>
     <message>
       <source>Month to date</source>

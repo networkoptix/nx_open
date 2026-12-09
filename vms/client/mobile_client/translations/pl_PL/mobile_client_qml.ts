@@ -1051,11 +1051,11 @@
     </message>
     <message>
       <source>Last 3 months</source>
-      <translation type="unfinished">Last 3 months</translation>
+      <translation>Ostatnie 3 miesiące</translation>
     </message>
     <message>
       <source>Last 12 months</source>
-      <translation type="unfinished">Last 12 months</translation>
+      <translation>Ostatnie 12 miesięcy</translation>
     </message>
     <message>
       <source>Month to date</source>

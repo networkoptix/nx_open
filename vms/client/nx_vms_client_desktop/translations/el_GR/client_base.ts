@@ -10795,20 +10795,20 @@ You can still change quality and FPS directly on the camera.</source>
     <message>
       <source>Objects
  + Lo-Res</source>
-      <translation type="unfinished">Objects
- + Lo-Res</translation>
+      <translation>Αντικείμενα
+ + Χαμηλή ανάλυση</translation>
     </message>
     <message>
       <source>Motion, Objects
  + Lo-Res</source>
-      <translation type="unfinished">Motion, Objects
- + Lo-Res</translation>
+      <translation>Κίνηση, Αντικείμενα
+ + Χαμηλή ανάλυση</translation>
     </message>
     <message>
       <source>Motion
  + Lo-Res</source>
-      <translation type="unfinished">Motion
- + Lo-Res</translation>
+      <translation>Κίνηση
+ + Χαμηλή ανάλυση</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected I/O modules</source>
@@ -12432,7 +12432,7 @@ This web page presented an untrusted certificate. It is not recommended to open 
     </message>
     <message>
       <source>Lo-Res</source>
-      <translation type="unfinished">Lo-Res</translation>
+      <translation>Χαμηλή ανάλυση</translation>
     </message>
     <message>
       <source>All streams</source>

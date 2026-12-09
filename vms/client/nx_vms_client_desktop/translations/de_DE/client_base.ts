@@ -10795,19 +10795,19 @@ Sie können Qualität und FPS weiterhin direkt an der Kamera ändern.</translati
     <message>
       <source>Objects
  + Lo-Res</source>
-      <translation type="unfinished">Objects
+      <translation>Objekte
  + Lo-Res</translation>
     </message>
     <message>
       <source>Motion, Objects
  + Lo-Res</source>
-      <translation type="unfinished">Motion, Objects
+      <translation>Bewegung, Objekte
  + Lo-Res</translation>
     </message>
     <message>
       <source>Motion
  + Lo-Res</source>
-      <translation type="unfinished">Motion
+      <translation>Bewegung
  + Lo-Res</translation>
     </message>
     <message>
@@ -12431,7 +12431,7 @@ Diese Webseite präsentierte ein nicht vertrauenswürdiges Zertifikat. Es wird n
     </message>
     <message>
       <source>Lo-Res</source>
-      <translation type="unfinished">Lo-Res</translation>
+      <translation>Lo-Res</translation>
     </message>
     <message>
       <source>All streams</source>
