@@ -447,6 +447,11 @@ QnMediaResourceWidget::QnMediaResourceWidget(
     connect(d.get(), &MediaResourceWidgetPrivate::analyticsSupportChanged, this,
         &QnMediaResourceWidget::updateButtonsVisibility);
 
+    connect(d.get(),
+        &MediaResourceWidgetPrivate::analyticsSupportChanged,
+        this,
+        &QnMediaResourceWidget::updateAnalyticsInStream);
+
     connect(d.get(), &MediaResourceWidgetPrivate::analyticsSupportChanged, this,
         &QnMediaResourceWidget::analyticsSupportChanged);
 
@@ -589,7 +594,7 @@ QnMediaResourceWidget::QnMediaResourceWidget(
         Qn::WritePermission);
     setOption(WindowRotationForbidden, !hasVideo() || !canRotate);
     setAnalyticsObjectsVisible(item->displayAnalyticsObjects(), false);
-    d->setAnalyticsEnabledInStream(ini().objectPixelation);
+    updateAnalyticsInStream();
     setRoiVisible(item->displayRoi(), false);
     updateButtonsVisibility();
     updateHotspotsState();
@@ -3493,14 +3498,17 @@ void QnMediaResourceWidget::setAnalyticsModeEnabled(bool enabled, bool animate)
         d->analyticsController->clearAreas();
 
     d->analyticsModeEnabled = enabled;
-
-    const bool isAnalyticsInStreamEnabled = enabled || ini().objectPixelation;
-
-    // We should be able to disable analytics if it is not supported anymore.
-    if (isAnalyticsSupported() || !isAnalyticsInStreamEnabled)
-        d->setAnalyticsEnabledInStream(isAnalyticsInStreamEnabled);
-
+    updateAnalyticsInStream();
     updateAnalyticsVisibility(animate);
+}
+
+void QnMediaResourceWidget::updateAnalyticsInStream()
+{
+    const bool enabled = d->analyticsModeEnabled || ini().objectPixelation;
+
+    // Without analytics support, only a request to turn objects off is applied.
+    if (isAnalyticsSupported() || !enabled)
+        d->setAnalyticsEnabledInStream(enabled);
 }
 
 void QnMediaResourceWidget::atItemDataChanged(int role)

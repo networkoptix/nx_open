@@ -534,7 +534,7 @@ void MediaResourceWidgetPrivate::setStreamDataFilter(StreamDataFilter filter, bo
 void MediaResourceWidgetPrivate::setStreamDataFilters(StreamDataFilters filters)
 {
     auto reader = display()->archiveReader();
-    if (!reader)
+    if (!reader || reader->streamDataFilter() == filters)
         return;
 
     if (!reader->setStreamDataFilter(filters))
