@@ -83,7 +83,7 @@ int64_t CodecInfo::channelLayout() const
 
 int CodecInfo::extradataSize() const
 {
-    return m_extradata.size();;
+    return (int) m_extradata.size();
 }
 
 const uint8_t* CodecInfo::extradata() const

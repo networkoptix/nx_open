@@ -38,8 +38,8 @@ set(CMAKE_SKIP_BUILD_RPATH ON)
 set(CMAKE_BUILD_WITH_INSTALL_RPATH ON)
 set(CMAKE_INSTALL_RPATH "$ORIGIN")
 
-# Use all CPU cores by MSVC.
-if(MSVC)
+# clang-cl also sets MSVC, but diagnoses /MP as unused.
+if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
     string(APPEND CMAKE_CXX_FLAGS " /MP")
     # Do not create separate .pdb files for object files (workaround for mspdbsrv.exe bug, needed
     # for using "/MP" flag).
@@ -94,6 +94,14 @@ target_compile_definitions(nx_sdk PUBLIC NX_PLUGIN_API=${API_EXPORT_MACRO}) #< f
 # Add nx_sdk unit tests.
 
 add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/../unit_tests ${CMAKE_CURRENT_BINARY_DIR}/unit_tests)
+
+if(MSVC)
+    set(sdkWarningsAsErrorsFlag /WX)
+else()
+    set(sdkWarningsAsErrorsFlag -Werror)
+endif()
+target_compile_options(nx_sdk PRIVATE ${sdkWarningsAsErrorsFlag})
+target_compile_options(nx_sdk_ut PRIVATE ${sdkWarningsAsErrorsFlag})
 
 #--------------------------------------------------------------------------------------------------
 # Define samples.

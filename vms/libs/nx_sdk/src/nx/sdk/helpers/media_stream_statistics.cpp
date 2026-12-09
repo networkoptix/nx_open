@@ -94,7 +94,7 @@ float MediaStreamStatistics::getFrameRate() const
         return 0;
     const auto interval = intervalUnsafe().count();
     if (interval > 0)
-        return (m_data.size() - 1) * 1'000'000.0F / interval;
+        return (float) (m_data.size() - 1) * 1'000'000.0F / (float) interval;
     return 0;
 }
 
@@ -108,7 +108,7 @@ float MediaStreamStatistics::getAverageGopSize() const
     std::lock_guard<std::mutex> locker(m_mutex);
     const size_t keyFrames = std::count_if(m_data.begin(), m_data.end(),
         [](const auto& value) { return value.isKeyFrame; });
-    return keyFrames > 0 ? m_data.size() / (float) keyFrames : 0;
+    return keyFrames > 0 ? (float) m_data.size() / (float) keyFrames : 0;
 }
 
 } // namespace nx::sdk

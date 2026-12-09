@@ -3,10 +3,10 @@
 #ifndef NX_CAMERA_PLUGIN_H
 #define NX_CAMERA_PLUGIN_H
 
-#include <cstring>
+#include <algorithm>
+#include <iterator>
 
 #include <stdint.h>
-#include <string.h>
 
 #include <plugins/plugin_api.h>
 
@@ -104,11 +104,14 @@ namespace nxcip
             groupName[0] = 0;
         }
 
-        CameraInfo2(const CameraInfo2& value):
-            CameraInfo(value)
+        CameraInfo2(const CameraInfo2& value): CameraInfo(value), groupId{}, groupName{}
         {
-            strncpy(groupId, value.groupId, sizeof(groupId));
-            strncpy(groupName, value.groupName, sizeof(groupName));
+            const auto copyField = [](char* dest, const char* src, const char* end)
+            {
+                std::copy(src, std::find(src, end, '\0'), dest);
+            };
+            copyField(groupId, value.groupId, std::end(value.groupId));
+            copyField(groupName, value.groupName, std::end(value.groupName));
         }
 
         CameraInfo2& operator=(const CameraInfo2& value) = default;
@@ -421,16 +424,16 @@ namespace nxcip
             LIVE_STREAM_FLAG_AUDIO_ENABLED = 0x1
         };
 
-        int32_t reserved_head;      //!< reserved, do not use
-        int32_t flags;              //!< \sa LiveStreamFlags
-        int32_t codec;              //!< \sa nxcip::CompressionType
+        int32_t reserved_head; //!< reserved, do not use
+        int32_t flags; //!< \sa LiveStreamFlags
+        int32_t codec; //!< \sa nxcip::CompressionType
         int32_t width;
         int32_t height;
         float framerate;
         int32_t bitrateKbps;
         int16_t quality;
         int16_t gopLength;
-        uint8_t reserved_tail[96];  //!< reserved, do not use
+        uint8_t reserved_tail[96]; //!< reserved, do not use
     };
 #ifndef __GNUC__
 #pragma pack(pop)

@@ -3,8 +3,10 @@
 #include "algorithm.h"
 
 #include <algorithm>
+#include <cstddef>
 #include <stdexcept>
-#include <cmath>
+
+#include <nx/kit/debug.h>
 
 namespace nx::sdk::cloud_storage {
 
@@ -125,7 +127,7 @@ std::vector<uint8_t> fromBase64(const std::string& data)
         };
 
     std::vector<uint8_t> result;
-    result.reserve(std::lround(data.size() * 0.8f));
+    result.reserve(data.size() - data.size() / 4);
     int8_t decoded = 0;
     while (true)
     {
@@ -165,21 +167,21 @@ std::vector<uint8_t> fromBase64(const std::string& data)
     return result;
 }
 
-std::string toBase64(const std::vector<uint8_t>& data)
+static std::string encodeBase64(const uint8_t* data, std::size_t size)
 {
-    return toBase64(data.data(), data.size());
-}
+    if (size == 0)
+        return {};
 
-std::string toBase64(const uint8_t* data, int size)
-{
     static constexpr const char* const b64 =
         "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
     enum class State { one, two, three } state = State::one;
     std::string result;
-    result.reserve((size_t) (size * 1.5f));
+    if (size > result.max_size() / 4 * 3)
+        throw std::length_error("Data too large for toBase64");
+    result.reserve(((size + 2) / 3) * 4);
     char c = 0;
-    int index = 0;
+    std::size_t index = 0;
     while (true)
     {
         if (index == size)
@@ -227,6 +229,18 @@ std::string toBase64(const uint8_t* data, int size)
     }
 
     return result;
+}
+
+std::string toBase64(const std::vector<uint8_t>& data)
+{
+    return encodeBase64(data.data(), data.size());
+}
+
+std::string toBase64(const uint8_t* data, int size)
+{
+    if (!NX_KIT_ASSERT(size >= 0, "Negative size"))
+        return {};
+    return encodeBase64(data, (std::size_t) size);
 }
 
 nx::sdk::cloud_storage::IDeviceAgent* findDeviceAgentById(

@@ -41,7 +41,7 @@ const char* ObjectTrackBestShotPacket::vectorData() const
 
 int ObjectTrackBestShotPacket::vectorSize() const
 {
-    return m_vectorData.size();
+    return (int) m_vectorData.size();
 }
 
 int64_t ObjectTrackBestShotPacket::timestampUs() const

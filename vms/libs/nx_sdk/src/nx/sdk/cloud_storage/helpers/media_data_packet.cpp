@@ -60,7 +60,7 @@ const void* MediaDataPacket::encryptionData() const
 
 int MediaDataPacket::encryptionDataSize() const
 {
-    return m_d->encryptionData.size();
+    return (int) m_d->encryptionData.size();
 }
 
 } // namespace nx::sdk::cloud_storage
