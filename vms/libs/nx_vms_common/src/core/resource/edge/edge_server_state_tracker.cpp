@@ -2,9 +2,9 @@
 
 #include "edge_server_state_tracker.h"
 
-#include <core/resource_management/resource_pool.h>
 #include <core/resource/camera_resource.h>
 #include <core/resource/media_server_resource.h>
+#include <core/resource_management/resource_pool.h>
 #include <utils/camera/edge_device.h>
 
 namespace nx::core::resource {
@@ -30,6 +30,7 @@ EdgeServerStateTracker::EdgeServerStateTracker(QnMediaServerResource* edgeServer
         {
             for (const auto& resource: resources)
                 onResourceAdded(resource);
+            updateState();
         });
 
     connect(resourcePool, &QnResourcePool::resourcesRemoved,
@@ -38,6 +39,7 @@ EdgeServerStateTracker::EdgeServerStateTracker(QnMediaServerResource* edgeServer
         {
             for (const auto& resource: resources)
                 onResourceRemoved(resource);
+            updateState();
         });
 }
 
@@ -131,8 +133,6 @@ void EdgeServerStateTracker::onResourceAdded(const QnResourcePtr& resource)
             return;
 
         trackCamera(camera);
-
-        updateState();
     }
 }
 
@@ -152,8 +152,6 @@ void EdgeServerStateTracker::onResourceRemoved(const QnResourcePtr& resource)
 
         m_coupledCamerasIds.remove(cameraId);
         m_childCamerasIds.remove(cameraId);
-
-        updateState();
     }
 }
 

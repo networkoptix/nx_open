@@ -23,6 +23,7 @@ static constexpr auto kUniqueEdgeServerName = "unique_edge_server_name";
 static constexpr auto kUniqueCameraName = "unique_camera_name";
 static constexpr auto kUniqueEdgeCameraName = "unique_edge_camera_name";
 static constexpr auto kUniqueVirtualCameraName = "unique_virtual_camera_name";
+static constexpr auto kUniqueIoModuleName = "unique_io_module_name";
 static constexpr auto kUniqueGroupName = "unique_group_name";
 
 static constexpr auto kRenamedEdgeCameraName = "renamed_edge_camera_name";
@@ -37,6 +38,7 @@ static const auto kUniqueCameraNameCondition = displayFullMatch(kUniqueCameraNam
 static const auto kUniqueEdgeCameraNameCondition = displayFullMatch(kUniqueEdgeCameraName);
 static const auto kUniqueVirtualCameraNameCondition = displayFullMatch(kUniqueVirtualCameraName);
 static const auto kUniqueGroupNameCondition = displayFullMatch(kUniqueGroupName);
+static const auto kUniqueIoModuleNameCondition = displayFullMatch(kUniqueIoModuleName);
 
 TEST_F(ResourceTreeModelTest, serverAdds)
 {
@@ -1290,6 +1292,103 @@ TEST_F(ResourceTreeModelTest, thereIsNoCrashWhenDuplicatedEdgeCamerasAreRemoved)
     // Then exactly two server nodes and no camera nodes founds in the resource tree.
     ASSERT_EQ(2, matchCount(serverIconTypeCondition()));
     ASSERT_EQ(0, matchCount(cameraIconTypeCondition()));
+}
+
+TEST_F(ResourceTreeModelTest, edgeServerIsNotReducedToIoModuleWithSameHostAddress)
+{
+    // When user with power user permissions is logged in.
+    loginAsPowerUser("power_user");
+
+    // When EDGE server with certain unique name is added to the resource pool.
+    const auto edgeServer = addEdgeServer(kUniqueEdgeServerName, kValidIpV4Address);
+
+    // When server redundancy flag set to false.
+    edgeServer->setRedundancy(false);
+
+    // When I/O module with the EDGE server host address is added to the EDGE server.
+    const auto ioModule = createCamera();
+    ioModule->setName(kUniqueIoModuleName);
+    ioModule->setParentId(edgeServer->getId());
+    ioModule->setHostAddress(kValidIpV4Address);
+    ioModule->addFlags(Qn::io_module);
+    resourcePool()->addResource(ioModule);
+
+    // Then there are no reduced EDGE camera nodes in the resource tree.
+    ASSERT_TRUE(noneMatches(reducedEdgeCameraCondition()));
+
+    // Then exactly one server node with single child founds in the resource tree.
+    const auto serverIndex =
+        uniqueMatchingIndex(allOf(serverIconTypeCondition(), hasExactChildrenCount(1)));
+
+    // And that node have initial EDGE server name as display text.
+    ASSERT_TRUE(kUniqueEdgeServerNameCondition(serverIndex));
+
+    // And I/O module is the child of that node.
+    ASSERT_TRUE(onlyOneMatches(allOf(directChildOf(serverIndex), kUniqueIoModuleNameCondition)));
+}
+
+TEST_F(ResourceTreeModelTest, edgeServerIsReducedIfItHasChildDesktopCamera)
+{
+    // When EDGE server with certain unique name is added to the resource pool.
+    const auto edgeServer = addEdgeServer(kUniqueEdgeServerName, kValidIpV4Address);
+
+    // When EDGE camera with certain unique name is added to the EDGE server.
+    const auto edgeCamera = addEdgeCamera(kUniqueEdgeCameraName, edgeServer);
+
+    // When server redundancy flag set to false.
+    edgeServer->setRedundancy(false);
+
+    // When desktop camera of another user is added to the EDGE server.
+    const auto desktopCamera = createDesktopCamera(addUser("desktop_camera_owner"));
+    desktopCamera->setParentId(edgeServer->getId());
+    resourcePool()->addResource(desktopCamera);
+
+    // When user with power user permissions is logged in.
+    loginAsPowerUser("power_user");
+
+    // Then single reduced EDGE camera node found in the resource tree.
+    const auto edgeCameraIndex = uniqueMatchingIndex(reducedEdgeCameraCondition());
+
+    // And that node provides pointer to the EDGE camera resource.
+    ASSERT_TRUE(dataMatch(core::ResourceRole, QVariant::fromValue<QnResourcePtr>(edgeCamera))(
+        edgeCameraIndex));
+
+    // And no plain server nodes found in the resource tree.
+    ASSERT_TRUE(noneMatches(serverIconTypeCondition()));
+}
+
+TEST_F(ResourceTreeModelTest, edgeServerIsExpandedWhenChildCamerasRemovedAtOnceCoupledCameraLast)
+{
+    // When user with power user permissions is logged in.
+    loginAsPowerUser("power_user");
+
+    // When EDGE server with certain unique name is added to the resource pool.
+    const auto edgeServer = addEdgeServer(kUniqueEdgeServerName, kValidIpV4Address);
+
+    // When EDGE camera with certain unique name is added to the EDGE server.
+    const auto edgeCamera = addEdgeCamera(kUniqueEdgeCameraName, edgeServer);
+
+    // When foreign camera with certain unique name is added to the EDGE server.
+    const auto camera = addCamera(kUniqueCameraName, edgeServer->getId());
+
+    // When server redundancy flag set to false.
+    edgeServer->setRedundancy(false);
+
+    // Then exactly one server node with two children founds in the resource tree.
+    ASSERT_TRUE(onlyOneMatches(allOf(serverIconTypeCondition(), hasExactChildrenCount(2))));
+
+    // When both cameras are removed from the resource pool at once, EDGE camera last.
+    resourcePool()->removeResources({camera, edgeCamera});
+
+    // Then there are no reduced EDGE camera nodes in the resource tree.
+    ASSERT_TRUE(noneMatches(reducedEdgeCameraCondition()));
+
+    // Then exactly one server node with no children founds in the resource tree.
+    const auto serverIndex =
+        uniqueMatchingIndex(allOf(serverIconTypeCondition(), hasNoChildren()));
+
+    // And that node have initial EDGE server name as display text.
+    ASSERT_TRUE(kUniqueEdgeServerNameCondition(serverIndex));
 }
 
 TEST_F(ResourceTreeModelTest, serverNodeProvidesResource)
