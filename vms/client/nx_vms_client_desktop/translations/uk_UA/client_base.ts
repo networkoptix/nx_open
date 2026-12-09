@@ -12629,7 +12629,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Lo-Res</source>
-      <translation type="unfinished">Lo-Res</translation>
+      <translation>Низька роздiльна здатнiсть</translation>
     </message>
     <message>
       <source>All streams</source>

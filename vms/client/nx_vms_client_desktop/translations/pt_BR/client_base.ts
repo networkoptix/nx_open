@@ -12270,7 +12270,7 @@ Recomendamos que você não abra esta página da ‘web’. Se você entender os
     </message>
     <message>
       <source>Lo-Res</source>
-      <translation type="unfinished">Lo-Res</translation>
+      <translation>Baixa resolução</translation>
     </message>
     <message>
       <source>All streams</source>

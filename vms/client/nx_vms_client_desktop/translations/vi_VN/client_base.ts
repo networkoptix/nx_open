@@ -12092,7 +12092,7 @@ Chúng tôi khuyến nghị bạn không nên mở trang web này. Nếu bạn h
     </message>
     <message>
       <source>Lo-Res</source>
-      <translation type="unfinished">Lo-Res</translation>
+      <translation>Độ phân giải thấp</translation>
     </message>
     <message>
       <source>All streams</source>

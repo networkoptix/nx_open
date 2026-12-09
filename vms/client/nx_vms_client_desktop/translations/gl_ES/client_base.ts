@@ -12271,7 +12271,7 @@ Recomendámosche que non abras esta páxina web. Se comprendes os riscos, podes 
     </message>
     <message>
       <source>Lo-Res</source>
-      <translation type="unfinished">Lo-Res</translation>
+      <translation>Baixa resolución</translation>
     </message>
     <message>
       <source>All streams</source>

@@ -305,7 +305,7 @@
     <name>nx::vms::client::core::DirectSystemFinder</name>
     <message>
       <source>Site</source>
-      <translation type="unfinished">Site</translation>
+      <translation>Portal</translation>
     </message>
     <message>
       <source>Site (%1)</source>
@@ -393,7 +393,7 @@
     </message>
     <message>
       <source>Partners</source>
-      <translation type="unfinished">Partners</translation>
+      <translation>Parceiros</translation>
     </message>
   </context>
   <context>

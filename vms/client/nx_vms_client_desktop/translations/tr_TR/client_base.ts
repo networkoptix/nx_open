@@ -12268,7 +12268,7 @@ Bu web sayfasını açmamanızı öneririz. Riskleri anlıyorsanız web sayfası
     </message>
     <message>
       <source>Lo-Res</source>
-      <translation type="unfinished">Lo-Res</translation>
+      <translation>Düşük-Çözünürlük</translation>
     </message>
     <message>
       <source>All streams</source>

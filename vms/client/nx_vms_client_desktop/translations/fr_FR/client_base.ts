@@ -12272,7 +12272,7 @@ Nous vous recommandons de ne pas ouvrir cette page Web. Si vous comprenez les ri
     </message>
     <message>
       <source>Lo-Res</source>
-      <translation type="unfinished">Lo-Res</translation>
+      <translation>Basse-Res</translation>
     </message>
     <message>
       <source>All streams</source>

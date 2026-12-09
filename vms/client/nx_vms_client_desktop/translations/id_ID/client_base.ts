@@ -12092,7 +12092,7 @@ Kami menyarankan Anda untuk tidak membuka halaman web ini. Jika Anda memahami ri
     </message>
     <message>
       <source>Lo-Res</source>
-      <translation type="unfinished">Lo-Res</translation>
+      <translation>Resolusi Rendah</translation>
     </message>
     <message>
       <source>All streams</source>
