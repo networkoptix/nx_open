@@ -1386,6 +1386,7 @@ void QnMediaResourceWidget::updateDisplay()
         : QnResourceDisplayPtr(new QnResourceDisplay(d->mediaResource));
 
     setDisplay(display);
+    updateAnalyticsInStream();
 }
 
 const QnMediaResourcePtr &QnMediaResourceWidget::resource() const
