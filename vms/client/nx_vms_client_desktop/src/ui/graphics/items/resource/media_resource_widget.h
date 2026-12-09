@@ -364,6 +364,7 @@ protected:
         nx::vms::api::EventState toggleState = nx::vms::api::EventState::undefined);
 
     void setAnalyticsModeEnabled(bool enabled, bool animate);
+    void updateAnalyticsInStream();
 
     virtual void atItemDataChanged(int role) override;
 
