@@ -195,13 +195,16 @@ struct DeviceDiagnosis
     /**%apidoc Last Device initialization result. */
     QString init;
 
-    /**%apidoc Device video stream state. */
+    /**%apidoc Device primary video stream state. */
     QString stream;
+
+    /**%apidoc Device secondary video stream state. */
+    QString secondaryStream;
 
     /**%apidoc Last Device media error if any. */
     QString media;
 };
-#define DeviceDiagnosis_Fields (id)(status)(init)(stream)(media)
+#define DeviceDiagnosis_Fields (id)(status)(init) (stream) (secondaryStream) (media)
 QN_FUSION_DECLARE_FUNCTIONS(DeviceDiagnosis, (json), NX_VMS_API);
 NX_REFLECTION_INSTRUMENT(DeviceDiagnosis, DeviceDiagnosis_Fields)
 

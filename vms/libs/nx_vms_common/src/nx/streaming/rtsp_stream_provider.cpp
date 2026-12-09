@@ -873,9 +873,8 @@ CameraDiagnostics::Result RtspStreamProvider::openStream()
                 m_playbackRange = playbackRange;
         });
 
-    m_openStreamResult = m_RtpSession.open(m_url, playbackRange.startTimeUsec);
-    if (m_openStreamResult.errorCode != CameraDiagnostics::ErrorCode::noError)
-        return m_openStreamResult;
+    if (auto result = m_RtpSession.open(m_url, playbackRange.startTimeUsec); !result)
+        return result;
 
     if (!m_customParserFactories.empty())
     {
@@ -901,16 +900,14 @@ CameraDiagnostics::Result RtspStreamProvider::openStream()
                 result.toString(nullptr));
 
             closeStream();
-            m_openStreamResult = std::move(result);
-            return m_openStreamResult;
+            return result;
         }
     }
 
     if (const auto result = registerMulticastAddressesIfNeeded(); !result)
     {
         closeStream();
-        m_openStreamResult = result;
-        return m_openStreamResult;
+        return result;
     }
 
     if (!m_RtpSession.sendPlay(
@@ -922,9 +919,8 @@ CameraDiagnostics::Result RtspStreamProvider::openStream()
             m_url);
 
         closeStream();
-        m_openStreamResult = CameraDiagnostics::RequestFailedResult(m_url.toString(),
-            "Can't open RTSP stream: PLAY request has been failed");
-        return m_openStreamResult;
+        return CameraDiagnostics::RequestFailedResult(
+            m_url.toString(), "Can't open RTSP stream: PLAY request has been failed");
     }
 
     m_numberOfVideoChannels = numberOfVideoChannels();
@@ -933,10 +929,9 @@ CameraDiagnostics::Result RtspStreamProvider::openStream()
     createTrackParsers();
 
     restorePlaybackRange.disarm();
-    m_openStreamResult = CameraDiagnostics::NoErrorResult();
     NX_DEBUG(this, "Successfully open RTSP stream %1", m_url);
 
-    return m_openStreamResult;
+    return CameraDiagnostics::NoErrorResult();
 }
 
 void RtspStreamProvider::registerPredefinedTrack(int rtpChannelNumber)
@@ -1068,11 +1063,6 @@ void RtspStreamProvider::closeStream()
 bool RtspStreamProvider::isStreamOpened() const
 {
     return m_RtpSession.isOpened();
-}
-
-CameraDiagnostics::Result RtspStreamProvider::lastOpenStreamResult() const
-{
-    return m_openStreamResult;
 }
 
 AudioLayoutConstPtr RtspStreamProvider::getAudioLayout() const
@@ -1270,11 +1260,9 @@ CameraDiagnostics::Result RtspResourceStreamProvider::openStream()
         else if (!audioExist && !videoExist)
         {
             m_RtpSession.stop();
-            m_openStreamResult = CameraDiagnostics::NoMediaTrackResult(m_url);
-            return m_openStreamResult;
+            return CameraDiagnostics::NoMediaTrackResult(m_url);
         }
     }
-    m_openStreamResult = CameraDiagnostics::NoErrorResult();
     return CameraDiagnostics::NoErrorResult();
 }
 

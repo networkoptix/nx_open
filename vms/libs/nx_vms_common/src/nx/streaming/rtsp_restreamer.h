@@ -33,7 +33,6 @@ public:
 
     /** Implementation of QnAbstractMediaStreamProvider::isStreamOpened. */
     virtual bool isStreamOpened() const override;
-    virtual CameraDiagnostics::Result lastOpenStreamResult() const override;
 
     /** Implementation of QnAbstractMediaStreamProvider::getAudioLayout. */
     virtual AudioLayoutConstPtr getAudioLayout() const override;
@@ -75,7 +74,6 @@ private:
 
 private:
     nx::streaming::RtspResourceStreamProvider m_reader;
-    CameraDiagnostics::Result m_openStreamResult = CameraDiagnostics::NoErrorResult();
     bool m_useCloud = false;
     nx::Url m_url;
     QnVirtualCameraResourcePtr m_camera;

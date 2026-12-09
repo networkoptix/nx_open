@@ -22,10 +22,12 @@ enum Value
     mediaServerAvailability,
     //!checking that camera responses on base API requests
     cameraAvailability,
-    //!checking that camera provides media stream
+    //! checking that camera provides primary media stream
     mediaStreamAvailability,
-    //!checking media stream provided by camera for errors
+    //! Deprecated: the primary stream error if any, otherwise the secondary one.
     mediaStreamIntegrity,
+    //! checking that camera provides secondary media stream
+    secondaryMediaStreamAvailability,
     end
 };
 
@@ -34,7 +36,8 @@ NX_REFLECTION_INSTRUMENT_ENUM(Value,
     mediaServerAvailability,
     cameraAvailability,
     mediaStreamAvailability,
-    mediaStreamIntegrity)
+    mediaStreamIntegrity,
+    secondaryMediaStreamAvailability)
 
 NX_VMS_COMMON_API QString toString(Value val);
 NX_VMS_COMMON_API Value fromString(const QString& str);

@@ -18,7 +18,6 @@ public:
     };
 
     virtual CameraDiagnostics::Result openStream() = 0;
-    virtual CameraDiagnostics::Result lastOpenStreamResult() const = 0;
     virtual void closeStream() = 0;
     virtual QnAbstractMediaDataPtr getNextData() = 0;
     virtual bool isStreamOpened() const = 0;

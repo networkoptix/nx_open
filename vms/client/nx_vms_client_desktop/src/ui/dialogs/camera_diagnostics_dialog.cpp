@@ -162,15 +162,19 @@ QString QnCameraDiagnosticsDialog::diagnosticsStepText(int stepType)
                     tr("Confirming I/O module is accessible.")
                 ), m_resource);
         case CameraDiagnostics::Step::mediaStreamAvailability:
-            return QnDeviceDependentStrings::getNameFromSet(
-                resourcePool,
+            return QnDeviceDependentStrings::getNameFromSet(resourcePool,
                 QnCameraDeviceStringSet(
-                    tr("Confirming target device provides media stream."),
-                    tr("Confirming target camera provides media stream."),
-                    tr("Confirming target I/O module provides media stream.")
-                ), m_resource);
-        case CameraDiagnostics::Step::mediaStreamIntegrity:
-            return tr("Evaluating media stream for errors.");
+                    tr("Confirming target device provides primary media stream."),
+                    tr("Confirming target camera provides primary media stream."),
+                    tr("Confirming target I/O module provides primary media stream.")),
+                m_resource);
+        case CameraDiagnostics::Step::secondaryMediaStreamAvailability:
+            return QnDeviceDependentStrings::getNameFromSet(resourcePool,
+                QnCameraDeviceStringSet(
+                    tr("Confirming target device provides secondary media stream."),
+                    tr("Confirming target camera provides secondary media stream."),
+                    tr("Confirming target I/O module provides secondary media stream.")),
+                m_resource);
         default:
             return QString();
     }

@@ -30,6 +30,21 @@ QString mediaServerUnavailableResult(const QnVirtualCameraResourcePtr& camera)
         .toString(camera->resourcePool(), camera);
 }
 
+Step::Value nextStep(Step::Value step)
+{
+    switch (step)
+    {
+        case Step::mediaServerAvailability:
+            return Step::cameraAvailability;
+        case Step::cameraAvailability:
+            return Step::mediaStreamAvailability;
+        case Step::mediaStreamAvailability:
+            return Step::secondaryMediaStreamAvailability;
+        default:
+            return Step::end;
+    }
+}
+
 } // namespace
 
 DiagnoseTool::DiagnoseTool(const QnVirtualCameraResourcePtr& camera, QObject* parent):
@@ -104,9 +119,7 @@ void DiagnoseTool::onGetServerSystemIdResponse(bool success, int /*handle*/, QSt
 
     emit diagnosticsStepResult(m_step, m_result, m_errorMessage);
 
-    Step::Value nextStep = static_cast<Step::Value>(m_step+1);
-
-    doNextStep(nextStep);
+    doNextStep(nextStep(m_step));
 }
 
 void DiagnoseTool::onCameraDiagnosticsStepResponse(
@@ -127,16 +140,16 @@ void DiagnoseTool::onCameraDiagnosticsStepResponse(
     m_errorMessage = ErrorCode::toString(reply.errorCode, resourcePool(), m_camera, reply.errorParams);
     emit diagnosticsStepResult( static_cast<Step::Value>(reply.performedStep), m_result, m_errorMessage );
 
-    const Step::Value nextStep = static_cast<Step::Value>(reply.performedStep+1);
+    const Step::Value step = nextStep(static_cast<Step::Value>(reply.performedStep));
 
-    if (!m_result || nextStep == Step::end || !connection())
+    if (!m_result || step == Step::end || !connection())
     {
         m_state = sDone;
         emit diagnosticsDone( m_step, m_result, m_errorMessage );
         return;
     }
 
-    doNextStep(nextStep);
+    doNextStep(step);
 }
 
 void DiagnoseTool::doNextStep(Step::Value nextStep)

@@ -93,7 +93,6 @@ public:
 
     /** Implementation of QnAbstractMediaStreamProvider::isStreamOpened. */
     virtual bool isStreamOpened() const override;
-    virtual CameraDiagnostics::Result lastOpenStreamResult() const override;
 
     /** Implementation of QnAbstractMediaStreamProvider::getAudioLayout. */
     virtual AudioLayoutConstPtr getAudioLayout() const override;
@@ -253,7 +252,6 @@ protected:
     PlaybackRange m_playbackRange;
     OnSocketReadTimeoutCallback m_onSocketReadTimeoutCallback;
     std::chrono::milliseconds m_callbackTimeout{0};
-    CameraDiagnostics::Result m_openStreamResult;
     std::optional<std::chrono::steady_clock::time_point> m_packetLossReportTime;
 
     mutable nx::Mutex m_mutex;

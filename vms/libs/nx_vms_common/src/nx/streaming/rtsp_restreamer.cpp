@@ -263,7 +263,6 @@ CameraDiagnostics::Result RtspRestreamer::requestToken(
 
 CameraDiagnostics::Result RtspRestreamer::openStream()
 {
-    m_openStreamResult = CameraDiagnostics::NoErrorResult();
     bool force = false;
     while (true)
     {
@@ -279,12 +278,15 @@ CameraDiagnostics::Result RtspRestreamer::openStream()
 
             const auto auth = m_camera->getAuth();
             std::string token, fingerprint;
-            m_openStreamResult = requestToken(
-                m_reader.connectionTimeout(),
-                m_url, auth.user().toStdString(), auth.password().toStdString(), token, fingerprint);
+            const auto tokenResult = requestToken(m_reader.connectionTimeout(),
+                m_url,
+                auth.user().toStdString(),
+                auth.password().toStdString(),
+                token,
+                fingerprint);
 
-            if (m_openStreamResult.errorCode != CameraDiagnostics::ErrorCode::noError)
-                return m_openStreamResult;
+            if (!tokenResult)
+                return tokenResult;
             NX_ASSERT(!token.empty());
 
             m_reader.setPreferredAuthScheme(nx::network::http::header::AuthScheme::bearer);
@@ -311,13 +313,6 @@ void RtspRestreamer::closeStream()
 bool RtspRestreamer::isStreamOpened() const
 {
     return m_reader.isStreamOpened();
-}
-
-CameraDiagnostics::Result RtspRestreamer::lastOpenStreamResult() const
-{
-    if (m_openStreamResult.errorCode == CameraDiagnostics::ErrorCode::noError)
-        return m_reader.lastOpenStreamResult();
-    return m_openStreamResult;
 }
 
 QnConstResourceVideoLayoutPtr RtspRestreamer::getVideoLayout() const

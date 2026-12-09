@@ -84,7 +84,7 @@ void registerDeviceBaseHandlers(
     reg("rest/v{1-}/devices/:id/footage", GlobalPermission::none,
         std::make_unique<DeviceFootageHandler>(serverModule, serverConnector));
 
-    /**%apidoc GET /rest/v{1-}/devices/{id}/status
+    /**%apidoc GET /rest/v{1-4}/devices/{id}/status
      * Retrieves the Device Diagnosis information for the particular Device.
      * %caption Get Device Diagnosis
      * %ingroup Devices
@@ -95,7 +95,7 @@ void registerDeviceBaseHandlers(
      * %permissions Power User.
      * %return:{DeviceDiagnosis} Device Diagnosis information.
      *
-     **%apidoc GET /rest/v{1-}/devices/%2A/status
+     **%apidoc GET /rest/v{1-4}/devices/%2A/status
      * Retrieves the Device Diagnosis information for all Devices.
      * %caption Get all Devices' Diagnoses
      * %ingroup Devices
@@ -103,10 +103,31 @@ void registerDeviceBaseHandlers(
      * %param[ref] _local,_strict
      * %permissions Power User.
      * %return:{DeviceDiagnosisList} List of Device Diagnosis information.
+     *
+     **%apidoc GET /rest/v{5-}/devices/{id}/status
+     * Retrieves the Device Diagnosis information for the particular Device.
+     * %caption Get Device Diagnosis
+     * %ingroup Devices
+     * %param:string id Device id (can be obtained from "id", "physicalId" or "logicalId" field via
+     *     `GET /rest/v{1-}/devices`) or MAC address (not supported for certain cameras).
+     * %param[ref] _format,_stripDefault,_keepDefault,_language,_pretty,_ticket,_with
+     * %param[ref] _local,_strict
+     * %permissions Power User.
+     * %return:{DeviceDiagnosis} Device Diagnosis information.
+     *     %param[unused] media
+     *
+     **%apidoc GET /rest/v{5-}/devices/%2A/status
+     * Retrieves the Device Diagnosis information for all Devices.
+     * %caption Get all Devices' Diagnoses
+     * %ingroup Devices
+     * %param[ref] _filter,_format,_stripDefault,_keepDefault,_language,_pretty,_ticket,_with
+     * %param[ref] _local,_strict
+     * %permissions Power User.
+     * %return:{DeviceDiagnosisList} List of Device Diagnosis information.
+     *     %param[unused] media
      */
     reg("rest/v{1-}/devices/:id/status", GlobalPermission::powerUser,
-        std::make_unique<DeviceDiagnoseHandler>(
-            serverModule->systemContext(), serverConnector, serverModule->videoCameraPool()));
+        std::make_unique<DeviceDiagnoseHandler>(serverModule->systemContext(), serverConnector));
 
     /**%apidoc GET /rest/v{3-}/devices/{id}/resourceData
      * Retrieves the data from Device configuration file (resource_data.json) which is currently in
