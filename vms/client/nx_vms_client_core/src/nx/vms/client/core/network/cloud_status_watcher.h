@@ -3,23 +3,17 @@
 #pragma once
 
 #include <chrono>
-#include <optional>
 #include <string>
 
 #include <QtCore/QObject>
 #include <QtCore/QUrl>
 
 #include <network/cloud_system_data.h>
-#include <nx/cloud/db/api/account_data.h>
 #include <nx/network/http/auth_tools.h>
 #include <nx/utils/impl_ptr.h>
-#include <nx/utils/uuid.h>
 
 #include "abstract_cloud_status_watcher.h"
 
-class CloudStatusWatcherPrivate;
-
-namespace nx::vms::api { struct UserSettings; }
 namespace nx::cloud::db::client { class Connection; }
 
 namespace nx::vms::client::core {
@@ -31,10 +25,7 @@ class NX_VMS_CLIENT_CORE_API CloudStatusWatcher: public AbstractCloudStatusWatch
     using base_type = AbstractCloudStatusWatcher;
 
     Q_OBJECT
-    Q_PROPERTY(
-        nx::network::http::Credentials credentials READ credentials NOTIFY credentialsChanged)
     Q_PROPERTY(ErrorCode error READ error NOTIFY errorChanged)
-    Q_PROPERTY(bool isCloudEnabled READ isCloudEnabled NOTIFY isCloudEnabledChanged)
     Q_PROPERTY(QString cloudLogin READ cloudLogin NOTIFY cloudLoginChanged)
     Q_PROPERTY(bool is2FaEnabledForUser READ is2FaEnabledForUser NOTIFY is2FaEnabledForUserChanged)
 
@@ -53,12 +44,10 @@ public:
     explicit CloudStatusWatcher(QObject* parent = nullptr);
     virtual ~CloudStatusWatcher() override;
 
+    /** Username and access token without scope. */
     virtual nx::network::http::Credentials credentials() const override;
-    // Special credentials for RemoteConnectionFactory.
+    /** Username and refresh token for issuing scoped tokens. */
     nx::network::http::Credentials remoteConnectionCredentials() const;
-
-    /** Resets current cloud credentials. */
-    Q_INVOKABLE void resetAuthData();
 
     /**
      * Cloud logout that also terminates the SSO identity provider session. For a non-SSO session it
@@ -96,56 +85,33 @@ public:
         update,
     };
     bool setAuthData(const CloudAuthData& authData, AuthMode mode);
+    /** Logs out of the cloud. Does not end the SSO provider session. */
+    void resetAuthData();
 
     QString cloudLogin() const;
     bool is2FaEnabledForUser() const;
 
-    void logSession(const QString& cloudSystemId);
-
-    using TimePoint = std::chrono::time_point<std::chrono::steady_clock>;
-    /**
-     * @brief Stops watcher from interacting with cloud from background
-     * Background interaction with the cloud breaks user lockout feature in
-     * ConnectToCloudDialog. Any request from the watcher is done with proper
-     * user credentials, so it resets the counter for failed password attempts.
-     * @param timeout: time period in milliseconds. Interaction will be
-     *  automatically resumed after it expires.
-     */
-    void suppressCloudInteraction(TimePoint::duration timeout);
-    /**
-     * @brief Resumes background interaction with the cloud.
-     */
-    void resumeCloudInteraction();
+    /** Stops updating the site list for good, dropping answers to requests already sent. */
+    void stopUpdatingSystems();
 
     Status status() const override;
     ErrorCode error() const;
-    bool isCloudEnabled() const;
 
     void updateSystems();
-    std::optional<QnCloudSystem> cloudSystem(const QString& systemId) const;
     QnCloudSystemList cloudSystems() const override;
 
-    QnCloudSystemList recentCloudSystems() const;
     void updateRefreshToken(const std::string& refreshToken);
-
-    void saveUserSettings(const nx::vms::api::UserSettings& settings);
-
-    Q_INVOKABLE void resendActivationEmail(const QString& email);
 
     nx::cloud::db::client::Connection* cloudConnection() const;
 
 signals:
-    void activationEmailResent(bool success);
     void forcedLogout();
-    void loggedOutWithError();
 
     /** Emitted during logoutWithSsoSessionTermination() with the SSO provider's logout URL. */
     void ssoLogoutUrlReady(const QUrl& logoutUrl);
     void errorChanged(ErrorCode error);
-    void isCloudEnabledChanged();
     void is2FaEnabledForUserChanged();
 
-    void recentCloudSystemsChanged();
     void refreshTokenChanged(const std::string& refreshToken);
 
 private:

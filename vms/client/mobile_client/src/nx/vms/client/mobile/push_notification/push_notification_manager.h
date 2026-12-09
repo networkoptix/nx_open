@@ -2,6 +2,7 @@
 
 #pragma once
 
+#include <QtCore/QMap>
 #include <QtCore/QObject>
 #include <QtQml/QJSValue>
 
@@ -51,14 +52,6 @@ class PushNotificationManager: public QObject
     Q_PROPERTY(bool hasOsPermission
         READ hasOsPermission
         NOTIFY hasOsPermissionChanged)
-
-    Q_PROPERTY(int systemsCount
-        READ systemsCount
-        NOTIFY systemsCountChanged)
-
-    Q_PROPERTY(int usedSystemsCount
-        READ usedSystemsCount
-        NOTIFY usedSystemsCountChanged)
 
     Q_PROPERTY(int lastUsedFilter
         READ lastUsedFilter
@@ -137,21 +130,8 @@ public:
      */
     Q_INVOKABLE void showOsPushSettings();
 
-    /**
-     * Returns total systems count bound to the cloud account.
-     */
-    int systemsCount() const;
-
-    /**
-     * Updates cloud account systems list.
-     * @param systems List of systems bound to the current cloud account
-     */
-    void setSystems(const QStringList& systems);
-
-    /**
-     * @return Number of systems selected for push notification receiving.
-     */
-    int usedSystemsCount() const;
+    /** Recent cloud system data to select from in the expert mode. */
+    QMap<QString, QString> recentCloudSystems() const;
 
     /**
      * @return The last used filter on the feed screen.
@@ -178,8 +158,6 @@ signals:
     void loggedInChanged();
     void selectedSystemsChanged();
     void hasOsPermissionChanged();
-    void systemsCountChanged();
-    void usedSystemsCountChanged();
     void lastUsedFilterChanged();
 
 private:

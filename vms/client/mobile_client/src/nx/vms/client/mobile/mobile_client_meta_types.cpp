@@ -74,8 +74,8 @@ void registerQmlTypes()
     qmlRegisterType<QnLayoutsModel>("Nx.Mobile", 1, 0, "QnLayoutsModel");
     qmlRegisterType<core::animation::KineticAnimation>("Nx.Core", 1, 0, "KineticAnimation");
     qmlRegisterType<QnCameraAccessRightsHelper>("Nx.Mobile", 1, 0, "QnCameraAccessRightsHelper");
-    qmlRegisterType<core::CloudStatusWatcher>(
-        "nx.vms.client.core", 1, 0, "CloudStatusWatcher");
+    qmlRegisterUncreatableType<core::CloudStatusWatcher>(
+        "nx.vms.client.core", 1, 0, "CloudStatusWatcher", "Use instance from the app context");
     qmlRegisterType<QnCloudSystemInformationWatcher>("Nx.Mobile", 1, 0,
         "QnCloudSystemInformationWatcher");
     qmlRegisterUncreatableType<core::UserWatcher>(

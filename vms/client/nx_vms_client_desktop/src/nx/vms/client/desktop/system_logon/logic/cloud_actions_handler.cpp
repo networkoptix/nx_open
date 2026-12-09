@@ -119,13 +119,12 @@ CloudActionsHandler::CloudActionsHandler(QObject* parent):
     connect(action(menu::OpenCloudAccountSecurityUrl), &QAction::triggered, this,
         openUrl(urlHelper.accountSecurityUrl()));
 
-    // Forcing logging out if found 'logged out' status.
-    // Seems like it can cause double disconnect.
+    // Log out of cloud sites and tell the user when the watcher drops a rejected session.
     auto watcher = qnCloudStatusWatcher;
-    connect(watcher, &core::CloudStatusWatcher::forcedLogout,
-        this, &CloudActionsHandler::at_forcedLogout);
-    connect(watcher, &core::CloudStatusWatcher::loggedOutWithError, this,
-        &CloudActionsHandler::at_logout);
+    connect(watcher,
+        &core::CloudStatusWatcher::forcedLogout,
+        this,
+        &CloudActionsHandler::at_forcedLogout);
 
     // Terminate the SSO provider session in the in-app browser once its logout URL is ready.
     connect(watcher, &core::CloudStatusWatcher::ssoLogoutUrlReady, this,
@@ -198,15 +197,6 @@ void CloudActionsHandler::at_logoutFromCloudAction_triggered()
         qnCloudStatusWatcher->logoutWithSsoSessionTermination();
 
     appContext()->sharedMemoryManager()->requestLogoutFromCloud();
-}
-
-void CloudActionsHandler::at_logout()
-{
-    QnConnectionDiagnosticsHelper::showConnectionErrorMessage(
-        windowContext(),
-        nx::vms::client::core::RemoteConnectionErrorCode::cloudSessionExpired,
-        /*moduleInformation*/ {},
-        appContext()->version());
 }
 
 void CloudActionsHandler::at_forcedLogout()

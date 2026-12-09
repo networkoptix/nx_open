@@ -4,6 +4,8 @@
 
 #include <ranges>
 
+#include <nx/cloud/db/client/cdb_connection.h>
+#include <nx/utils/log/log.h>
 #include <nx/utils/qt_helpers.h>
 #include <nx/vms/client/core/network/cloud_status_watcher.h>
 #include <nx/vms/client/core/resource/user.h>
@@ -33,6 +35,29 @@ QStringList filterEvents(SystemContext* context, const ItemFilters& filters)
     return nx::utils::toQList(
         filterItems(context, filters, context->vmsRulesEngine()->events().values())
             | std::views::transform([](const auto& desc) { return desc.id; }));
+}
+
+void saveToCloudAccount(const nx::vms::api::UserSettings& settings)
+{
+    using namespace nx::cloud::db::api;
+
+    const auto connection = appContext()->cloudStatusWatcher()->cloudConnection();
+    if (!connection)
+    {
+        NX_WARNING(NX_SCOPE_TAG, "Cannot save notification filter settings: no cloud connection");
+        return;
+    }
+
+    connection->accountManager()->updateAccountNotificationFilterSettings(
+        {.eventFilter = settings.eventFilter, .messageFilter = settings.messageFilter},
+        [](ResultCode result)
+        {
+            if (result != ResultCode::ok)
+            {
+                NX_WARNING(
+                    NX_SCOPE_TAG, "Error %1 while saving notification filter settings", result);
+            }
+        });
 }
 
 } // namespace
@@ -147,7 +172,7 @@ void UserNotificationSettingsManager::setSettings(
     // Sync settings for all other sites, so cross-site layouts will show correct set of
     // notifications.
     if (m_currentUser->isCloud())
-        appContext()->cloudStatusWatcher()->saveUserSettings(userSettings);
+        saveToCloudAccount(userSettings);
 
     // settingsChanged signal will be emitted automatically if stored events/messages changed.
     m_currentUser->saveSettings(userSettings);

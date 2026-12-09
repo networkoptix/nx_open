@@ -27,6 +27,7 @@
 #include <network/system_helpers.h>
 #include <nx/analytics/utils.h>
 #include <nx/build_info.h>
+#include <nx/cloud/db/client/cdb_connection.h>
 #include <nx/monitoring/hardware_information.h>
 #include <nx/network/address_resolver.h>
 #include <nx/network/cloud/cloud_connect_controller.h>
@@ -123,6 +124,22 @@ static constexpr auto kSelectCurrentServerShowDialogDelay = 250ms;
 bool isConnectionToCloud(const LogonData& logonData)
 {
     return logonData.userType == nx::vms::api::UserType::cloud;
+}
+
+void recordCloudSessionStart(const QString& cloudSystemId)
+{
+    using nx::cloud::db::api::ResultCode;
+
+    const auto connection = appContext()->cloudStatusWatcher()->cloudConnection();
+    if (!connection)
+        return;
+
+    connection->systemManager()->recordUserSessionStart(cloudSystemId.toStdString(),
+        [cloudSystemId](ResultCode result)
+        {
+            if (result != ResultCode::ok)
+                NX_INFO(NX_SCOPE_TAG, "Error logging session %1: %2", cloudSystemId, result);
+        });
 }
 
 } // namespace
@@ -1004,7 +1021,7 @@ void ConnectActionsHandler::storeConnectionRecord(
 
     if (cloudConnection)
     {
-        qnCloudStatusWatcher->logSession(info.cloudSystemId);
+        recordCloudSessionStart(info.cloudSystemId);
     }
     else
     {

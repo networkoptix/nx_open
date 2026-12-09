@@ -26,13 +26,6 @@
 #include <ui/dialogs/common/session_aware_dialog.h>
 
 using namespace nx::cloud::db::api;
-using namespace std::chrono;
-
-namespace {
-
-constexpr auto kSuppressCloudTimeout = 60s;
-
-} // namespace
 
 namespace nx::vms::client::desktop {
 
@@ -228,17 +221,6 @@ bool ConnectToCloudTool::processBindResult(ResultCode result)
             break;
     }
 
-    const QString currentCloudUser = qnCloudStatusWatcher->cloudLogin();
-    const QString user = QString::fromStdString(m_cloudAuthData.credentials.username);
-
-    if (qnCloudStatusWatcher->isCloudEnabled() && currentCloudUser == user)
-    {
-        if (result == ResultCode::accountBlocked)
-            qnCloudStatusWatcher->resetAuthData();
-        else
-            qnCloudStatusWatcher->suppressCloudInteraction(kSuppressCloudTimeout);
-    }
-
     return false;
 }
 
@@ -254,7 +236,6 @@ void ConnectToCloudTool::onBindFinished(ResultCode result, nx::cloud::db::api::S
 void ConnectToCloudTool::onBindFinished(nx::cloud::db::api::SystemData systemData)
 {
     NX_DEBUG(this, "Cloud DB bind finished");
-    qnCloudStatusWatcher->resumeCloudInteraction();
 
     m_cloudAuthData.credentials.username = systemData.ownerAccountEmail();
     m_systemData = std::move(systemData);

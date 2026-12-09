@@ -57,6 +57,11 @@ public:
     Property<QStringList> completedTutorials{this, "completedTutorials"};
 
     Property<QSet<QString>> dismissedSaasPromo{this, "dismissedSaasPromo"};
+
+    /**
+     * Cloud ids and names of the cloud account's sites, kept for when the cloud is unreachable.
+     */
+    Property<QMap<QString, QString>> recentCloudSystems{this, "recentCloudSystems"};
 };
 
 } // namespace nx::vms::client::mobile

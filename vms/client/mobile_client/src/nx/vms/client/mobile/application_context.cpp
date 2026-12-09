@@ -143,23 +143,11 @@ void ApplicationContext::Private::initializePushManager()
     updateFirebaseCredentials();
     connect(cloudWatcher, &core::CloudStatusWatcher::credentialsChanged,
         q, updateFirebaseCredentials);
-    connect(cloudWatcher, &core::CloudStatusWatcher::statusChanged, q,
+    connect(cloudWatcher,
+        &core::CloudStatusWatcher::statusChanged,
+        q,
         [updateFirebaseCredentials](core::CloudStatusWatcher::Status)
-        {
-            updateFirebaseCredentials();
-        });
-
-    const auto updateSourceSystemsForPushNotifications = utils::guarded(q,
-        [this, cloudWatcher]()
-        {
-            QStringList systems;
-            for (const auto& system: cloudWatcher->recentCloudSystems())
-                systems.append(system.cloudId);
-            pushManager->setSystems(systems);
-        });
-    updateSourceSystemsForPushNotifications();
-    connect(cloudWatcher, &core::CloudStatusWatcher::recentCloudSystemsChanged,
-        q, updateSourceSystemsForPushNotifications);
+        { updateFirebaseCredentials(); });
 }
 
 void ApplicationContext::Private::initializeEngine(
@@ -359,9 +347,9 @@ ApplicationContext::ApplicationContext(
     d->initializeTranslations();
     resetResourceIconCache(new core::ResourceIconCache());
     d->initializeEngine(startupParams);
+    d->localSettings = std::make_unique<LocalSettings>();
     d->initializePushManager();
     d->initializePushNotificationStorage();
-    d->localSettings = std::make_unique<LocalSettings>();
     d->initializeMainWindowContext();
     d->initializeMainSystemContext();
     d->initializeTrafficLogginOptionHandling();

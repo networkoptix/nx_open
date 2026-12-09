@@ -2,15 +2,13 @@
 
 #include "cloud_status_watcher.h"
 
-#include <algorithm>
-
-#include <QtCore/QPointer>
 #include <QtCore/QTimer>
 #include <QtCore/QUrl>
 
 #include <network/cloud_system_data.h>
 #include <network/system_helpers.h>
 #include <nx/branding.h>
+#include <nx/cloud/db/api/account_data.h>
 #include <nx/cloud/db/client/cdb_connection.h>
 #include <nx/cloud/db/client/oauth_manager.h>
 #include <nx/network/cloud/cloud_connect_controller.h>
@@ -18,15 +16,10 @@
 #include <nx/reflect/json.h>
 #include <nx/utils/async_handler_executor.h>
 #include <nx/utils/deadline_timer.h>
-#include <nx/utils/guarded_callback.h>
 #include <nx/utils/log/log.h>
-#include <nx/utils/math/fuzzy.h>
-#include <nx/utils/scope_guard.h>
-#include <nx/utils/std/algorithm.h>
 #include <nx/utils/std_string_utils.h>
 #include <nx/utils/string.h>
 #include <nx/vms/api/data/cloud_system_data.h>
-#include <nx/vms/api/data/peer_data.h>
 #include <nx/vms/client/core/application_context.h>
 #include <nx/vms/client/core/network/cloud_auth_data.h>
 #include <nx/vms/client/core/network/cloud_connection_factory.h>
@@ -37,7 +30,6 @@
 #include <nx/vms/client/core/utils/cloud_session_token_updater.h>
 #include <nx/vms/common/network/server_compatibility_validator.h>
 #include <utils/common/id.h>
-#include <utils/common/synctime.h>
 
 #include "private/remote_connection_factory_cache.h"
 
@@ -107,7 +99,6 @@ struct CloudStatusWatcher::Private: public QObject
 {
     CloudStatusWatcher* const q;
     std::shared_ptr<Connection> cloudConnection;
-    std::unique_ptr<Connection> resendActivationConnection;
 
     QTimer* systemUpdateTimer = nullptr;
     nx::utils::DeadlineTimer updateSystemsRequestTimer;
@@ -115,34 +106,13 @@ struct CloudStatusWatcher::Private: public QObject
     int updateSystemsTriesLeft = kUpdateSystemsTriesCount;
     CloudStatusWatcher::Status status = CloudStatusWatcher::LoggedOut;
     CloudStatusWatcher::ErrorCode errorCode = CloudStatusWatcher::NoError;
+    bool systemsUpdateStopped = false;
 
     QnCloudSystemList cloudSystems;
-    QnCloudSystemList recentCloudSystems;
 
     Private(CloudStatusWatcher* parent);
 
-    void setCloudEnabled(bool enabled);
-    bool cloudIsEnabled() const;
     bool is2FaEnabledForUser() const;
-
-    using TimePoint = CloudStatusWatcher::TimePoint;
-    /**
-     * @brief Stops watcher from interacting with cloud from background
-     * Background interaction with the cloud breaks user lockout feature in
-     * ConnectToCloudDialog. Any request from the watcher is done with proper
-     * user credentials, so it resets the counter for failed password attempts.
-     * Mirrored from the parent class.
-     * @param timeout: interaction will be automatically resumed after it expires.
-     */
-    void suppressCloudInteraction(CloudStatusWatcher::TimePoint::duration timeout);
-
-    /**
-     * @brief Resumes background interaction with the cloud.
-     * Mirrored from the parent class.
-     */
-    void resumeCloudInteraction();
-
-    bool checkSuppressed();
 
     const CloudAuthData& authData() const;
     bool setAuthData(CloudAuthData authData, AuthMode mode, bool removeExistingTokens = true);
@@ -155,7 +125,6 @@ struct CloudStatusWatcher::Private: public QObject
     void updateSystems();
 
     void setCloudSystems(const QnCloudSystemList& newCloudSystems);
-    void setRecentCloudSystems(const QnCloudSystemList& newRecentSystems);
     void updateCurrentCloudUserSecuritySettings();
     void updateStatusFromResultCode(ResultCode result);
     void setStatus(CloudStatusWatcher::Status newStatus, CloudStatusWatcher::ErrorCode error);
@@ -164,27 +133,14 @@ struct CloudStatusWatcher::Private: public QObject
     void resetCloudConnection();
     void updateConnection(AuthMode mode);
     void issueAccessToken();
-    void onAccessTokenIssued(ResultCode result, IssueTokenResponse response,
-        const GrantType& grantTupe = GrantType::password);
+    void onAccessTokenIssued(ResultCode result,
+        IssueTokenResponse response,
+        const GrantType& grantType = GrantType::password);
     void validateAccessToken();
     void scheduleConnectionRetryIfNeeded();
     void updateRefreshToken(const std::string& refreshToken);
 
 private:
-    enum class SuppressionMode
-    {
-        Resumed,
-        Suppressed,
-        SuppressedUntil,
-    };
-
-private:
-    bool m_cloudIsEnabled = true;
-
-    SuppressionMode m_suppression = SuppressionMode::Resumed;
-    // Time limit for cloud suppression.
-    TimePoint m_suppressUntil;
-
     CloudAuthData m_authData;
     AccountSecuritySettings m_accountSecuritySettings;
     std::unique_ptr<CloudSessionTokenUpdater> m_tokenUpdater;
@@ -193,32 +149,14 @@ private:
 
 CloudStatusWatcher::CloudStatusWatcher(QObject* parent): base_type(parent), d(new Private(this))
 {
-    const auto correctOfflineState = [this]()
-    {
-        switch (d->status)
-        {
-            case CloudStatusWatcher::Online:
-                d->setRecentCloudSystems(cloudSystems());
-                break;
-            case CloudStatusWatcher::LoggedOut:
-                d->setRecentCloudSystems(QnCloudSystemList());
-                d->resetCloudConnection();
-                break;
-            default:
-                break;
-        }
-    };
-
-    connect(this, &CloudStatusWatcher::statusChanged, this, correctOfflineState);
-
     connect(this,
-        &CloudStatusWatcher::cloudSystemsChanged,
-        d.get(),
-        &CloudStatusWatcher::Private::setRecentCloudSystems);
-    connect(this,
-        &CloudStatusWatcher::recentCloudSystemsChanged,
+        &CloudStatusWatcher::statusChanged,
         this,
-        [this]() { appContext()->coreSettings()->recentCloudSystems = recentCloudSystems(); });
+        [this]()
+        {
+            if (d->status == CloudStatusWatcher::LoggedOut)
+                d->resetCloudConnection();
+        });
 }
 
 CloudStatusWatcher::~CloudStatusWatcher()
@@ -245,21 +183,6 @@ QString CloudStatusWatcher::cloudLogin() const
 bool CloudStatusWatcher::is2FaEnabledForUser() const
 {
     return d->is2FaEnabledForUser();
-}
-
-void CloudStatusWatcher::logSession(const QString& cloudSystemId)
-{
-    if (!d->cloudConnection)
-        return;
-
-    d->cloudConnection->systemManager()->recordUserSessionStart(cloudSystemId.toStdString(),
-        [this, cloudSystemId](ResultCode result)
-        {
-            if (result == ResultCode::ok)
-                return;
-
-            NX_INFO(this, "Error logging session %1: %2", cloudSystemId, result);
-        });
 }
 
 void CloudStatusWatcher::resetAuthData()
@@ -307,19 +230,9 @@ CloudStatusWatcher::Status CloudStatusWatcher::status() const
     return d->status;
 }
 
-bool CloudStatusWatcher::isCloudEnabled() const
+void CloudStatusWatcher::stopUpdatingSystems()
 {
-    return d->cloudIsEnabled();
-}
-
-void CloudStatusWatcher::suppressCloudInteraction(TimePoint::duration timeout)
-{
-    d->suppressCloudInteraction(timeout);
-}
-
-void CloudStatusWatcher::resumeCloudInteraction()
-{
-    d->resumeCloudInteraction();
+    d->systemsUpdateStopped = true;
 }
 
 void CloudStatusWatcher::updateSystems()
@@ -327,45 +240,9 @@ void CloudStatusWatcher::updateSystems()
     d->updateSystems();
 }
 
-void CloudStatusWatcher::resendActivationEmail(const QString& email)
-{
-    if (!d->resendActivationConnection)
-    {
-        d->resendActivationConnection =
-            appContext()->networkModule()->cloudConnectionFactory()->createConnection();
-    }
-
-    const auto callback = [this](ResultCode result, AccountConfirmationCode /*code*/)
-    {
-        const bool success = result == ResultCode::ok || result == ResultCode::partialContent;
-
-        emit activationEmailResent(success);
-    };
-
-    const AccountEmail account{email.toStdString()};
-    const auto accountManager = d->resendActivationConnection->accountManager();
-    accountManager->reactivateAccount(account, nx::utils::guarded(this, callback));
-}
-
-std::optional<QnCloudSystem> CloudStatusWatcher::cloudSystem(const QString& systemId) const
-{
-    for (const auto& cloudSystem: d->cloudSystems)
-    {
-        if (cloudSystem.cloudId == systemId)
-            return cloudSystem;
-    }
-
-    return {};
-}
-
 QnCloudSystemList CloudStatusWatcher::cloudSystems() const
 {
     return d->cloudSystems;
-}
-
-QnCloudSystemList CloudStatusWatcher::recentCloudSystems() const
-{
-    return d->recentCloudSystems;
 }
 
 void CloudStatusWatcher::updateRefreshToken(const std::string& refreshToken)
@@ -373,26 +250,7 @@ void CloudStatusWatcher::updateRefreshToken(const std::string& refreshToken)
     d->updateRefreshToken(refreshToken);
 }
 
-void CloudStatusWatcher::saveUserSettings(const nx::vms::api::UserSettings& settings)
-{
-    AccountNotificationFilterSettings value{
-        .eventFilter = settings.eventFilter,
-        .messageFilter = settings.messageFilter};
-
-    d->ensureCloudConnection();
-    d->cloudConnection->accountManager()->updateAccountNotificationFilterSettings(
-        std::move(value),
-        [this](ResultCode errorCode)
-        {
-            if (errorCode != ResultCode::ok)
-                NX_WARNING(this, "Error %1 while saving notification filter settings", errorCode);
-        });
-}
-
-CloudStatusWatcher::Private::Private(CloudStatusWatcher* parent):
-    QObject(parent),
-    q(parent),
-    recentCloudSystems(appContext()->coreSettings()->recentCloudSystems())
+CloudStatusWatcher::Private::Private(CloudStatusWatcher* parent): QObject(parent), q(parent)
 {
     updateSystemsRequestTimer.setRemainingTime(0ms);
     systemUpdateTimer = new QTimer(this);
@@ -427,31 +285,14 @@ CloudStatusWatcher::Private::Private(CloudStatusWatcher* parent):
         });
 }
 
-bool CloudStatusWatcher::Private::cloudIsEnabled() const
-{
-    return m_cloudIsEnabled;
-}
-
 bool CloudStatusWatcher::Private::is2FaEnabledForUser() const
 {
     // totpExistsForAccount field shows whether 2fa is enabled for cloud account.
     return m_accountSecuritySettings.totpExistsForAccount.value_or(false);
 }
 
-void CloudStatusWatcher::Private::setCloudEnabled(bool enabled)
-{
-    if (m_cloudIsEnabled == enabled)
-        return;
-
-    m_cloudIsEnabled = enabled;
-    emit q->isCloudEnabledChanged();
-}
-
 void CloudStatusWatcher::Private::updateStatusFromResultCode(ResultCode result)
 {
-    setCloudEnabled(result != ResultCode::networkError && result != ResultCode::serviceUnavailable
-        && result != ResultCode::accountBlocked);
-
     switch (result)
     {
         case ResultCode::ok:
@@ -491,8 +332,7 @@ void CloudStatusWatcher::Private::updateSystems()
     const auto requestId = ++updateSystemsRequestId;
 
     if (!cloudConnection || m_authData.credentials.authToken.empty()
-        || status == CloudStatusWatcher::LoggedOut
-        || !checkSuppressed())
+        || status == CloudStatusWatcher::LoggedOut || systemsUpdateStopped)
     {
         NX_DEBUG(this, "Not updating systems list: connection %1, token %2, status %3",
             (bool) cloudConnection, !m_authData.credentials.authToken.empty(), status);
@@ -506,7 +346,7 @@ void CloudStatusWatcher::Private::updateSystems()
                 return;
 
             updateSystemsRequestTimer.forceExpire();
-            if (!cloudConnection || !checkSuppressed())
+            if (!cloudConnection || systemsUpdateStopped)
                 return;
 
             const bool succeeded = (result == ResultCode::ok);
@@ -656,7 +496,7 @@ void CloudStatusWatcher::Private::onAccessTokenIssued(
     emit q->credentialsChanged();
 
     validateAccessToken();
-};
+}
 
 void CloudStatusWatcher::Private::issueAccessToken()
 {
@@ -731,7 +571,7 @@ void CloudStatusWatcher::Private::validateAccessToken()
             saveCredentials();
 
             if (result == ResultCode::ok)
-                q->updateSystems();
+                updateSystems();
             if (loginChanged)
                 emit q->cloudLoginChanged();
             if (isRefreshTokenChanged)
@@ -788,7 +628,6 @@ void CloudStatusWatcher::Private::setStatus(
 {
     const bool isNewStatus = (status != newStatus);
     const bool isNewErrorCode = (errorCode != newErrorCode);
-    const bool isJustLoggedOut = status == Online && newStatus == LoggedOut;
 
     if (!isNewStatus && !isNewErrorCode)
         return;
@@ -798,12 +637,14 @@ void CloudStatusWatcher::Private::setStatus(
     errorCode = newErrorCode;
     NX_DEBUG(this, "Updating cloud status: %1, error: %2", status, errorCode);
 
-    // This should catch the case when user changes cloud password from browser.
+    // Catches the session expiring, the password being changed elsewhere (e.g. in the browser)
+    // and the account being deactivated.
     if (isNewStatus && status == CloudStatusWatcher::LoggedOut
         && (errorCode == CloudStatusWatcher::InvalidPassword
-            || errorCode == CloudStatusWatcher::InvalidEmail))
+            || errorCode == CloudStatusWatcher::InvalidEmail
+            || errorCode == CloudStatusWatcher::AccountNotActivated))
     {
-        NX_WARNING(this, "Forcing logout. Session expired or password was changed.");
+        NX_WARNING(this, "Forcing logout, error: %1", errorCode);
         m_accountSecuritySettings = {};
         q->resetAuthData();
         emit q->forcedLogout();
@@ -819,9 +660,6 @@ void CloudStatusWatcher::Private::setStatus(
 
     if (isNewErrorCode)
         emit q->errorChanged(errorCode);
-
-    if (isJustLoggedOut && errorCode != NoError && errorCode != UserTemporaryLockedOut)
-        emit q->loggedOutWithError();
 }
 
 void CloudStatusWatcher::Private::setCloudSystems(const QnCloudSystemList& newCloudSystems)
@@ -832,17 +670,6 @@ void CloudStatusWatcher::Private::setCloudSystems(const QnCloudSystemList& newCl
     cloudSystems = newCloudSystems;
 
     emit q->cloudSystemsChanged(cloudSystems);
-}
-
-void CloudStatusWatcher::Private::setRecentCloudSystems(
-    const QnCloudSystemList& newRecentCloudSystems)
-{
-    if (recentCloudSystems == newRecentCloudSystems)
-        return;
-
-    recentCloudSystems = newRecentCloudSystems;
-
-    emit q->recentCloudSystemsChanged();
 }
 
 void CloudStatusWatcher::Private::updateCurrentCloudUserSecuritySettings()
@@ -868,44 +695,6 @@ void CloudStatusWatcher::Private::updateCurrentCloudUserSecuritySettings()
         });
 
     cloudConnection->accountManager()->getSecuritySettings(std::move(callback));
-}
-
-void CloudStatusWatcher::Private::suppressCloudInteraction(TimePoint::duration timeout)
-{
-    if (timeout > std::chrono::milliseconds(0))
-    {
-        m_suppression = SuppressionMode::SuppressedUntil;
-        // Updating suppression time only if it will be later than the current limit.
-        TimePoint newTime = TimePoint::clock::now() + timeout;
-        if (newTime > m_suppressUntil)
-            m_suppressUntil = newTime;
-    }
-    else
-    {
-        m_suppression = SuppressionMode::Suppressed;
-        m_suppressUntil = TimePoint::clock::now();
-    }
-}
-
-void CloudStatusWatcher::Private::resumeCloudInteraction()
-{
-    m_suppression = SuppressionMode::Resumed;
-}
-
-bool CloudStatusWatcher::Private::checkSuppressed()
-{
-    if (m_suppression == SuppressionMode::Suppressed)
-        return false;
-    if (m_suppression == SuppressionMode::SuppressedUntil)
-    {
-        if (m_suppressUntil < TimePoint::clock::now())
-        {
-            m_suppression = SuppressionMode::Resumed;
-            return true;
-        }
-        return false;
-    }
-    return true;
 }
 
 void CloudStatusWatcher::Private::removeCloudTokens(

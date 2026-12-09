@@ -33,7 +33,6 @@ class WelcomeScreen: public QQuickWidget, public WindowContextAware
         NOTIFY hasCloudConnectionIssueChanged)
 
     Q_PROPERTY(QString cloudUserName READ cloudUserName NOTIFY cloudUserNameChanged)
-    Q_PROPERTY(bool isCloudEnabled READ isCloudEnabled NOTIFY isCloudEnabledChanged)
     Q_PROPERTY(bool saveCredentialsAllowed READ saveCredentialsAllowed CONSTANT)
     Q_PROPERTY(bool is2FaEnabledForUser READ is2FaEnabledForUser NOTIFY is2FaEnabledForUserChanged)
 
@@ -66,8 +65,6 @@ public: // Properties
     bool hasCloudConnectionIssue() const;
 
     QString cloudUserName() const;
-
-    bool isCloudEnabled() const;
 
     bool visibleControls() const;
 
@@ -150,7 +147,6 @@ signals:
     void hasCloudConnectionIssueChanged();
     void cloudUserNameChanged();
     void is2FaEnabledForUserChanged();
-    void isCloudEnabledChanged();
     void visibleControlsChanged();
     void gridEnabledChanged();
     void globalPreloaderVisibleChanged(bool visible);

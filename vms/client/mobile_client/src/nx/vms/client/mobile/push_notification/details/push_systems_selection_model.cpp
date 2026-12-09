@@ -7,7 +7,6 @@
 #include <nx/utils/math/math.h>
 #include <nx/utils/qt_helpers.h>
 
-#include <nx/vms/client/core/network/cloud_status_watcher.h>
 #include <nx/vms/client/mobile/application_context.h>
 #include <nx/vms/client/mobile/push_notification/push_notification_manager.h>
 
@@ -22,17 +21,22 @@ enum Roles
     SystemIdRole = Qt::UserRole
 };
 
-QnCloudSystemList sortedByName(QnCloudSystemList value)
+struct System
 {
-    std::ranges::sort(
-        value,
-        [](const QnCloudSystem& left, const QnCloudSystem& right)
-        {
-            return left.name == right.name
-                ? left.cloudId < right.cloudId
-                : left.name < right.name;
-        });
-    return value;
+    QString id;
+    QString name;
+};
+
+QList<System> sortedByName(const QMap<QString, QString>& namesById)
+{
+    QList<System> result;
+    for (const auto& [id, name]: namesById.asKeyValueRange())
+        result.append({id, name});
+
+    std::ranges::sort(result,
+        [](const System& left, const System& right)
+        { return left.name == right.name ? left.id < right.id : left.name < right.name; });
+    return result;
 }
 
 SystemSet operator-(const SystemSet& lhs, const SystemSet& rhs)
@@ -60,7 +64,7 @@ SystemSet operator+(const SystemSet& lhs, const SystemSet& rhs)
 struct PushSystemsSelectionModel::Private
 {
     PushSystemsSelectionModel* const q;
-    QnCloudSystemList systems;
+    QList<System> systems;
     SystemSet selectedSystems;
 
     QHash<QString, int> systemRowHash;
@@ -89,10 +93,10 @@ PushSystemsSelectionModel::PushSystemsSelectionModel(QObject* parent):
     base_type(parent),
     d(new Private{this})
 {
-    d->systems = sortedByName(appContext()->cloudStatusWatcher()->recentCloudSystems());
+    d->systems = sortedByName(appContext()->pushManager()->recentCloudSystems());
 
     for (int row = 0; row != d->systems.size(); ++row)
-        d->systemRowHash.insert(d->systems[row].cloudId, row);
+        d->systemRowHash.insert(d->systems[row].id, row);
 
     reset();
 }
@@ -151,7 +155,7 @@ void PushSystemsSelectionModel::setCheckedState(int row, Qt::CheckState state)
     if (!qBetween(0, row, (int) d->systems.size()))
         return;
 
-    const auto systemId = d->systems[row].cloudId;
+    const auto systemId = d->systems[row].id;
     bool changed = false;
     if (state != Qt::Checked)
     {
@@ -188,13 +192,11 @@ QVariant PushSystemsSelectionModel::data(const QModelIndex &index, int role) con
     switch(role)
     {
         case SystemIdRole:
-            return d->systems[row].cloudId;
+            return d->systems[row].id;
         case Qt::DisplayRole:
             return d->systems[row].name;
         case Qt::CheckStateRole:
-            return d->selectedSystems.contains(d->systems[row].cloudId)
-                ? Qt::Checked
-                : Qt::Unchecked;
+            return d->selectedSystems.contains(d->systems[row].id) ? Qt::Checked : Qt::Unchecked;
         default:
             return QVariant();
     }

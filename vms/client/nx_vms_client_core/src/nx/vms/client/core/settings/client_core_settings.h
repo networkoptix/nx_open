@@ -9,7 +9,6 @@
 #include <QtCore/QList>
 
 #include <client_core/local_connection_data.h>
-#include <network/cloud_system_data.h>
 #include <nx/network/http/auth_tools.h>
 #include <nx/reflect/instrument.h>
 #include <nx/utils/json/qt_containers_reflect.h>
@@ -99,8 +98,6 @@ public:
         knownServerConnections{this, "knownServerConnections"};
 
     Property<QSet<QString>> forgottenSystems{this, "forgottenSystems"};
-
-    Property<QList<QnCloudSystem>> recentCloudSystems{this, "recentCloudSystems"};
 
     Property<welcome_screen::TileVisibilityScope> cloudTileScope{
         this, "cloudTileScope", welcome_screen::TileVisibilityScope::DefaultTileVisibilityScope};

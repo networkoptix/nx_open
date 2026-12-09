@@ -94,7 +94,9 @@ WelcomeScreen::WelcomeScreen(WindowContext* context, QWidget* parent):
     NX_CRITICAL(qnCloudStatusWatcher, "Cloud watcher does not exist");
     connect(qnCloudStatusWatcher, &CloudStatusWatcher::cloudLoginChanged,
         this, &WelcomeScreen::cloudUserNameChanged);
-    connect(qnCloudStatusWatcher, &CloudStatusWatcher::statusChanged, this,
+    connect(qnCloudStatusWatcher,
+        &CloudStatusWatcher::statusChanged,
+        this,
         [this]()
         {
             if (m_systemModel)
@@ -104,8 +106,6 @@ WelcomeScreen::WelcomeScreen(WindowContext* context, QWidget* parent):
             }
             emit hasCloudConnectionIssueChanged();
         });
-    connect(qnCloudStatusWatcher, &CloudStatusWatcher::isCloudEnabledChanged,
-        this, &WelcomeScreen::isCloudEnabledChanged);
 
     connect(qnCloudStatusWatcher, &CloudStatusWatcher::is2FaEnabledForUserChanged,
         this, &WelcomeScreen::is2FaEnabledForUserChanged);
@@ -181,11 +181,6 @@ bool WelcomeScreen::hasCloudConnectionIssue() const
 QString WelcomeScreen::cloudUserName() const
 {
     return qnCloudStatusWatcher->cloudLogin();
-}
-
-bool WelcomeScreen::isCloudEnabled() const
-{
-    return qnCloudStatusWatcher->isCloudEnabled();
 }
 
 bool WelcomeScreen::visibleControls() const

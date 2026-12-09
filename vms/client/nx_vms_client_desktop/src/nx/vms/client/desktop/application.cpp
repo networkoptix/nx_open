@@ -589,7 +589,7 @@ int runApplicationInternal(QApplication* application, const QnStartupParameters&
 
     // A workaround to ensure no cross-system connections are made after subsequent stopAll call.
     if (auto csw = applicationContext->cloudStatusWatcher())
-        csw->suppressCloudInteraction({});
+        csw->stopUpdatingSystems();
     if (auto ccsm = applicationContext->cloudCrossSystemManager())
         ccsm->resetCloudSystems(/*enableCloudSystems*/ false);
 

@@ -13,6 +13,8 @@
 #include <nx/utils/std_string_utils.h>
 #include <nx/vms/client/core/application_context.h>
 #include <nx/vms/client/core/network/cloud_status_watcher.h>
+#include <nx/vms/client/mobile/application_context.h>
+#include <nx/vms/client/mobile/settings/local_settings.h>
 #include <utils/common/delayed.h>
 
 #include "details/push_api_helper.h"
@@ -58,16 +60,6 @@ void updateUserSettings(
     qnSettings->save();
 }
 
-SystemSet operator&(const SystemSet& lhs, const SystemSet& rhs)
-{
-    SystemSet result;
-    std::set_intersection(
-        lhs.cbegin(), lhs.cend(),
-        rhs.cbegin(), rhs.cend(),
-        std::inserter(result, result.end()));
-    return result;
-}
-
 } // namespace
 
 struct PushNotificationManager::Private
@@ -77,15 +69,13 @@ struct PushNotificationManager::Private
     PushPermissionManager permissionManager;
     PushSettingsRemoteController remotePushController;
 
-    SystemSet currentSystems;
-
     Private(PushNotificationManager* q);
     void setTargetSystems(
         const SystemSet& systems,
         QJSValue callback);
     void showCannotSubscribeMessage() const;
-    void emitSystemsMetricsChanges() const;
     void handleConfirmedSettingsChanged();
+    void storeCloudSystems(const QnCloudSystemList& systems);
 };
 
 PushNotificationManager::Private::Private(PushNotificationManager* q):
@@ -95,6 +85,23 @@ PushNotificationManager::Private::Private(PushNotificationManager* q):
         &PushSettingsRemoteController::confirmedSettingsChanged,
         q,
         [this]() { handleConfirmedSettingsChanged(); });
+
+    // The stored list survives going offline: only a logout clears it.
+    const auto cloudWatcher = core::appContext()->cloudStatusWatcher();
+    connect(cloudWatcher,
+        &core::CloudStatusWatcher::cloudSystemsChanged,
+        q,
+        [this](const QnCloudSystemList& systems) { storeCloudSystems(systems); });
+    connect(cloudWatcher,
+        &core::CloudStatusWatcher::statusChanged,
+        q,
+        [this, cloudWatcher](core::CloudStatusWatcher::Status status)
+        {
+            if (status == core::CloudStatusWatcher::Online)
+                storeCloudSystems(cloudWatcher->cloudSystems());
+            else if (status == core::CloudStatusWatcher::LoggedOut)
+                storeCloudSystems({});
+        });
 }
 
 void PushNotificationManager::Private::setTargetSystems(
@@ -140,7 +147,6 @@ void PushNotificationManager::Private::handleConfirmedSettingsChanged()
     emit q->expertModeChanged();
     emit q->enabledCheckStateChanged();
     emit q->selectedSystemsChanged();
-    emitSystemsMetricsChanges();
 
     auto settings = remotePushController.confirmedSettings();
     if (!settings)
@@ -171,10 +177,13 @@ void PushNotificationManager::Private::showCannotSubscribeMessage() const
         q->checkConnectionErrorText());
 }
 
-void PushNotificationManager::Private::emitSystemsMetricsChanges() const
+void PushNotificationManager::Private::storeCloudSystems(const QnCloudSystemList& systems)
 {
-    emit q->systemsCountChanged();
-    emit q->usedSystemsCountChanged();
+    QMap<QString, QString> namesById;
+    for (const auto& system: systems)
+        namesById.insert(system.cloudId, system.name);
+
+    appContext()->localSettings()->recentCloudSystems = namesById;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -318,34 +327,9 @@ void PushNotificationManager::showOsPushSettings()
     details::showOsPushSettingsScreen();
 }
 
-int PushNotificationManager::systemsCount() const
+QMap<QString, QString> PushNotificationManager::recentCloudSystems() const
 {
-    return d->currentSystems.size();
-}
-
-void PushNotificationManager::setSystems(const QStringList& value)
-{
-    const auto targetSystems = SystemSet(value.cbegin(), value.cend());
-    if (d->currentSystems == targetSystems)
-        return;
-
-    d->currentSystems = targetSystems;
-
-    d->emitSystemsMetricsChanges();
-}
-
-int PushNotificationManager::usedSystemsCount() const
-{
-    const auto selected =
-        [this]()
-        {
-            const auto& settings = d->remotePushController.confirmedSettings();
-            return settings
-                ? SystemSet(settings->systems.cbegin(), settings->systems.cend())
-                : SystemSet();
-        }();
-
-    return (selected & d->currentSystems).size();
+    return appContext()->localSettings()->recentCloudSystems();
 }
 
 int PushNotificationManager::lastUsedFilter() const

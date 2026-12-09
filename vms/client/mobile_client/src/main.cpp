@@ -469,7 +469,7 @@ int MOBILE_CLIENT_EXPORT main(int argc, char *argv[])
 
     // A workaround to ensure no cross-system connections are made after subsequent stopAll call.
     if (auto csw = context->cloudStatusWatcher())
-        csw->suppressCloudInteraction({});
+        csw->stopUpdatingSystems();
     if (auto ccsm = context->cloudCrossSystemManager())
         ccsm->resetCloudSystems(/*enableCloudSystems*/ false);
 

@@ -4,7 +4,6 @@
 
 #include <QtCore/QAbstractListModel>
 
-#include <network/cloud_system_data.h>
 #include <nx/utils/impl_ptr.h>
 
 namespace nx::vms::client::mobile::details {
