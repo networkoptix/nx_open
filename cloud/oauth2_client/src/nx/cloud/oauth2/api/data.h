@@ -61,6 +61,22 @@ struct IssueServiceTokenRequest
 
 NX_REFLECTION_INSTRUMENT(IssueServiceTokenRequest, (scope))
 
+struct IssuePasswordResetCodeRequestV2
+{
+    /**%apidoc User account email.*/
+    std::string accountEmail;
+
+    /**%apidoc Account security sequence. The code is rejected once the account sequence
+     * exceeds this value (e.g., after a password change).
+     */
+    int securitySequence = 0;
+
+    /**%apidoc Number of seconds the code will expire in.*/
+    std::optional<std::chrono::seconds> codeExpirationTimeout;
+};
+
+NX_REFLECTION_INSTRUMENT(IssuePasswordResetCodeRequestV2,
+    (accountEmail)(securitySequence)(codeExpirationTimeout))
 
 struct ServiceAccount
 {

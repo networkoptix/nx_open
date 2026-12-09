@@ -23,6 +23,9 @@ public:
 
     void deleteToken(
         const std::string& token, std::function<void(db::api::ResultCode)> completionHandler);
+
+    void issuePasswordResetCodeV1(const db::api::IssuePasswordResetCodeRequest& request,
+        nx::MoveOnlyFunc<void(db::api::ResultCode, db::api::IssueCodeResponse)> completionHandler);
 };
 
 } // namespace nx::cloud::oauth2::client::test

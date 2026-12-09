@@ -14,6 +14,7 @@ static constexpr char kOauthJwksRfc7517Path[] = "/oauth2/v1/.well-known/jwks.jso
 static constexpr char kOauthJwkByIdPath[] = "/oauth2/v1/jwks/{kid}";
 
 static constexpr char kOauthPasswordResetCodePath[] = "/oauth2/v1/internal/passwordResetCode";
+static constexpr char kOauthPasswordResetCodeV2Path[] = "/oauth2/v2/internal/passwordResetCode";
 static constexpr char kOauthSessionPath[] = "/oauth2/v1/session/{sessionId}";
 static constexpr char kAccountChangedEventHandler[] = "/oauth2/v1/accountUpdate";
 

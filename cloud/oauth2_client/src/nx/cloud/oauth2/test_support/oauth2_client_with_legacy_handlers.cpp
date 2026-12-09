@@ -5,6 +5,8 @@
 #include <nx/cloud/db/client/cdb_request_path.h>
 #include <nx/network/http/rest/http_rest_client.h>
 
+#include "../api/request_paths.h"
+
 namespace nx::cloud::oauth2::client::test {
 
 using namespace db::api;
@@ -33,6 +35,17 @@ void Oauth2ClientWithLegacyHandlers::deleteToken(
         nx::network::http::Method::delete_,
         nx::network::http::rest::substituteParameters(db::kOauthTokenValidatePath, {token}),
         {}, // query
+        std::move(completionHandler));
+}
+
+void Oauth2ClientWithLegacyHandlers::issuePasswordResetCodeV1(
+    const db::api::IssuePasswordResetCodeRequest& request,
+    nx::MoveOnlyFunc<void(db::api::ResultCode, db::api::IssueCodeResponse)> completionHandler)
+{
+    base_type::template makeAsyncCall<IssueCodeResponse>(nx::network::http::Method::post,
+        api::kOauthPasswordResetCodePath,
+        {}, // query
+        request,
         std::move(completionHandler));
 }
 

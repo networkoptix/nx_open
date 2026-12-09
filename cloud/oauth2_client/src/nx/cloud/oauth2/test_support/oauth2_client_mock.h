@@ -76,10 +76,9 @@ public:
         nx::MoveOnlyFunc<void(db::api::ResultCode, db::api::IssueCodeResponse)>
             completionHandler) override;
 
-    void issuePasswordResetCode(
-        const db::api::IssuePasswordResetCodeRequest& request,
-        nx::MoveOnlyFunc<void(db::api::ResultCode, db::api::IssueCodeResponse)>
-            completionHandler) override;
+    void issuePasswordResetCode(const api::IssuePasswordResetCodeRequestV2& request,
+        nx::MoveOnlyFunc<void(db::api::ResultCode, db::api::IssueCodeResponse)> completionHandler)
+        override;
 
     void introspectToken(
         const db::api::TokenIntrospectionRequest& request,
