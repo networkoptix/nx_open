@@ -457,10 +457,6 @@ Dialog
                         selectedRow: dialog.showPreview ? selection.index.row : -1
                         attributeManager: d.tileViewAttributeManager
 
-                        videoPreviewMode: showPreview
-                            ? RightPanelGlobals.VideoPreviewMode.none
-                            : RightPanelGlobals.VideoPreviewMode.hover
-
                         onClicked: (row) =>
                         {
                             if (showOnLayoutButton.hovered)
