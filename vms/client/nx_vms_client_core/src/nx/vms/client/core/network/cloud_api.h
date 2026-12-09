@@ -32,6 +32,15 @@ inline const nx::Uuid kOrganizationAdvancedViewerId{"00000000-0000-4000-8000-000
 inline const nx::Uuid kOrganizationViewerId{"00000000-0000-4000-8000-000000000006"};
 inline const nx::Uuid kOrganizationLiveViewerId{"00000000-0000-4000-8000-000000000007"};
 
+/** Channel partners of the user, a `ChannelPartnerList`. */
+inline const std::string kChannelPartnersPath = "/partners/api/v3/channel_partners/";
+
+/**
+ * Organizations of the user, an `OrganizationList`. With `includeChildOrgs`, the ones of the
+ * channel partner sub-channels too.
+ */
+inline const std::string kOrganizationsPath = "/partners/api/v3/organizations/";
+
 struct ChannelPartner
 {
     nx::Uuid id;

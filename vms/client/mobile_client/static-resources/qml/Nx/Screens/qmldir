@@ -4,6 +4,7 @@ CameraSettingsScreen 1.0 CameraSettingsScreen.qml
 CustomConnectionScreen 1.0 CustomConnectionScreen.qml
 DetailsScreen 1.0 DetailsScreen.qml
 FeedScreen 1.0 FeedScreen.qml
+OrganizationScreen 1.0 OrganizationScreen.qml
 ResourcesScreen 1.0 ResourcesScreen.qml
 SessionsScreen 1.0 SessionsScreen.qml
 SettingsScreen 1.0 SettingsScreen.qml

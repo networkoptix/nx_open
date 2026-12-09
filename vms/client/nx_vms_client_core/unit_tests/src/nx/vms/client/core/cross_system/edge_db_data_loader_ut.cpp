@@ -353,6 +353,55 @@ TEST_F(EdgeDbDataLoaderTest, restartCancelsRequestsOfPreviousRun)
     thenLoaded();
 }
 
+TEST_F(EdgeDbDataLoaderTest, stopCancelsRunningRequests)
+{
+    givenOrganization(kOrganizationId);
+    connection.deferReplies = true;
+    loader.start(kOrganizationId);
+    const auto requestCount = connection.requests.size();
+
+    loader.stop();
+
+    EXPECT_EQ(connection.canceled.size(), requestCount);
+
+    // The replies of the canceled requests may still come.
+    connection.replyAll();
+    for (int i = 0; i < 3; ++i)
+        QCoreApplication::processEvents(QEventLoop::AllEvents, 10);
+
+    EXPECT_EQ(readyCount, 0);
+    EXPECT_TRUE(errors.empty());
+    EXPECT_FALSE(loader.isReady());
+}
+
+TEST_F(EdgeDbDataLoaderTest, stopDiscardsLoadedData)
+{
+    givenOrganization(kOrganizationId);
+    loader.start(kOrganizationId);
+    whenLoadingFinishes();
+    thenLoaded();
+
+    loader.stop();
+
+    EXPECT_FALSE(loader.isReady());
+    EXPECT_TRUE(loader.permissions().empty());
+    EXPECT_TRUE(loader.sites().empty());
+    EXPECT_TRUE(errors.empty());
+}
+
+TEST_F(EdgeDbDataLoaderTest, loadingCanBeStartedAfterStop)
+{
+    givenOrganization(kOrganizationId);
+    loader.start(kOrganizationId);
+    loader.stop();
+
+    loader.start(kOrganizationId);
+    whenLoadingFinishes();
+
+    thenLoaded();
+    EXPECT_EQ(site().devices.size(), 3u);
+}
+
 TEST_F(EdgeDbDataLoaderTest, failureCancelsRunningRequests)
 {
     givenOrganization(kOrganizationId);

@@ -10,6 +10,7 @@
 Q_MOC_INCLUDE("mobile_client/mobile_client_ui_controller.h")
 Q_MOC_INCLUDE("mobile_client/mobile_client_uri_handler.h")
 Q_MOC_INCLUDE("nx/vms/client/mobile/maintenance/remote_log_manager.h")
+Q_MOC_INCLUDE("nx/vms/client/mobile/session/organization_session_manager.h")
 Q_MOC_INCLUDE("nx/vms/client/mobile/session/session_manager.h")
 Q_MOC_INCLUDE("nx/vms/client/mobile/system_context.h")
 Q_MOC_INCLUDE("nx/vms/client/mobile/ui/interactive_item_registry.h")
@@ -26,6 +27,7 @@ namespace nx::vms::client::mobile {
 
 class CloudActionHandler;
 class InteractiveItemRegistry;
+class OrganizationSessionManager;
 class RemoteLogManager;
 class SessionManager;
 class SystemContext;
@@ -47,6 +49,9 @@ class WindowContext: public core::WindowContext
     Q_PROPERTY(SessionManager* sessionManager
         READ sessionManager
         CONSTANT)
+
+    Q_PROPERTY(OrganizationSessionManager* organizationSessionManager READ
+            organizationSessionManager CONSTANT)
 
     Q_PROPERTY(RemoteLogManager* logManager
         READ logManager
@@ -78,6 +83,9 @@ public:
     QQuickWindow* window() const;
 
     SessionManager* sessionManager() const;
+
+    /** Organization mode. Its session is ended when a Site connection session starts. */
+    OrganizationSessionManager* organizationSessionManager() const;
 
     RemoteLogManager* logManager() const;
 

@@ -5,6 +5,7 @@ import QtQuick.Controls 2.4
 
 import Nx.Core 1.0
 import Nx.Mobile 1.0
+import Nx.Mobile.Controls 1.0
 import Nx.Ui 1.0
 
 import nx.vms.client.mobile 1.0
@@ -34,6 +35,14 @@ NxObject
 
         function onSessionsScreenRequested()
         {
+            // The Welcome Screen may be requested in the Organization mode, e.g. by a link to a
+            // Site. It is opened when the session ends.
+            if (windowContext.organizationSessionManager.active)
+            {
+                windowContext.organizationSessionManager.logOut()
+                return
+            }
+
             Workflow.openSessionsScreen()
         }
 
@@ -52,6 +61,27 @@ NxObject
                     "title": title,
                     "messages": [errorText]
                 }))
+        }
+    }
+
+    Connections
+    {
+        target: windowContext.organizationSessionManager
+
+        function onOrganizationChanged()
+        {
+            if (windowContext.organizationSessionManager.active)
+                Workflow.openOrganizationScreen()
+        }
+
+        function onSessionEnded(reason)
+        {
+            // A Cloud log out is explained by its own means, like it is for a site session.
+            if (reason === OrganizationSessionManager.AccessLost)
+                Workflow.showBanner(qsTr("Failed to access organization"), Banner.Error)
+
+            // Keeps the screen of a site session which has ended this one.
+            Workflow.openDefaultScreen()
         }
     }
 
@@ -98,6 +128,8 @@ NxObject
                     return Controller.FeedScreen
                 case "menuScreen":
                     return Controller.MenuScreen
+                case "organizationScreen":
+                    return Controller.OrganizationScreen
                 default:
                     return Controller.UnknownScreen
             }

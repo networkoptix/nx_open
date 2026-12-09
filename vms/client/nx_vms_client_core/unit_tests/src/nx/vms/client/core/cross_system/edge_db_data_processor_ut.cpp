@@ -7,6 +7,8 @@
 #include <gtest/gtest.h>
 
 #include <core/resource_management/resource_pool.h>
+#include <core/resource_management/resource_properties.h>
+#include <core/resource_management/status_dictionary.h>
 #include <nx/vms/api/data/camera_data_ex.h>
 #include <nx/vms/client/core/application_context.h>
 #include <nx/vms/client/core/cross_system/cross_system_camera_resource.h>
@@ -95,6 +97,9 @@ protected:
         ApplicationContext::Mode::unitTests, Qn::SerializationFormat::json};
     std::map<QString, std::unique_ptr<SystemContext>> contexts;
     std::set<QString> connectedSites;
+
+    /** Devices which are in use besides the Organization data, e.g. by cross-site Layouts. */
+    std::set<nx::Uuid> usedDevices;
     FakeEdgeDb edgeDb;
     TestEdgeDbConnection connection;
     EdgeDbDataLoader loader{&connection};
@@ -109,7 +114,8 @@ protected:
                 .systemContext = it->second.get(),
                 .hasOwnDevices = connectedSites.contains(siteId),
             };
-        }};
+        },
+        [this]() { return usedDevices; }};
 };
 
 TEST_F(EdgeDbDataProcessorTest, devicesAreCreatedInTheirSiteContexts)
@@ -368,6 +374,218 @@ TEST_F(EdgeDbDataProcessorTest, devicesWithoutSiteDataAreUpdated)
     EXPECT_TRUE(camera->hasFlags(Qn::cross_system | Qn::fake | Qn::virtual_camera));
     EXPECT_EQ(camera->getGroupId(), "Camera from edgeDb recorder");
     EXPECT_EQ(camera->getProperty(kCustomGroupIdProperty), "Camera from edgeDb group");
+}
+
+TEST_F(EdgeDbDataProcessorTest, createdResourcesAreRemoved)
+{
+    const auto device1 = device(kSite1Id, "Camera 1");
+    const auto layout1 = layout(kSite1Id, "Layout 1");
+    const auto device2 = device(kSite2Id, "Camera 2");
+    givenDevice(device1);
+    givenLayout(layout1);
+    givenDevice(device2);
+    whenDataProcessed();
+
+    processor.removeResources();
+
+    EXPECT_TRUE(pool(kSite1Id)->getResources().empty());
+    EXPECT_TRUE(pool(kSite2Id)->getResources().empty());
+
+    // The parameters are removed with their Device.
+    const auto properties = contexts.at(kSite1Id)->resourcePropertyDictionary();
+    EXPECT_TRUE(properties->value(device1.id, kCustomGroupIdProperty).isEmpty());
+}
+
+TEST_F(EdgeDbDataProcessorTest, createdResourcesAreRemovedSiteBySite)
+{
+    givenDevice(device(kSite1Id, "Camera 1"));
+    givenLayout(layout(kSite1Id, "Layout 1"));
+    givenDevice(device(kSite2Id, "Camera 2"));
+    whenDataProcessed();
+
+    // Resources of one Site are removed by a call, the other Site is left.
+    EXPECT_TRUE(processor.hasResourcesToRemove());
+    processor.removeNextSiteResources();
+    EXPECT_NE(pool(kSite1Id)->getResources().empty(), pool(kSite2Id)->getResources().empty());
+    EXPECT_TRUE(processor.hasResourcesToRemove());
+
+    processor.removeNextSiteResources();
+    EXPECT_TRUE(pool(kSite1Id)->getResources().empty());
+    EXPECT_TRUE(pool(kSite2Id)->getResources().empty());
+    EXPECT_FALSE(processor.hasResourcesToRemove());
+
+    // Nothing is left to remove.
+    processor.removeNextSiteResources();
+    EXPECT_FALSE(processor.hasResourcesToRemove());
+}
+
+TEST_F(EdgeDbDataProcessorTest, removedDeviceDoesNotPassItsStatusToNewOne)
+{
+    const auto device1 = device(kSite1Id, "Camera 1");
+    givenDevice(device1);
+    whenDataProcessed();
+
+    // The context of a Site which is not connected sets such a status to its Devices.
+    pool(kSite1Id)->getResourceById(device1.id)->setStatus(ResourceStatus::unauthorized);
+    processor.removeResources();
+
+    whenDataProcessed();
+
+    const auto camera = pool(kSite1Id)->getResourceById(device1.id);
+    ASSERT_TRUE(camera);
+    EXPECT_NE(camera->getStatus(), ResourceStatus::unauthorized);
+}
+
+TEST_F(EdgeDbDataProcessorTest, deviceRemovedByItsSiteDoesNotPassItsStatusToNewOne)
+{
+    const auto device1 = device(kSite1Id, "Camera 1");
+    givenDevice(device1);
+    whenDataProcessed();
+
+    // The context of a connected Site removes the Devices which the Site does not have.
+    const auto removedCamera = pool(kSite1Id)->getResourceById(device1.id);
+    ASSERT_TRUE(removedCamera);
+    removedCamera->setStatus(ResourceStatus::unauthorized);
+    pool(kSite1Id)->removeResource(removedCamera);
+    processor.removeResources();
+
+    whenDataProcessed();
+
+    const auto camera = pool(kSite1Id)->getResourceById(device1.id);
+    ASSERT_TRUE(camera);
+    EXPECT_NE(camera->getStatus(), ResourceStatus::unauthorized);
+}
+
+TEST_F(EdgeDbDataProcessorTest, resourcesAreCreatedAndRemovedRepeatedly)
+{
+    const auto device1 = device(kSite1Id, "Camera 1");
+    const auto layout1 = layout(kSite1Id, "Layout 1");
+    givenDevice(device1);
+    givenLayout(layout1);
+
+    for (int i = 0; i < 3; ++i)
+    {
+        whenDataProcessed();
+        EXPECT_EQ(pool(kSite1Id)->getResources().size(), 2);
+
+        processor.removeResources();
+        EXPECT_TRUE(pool(kSite1Id)->getResources().empty());
+    }
+}
+
+TEST_F(EdgeDbDataProcessorTest, existingResourcesAreNotRemoved)
+{
+    const auto device1 = device(kSite1Id, "Camera from edgeDb");
+    const auto layout1 = layout(kSite1Id, "Layout from edgeDb");
+    givenDevice(device1);
+    givenLayout(layout1);
+
+    // Created for a cross-site Layout item before the Organization data is loaded.
+    const auto existingDevice = CrossSystemCameraResourcePtr(
+        new CrossSystemCameraResource(kSite1Id, device1.id, "Layout item camera", /*typeId*/ {}));
+    pool(kSite1Id)->addResource(existingDevice);
+
+    const LayoutResourcePtr existingLayout(new LayoutResource());
+    existingLayout->setIdUnsafe(layout1.id);
+    pool(kSite1Id)->addResource(existingLayout);
+
+    whenDataProcessed();
+    processor.removeResources();
+
+    EXPECT_EQ(pool(kSite1Id)->getResourceById(device1.id), existingDevice);
+    EXPECT_EQ(pool(kSite1Id)->getResourceById(layout1.id), existingLayout);
+}
+
+TEST_F(EdgeDbDataProcessorTest, devicesWithSiteDataAreNotRemoved)
+{
+    const auto device1 = device(kSite1Id, "Camera 1");
+    const auto device2 = device(kSite1Id, "Camera 2");
+    givenDevice(device1);
+    givenDevice(device2);
+    whenDataProcessed();
+
+    // The Site is connected and fills its Device with the full data.
+    const auto camera = pool(kSite1Id)->getResourceById<CrossSystemCameraResource>(device1.id);
+    ASSERT_TRUE(camera);
+    CameraDataEx data;
+    data.id = device1.id;
+    data.typeId = nx::Uuid::createUuid();
+    data.name = device1.name;
+    camera->update(data);
+
+    processor.removeResources();
+
+    EXPECT_EQ(pool(kSite1Id)->getResourceById(device1.id), camera);
+    EXPECT_FALSE(pool(kSite1Id)->getResourceById(device2.id));
+}
+
+TEST_F(EdgeDbDataProcessorTest, devicesInUseAreNotRemoved)
+{
+    const auto device1 = device(kSite1Id, "Camera 1");
+    const auto device2 = device(kSite1Id, "Camera 2");
+    givenDevice(device1);
+    givenDevice(device2);
+    whenDataProcessed();
+
+    // The Device is placed on a cross-site Layout after it is created from the edgeDb data.
+    usedDevices = {device1.id};
+    processor.removeResources();
+
+    EXPECT_TRUE(pool(kSite1Id)->getResourceById<CrossSystemCameraResource>(device1.id));
+    EXPECT_EQ(pool(kSite1Id)->getResourceById(device1.id)->getProperty(kCustomGroupIdProperty),
+        "Camera 1 group");
+    EXPECT_FALSE(pool(kSite1Id)->getResourceById(device2.id));
+}
+
+TEST_F(EdgeDbDataProcessorTest, devicePlacedOnLayoutBetweenPortionsIsNotRemoved)
+{
+    const auto device1 = device(kSite1Id, "Camera 1");
+    const auto device2 = device(kSite2Id, "Camera 2");
+    givenDevice(device1);
+    givenDevice(device2);
+    whenDataProcessed();
+
+    processor.removeNextSiteResources();
+
+    // The Device of the Site which is left is placed on a cross-site Layout.
+    usedDevices = {device1.id, device2.id};
+    processor.removeNextSiteResources();
+
+    EXPECT_NE(!!pool(kSite1Id)->getResourceById(device1.id),
+        !!pool(kSite2Id)->getResourceById(device2.id));
+}
+
+TEST_F(EdgeDbDataProcessorTest, resourcesOfLostSiteContextAreSkippedOnRemoval)
+{
+    const auto device1 = device(kSite1Id, "Camera 1");
+    const auto device2 = device(kSite2Id, "Camera 2");
+    givenDevice(device1);
+    givenDevice(device2);
+    whenDataProcessed();
+
+    // The context is destroyed with its resources.
+    contexts.erase(kSite1Id);
+
+    processor.removeResources();
+
+    EXPECT_FALSE(pool(kSite2Id)->getResourceById(device2.id));
+}
+
+TEST_F(EdgeDbDataProcessorTest, resourcesAddedAfterRemovalAreRemovedToo)
+{
+    const auto device1 = device(kNoContextSiteId, "Camera 1");
+    givenDevice(device1);
+    whenDataProcessed();
+    processor.removeResources();
+
+    // The data is still loaded, so a new Site context gets its resources.
+    addContext(kNoContextSiteId);
+    processor.onSiteContextAdded(kNoContextSiteId);
+    ASSERT_TRUE(pool(kNoContextSiteId)->getResourceById(device1.id));
+
+    processor.removeResources();
+
+    EXPECT_FALSE(pool(kNoContextSiteId)->getResourceById(device1.id));
 }
 
 } // namespace test

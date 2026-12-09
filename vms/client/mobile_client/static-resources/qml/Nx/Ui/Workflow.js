@@ -6,10 +6,15 @@
 
 function openDefaultScreen()
 {
-    if (windowContext.sessionManager.hasSession)
+    if (windowContext.organizationSessionManager.active)
+        openOrganizationScreen()
+    else if (windowContext.sessionManager.hasSession)
         openResourcesScreen(windowContext.sessionManager.systemName)
     else
-        openSessionsScreen()
+    {
+        // A request: UiController opens the screen.
+        windowContext.deprecatedUiController.openSessionsScreen()
+    }
 }
 
 function focusCurrentScreen()
@@ -71,6 +76,20 @@ function openSessionsScreen()
     else
     {
         stackView.replace(null, Qt.resolvedUrl("../Screens/SessionsScreen.qml"))
+    }
+}
+
+function openOrganizationScreen()
+{
+    var item = stackView.get(0, Controls.StackView.ForceLoad)
+    if (item && item.objectName === "organizationScreen")
+    {
+        if (stackView.depth > 1)
+            stackView.pop(item)
+    }
+    else
+    {
+        stackView.replace(null, Qt.resolvedUrl("../Screens/OrganizationScreen.qml"))
     }
 }
 

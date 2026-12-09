@@ -3,14 +3,18 @@
 #include "edge_db_data_processor.h"
 
 #include <ranges>
+#include <utility>
 
 #include <core/resource_management/resource_pool.h>
 #include <core/resource_management/resource_properties.h>
+#include <core/resource_management/status_dictionary.h>
 #include <nx/utils/log/log.h>
 #include <nx/vms/client/core/application_context.h>
 #include <nx/vms/client/core/cross_system/cloud_cross_system_context.h>
 #include <nx/vms/client/core/cross_system/cloud_cross_system_manager.h>
+#include <nx/vms/client/core/cross_system/cloud_layouts_manager.h>
 #include <nx/vms/client/core/cross_system/cross_system_camera_resource.h>
+#include <nx/vms/client/core/cross_system/cross_system_layout_resource.h>
 #include <nx/vms/client/core/resource/layout_resource.h>
 #include <nx/vms/client/core/system_context.h>
 #include <nx_ec/data/api_conversion_functions.h>
@@ -90,18 +94,28 @@ LayoutResourcePtr createFakeLayout(const LayoutModel& model)
     return layout;
 }
 
+struct SiteResources
+{
+    /** Resources to add to the Site resource pool, which updates the existing ones. */
+    QnResourceList resources;
+
+    /** Ids of the resources which are missing in the Site resource pool. */
+    std::set<nx::Uuid> createdIds;
+};
+
 /**
  * Creates the resources missing in the Site resource pool and stores their parameters. Includes
  * the fake Devices for the existing Devices without the Site data, so the pool updates them.
  * edgeDb records are unique by the Site and id, so the records of one Site have different ids.
  */
-QnResourceList createSiteResources(
+SiteResources createSiteResources(
     const SiteContext& context, const QString& siteId, const SiteData& site)
 {
     const auto resourcePool = context.systemContext->resourcePool();
     const auto properties = context.systemContext->resourcePropertyDictionary();
 
-    QnResourceList resources;
+    SiteResources result;
+    auto& resources = result.resources;
 
     // A connected Site keeps its Devices itself and does not expect replacements in its pool.
     if (!context.hasOwnDevices)
@@ -119,30 +133,71 @@ QnResourceList createSiteResources(
             // An existing Device without the Site data, e.g. created for a cross-site Layout item
             // or by the previous load, is updated by the pool with the fake one.
             storeProperties(properties, model, existing);
-            const auto device = createFakeDevice(siteId, model);
+            auto device = createFakeDevice(siteId, model);
 
             // The pool does not update the type of an existing camera.
             if (existing)
                 existing->setTypeId(device->getTypeId());
+            else
+                result.createdIds.insert(model.id);
 
-            resources.push_back(device);
+            resources.push_back(std::move(device));
         }
     }
 
     // No need to update existing Layouts with partial data.
     for (const auto& model: site.layouts)
     {
-        if (!resourcePool->getResourceById(model.id))
-            resources.push_back(createFakeLayout(model));
+        if (resourcePool->getResourceById(model.id))
+            continue;
+
+        resources.push_back(createFakeLayout(model));
+        result.createdIds.insert(model.id);
     }
 
-    return resources;
+    return result;
+}
+
+/**
+ * Whether the resource created from the edgeDb data has got more data since. A Device of a Site
+ * which was connected has the Site data even when the Site is not connected anymore.
+ */
+bool isComplete(const QnResourcePtr& resource)
+{
+    if (const auto device = resource.objectCast<CrossSystemCameraResource>())
+        return device->source().has_value();
+
+    return !resource->hasFlags(Qn::layout | Qn::fake);
+}
+
+/**
+ * Ids of the resources placed on cross-site Layouts. A Device placed there is shown while its Site
+ * is not connected, even if it was created from the edgeDb data.
+ */
+std::set<nx::Uuid> crossSiteLayoutDevices()
+{
+    const auto manager = appContext()->cloudLayoutsManager();
+    if (!manager)
+        return {};
+
+    std::set<nx::Uuid> result;
+    const auto layouts =
+        manager->systemContext()->resourcePool()->getResources<CrossSystemLayoutResource>();
+    for (const auto& layout: layouts)
+    {
+        // A copy, iterating over a temporary one would make it detach.
+        const auto items = layout->getItems();
+        for (const auto& item: items)
+            result.insert(item.resource.id);
+    }
+
+    return result;
 }
 
 } // namespace
 
 EdgeDbDataProcessor::EdgeDbDataProcessor(const EdgeDbDataLoader* loader, QObject* parent):
-    EdgeDbDataProcessor(loader, kDefaultResolver, parent)
+    EdgeDbDataProcessor(loader, kDefaultResolver, crossSiteLayoutDevices, parent)
 {
     if (const auto manager = appContext()->cloudCrossSystemManager())
     {
@@ -153,11 +208,14 @@ EdgeDbDataProcessor::EdgeDbDataProcessor(const EdgeDbDataLoader* loader, QObject
     }
 }
 
-EdgeDbDataProcessor::EdgeDbDataProcessor(
-    const EdgeDbDataLoader* loader, ContextResolver contextResolver, QObject* parent):
+EdgeDbDataProcessor::EdgeDbDataProcessor(const EdgeDbDataLoader* loader,
+    ContextResolver contextResolver,
+    UsedDevicesProvider usedDevicesProvider,
+    QObject* parent):
     QObject(parent),
     m_loader(loader),
-    m_contextResolver(std::move(contextResolver))
+    m_contextResolver(std::move(contextResolver)),
+    m_usedDevicesProvider(std::move(usedDevicesProvider))
 {
     connect(m_loader, &EdgeDbDataLoader::ready, this, &EdgeDbDataProcessor::onDataReady);
 }
@@ -165,9 +223,8 @@ EdgeDbDataProcessor::EdgeDbDataProcessor(
 void EdgeDbDataProcessor::onDataReady()
 {
     // TODO: #esobolev On reload, remove the resources of the previous load that are still fake and
-    // absent in the new data, and update the existing Layouts. Now deleted Devices stay until
-    // their Site is connected, deleted Layouts stay until the Cloud session ends, and renamed
-    // Layouts keep the old names.
+    // absent in the new data, and update the existing Layouts. Now deleted Devices and Layouts
+    // stay, and renamed Layouts keep the old names, until the resources are removed.
 
     // TODO: #esobolev Consider adding the resources in a worker thread or in portions, one per
     // event loop iteration, for large Organizations: 21000 Devices of 210 Sites block the UI
@@ -190,12 +247,85 @@ void EdgeDbDataProcessor::onSiteContextAdded(const QString& siteId)
         return;
     }
 
-    const auto resources = createSiteResources(context, siteId, it->second);
+    auto [resources, createdIds] = createSiteResources(context, siteId, it->second);
     if (resources.empty())
         return;
 
-    NX_DEBUG(this, "Adding or updating %1 resources of the Site %2", resources.size(), siteId);
+    // Only the new resources are removed later, the updated ones existed without this data.
+    NX_DEBUG(this,
+        "Adding or updating %1 resources of the Site %2, %3 of them are new",
+        resources.size(),
+        siteId,
+        createdIds.size());
+    m_createdResources[siteId].merge(std::move(createdIds));
     context.systemContext->resourcePool()->addResources(resources);
+}
+
+void EdgeDbDataProcessor::removeResources()
+{
+    while (hasResourcesToRemove())
+        removeNextSiteResources();
+}
+
+void EdgeDbDataProcessor::removeNextSiteResources()
+{
+    if (!hasResourcesToRemove())
+        return;
+
+    const auto site = m_createdResources.extract(m_createdResources.begin());
+    const auto& siteId = site.key();
+    const auto& siteResourceIds = site.mapped();
+
+    // A Site context which is gone took its resources with it.
+    const auto context = m_contextResolver(siteId);
+    if (!context.systemContext)
+        return;
+
+    const auto resourcePool = context.systemContext->resourcePool();
+
+    // Requested for every portion: the cross-site Layouts may change between them.
+    const auto usedDevices = m_usedDevicesProvider ? m_usedDevicesProvider() : UsedDevices();
+
+    QnResourceList resourcesToRemove;
+    QList<nx::Uuid> removedIds;
+    resourcesToRemove.reserve(siteResourceIds.size());
+    removedIds.reserve(siteResourceIds.size());
+    for (const auto& id: siteResourceIds)
+    {
+        // Kept: has got the Site data, or is used by a cross-site Layout.
+        auto resource = resourcePool->getResourceById(id);
+        if (resource && (isComplete(resource) || usedDevices.contains(id)))
+            continue;
+
+        // A resource which is gone already, e.g. removed by its connected Site context, has left
+        // its data in the dictionaries.
+        if (resource)
+            resourcesToRemove.push_back(std::move(resource));
+        removedIds.push_back(id);
+    }
+
+    if (!siteResourceIds.empty())
+    {
+        NX_DEBUG(this,
+            "Removing %1 of %2 resources created for the Site %3",
+            resourcesToRemove.size(),
+            siteResourceIds.size(),
+            siteId);
+    }
+
+    if (removedIds.empty())
+        return;
+
+    resourcePool->removeResources(resourcesToRemove);
+
+    // A resource created again with the same id must not get the data of the removed one.
+    context.systemContext->resourcePropertyDictionary()->clear(removedIds);
+    context.systemContext->resourceStatusDictionary()->clear(removedIds);
+}
+
+bool EdgeDbDataProcessor::hasResourcesToRemove() const
+{
+    return !m_createdResources.empty();
 }
 
 } // namespace nx::vms::client::core

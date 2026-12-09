@@ -19,6 +19,7 @@
 #include <nx/vms/client/mobile/application_context.h>
 #include <nx/vms/client/mobile/maintenance/remote_log_manager.h>
 #include <nx/vms/client/mobile/push_notification/push_notification_manager.h>
+#include <nx/vms/client/mobile/session/organization_session_manager.h>
 #include <nx/vms/client/mobile/session/session_manager.h>
 #include <nx/vms/client/mobile/system_context.h>
 #include <nx/vms/client/mobile/ui/cloud_action_handler.h>
@@ -34,6 +35,7 @@ struct WindowContext::Private
 {
     WindowContext* const q;
     const std::unique_ptr<SessionManager> sessionManager;
+    const std::unique_ptr<OrganizationSessionManager> organizationSessionManager;
 
     std::unique_ptr<RemoteLogManager> remoteLogManager;
     std::unique_ptr<InteractiveItemRegistry> interactiveItemRegistry;
@@ -114,7 +116,11 @@ void WindowContext::Private::initializeCloudStatusHandling()
 
 WindowContext::WindowContext(QObject* parent):
     base_type(parent),
-    d{new Private{.q = this, .sessionManager = std::make_unique<SessionManager>(this)}}
+    d{new Private{
+        .q = this,
+        .sessionManager = std::make_unique<SessionManager>(this),
+        .organizationSessionManager = std::make_unique<OrganizationSessionManager>(),
+    }}
 {
     nx::network::SocketGlobals::cloud().outgoingTunnelPool().assignOwnPeerId(
         "mc", appContext()->peerId());
@@ -135,6 +141,16 @@ WindowContext::WindowContext(QObject* parent):
 
     connect(d->sessionManager.get(), &SessionManager::hasSessionChanged, this,
         []() { appContext()->settings()->clear("selectedObjectsType"); });
+
+    // The modes are exclusive: a Site session ends the Organization one.
+    connect(d->sessionManager.get(),
+        &SessionManager::hasSessionChanged,
+        this,
+        [this]()
+        {
+            if (d->sessionManager->hasSession())
+                d->organizationSessionManager->logOut();
+        });
 }
 
 WindowContext::~WindowContext()
@@ -176,6 +192,11 @@ QQuickWindow* WindowContext::window() const
 SessionManager* WindowContext::sessionManager() const
 {
     return d->sessionManager.get();
+}
+
+OrganizationSessionManager* WindowContext::organizationSessionManager() const
+{
+    return d->organizationSessionManager.get();
 }
 
 RemoteLogManager* WindowContext::logManager() const

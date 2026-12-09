@@ -16,6 +16,7 @@ All headers relative to `src/`.
 | PtzPresetModel | `nx/mobile_client/models/ptz_preset_model.h` | PTZ preset list |
 | AudioController | `nx/mobile_client/controllers/audio_controller.h` | Two-way audio per camera |
 | SessionManager | `nx/vms/client/mobile/session/session_manager.h` | Server connection sessions |
+| OrganizationSessionManager | `nx/vms/client/mobile/session/organization_session_manager.h` | Organization mode: log in / log out, owns the `OrganizationSession` of a log in |
 | MediaDownloadBackend | `nx/vms/client/mobile/camera/media_download_backend.h` | Video export/download |
 | ShareBookmarkBackend | `nx/vms/client/mobile/camera/share_bookmark_backend.h` | Bookmark sharing |
 | PushNotificationProvider | `nx/vms/client/mobile/push_notification/push_notification_provider.h` | Push notification data |
@@ -58,6 +59,14 @@ Also known as: Home Screen, Welcome Screen, Sites Tab, Server List
 - Organization tree (tablet) -> `private/SessionsScreen/OrganizationTreeView.qml`
 - Connect to server -> `Screens/CustomConnectionScreen.qml`
 - Cloud login -> `Screens/Cloud/Login.qml`
+
+### Organization Screen -- `Screens/OrganizationScreen.qml`
+
+Also known as: Org Mode, Organization View
+
+View screen of the organization mode (`windowContext.organizationSessionManager`), opened by logging in
+to an organization from the Sessions Screen. Screen switching and the access loss banner ->
+`Ui/UiController.qml`.
 
 ### Resources Screen -- `Screens/ResourcesScreen.qml`
 

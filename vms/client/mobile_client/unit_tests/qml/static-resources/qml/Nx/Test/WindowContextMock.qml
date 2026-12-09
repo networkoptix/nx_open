@@ -15,6 +15,22 @@ QtObject
     readonly property QtObject deprecatedUiController: QtObject
     {
         property int currentScreen: Controller.UnknownScreen
+
+        signal connectToServerScreenRequested(
+            string host, string user, string password, string operationId)
+        signal resourcesScreenRequested(var filterIds)
+        signal videoScreenRequested(var cameraResource, var timestamp)
+        signal sessionsScreenRequested()
+        signal genericError(string title, string errorText)
+        signal twoFactorAuthError(string title, string errorText)
+
+        // Only report the calls, the screens are not requested.
+        signal openSessionsScreenCalled()
+
+        function openSessionsScreen()
+        {
+            openSessionsScreenCalled()
+        }
     }
 
     // Replaceable, since C++ does not take a mock object where it expects the real type: a test of
@@ -36,6 +52,7 @@ QtObject
         // Functions only report the call, for SignalSpy.
         readonly property QtObject sessionManager: QtObject
         {
+            property bool hasSession: false
             property bool isCloudSession: false
             property string systemName
 
@@ -45,6 +62,23 @@ QtObject
             {
                 stopSessionByUserCalled()
             }
+        }
+    }
+
+    // Functions only report the call, for SignalSpy.
+    readonly property QtObject organizationSessionManager: QtObject
+    {
+        property bool active: false
+        property string organizationName
+
+        // Not emitted on the property changes, which a test does before emitting it.
+        signal organizationChanged()
+        signal sessionEnded(int reason)
+        signal logOutCalled()
+
+        function logOut()
+        {
+            logOutCalled()
         }
     }
 
@@ -97,7 +131,10 @@ QtObject
         deprecatedUiController.currentScreen = Controller.UnknownScreen
         mainSystemContext = defaults.mainSystemContext
         mainSystemContext.userWatcher.userFullName = ""
+        organizationSessionManager.active = false
+        organizationSessionManager.organizationName = ""
         sessionManager = defaults.sessionManager
+        sessionManager.hasSession = false
         sessionManager.isCloudSession = false
         sessionManager.systemName = ""
         ui.measurements.androidKeyboardHeight = 0

@@ -299,6 +299,14 @@ void EdgeDbDataLoader::start(nx::Uuid organizationId)
     d->start(organizationId);
 }
 
+void EdgeDbDataLoader::stop()
+{
+    NX_DEBUG(this, "Loading of the Organization %1 is stopped", d->organizationId);
+
+    d->cancelRequests();
+    d->clear();
+}
+
 bool EdgeDbDataLoader::isReady() const
 {
     return d->isReady;

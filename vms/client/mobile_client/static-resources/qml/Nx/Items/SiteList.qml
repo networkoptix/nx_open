@@ -329,6 +329,11 @@ ListView
 
             delegate: SiteListItem
             {
+                readonly property bool canLogIn:
+                    modelData.type === OrganizationsModel.Organization
+                    && appContext.settings.useLogInToOrganizationFeature
+                    && modelData.canLogInToOrg
+
                 width: siteList.cellWidth
 
                 type: modelData.type
@@ -355,13 +360,17 @@ ListView
                 wrongCustomization: modelData.wrongCustomization ? modelData.wrongCustomization : false
                 invalidVersion: modelData.wrongVersion ? modelData.wrongVersion.toString() : ""
                 editEnabled: modelData.type == OrganizationsModel.System && !cloudSystem
-                menu: modelData.type === OrganizationsModel.Organization
-                    && appContext.settings.useLogInToOrganizationFeature
-                    && modelData.canLogInToOrg
-                        ? organizationMenu
-                        : null
+                menu: canLogIn ? organizationMenu : null
 
-                onClicked: siteList.itemClicked(modelData.nodeId, modelData.systemId)
+                onClicked:
+                {
+                    // The structure of such an organization is opened from its menu.
+                    if (canLogIn)
+                        siteList.itemLogInClicked(modelData.nodeId)
+                    else
+                        siteList.itemClicked(modelData.nodeId, modelData.systemId)
+                }
+
                 onEditClicked: siteList.itemEditClicked(modelData.nodeId, modelData.systemId)
 
                 OrganizationMenu

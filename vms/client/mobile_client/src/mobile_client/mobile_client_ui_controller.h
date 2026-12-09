@@ -43,7 +43,8 @@ public:
         EventSearchScreen,
         FeedScreen,
         MenuScreen,
-        SettingsScreen
+        SettingsScreen,
+        OrganizationScreen
     };
 
     Q_ENUM(Screen)

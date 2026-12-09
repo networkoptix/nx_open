@@ -35,6 +35,7 @@
 #include <nx/vms/client/mobile/push_notification/push_notification_manager.h>
 #include <nx/vms/client/mobile/push_notification/push_notification_model.h>
 #include <nx/vms/client/mobile/push_notification/push_notification_provider.h>
+#include <nx/vms/client/mobile/session/organization_session_manager.h>
 #include <nx/vms/client/mobile/session/session_manager.h>
 #include <nx/vms/client/mobile/session/ui_messages.h>
 #include <nx/vms/client/mobile/timeline/object_data_adapter.h>
@@ -118,6 +119,7 @@ void registerQmlTypes()
     details::PushSystemsSelectionModel::registerQmlType();
     NavigationBarUtils::registerQmlType();
     SessionManager::registerQmlType();
+    OrganizationSessionManager::registerQmlType();
     UiMessages::registerQmlType();
     RemoteLogManager::registerQmlType();
     CommonObjectSearchSetup::registerQmlType();

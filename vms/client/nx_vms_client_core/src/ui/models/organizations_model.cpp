@@ -12,6 +12,7 @@
 #include <nx/utils/scoped_connections.h>
 #include <nx/utils/std/algorithm.h>
 #include <nx/utils/string.h>
+#include <nx/vms/client/core/access/organization_access.h>
 #include <nx/vms/client/core/common/models/linearization_list_model.h>
 #include <nx/vms/client/core/network/cloud_api.h>
 
@@ -171,20 +172,12 @@ struct TreeNode
 
     bool canLogInToOrg() const
     {
-        if (type != OrganizationsModel::Organization || state != api::SaasState::active)
+        if (type != OrganizationsModel::Organization)
             return false;
 
-        // Own roles include the role granted by the channel partner access level.
-        const bool hasSufficientRole = std::ranges::any_of(orgOwnRoleIds,
-            [](const nx::Uuid& id) { return id != kOrganizationSystemHealthViewerId; });
-
-        if (hasSufficientRole)
-            return true;
-
-        // Without own roles, the user can access only some contents, e.g. a folder. Under a
-        // channel partner, it may be a channel partner user without access.
-        return orgOwnRoleIds.empty()
-            && !(parent && parent->type == OrganizationsModel::ChannelPartner);
+        const bool underChannelPartner =
+            parent && parent->type == OrganizationsModel::ChannelPartner;
+        return canLogInToOrganization(state, orgOwnRoleIds, underChannelPartner);
     }
 
     bool hasChildren() const
@@ -217,11 +210,6 @@ private:
     Map& idToNode;
 };
 
-inline bool containsId(const std::vector<nx::Uuid>& ids, const nx::Uuid& id)
-{
-    return std::find(ids.begin(), ids.end(), id) != ids.end();
-}
-
 bool canAccess([[maybe_unused]] const Organization& org)
 {
     // If ChP service reports access to an organization, the organization or some of its contents
@@ -231,7 +219,7 @@ bool canAccess([[maybe_unused]] const Organization& org)
 
 bool canAccess(const ChannelPartner& cp)
 {
-    return !containsId(cp.ownRolesIds, kChannelPartnerReportsViewerId);
+    return canAccessChannelPartner(cp);
 }
 
 // Checks if the organization can be accessed within the parent channel partner.
@@ -1595,15 +1583,10 @@ coro::FireAndForget OrganizationsModel::Private::startPolling()
 
         // Load Partners/Organizations.
         auto [channelPartnerList, orgList] = co_await coro::whenAll(
-            cloudGet<ChannelPartnerList>(
-                statusWatcher,
-                "/partners/api/v3/channel_partners/"),
-            cloudGet<OrganizationList>(
-                statusWatcher,
-                "/partners/api/v3/organizations/",
-                nx::UrlQuery()
-                    .addQueryItem("includeChildOrgs", "true"))
-        );
+            cloudGet<ChannelPartnerList>(statusWatcher, kChannelPartnersPath),
+            cloudGet<OrganizationList>(statusWatcher,
+                kOrganizationsPath,
+                nx::UrlQuery().addQueryItem("includeChildOrgs", "true")));
 
         if (!channelPartnerList)
         {

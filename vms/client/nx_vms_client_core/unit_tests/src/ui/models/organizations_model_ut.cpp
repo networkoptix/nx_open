@@ -1761,6 +1761,16 @@ TEST_F(OrganizationsModelTest, canLogInToOrgWithAccessToOrganizationContentsOnly
     }
 }
 
+TEST_F(OrganizationsModelTest, organizationHasSystemIdRole)
+{
+    givenTestStructure();
+
+    // The Welcome Screen finds the tile of an organization in the list by this role, like it
+    // finds the tile of a site.
+    EXPECT_EQ(model.indexFromNodeId(org1Id).data(QnSystemsModel::SystemIdRoleId).toString(),
+        org1Id.toSimpleString());
+}
+
 TEST_F(OrganizationsModelTest, canLogInToOrgIsFalseForOtherNodes)
 {
     givenTestStructure();

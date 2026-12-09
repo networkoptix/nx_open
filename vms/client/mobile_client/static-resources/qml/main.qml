@@ -224,6 +224,19 @@ Controls.ApplicationWindow
         property int lastSelectedOrgTab: -1
     }
 
+    // Another user may log in, with other tabs. Reset here, since the Welcome Screen does not
+    // exist while a site session or the organization mode is active.
+    Connections
+    {
+        target: appContext.cloudStatusWatcher
+
+        function onStatusChanged()
+        {
+            if (appContext.cloudStatusWatcher.status === CloudStatusWatcher.LoggedOut)
+                appGlobalState.lastSelectedOrgTab = -1
+        }
+    }
+
     SsoLogoutController {}
 
     Loader

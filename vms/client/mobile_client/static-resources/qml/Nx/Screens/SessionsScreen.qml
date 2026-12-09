@@ -661,16 +661,6 @@ AdaptiveScreen
 
                 Connections
                 {
-                    target: appContext.cloudStatusWatcher
-                    function onStatusChanged()
-                    {
-                        if (appContext.cloudStatusWatcher.status === CloudStatusWatcher.LoggedOut)
-                            appGlobalState.lastSelectedOrgTab = -1
-                    }
-                }
-
-                Connections
-                {
                     target: sessionsScreen
                     function onRootTypeChanged() { systemTabs.updateSelectedTab() }
                 }
@@ -747,6 +737,8 @@ AdaptiveScreen
                         else
                             goInto(organizationsModel.indexFromNodeId(nodeId))
                     }
+
+                    onItemLogInClicked: (nodeId) => sessionsScreen.logInToOrganization(nodeId)
                 }
 
                 Placeholder
@@ -1184,9 +1176,9 @@ AdaptiveScreen
     }
 
     // Return to the page within the current tab (folder / organization / partner) that contained
-    // the last opened site, and scroll the list to bring that site back into view, so coming back
-    // from a session lands where the user left. Idempotent: a no-op unless we are at the top
-    // level and a last opened site is pending.
+    // the last opened site or organization, and scroll the list to bring it back into view, so
+    // coming back from a session lands where the user left. Idempotent: a no-op unless we are at
+    // the top level and a last opened item is pending.
     function restoreLastOpenedLocation()
     {
         if (sessionsScreen.rootIndex !== NxGlobals.invalidModelIndex())
@@ -1213,17 +1205,46 @@ AdaptiveScreen
         {
             appGlobalState.lastOpenedNodeId = NxGlobals.uuid("")
             appGlobalState.lastOpenedSystemId = ""
-            goInto(nodeIndex.parent, /*animate*/ false)
+
+            // A top level organization is on its tab, not on a page. Other users have no tabs:
+            // selecting one would hide their sites.
+            const isTopLevelOrganization = nodeIndex.parent === NxGlobals.invalidModelIndex()
+                && accessor.getData(nodeIndex, "type") === OrganizationsModel.Organization
+
+            if (!isTopLevelOrganization)
+                goInto(nodeIndex.parent, /*animate*/ false)
+            else if (cloudUserProfileWatcher.isOrgUser)
+                selectTabByUser(OrganizationsModel.OrganizationsTab)
+
             siteList.positionAtSite(pendingSystemId)
         }
         else if (organizationsModel.firstLoadAttemptFinished)
         {
-            // The tree has finished loading but the site is gone. Clear the marker so the loading
+            // The tree has finished loading but the item is gone. Clear the marker so the loading
             // skeleton (waitingForLastOpened) does not persist.
             appGlobalState.lastOpenedNodeId = NxGlobals.uuid("")
             appGlobalState.lastOpenedSystemId = ""
         }
         // Otherwise the tree is still loading; onFullTreeLoaded() will retry the restore.
+    }
+
+    function logInToOrganization(nodeId)
+    {
+        const current = organizationsModel.indexFromNodeId(nodeId)
+        const previousNodeId = appGlobalState.lastOpenedNodeId
+        const previousSystemId = appGlobalState.lastOpenedSystemId
+
+        // Disconnect returns to the page with the organization, like it does for a site. Set
+        // before the log in, which replaces this screen.
+        appGlobalState.lastOpenedNodeId = nodeId
+        appGlobalState.lastOpenedSystemId = accessor.getData(current, "systemId") ?? ""
+
+        const name = accessor.getData(current, "display") ?? ""
+        if (!windowContext.organizationSessionManager.logIn(nodeId, name))
+        {
+            appGlobalState.lastOpenedNodeId = previousNodeId
+            appGlobalState.lastOpenedSystemId = previousSystemId
+        }
     }
 
     function openSystem(current)

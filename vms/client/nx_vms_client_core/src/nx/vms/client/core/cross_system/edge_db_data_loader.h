@@ -76,6 +76,9 @@ public:
 
     void start(nx::Uuid organizationId);
 
+    /** Cancels the running requests and clears the loaded data. No signals are emitted. */
+    void stop();
+
     bool isReady() const;
 
     // The data is empty until the loader is ready.
