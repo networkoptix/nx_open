@@ -30,10 +30,10 @@ namespace {
 // Filter name and arguments.
 using Filter = std::pair<std::string, std::string>;
 
-Filter scale(const QSize& size)
+Filter scale(const char* scaler, const QSize& size)
 {
     return {
-        kHwScaler, nx::format("w=%1:h=%2:format=nv12", size.width(), size.height()).toStdString()};
+        scaler, nx::format("w=%1:h=%2:format=nv12", size.width(), size.height()).toStdString()};
 }
 
 Filter crop(const QRect& r)
@@ -45,15 +45,18 @@ Filter crop(const QRect& r)
 // Consecutive resizes collapse into the last one.
 void append(std::vector<Filter>* filters, Filter filter)
 {
-    if (filter.first == kHwScaler && !filters->empty() && filters->back().first == kHwScaler)
+    if (filter.first.starts_with("scale_") && !filters->empty()
+        && filters->back().first == filter.first)
         filters->back() = std::move(filter);
     else
         filters->push_back(std::move(filter));
 }
 
 // The chain as device filters on frames of `size`, or nothing if one has no device counterpart.
-std::optional<std::vector<Filter>> toHardware(
-    const nx::core::transcoding::FilterChain& chain, QSize size, const QSize& targetSize)
+std::optional<std::vector<Filter>> toHardware(const HwBackend& backend,
+    const nx::core::transcoding::FilterChain& chain,
+    QSize size,
+    const QSize& targetSize)
 {
     if (chain.hasMetadataFilters())
         return std::nullopt;
@@ -64,7 +67,7 @@ std::optional<std::vector<Filter>> toHardware(
         const QSize next = filter->updatedResolution(size);
         if (filter.dynamicCast<QnScaleImageFilter>())
         {
-            append(&result, scale(next));
+            append(&result, scale(backend.scaler, next));
         }
         else if (const auto cropFilter = filter.dynamicCast<QnCropImageFilter>())
         {
@@ -73,7 +76,7 @@ std::optional<std::vector<Filter>> toHardware(
                 append(&result, crop(rect));
                 // A device frame keeps its size and only marks the region, which the next filter
                 // stretches over its whole output; resizing to the region gives it the true size.
-                append(&result, scale(next));
+                append(&result, scale(backend.scaler, next));
             }
         }
         else if (const auto rotate = filter.dynamicCast<QnRotateImageFilter>())
@@ -81,7 +84,7 @@ std::optional<std::vector<Filter>> toHardware(
             static const std::map<int, std::string> kDirections{
                 {90, "clock"}, {180, "reversal"}, {270, "cclock"}};
             if (const auto it = kDirections.find(rotate->angle()); it != kDirections.end())
-                append(&result, {kHwTransposer, "dir=" + it->second});
+                append(&result, {backend.transposer, "dir=" + it->second});
         }
         else
         {
@@ -91,7 +94,7 @@ std::optional<std::vector<Filter>> toHardware(
     }
 
     // Gives the encoder surfaces of its size.
-    append(&result, scale(targetSize));
+    append(&result, scale(backend.scaler, targetSize));
     return result;
 }
 
@@ -235,7 +238,8 @@ private:
         if (!frame->hw_frames_ctx && (!add({"format", "nv12"}) || !add({"hwupload", ""})))
             return false;
 
-        if (QSize(frame->width, frame->height) != m_sourceSize && !add(scale(m_sourceSize)))
+        if (QSize(frame->width, frame->height) != m_sourceSize
+            && !add(scale(hwBackend(m_device).scaler, m_sourceSize)))
         {
             return false;
         }
@@ -289,7 +293,7 @@ VideoProcessor::VideoProcessor(const nx::core::transcoding::FilterChain& filters
 
     // TODO: Run the filters that have no device counterpart in software between the device
     // ones, instead of the whole chain in software.
-    auto hardwareFilters = toHardware(filters, sourceSize, targetSize);
+    auto hardwareFilters = toHardware(hwBackend(device), filters, sourceSize, targetSize);
     if (!hardwareFilters)
     {
         NX_DEBUG(this, "Filters need software");

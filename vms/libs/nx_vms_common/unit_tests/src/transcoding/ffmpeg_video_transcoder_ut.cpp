@@ -5,6 +5,7 @@
 #include <chrono>
 #include <cstdlib>
 #include <ctime>
+#include <thread>
 
 #include <gtest/gtest.h>
 
@@ -221,9 +222,11 @@ struct HwAcceleration
     ~HwAcceleration() { nx::transcoding::setHwAccelerationEnabled(false); }
 };
 
-// The device the transcoder opens.
+// The device the transcoder opens; NX_HW_ACCELERATION_DEVICE sets the device setting.
 std::shared_ptr<AVBufferRef> hwDevice()
 {
+    if (const char* setting = std::getenv("NX_HW_ACCELERATION_DEVICE"))
+        nx::transcoding::setHwAccelerationDevice(setting);
     AVBufferRef* device = nx::transcoding::createHwDevice();
     if (!device)
         return nullptr;
@@ -233,6 +236,12 @@ std::shared_ptr<AVBufferRef> hwDevice()
 bool hasHwDevice()
 {
     static const bool result = (bool) hwDevice();
+    return result;
+}
+
+AVPixelFormat hwPixelFormat()
+{
+    static const AVPixelFormat result = nx::transcoding::hwBackend(hwDevice().get()).pixelFormat;
     return result;
 }
 
@@ -404,7 +413,7 @@ std::shared_ptr<AVBufferRef> deviceFrames(AVBufferRef* device, const QSize& size
     if (!result)
         return nullptr;
     auto context = (AVHWFramesContext*) result->data;
-    context->format = nx::transcoding::kHwPixelFormat;
+    context->format = nx::transcoding::hwBackend(device).pixelFormat;
     context->sw_format = AV_PIX_FMT_NV12;
     context->width = size.width();
     context->height = size.height();
@@ -432,20 +441,35 @@ TEST(FfmpegVideoTranscoder, Hardware)
 
     const HwAcceleration hwAcceleration(true);
 
-    for (const AVCodecID codec: {AV_CODEC_ID_H264, AV_CODEC_ID_HEVC})
+    // 4:4:4 decodes in software, 4:2:0 on the device.
+    struct Case
     {
-        SCOPED_TRACE(avcodec_get_name(codec));
-        QnFfmpegVideoTranscoder::Config config;
-        config.targetCodecId = codec;
-        const auto result =
-            transcode(readFile(":/test_b_frames.mkv"), config, resizedTo(kEncoderSize));
+        QString file;
+        QSize size; //< Empty for the source size.
+        QSize expectedSize;
+    };
+    const std::vector<Case> cases{{":/test_b_frames.mkv", kEncoderSize, kEncoderSize},
+        {":/test_420_b_frames.mkv", kEncoderSize, kEncoderSize},
+        {":/test_420_b_frames.mkv", QSize(), QSize(256, 144)}};
+    for (const auto& [file, size, expectedSize]: cases)
+    {
+        for (const AVCodecID codec: {AV_CODEC_ID_H264, AV_CODEC_ID_HEVC})
+        {
+            SCOPED_TRACE(
+                nx::format("%1 %2 %3", file, size, avcodec_get_name(codec)).toStdString());
+            QnFfmpegVideoTranscoder::Config config;
+            config.targetCodecId = codec;
+            const auto result = transcode(readFile(file),
+                config,
+                size.isEmpty() ? nx::core::transcoding::Settings() : resizedTo(size));
 
-        ASSERT_EQ(result.encoderFormat, nx::transcoding::kHwPixelFormat);
-        EXPECT_GT(result.extradataSize, 0); //< The muxer takes the parameter sets from there.
-        ASSERT_GT(result.inputFrames, 0);
-        ASSERT_EQ(result.outputFrames, result.inputFrames);
-        ASSERT_EQ(result.decodedFrames, result.outputFrames);
-        ASSERT_EQ(result.outputSize, kEncoderSize);
+            ASSERT_EQ(result.encoderFormat, hwPixelFormat());
+            EXPECT_GT(result.extradataSize, 0); //< The muxer takes the parameter sets from there.
+            ASSERT_GT(result.inputFrames, 0);
+            ASSERT_EQ(result.outputFrames, result.inputFrames);
+            ASSERT_EQ(result.decodedFrames, result.outputFrames);
+            ASSERT_EQ(result.outputSize, expectedSize);
+        }
     }
 }
 
@@ -578,7 +602,7 @@ TEST(FfmpegVideoTranscoder, HardwareEncodesAfterSoftwareFilters)
     settings.enhancement.enabled = true;
     const auto result = transcode(readFile(":/test_b_frames.mkv"), config, settings);
 
-    ASSERT_EQ(result.encoderFormat, nx::transcoding::kHwPixelFormat);
+    ASSERT_EQ(result.encoderFormat, hwPixelFormat());
     ASSERT_GT(result.inputFrames, 0);
     ASSERT_EQ(result.outputFrames, result.inputFrames);
     ASSERT_EQ(result.decodedFrames, result.outputFrames);
@@ -598,9 +622,22 @@ TEST(FfmpegVideoTranscoder, HardwareFiltersBeforeSoftwareEncoder)
     config.outputResolutionLimit = QSize(0, 64);
     const auto result = transcode(readFile(":/test_b_frames.mkv"), config);
 
-    ASSERT_EQ(result.encoderFormat, AV_PIX_FMT_YUVJ420P);
+    ASSERT_EQ(result.encoderFormat, AV_PIX_FMT_YUV420P);
     ASSERT_GT(result.inputFrames, 0);
     ASSERT_EQ(result.outputFrames, result.inputFrames);
+    ASSERT_EQ(result.outputSize, QSize(64, 64));
+}
+
+TEST(FfmpegVideoTranscoder, SoftwareMjpeg)
+{
+    QnFfmpegVideoTranscoder::Config config;
+    config.targetCodecId = AV_CODEC_ID_MJPEG;
+    config.outputResolutionLimit = QSize(0, 64);
+    const auto result = transcode(readFile(":/test_b_frames.mkv"), config);
+
+    ASSERT_GT(result.inputFrames, 0);
+    ASSERT_EQ(result.outputFrames, result.inputFrames);
+    ASSERT_EQ(result.decodedFrames, result.outputFrames);
     ASSERT_EQ(result.outputSize, QSize(64, 64));
 }
 
@@ -636,6 +673,38 @@ TEST(FfmpegVideoTranscoder, FlushPastDroppedFrame)
     config.targetCodecId = AV_CODEC_ID_H264;
     config.startTimeUs = lastFrameTime(media);
     ASSERT_EQ(transcode(media, config, resizedTo(kEncoderSize)).outputFrames, 1);
+}
+
+// Transcoders on threads of their own share the device.
+TEST(FfmpegVideoTranscoder, HardwareInParallel)
+{
+    if (!hasHwDevice())
+        GTEST_SKIP() << "No hardware device";
+
+    const HwAcceleration hwAcceleration(true);
+    const QByteArray media = readFile(":/test_420_b_frames.mkv");
+    std::vector<TranscodeResult> results(4);
+    std::vector<std::thread> threads;
+    for (auto& result: results)
+    {
+        threads.emplace_back(
+            [&media, &result]()
+            {
+                QnFfmpegVideoTranscoder::Config config;
+                config.targetCodecId = AV_CODEC_ID_H264;
+                result = transcode(media, config);
+            });
+    }
+    for (auto& thread: threads)
+        thread.join();
+
+    for (const auto& result: results)
+    {
+        ASSERT_EQ(result.encoderFormat, hwPixelFormat());
+        ASSERT_GT(result.inputFrames, 0);
+        ASSERT_EQ(result.outputFrames, result.inputFrames);
+        ASSERT_EQ(result.decodedFrames, result.outputFrames);
+    }
 }
 
 // HEVC has only hardware encoders: without a device, open() fails instead of trying one.

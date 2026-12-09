@@ -287,7 +287,7 @@ std::pair<uint32_t, QnAbstractVideoDecoder*> QnFfmpegVideoTranscoder::getDecoder
         if (!decoder && m_hwDevice)
         {
             auto hwDecoder = std::make_unique<nx::media::ffmpeg::HwVideoDecoder>(
-                nx::transcoding::kHwDeviceType, m_metrics);
+                nx::transcoding::hwBackend(m_hwDevice).type, m_metrics);
             hwDecoder->setHwDeviceContext(m_hwDevice);
             hwDecoder->setMultiThreadDecodePolicy(m_config.decoderConfig.mtDecodePolicy);
             decoder = std::move(hwDecoder);

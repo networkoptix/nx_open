@@ -11,6 +11,13 @@
     #include <wrl/client.h>
 #endif
 
+#if defined(__linux__) && !defined(__ANDROID__)
+    #include <dlfcn.h>
+
+    #include <filesystem>
+    #include <optional>
+#endif
+
 #include <core/resource/camera_media_stream_info.h>
 #include <core/resource/camera_resource.h>
 #include <nx/codec/h263/h263_utils.h>
@@ -33,29 +40,72 @@ constexpr int kHeightAlign = 4;
 std::atomic<bool> hwAccelerationEnabled = false;
 std::string hwAccelerationDeviceSetting;
 
-// FFmpeg's default is the first render node that opens, even one whose VA driver doesn't encode,
-// such as NVIDIA's next to an Intel GPU.
-std::string findEncodingRenderNode()
+struct HwDevice
 {
+    AVHWDeviceType type = AV_HWDEVICE_TYPE_NONE;
+    std::string name; //< FFmpeg's device string for the type.
+};
+
+int openHwDevice(const HwDevice& hwDevice, AVBufferRef** device)
+{
+    return av_hwdevice_ctx_create(device,
+        hwDevice.type,
+        hwDevice.name.empty() ? nullptr : hwDevice.name.c_str(),
+        /*opts*/ nullptr,
+        0);
+}
+
+#if defined(__linux__) && !defined(__ANDROID__)
+
+bool encodes(const HwDevice& hwDevice)
+{
+    AVBufferRef* device = nullptr;
+    const bool result = openHwDevice(hwDevice, &device) >= 0 && VideoEncoder::canEncode(device);
+    av_buffer_unref(&device);
+    return result;
+}
+
+// FFmpeg's default VAAPI device is the first render node that opens, even one whose VA driver
+// doesn't encode, such as NVIDIA's next to an Intel GPU.
+HwDevice findEncodingDevice()
+{
+    // NVIDIA first, the discrete GPU. GeForce drivers cap concurrent NVENC sessions; past the cap
+    // HEVC fails, having no software encoder.
+    std::vector<HwDevice> candidates{{AV_HWDEVICE_TYPE_CUDA, ""}};
     for (int i = 128; i < 136; ++i) //< The nodes FFmpeg tries.
+        candidates.push_back({AV_HWDEVICE_TYPE_VAAPI, "/dev/dri/renderD" + std::to_string(i)});
+
+    for (const auto& candidate: candidates)
     {
-        const std::string node = "/dev/dri/renderD" + std::to_string(i);
-        AVBufferRef* device = nullptr;
-        if (av_hwdevice_ctx_create(&device, AV_HWDEVICE_TYPE_VAAPI, node.c_str(), nullptr, 0) < 0)
-            continue;
-        const bool encodes = VideoEncoder::canEncode(device);
-        av_buffer_unref(&device);
-        if (encodes)
+        if (encodes(candidate))
         {
-            NX_INFO(NX_SCOPE_TAG, "Transcoding on %1", node);
-            return node;
+            NX_INFO(NX_SCOPE_TAG,
+                "Transcoding on %1 device \"%2\"",
+                av_hwdevice_get_type_name(candidate.type),
+                candidate.name);
+            return candidate;
         }
     }
-    NX_WARNING(NX_SCOPE_TAG, "No render node encodes H.264");
+    NX_WARNING(NX_SCOPE_TAG, "No GPU encodes H.264");
     return {};
 }
 
-#if defined(_WIN32)
+// CUDA numbers GPUs fastest first, not in bus order.
+std::optional<int> cudaOrdinal(const std::string& pciAddress)
+{
+    void* library = dlopen("libcuda.so.1", RTLD_NOW | RTLD_LOCAL);
+    if (!library)
+        return std::nullopt;
+    const auto init = (int (*)(unsigned)) dlsym(library, "cuInit");
+    const auto find = (int (*)(int*, const char*)) dlsym(library, "cuDeviceGetByPCIBusId");
+    int ordinal = -1;
+    // Not unloaded: FFmpeg loads it next, and unloading it after cuInit() is not safe.
+    const bool found = init && find && init(0) == 0 && find(&ordinal, pciAddress.c_str()) == 0;
+    return found ? std::optional(ordinal) : std::nullopt;
+}
+
+#elif defined(_WIN32)
+
 // FFmpeg opens the default adapter for an index that doesn't exist.
 bool adapterExists(const std::string& index)
 {
@@ -71,22 +121,74 @@ bool adapterExists(const std::string& index)
     return SUCCEEDED(CreateDXGIFactory1(IID_PPV_ARGS(&factory)))
         && SUCCEEDED(factory->EnumAdapters(i, &adapter));
 }
+
 #endif
+
+HwDevice configuredHwDevice()
+{
+#if defined(_WIN32)
+    const std::string& adapter = hwAccelerationDeviceSetting;
+    if (!adapter.empty() && !adapterExists(adapter))
+    {
+        NX_WARNING(NX_SCOPE_TAG, "No GPU adapter \"%1\"", adapter);
+        return {};
+    }
+    return {AV_HWDEVICE_TYPE_D3D12VA, adapter};
+#elif defined(__linux__) && !defined(__ANDROID__)
+    const std::string& node = hwAccelerationDeviceSetting;
+    if (node.empty())
+        return findEncodingDevice();
+
+    namespace fs = std::filesystem;
+    std::error_code error; //< Not checked: a path that doesn't resolve is not NVIDIA's.
+    const fs::path pciDevice = fs::canonical(
+        fs::path("/sys/class/drm") / fs::canonical(node, error).filename() / "device", error);
+    if (fs::canonical(pciDevice / "driver", error).filename() != "nvidia")
+        return {AV_HWDEVICE_TYPE_VAAPI, node};
+
+    if (const auto ordinal = cudaOrdinal(pciDevice.filename().string()))
+        return {AV_HWDEVICE_TYPE_CUDA, std::to_string(*ordinal)};
+    NX_WARNING(NX_SCOPE_TAG, "No CUDA device for %1 at %2", node, pciDevice.filename());
+    return {};
+#else
+    return {};
+#endif
+}
 
 // HEVC has no software encoder. Checked once, as the device is set once at startup.
 bool deviceEncodesHevc()
 {
-    static const bool encodes = []()
+    static const bool encodesHevc = []()
     {
         AVBufferRef* device = createHwDevice();
         const bool result = device && VideoEncoder::canEncode(device, AV_CODEC_ID_HEVC);
         av_buffer_unref(&device);
         return result;
     }();
-    return encodes;
+    return encodesHevc;
 }
 
 } // namespace
+
+const HwBackend& hwBackend(const AVBufferRef* device)
+{
+    static const HwBackend kCuda{
+        AV_HWDEVICE_TYPE_CUDA, AV_PIX_FMT_CUDA, "_nvenc", "scale_cuda", "transpose_cuda"};
+    static const HwBackend kD3d12{
+        AV_HWDEVICE_TYPE_D3D12VA, AV_PIX_FMT_D3D12, "_d3d12va", "scale_d3d12", "transpose_d3d12"};
+    static const HwBackend kVaapi{
+        AV_HWDEVICE_TYPE_VAAPI, AV_PIX_FMT_VAAPI, "_vaapi", "scale_vaapi", "transpose_vaapi"};
+
+    switch (((const AVHWDeviceContext*) device->data)->type)
+    {
+        case AV_HWDEVICE_TYPE_CUDA:
+            return kCuda;
+        case AV_HWDEVICE_TYPE_D3D12VA:
+            return kD3d12;
+        default:
+            return kVaapi;
+    }
+}
 
 bool useMultiThreadEncode(AVCodecID codec, QSize resolution)
 {
@@ -136,35 +238,31 @@ void setHwAccelerationDevice(const std::string& value)
 
 AVBufferRef* createHwDevice()
 {
-    std::string name = hwAccelerationDeviceSetting;
-    if (name.empty() && kHwDeviceType == AV_HWDEVICE_TYPE_VAAPI)
-    {
-        static const std::string node = findEncodingRenderNode();
-        if (node.empty())
-            return nullptr;
-        name = node;
-    }
-
-#if defined(_WIN32)
-    if (!name.empty() && !adapterExists(name))
-    {
-        NX_WARNING(NX_SCOPE_TAG, "No GPU adapter \"%1\"", name);
+    // The setting is fixed before the first transcoder opens.
+    static const HwDevice hwDevice = configuredHwDevice();
+    if (hwDevice.type == AV_HWDEVICE_TYPE_NONE)
         return nullptr;
-    }
-#endif
 
-    AVBufferRef* device = nullptr;
-    if (const int status = av_hwdevice_ctx_create(
-            &device, kHwDeviceType, name.empty() ? nullptr : name.c_str(), nullptr, 0);
-        status < 0)
+    const auto open = []()
     {
-        NX_WARNING(NX_SCOPE_TAG,
-            "Unable to open %1 device \"%2\": %3",
-            av_hwdevice_get_type_name(kHwDeviceType),
-            name,
-            nx::media::ffmpeg::avErrorToString(status));
-    }
-    return device;
+        AVBufferRef* device = nullptr;
+        if (const int status = openHwDevice(hwDevice, &device); status < 0)
+        {
+            NX_WARNING(NX_SCOPE_TAG,
+                "Unable to open %1 device \"%2\": %3",
+                av_hwdevice_get_type_name(hwDevice.type),
+                hwDevice.name,
+                nx::media::ffmpeg::avErrorToString(status));
+        }
+        return device;
+    };
+    if (hwDevice.type != AV_HWDEVICE_TYPE_CUDA)
+        return open();
+
+    // Opening a CUDA device takes over 100 ms, several times the rest of a transcoder, so one is
+    // kept for the process. Never freed: the driver releases it at exit.
+    static AVBufferRef* const cudaDevice = open();
+    return cudaDevice ? av_buffer_ref(cudaDevice) : nullptr;
 }
 
 AVCodecID findEncoderCodecId(const QString& codecName)

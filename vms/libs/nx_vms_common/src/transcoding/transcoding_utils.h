@@ -19,25 +19,25 @@ extern "C" {
 
 namespace nx::transcoding {
 
-#if defined(_WIN32)
-constexpr AVHWDeviceType kHwDeviceType = AV_HWDEVICE_TYPE_D3D12VA;
-constexpr AVPixelFormat kHwPixelFormat = AV_PIX_FMT_D3D12;
-constexpr char kHwScaler[] = "scale_d3d12";
-constexpr char kHwTransposer[] = "transpose_d3d12";
-#else
-constexpr AVHWDeviceType kHwDeviceType = AV_HWDEVICE_TYPE_VAAPI;
-constexpr AVPixelFormat kHwPixelFormat = AV_PIX_FMT_VAAPI;
-constexpr char kHwScaler[] = "scale_vaapi";
-constexpr char kHwTransposer[] = "transpose_vaapi";
-#endif
+// What transcoding uses on a device of each type.
+struct HwBackend
+{
+    AVHWDeviceType type;
+    AVPixelFormat pixelFormat;
+    const char* encoderSuffix; //< Such as "_nvenc" for h264_nvenc.
+    const char* scaler;
+    const char* transposer;
+};
+NX_VMS_COMMON_API const HwBackend& hwBackend(const AVBufferRef* device);
 
 // Server's hardware acceleration settings; off in the client. Set the device before any use.
 NX_VMS_COMMON_API void setHwAccelerationEnabled(bool value);
 NX_VMS_COMMON_API bool isHwAccelerationEnabled();
 NX_VMS_COMMON_API void setHwAccelerationDevice(const std::string& value);
 
-// The device setting, or for an empty one on VAAPI, the first render node that encodes. Null if
-// it doesn't open.
+// The device setting; on Linux a render node, used through CUDA if it is NVIDIA's. If empty, on
+// Linux the first NVIDIA GPU that encodes, else the first render node that does. Null if it
+// doesn't open.
 NX_VMS_COMMON_API AVBufferRef* createHwDevice();
 
 enum class Error

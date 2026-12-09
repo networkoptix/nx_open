@@ -84,7 +84,7 @@ class NxOpenConan(ConanFile):
         "mobile_user_manual/*:format": "pdf",
     }
 
-    ffmpeg_version_and_revision = "8.1.3#1de0a2606e482fbaf466a3236a4fd075"
+    ffmpeg_version_and_revision = "8.1.4#e96b8100d91238ee93b1af6df4dacd04"
 
     python_requires = (
         "os_deps_from_deb_based_distro/0.5" "#c83f3455d0891b9d63f29ac19e54c238",
@@ -254,7 +254,7 @@ class NxOpenConan(ConanFile):
         self.requires("boost/1.89.0" "#130a884f1529433238f4f2dc98d94ac8")
         self.requires(f"ffmpeg/{self.ffmpeg_version_and_revision}")
         self.requires("openssl/3.5.9" "#2cecfaf104cbf0db3bf84575e8317a90")
-        self.requires("qt/6.11.1" "#4ff6d64ad0b218039139d28c634d16f0")
+        self.requires("qt/6.11.1" "#1f8a7ac54f152cf828b69e1c1ae97e8c")
         self.requires("rapidjson/cci.20230929" "#9d79a3f161df66fa32001bb500c0898d")
         self.requires("zlib/1.3.1" "#a5b1285cce3a94ea5d51b5d60c1a1fbe")
 
@@ -279,7 +279,7 @@ class NxOpenConan(ConanFile):
         # The FFmpeg recipe requires these without a revision, and their revisions are part of its
         # package id, so a newly uploaded revision would leave FFmpeg without a binary. The
         # overrides pin them without adding dependencies.
-        self.requires("svt-av1/2.3.0" "#985dcb4df526d5bdc998b3e7681bf6d6", override=True)
+        self.requires("svt-av1/2.3.0" "#31f4d9a2d72df9dd70025e96e533c231", override=True)
         self.requires("dav1d/1.5.4" "#45b0abcd35aca86be78b53183b59b81f", override=True)
         self.requires("opus/1.6.1" "#c09e84ff5d291771af7bdba996308f4a", override=True)
         self.requires(
