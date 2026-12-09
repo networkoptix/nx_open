@@ -2,9 +2,9 @@
 
 #include "edge_server_state_tracker.h"
 
-#include <core/resource_management/resource_pool.h>
 #include <core/resource/camera_resource.h>
 #include <core/resource/media_server_resource.h>
+#include <core/resource_management/resource_pool.h>
 #include <utils/camera/edge_device.h>
 
 namespace nx::core::resource {
@@ -24,11 +24,25 @@ EdgeServerStateTracker::EdgeServerStateTracker(QnMediaServerResource* edgeServer
 
     const auto resourcePool = edgeServer->resourcePool();
 
-    connect(resourcePool, &QnResourcePool::resourceAdded,
-        this, &EdgeServerStateTracker::onResourceAdded);
+    connect(resourcePool,
+        &QnResourcePool::resourcesAdded,
+        this,
+        [this](const QnResourceList& resources)
+        {
+            for (const auto& resource: resources)
+                onResourceAdded(resource);
+            updateState();
+        });
 
-    connect(resourcePool, &QnResourcePool::resourceRemoved,
-        this, &EdgeServerStateTracker::onResourceRemoved);
+    connect(resourcePool,
+        &QnResourcePool::resourcesRemoved,
+        this,
+        [this](const QnResourceList& resources)
+        {
+            for (const auto& resource: resources)
+                onResourceRemoved(resource);
+            updateState();
+        });
 }
 
 bool EdgeServerStateTracker::hasUniqueCoupledChildCamera() const
@@ -121,8 +135,6 @@ void EdgeServerStateTracker::onResourceAdded(const QnResourcePtr& resource)
             return;
 
         trackCamera(camera);
-
-        updateState();
     }
 }
 
@@ -142,8 +154,6 @@ void EdgeServerStateTracker::onResourceRemoved(const QnResourcePtr& resource)
 
         m_coupledCamerasIds.remove(cameraId);
         m_childCamerasIds.remove(cameraId);
-
-        updateState();
     }
 }
 
