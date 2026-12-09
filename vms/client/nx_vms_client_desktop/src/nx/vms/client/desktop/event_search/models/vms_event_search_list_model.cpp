@@ -274,7 +274,7 @@ rest::Handle VmsEventSearchListModel::Private::getEvents(
         filter.order,
         filter.limit);
 
-    const auto internalCallback = nx::utils::guarded(q,
+    auto internalCallback = nx::utils::guarded(q,
         [this, callback = std::move(callback)](
             bool success, rest::Handle handle, rest::ErrorOrData<EventLogRecordList>&& data)
         {

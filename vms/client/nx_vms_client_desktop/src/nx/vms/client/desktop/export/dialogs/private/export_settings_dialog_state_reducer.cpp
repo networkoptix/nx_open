@@ -284,7 +284,7 @@ State ExportSettingsDialogStateReducer::setExportMetadataSettings(
     metadataSettings.exportMotion = motions;
     metadataSettings.exportObjects = objects;
     metadataSettings.showAttributes = showAttributes;
-    metadataSettings.typeSettings = std::move(objectTypeSettings);
+    metadataSettings.typeSettings = objectTypeSettings;
 
     if (!objects || metadataSettings.typeSettings.empty())
     {

@@ -29,7 +29,7 @@ MulticastAddressRegistry::RegisteredAddressHolderPtr MulticastAddressRegistry::r
         address, resource, streamIndex);
     m_registry[address] = { resource.toWeakRef(), streamIndex };
     return std::make_unique<RegisteredAddressHolder>(
-        [this, address = std::move(address)]() { unregisterAddress(std::move(address)); });
+        [this, address = std::move(address)]() { unregisterAddress(address); });
 }
 
 bool MulticastAddressRegistry::unregisterAddress(const nx::network::SocketAddress& address)

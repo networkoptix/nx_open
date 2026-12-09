@@ -82,7 +82,7 @@ cf::future<Response> Client::post(const Url& url,
 
 cf::future<Response> Client::post(const Url& url, const std::string& contentType, nx::Buffer requestBody)
 {
-    return post(url, std::make_unique<BufferSource>(std::move(contentType), std::move(requestBody)));
+    return post(url, std::make_unique<BufferSource>(contentType, std::move(requestBody)));
 }
 
 cf::future<Response> Client::put(const Url& url)
@@ -99,7 +99,7 @@ cf::future<Response> Client::put(const Url& url,
 
 cf::future<Response> Client::put(const Url& url, const std::string& contentType, nx::Buffer requestBody)
 {
-    return put(url, std::make_unique<BufferSource>(std::move(contentType), std::move(requestBody)));
+    return put(url, std::make_unique<BufferSource>(contentType, std::move(requestBody)));
 }
 
 cf::future<Response> Client::delete_(const Url& url)

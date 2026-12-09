@@ -80,7 +80,7 @@ public:
                 using Output = std::conditional_t<nx::traits::is<std::vector, Arg>(), Arg, std::vector<Arg>>;
                 return processor.template processQueryAsync<decltype(id), Output>(
                     getReadCommand<Output>(),
-                    std::move(id),
+                    id,
                     std::make_pair<Result, Output>,
                     [this, &request]() { return installScopedLocale(request); });
             };

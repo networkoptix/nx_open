@@ -8,10 +8,9 @@ namespace nx::network::http {
 
 MultipartMessageBodySource::MultipartMessageBodySource(std::string boundary):
     base_type("multipart/x-mixed-replace;boundary=" + boundary),
-    m_multipartBodySerializer(
-        std::move(boundary),
+    m_multipartBodySerializer(std::move(boundary),
         nx::utils::bstream::makeCustomOutputStream(
-            [this](auto&&... args) { return onSomeDataAvailable(std::move(args)...); }))
+            [this](const auto& data) { onSomeDataAvailable(data); }))
 {
 }
 

@@ -425,7 +425,7 @@ void MediaServerClient::ec2RestoreDatabase(
     const nx::vms::api::DatabaseDumpData& dump,
     std::function<void(ec2::ErrorCode)> completionHandler)
 {
-    performAsyncCall(Method::post, "ec2/restoreDatabase", std::move(dump), std::move(completionHandler));
+    performAsyncCall(Method::post, "ec2/restoreDatabase", dump, std::move(completionHandler));
 }
 
 ec2::ErrorCode MediaServerClient::ec2RestoreDatabase(

@@ -232,11 +232,10 @@ void AsyncClient::cancelHandlersSync(void* client)
 void AsyncClient::setKeepAliveOptions(KeepAliveOptions options)
 {
     dispatch(
-        [this, options = std::move(options)]()
+        [this, options]()
         {
             NX_DEBUG(this, nx::format("Set keep alive to: %1").arg(options));
-            if (!m_baseConnection ||
-                !m_baseConnection->socket()->setKeepAlive(std::move(options)))
+            if (!m_baseConnection || !m_baseConnection->socket()->setKeepAlive(options))
             {
                 auto systemErrorCode = SystemError::getLastOSErrorCode();
                 NX_DEBUG(this, nx::format("Unable to set keep alive, connection is probably closed. %1")

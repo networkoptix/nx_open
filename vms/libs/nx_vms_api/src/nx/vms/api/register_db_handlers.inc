@@ -1037,7 +1037,7 @@ void registerRestHandlers(
      */
     reg("rest/v{1-}/licenses/:key?", GlobalPermission::powerUser,
         std::make_unique<nx::vms::server::LicensesHandler<QueryProcessor>>(
-            systemContext, queryProcessor, std::move(licenseRequest)));
+            systemContext, queryProcessor, licenseRequest));
 
     /**%apidoc GET /rest/v{1-2}/userRoles
      * Retrieves all User Role records stored in the Site.

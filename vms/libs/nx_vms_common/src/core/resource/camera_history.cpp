@@ -300,8 +300,9 @@ QnCameraHistoryPool::StartResult QnCameraHistoryPool::updateCameraHistoryAsync(
 
         const auto handle = api->cameraHistoryAsync(
             request,
-            [this, callback = std::move(callback), serverId](
-                bool success, rest::Handle handle, nx::vms::api::CameraHistoryDataList periods)
+            [this, callback = std::move(callback), serverId](bool success,
+                rest::Handle handle,
+                nx::vms::api::CameraHistoryDataList periods) mutable
             {
                 AsyncRequestInfo requestInfo{serverId, handle};
                 at_cameraPrepared(success, requestInfo, std::move(periods), std::move(callback));

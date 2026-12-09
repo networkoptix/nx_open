@@ -49,36 +49,35 @@ public:
         if (!api)
             return;
 
-        const auto callback =
-            [this](
-                bool success,
+        auto callback =
+            [this](bool success,
                 rest::Handle handle,
                 rest::ResultWithData<nx::vms::api::ServerTimeReplyList> data)
+        {
+            if (m_currentRequest != handle)
+                return;
+
+            m_currentRequest = 0; //< Reset.
+            if (!success)
+                return;
+
+            const auto syncTime = qnSyncTime->value();
+            const auto rtt = m_elapsedTimer.elapsed();
+            TimeSynchronizationWidgetStore::TimeOffsetInfoList offsetList;
+
+            for (const auto& record: data.data)
             {
-                if (m_currentRequest != handle)
-                    return;
+                TimeSynchronizationWidgetStore::TimeOffsetInfo offsetInfo;
+                offsetInfo.serverId = record.serverId;
+                offsetInfo.osTimeOffset = record.osTime + rtt / 2 - syncTime;
+                offsetInfo.vmsTimeOffset = record.vmsTime + rtt / 2 - syncTime;
+                offsetInfo.timeZoneOffset = record.timeZoneOffset;
+                offsetList += offsetInfo;
+            }
 
-                m_currentRequest = 0; //< Reset.
-                if (!success)
-                    return;
-
-                const auto syncTime = qnSyncTime->value();
-                const auto rtt = m_elapsedTimer.elapsed();
-                TimeSynchronizationWidgetStore::TimeOffsetInfoList offsetList;
-
-                for (const auto& record: data.data)
-                {
-                    TimeSynchronizationWidgetStore::TimeOffsetInfo offsetInfo;
-                    offsetInfo.serverId = record.serverId;
-                    offsetInfo.osTimeOffset = record.osTime + rtt/2 - syncTime;
-                    offsetInfo.vmsTimeOffset = record.vmsTime + rtt/2 - syncTime;
-                    offsetInfo.timeZoneOffset = record.timeZoneOffset;
-                    offsetList += offsetInfo;
-                }
-
-                if (m_store)
-                    m_store->setTimeOffsets(offsetList, syncTime - rtt);
-            };
+            if (m_store)
+                m_store->setTimeOffsets(offsetList, syncTime - rtt);
+        };
 
         m_tickCount = 0;
         m_elapsedTimer.restart();

@@ -951,9 +951,7 @@ QnResourceList AccessSubjectEditingContext::getChildResources(
 {
     QSet<QnResourcePtr> result;
     fetchChildResourcesRecursively(parentTreeNodeIndex, result);
-    return QnResourceList(
-        std::make_move_iterator(result.begin()),
-        std::make_move_iterator(result.end()));
+    return QnResourceList(result.cbegin(), result.cend());
 }
 
 void AccessSubjectEditingContext::modifyAccessRight(const QModelIndex& objectIndex,

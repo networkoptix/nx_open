@@ -92,12 +92,12 @@ QnCameraBookmark bookmarkFromApi(Bookmark&& bookmark, bool digestPassword = true
 {
     QnCameraBookmark result;
 
-    result.guid = std::move(bookmark.bookmarkId());
+    result.guid = bookmark.bookmarkId();
     result.cameraId = nx::Uuid(bookmark.deviceId);
-    result.name = std::move(bookmark.name);
-    result.description = std::move(bookmark.description);
-    result.startTimeMs = std::move(bookmark.startTimeMs);
-    result.durationMs = std::move(bookmark.durationMs);
+    result.name = std::forward<Bookmark>(bookmark).name;
+    result.description = std::forward<Bookmark>(bookmark).description;
+    result.startTimeMs = bookmark.startTimeMs;
+    result.durationMs = bookmark.durationMs;
     result.tags = nx::utils::toQSet(bookmark.tags);
     result.creatorId = bookmark.creatorUserId.value_or(nx::Uuid());
     result.creationTimeStampMs =

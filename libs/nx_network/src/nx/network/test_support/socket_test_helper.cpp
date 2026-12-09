@@ -9,10 +9,10 @@
 #include <atomic>
 #include <iostream>
 
-#include <nx/utils/thread/barrier_handler.h>
 #include <nx/utils/log/log.h>
 #include <nx/utils/random.h>
 #include <nx/utils/string.h>
+#include <nx/utils/thread/barrier_handler.h>
 
 namespace nx::network::test {
 
@@ -357,10 +357,8 @@ void TestConnection::readAllAsync( std::function<void()> handler )
         return reportFinish( SystemError::noError );
     }
 
-    m_socket->readSomeAsync(
-        &m_readBuffer,
-        [this, handler = std::move(handler)](
-            SystemError::ErrorCode code, size_t bytes)
+    m_socket->readSomeAsync(&m_readBuffer,
+        [this, handler = std::move(handler)](SystemError::ErrorCode code, size_t bytes) mutable
         {
             if (code != SystemError::noError || bytes == 0)
                 return reportFinish( code );
@@ -696,16 +694,13 @@ void RandomDataTcpServer::onConnectionDone(
 ////////////////////////////////////////////////////////////
 //// class ConnectionsGenerator
 ////////////////////////////////////////////////////////////
-ConnectionsGenerator::ConnectionsGenerator(
-    const SocketAddress& remoteAddress,
+ConnectionsGenerator::ConnectionsGenerator(const SocketAddress& remoteAddress,
     size_t maxSimultaneousConnectionsCount,
     TestTrafficLimitType limitType,
     size_t trafficLimit,
     size_t maxTotalConnections,
-    TestTransmissionMode transmissionMode)
-:
-    ConnectionsGenerator(
-        std::vector<SocketAddress>(1, std::move(remoteAddress)),
+    TestTransmissionMode transmissionMode):
+    ConnectionsGenerator(std::vector<SocketAddress>(1, remoteAddress),
         maxSimultaneousConnectionsCount,
         limitType,
         trafficLimit,

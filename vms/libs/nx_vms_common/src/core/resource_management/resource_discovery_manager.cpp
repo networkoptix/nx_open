@@ -400,7 +400,7 @@ QnResourceList QnResourceDiscoveryManager::findNewResources()
     const auto& resPool = resourcePool();
     //filtering discovered resources by discovery mode
     QnResourceList resources;
-    for( auto it = resourcesAndSearches.cbegin(); it != resourcesAndSearches.cend(); ++it )
+    for (auto it = resourcesAndSearches.begin(); it != resourcesAndSearches.end(); ++it)
     {
         switch( it->second->discoveryMode() )
         {

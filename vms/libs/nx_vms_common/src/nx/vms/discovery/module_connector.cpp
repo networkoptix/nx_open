@@ -6,12 +6,12 @@
 
 #include "module_connector.h"
 
+#include <nx/network/address_resolver.h>
+#include <nx/network/rest/result.h>
 #include <nx/network/socket_global.h>
+#include <nx/network/url/url_builder.h>
 #include <nx/utils/app_info.h>
 #include <nx/utils/log/log.h>
-#include <nx/network/address_resolver.h>
-#include <nx/network/url/url_builder.h>
-#include <nx/network/rest/result.h>
 
 namespace nx {
 namespace vms {
@@ -505,14 +505,14 @@ void ModuleConnector::Module::connectToEndpoint(
             {
                 if (information->id == m_id)
                 {
-                    if (saveConnection(std::move(endpoint), std::move(reader), *information))
+                    if (saveConnection(endpoint, std::move(reader), *information))
                         return;
                 }
                 else
                 {
                     endpointsGroup->second.erase(endpoint); //< Wrong endpoint.
                     m_parent->getModule(information->id)
-                        ->saveConnection(std::move(endpoint), std::move(reader), *information);
+                        ->saveConnection(endpoint, std::move(reader), *information);
                 }
             }
 

@@ -101,7 +101,7 @@ void AnyAccessibleAddressConnector::connectToEntryAsync(const AddressEntry& dnsE
         case AddressType::direct:
         {
             SocketAddress endpoint;
-            endpoint.address = std::move(dnsEntry.host);
+            endpoint.address = dnsEntry.host;
             for (const auto& attr: dnsEntry.attributes)
             {
                 if (attr.type == AddressAttributeType::port)

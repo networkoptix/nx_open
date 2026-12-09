@@ -80,7 +80,7 @@ void ExperimentalTunnelClient::onDownChannelOpened()
         return cleanUpFailedTunnel(m_downChannelHttpClient.get());
 
     m_downChannel = m_downChannelHttpClient->takeSocket();
-    m_openTunnelResponse = std::move(*m_downChannelHttpClient->response());
+    m_openTunnelResponse = *m_downChannelHttpClient->response();
     m_downChannelHttpClient.reset();
 
     reportTunnelIfReady();

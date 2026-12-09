@@ -440,12 +440,10 @@ void SystemManager::addSystemAttributes(
     const std::vector<api::Attribute>& attributes,
     std::function<void(api::ResultCode, std::vector<api::Attribute>)> completionHandler)
 {
-    m_requestsExecutor->makeAsyncCall<std::vector<api::Attribute>>(
-        nx::network::http::Method::post,
-         nx::network::http::rest::substituteParameters(
-            kSystemAttributesPath, {systemId}),
-        {}, //query
-        std::move(attributes),
+    m_requestsExecutor->makeAsyncCall<std::vector<api::Attribute>>(nx::network::http::Method::post,
+        nx::network::http::rest::substituteParameters(kSystemAttributesPath, {systemId}),
+        {}, // query
+        attributes,
         std::move(completionHandler));
 }
 
@@ -454,12 +452,10 @@ void SystemManager::updateSystemAttributes(
     const std::vector<api::Attribute>& attributes,
     std::function<void(api::ResultCode, std::vector<api::Attribute>)> completionHandler)
 {
-    m_requestsExecutor->makeAsyncCall<std::vector<api::Attribute>>(
-        nx::network::http::Method::put,
-         nx::network::http::rest::substituteParameters(
-            kSystemAttributesPath, {systemId}),
-        {}, //query
-        std::move(attributes),
+    m_requestsExecutor->makeAsyncCall<std::vector<api::Attribute>>(nx::network::http::Method::put,
+        nx::network::http::rest::substituteParameters(kSystemAttributesPath, {systemId}),
+        {}, // query
+        attributes,
         std::move(completionHandler));
 }
 
@@ -468,12 +464,11 @@ void SystemManager::addSystemAttribute(
     const api::Attribute& attribute,
     std::function<void(api::ResultCode, api::Attribute)> completionHandler)
 {
-    m_requestsExecutor->makeAsyncCall<api::Attribute>(
-        nx::network::http::Method::post,
+    m_requestsExecutor->makeAsyncCall<api::Attribute>(nx::network::http::Method::post,
         nx::network::http::rest::substituteParameters(
             kSystemAttributePath, {systemId, attribute.name}),
-        {}, //query
-        std::move(attribute),
+        {}, // query
+        attribute,
         std::move(completionHandler));
 }
 
@@ -482,11 +477,11 @@ void SystemManager::updateSystemAttribute(
     const api::Attribute& attribute,
     std::function<void(api::ResultCode, api::Attribute)> completionHandler)
 {
-    m_requestsExecutor->makeAsyncCall<api::Attribute>(
-        nx::network::http::Method::put,
-        nx::network::http::rest::substituteParameters(kSystemAttributePath, {systemId, attribute.name}),
-        {}, //query
-        std::move(attribute),
+    m_requestsExecutor->makeAsyncCall<api::Attribute>(nx::network::http::Method::put,
+        nx::network::http::rest::substituteParameters(
+            kSystemAttributePath, {systemId, attribute.name}),
+        {}, // query
+        attribute,
         std::move(completionHandler));
 }
 

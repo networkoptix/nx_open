@@ -119,10 +119,8 @@ QnSharedMemoryCompressedVideoDataPtr createSharedMemoryCompressedVideoData(
     const nx::media::ffmpeg::FfmpegSharedMemoryAllocatorPtr& sharedMemoryAllocator,
     CodecParametersConstPtr ctx)
 {
-    const auto shmData = nx::media::ffmpeg::allocateShmByteArrayInSharedMemory(
-        dataSize,
-        sharedMemoryAllocator,
-        AV_INPUT_BUFFER_PADDING_SIZE);
+    auto shmData = nx::media::ffmpeg::allocateShmByteArrayInSharedMemory(
+        dataSize, sharedMemoryAllocator, AV_INPUT_BUFFER_PADDING_SIZE);
     if (!shmData)
         return {};
 

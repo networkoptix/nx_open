@@ -334,10 +334,11 @@ std::vector<Model> fromDbTypes(typename Model::DbListTypes all)
         {
             auto [begin, end] = storages.equal_range(ServerIdAsParentId(s));
             s.storages.reserve(std::distance(begin, end));
-            std::transform(std::make_move_iterator(std::move(begin)),
-                std::make_move_iterator(std::move(end)),
-                std::back_inserter(s.storages),
-                [](StorageData d) { return StorageModel::fromDb(std::move(d)); });
+            while (begin != end)
+            {
+                auto node = storages.extract(begin++);
+                s.storages.push_back(StorageModel::fromDb(std::move(node.value())));
+            }
 
             // Storages come in an arbitrary order, sort them to keep the responses consistent.
             std::ranges::sort(s.storages, lessById);

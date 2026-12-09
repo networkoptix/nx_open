@@ -2,19 +2,19 @@
 
 #include <gtest/gtest.h>
 
-#include <nx/network/app_info.h>
 #include <nx/network/aio/scheduler.h>
+#include <nx/network/app_info.h>
 #include <nx/network/cloud/mediator/api/mediator_api_http_paths.h>
+#include <nx/network/cloud/mediator_connector.h>
+#include <nx/network/cloud/speed_test/http_api_paths.h>
+#include <nx/network/cloud/speed_test/uplink_speed_reporter.h>
 #include <nx/network/cloud/speed_test/uplink_speed_tester.h>
 #include <nx/network/cloud/speed_test/uplink_speed_tester_factory.h>
-#include <nx/network/cloud/speed_test/uplink_speed_reporter.h>
-#include <nx/network/cloud/speed_test/http_api_paths.h>
 #include <nx/network/cloud/test_support/cloud_modules_xml_server.h>
-#include <nx/network/http/test_http_server.h>
 #include <nx/network/http/buffer_source.h>
-#include <nx/network/url/url_builder.h>
-#include <nx/network/cloud/mediator_connector.h>
+#include <nx/network/http/test_http_server.h>
 #include <nx/network/test_support/uplink_speed_test_server.h>
+#include <nx/network/url/url_builder.h>
 #include <nx/utils/thread/sync_queue.h>
 
 namespace nx::network::cloud::speed_test::test {
@@ -44,7 +44,7 @@ public:
             [this, handler = std::move(handler)](const auto systemError, const auto uplinkSpeed)
             {
                 m_testRunEvent->push(std::make_tuple(systemError, uplinkSpeed));
-                handler(systemError, std::move(uplinkSpeed));
+                handler(systemError, uplinkSpeed);
             });
     }
 

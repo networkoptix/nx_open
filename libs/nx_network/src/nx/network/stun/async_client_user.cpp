@@ -72,7 +72,7 @@ void AsyncClientUser::setIndicationHandler(
             Message message)
         {
             if (auto lock = guard->lock())
-                return post(std::bind(std::move(handler), std::move(message)));
+                return post(std::bind(handler, std::move(message)));
         },
         m_asyncGuard.sharedGuard().get());
 }
@@ -105,7 +105,7 @@ bool AsyncClientUser::setConnectionTimer(
         [this, guard = m_asyncGuard.sharedGuard(), handler = std::move(handler)]()
         {
             if (auto lock = guard->lock())
-                return post(std::move(handler));
+                return post(handler);
         },
         m_asyncGuard.sharedGuard().get());
 }

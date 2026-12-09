@@ -71,9 +71,7 @@ std::tuple<std::unique_ptr<MultiEndpointServer>, SystemError::ErrorCode> Builder
             {
                 server->forEachListener(
                     [httpsAddress = std::move(httpsAddress)](HttpStreamSocketServer* s)
-                    {
-                        s->redirectAllRequestsTo(std::move(httpsAddress));
-                    });
+                    { s->redirectAllRequestsTo(httpsAddress); });
             }
 
             server->append(std::move(secureServer));

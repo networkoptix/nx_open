@@ -124,7 +124,7 @@ AdapterFunc makeAdapterFunc(
         {
             auto secureSocket = std::make_unique<ClientStreamSocket>(
                 Context::instance(), std::move(socket), kAcceptAnyCertificateCallback);
-            setVerifyCertificateCallback(secureSocket.get(), std::move(verifyCertificateFunc));
+            setVerifyCertificateCallback(secureSocket.get(), verifyCertificateFunc);
             if (serverName)
                 secureSocket->setServerName(*serverName);
             return secureSocket;
@@ -141,7 +141,7 @@ NX_NETWORK_API AdapterFunc makeAsyncAdapterFunc(
         {
             auto secureSocket = std::make_unique<ClientStreamSocket>(
                 Context::instance(), std::move(socket), kAcceptAnyCertificateCallback);
-            setVerifyCertificateAsyncCallback(secureSocket.get(), std::move(verifyCertificateFunc));
+            setVerifyCertificateAsyncCallback(secureSocket.get(), verifyCertificateFunc);
             if (serverName)
                 secureSocket->setServerName(*serverName);
             return secureSocket;

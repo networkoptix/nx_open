@@ -22,9 +22,7 @@ struct ValueOrArray
         valueOrArray.push_back(std::move(value));
     }
 
-    ValueOrArray(std::initializer_list<T> init):
-        valueOrArray(std::move(init))
-    {}
+    ValueOrArray(std::initializer_list<T> init): valueOrArray(init) {}
 
     ValueOrArray(const std::vector<T>& vector):
         valueOrArray(vector)

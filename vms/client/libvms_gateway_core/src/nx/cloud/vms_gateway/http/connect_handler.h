@@ -41,7 +41,6 @@ private:
 private:
     const conf::Settings& m_settings;
 
-    nx::network::http::Request m_request;
     TunnelCreatedHandler m_tunnelCreatedHandler;
 
     std::unique_ptr<network::AbstractStreamSocket> m_targetSocket;

@@ -69,7 +69,7 @@ void Server::registerRequestHandlers(
      */
     messageDispatcher->registerRequestProcessor(
         url::joinPath(m_maintenancePath, kVersion),
-        [version = m_version](){ return std::make_unique<GetVersion>(std::move(version)); },
+        [version = m_version]() { return std::make_unique<GetVersion>(version); },
         http::Method::get);
 
     /**%apidoc GET /placeholder/maintenance/health

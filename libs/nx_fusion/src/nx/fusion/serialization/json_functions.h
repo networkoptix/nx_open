@@ -671,8 +671,7 @@ inline void serialize(QnJsonContext* ctx, const std::variant<Args...>& value, QJ
         *target = QJsonValue();
         return;
     }
-    std::visit(
-        [ctx, target](auto&& arg) { QJson::serialize(ctx, std::move(arg), target); }, value);
+    std::visit([ctx, target](const auto& arg) { QJson::serialize(ctx, arg, target); }, value);
 }
 
 template<typename... Args>

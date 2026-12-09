@@ -668,9 +668,7 @@ void GenericApiClient<ApiResultCodeDescriptor, Base>::processResponse(Request* r
     m_lastResponseTime = date.empty()
         ? std::chrono::milliseconds(0)
         : std::chrono::milliseconds(nx::utils::parseDateToMillisSinceEpoch(date));
-    m_lastResponseHeaders = response
-        ? std::move(response->headers)
-        : nx::network::http::HttpHeaders{};
+    m_lastResponseHeaders = response ? response->headers : nx::network::http::HttpHeaders{};
 
     if constexpr (!std::is_void_v<CachedType>)
     {
@@ -697,7 +695,7 @@ void GenericApiClient<ApiResultCodeDescriptor, Base>::processResponse(Request* r
 
     network::http::Response responseVal;
     if (response)
-        responseVal = std::move(*response);
+        responseVal = *response;
     // Call releaseClient before calling handler to make sure <this> is still a valid ptr.
     ctx.client.reset();
     handler(resultCode, std::move(output)..., ResponseFetchers()(responseVal)...);
@@ -747,12 +745,13 @@ auto GenericApiClient<ApiResultCodeDescriptor, Base>::makeSyncCallInternal(Input
 {
     std::promise<ResultTuple> done;
 
-    makeAsyncCall<Output>(
-        std::forward<InputArgs>(inputArgs)...,
-        [this, &done](auto&&... args) {
-            auto result = std::make_tuple(std::move(args)...);
+    makeAsyncCall<Output>(std::forward<InputArgs>(inputArgs)...,
+        [this, &done](auto&&... args)
+        {
+            auto result = std::make_tuple(std::forward<decltype(args)>(args)...);
             // Doing post to make sure all network operations are completed before returning.
-            this->post([&done, result = std::move(result)]() { done.set_value(std::move(result)); });
+            this->post([&done, result = std::move(result)]() mutable
+                { done.set_value(std::move(result)); });
         });
 
     auto result = done.get_future().get();

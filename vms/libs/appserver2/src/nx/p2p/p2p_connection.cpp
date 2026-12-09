@@ -63,25 +63,22 @@ Connection::Connection(
     addRequestQueryParams(std::move(queryParams));
 }
 
-Connection::Connection(
-    nx::vms::common::SystemContext* systemContext,
+Connection::Connection(nx::vms::common::SystemContext* systemContext,
     const vms::api::PeerDataEx& remotePeer,
     const vms::api::PeerDataEx& localPeer,
     P2pTransportPtr p2pTransport,
     const nx::network::rest::UserAccessData& userAccessData,
     const UnauthorizedWatcher& unauthorizedWatcher,
     std::unique_ptr<QObject> opaqueObject,
-    std::unique_ptr<ConnectionLockGuard> connectionLockGuard)
-    :
-    ConnectionBase(
-        remotePeer,
+    std::unique_ptr<ConnectionLockGuard> connectionLockGuard):
+    ConnectionBase(remotePeer,
         localPeer,
         std::move(p2pTransport),
         std::move(opaqueObject),
         std::move(connectionLockGuard)),
     nx::vms::common::SystemContextAware(systemContext),
     m_userAccessData(userAccessData),
-    m_unauthorizedWatcher(std::move(unauthorizedWatcher))
+    m_unauthorizedWatcher(unauthorizedWatcher)
 {
     systemContext->metrics()->tcpConnections().p2p()++;
 }

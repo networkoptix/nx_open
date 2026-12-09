@@ -2,10 +2,10 @@
 
 #include "connect_handler.h"
 
-#include <nx/network/aio/async_channel_bridge.h>
-#include <nx/network/socket_global.h>
-#include <nx/network/http/buffer_source.h>
 #include <nx/network/address_resolver.h>
+#include <nx/network/aio/async_channel_bridge.h>
+#include <nx/network/http/buffer_source.h>
+#include <nx/network/socket_global.h>
 #include <nx/utils/log/log.h>
 
 #include "../settings.h"
@@ -54,7 +54,6 @@ void ConnectHandler::processRequest(
         return completionHandler(nx::network::http::StatusCode::internalServerError);
     }
 
-    m_request = std::move(request);
     connect(connection, targetAddress, std::move(completionHandler));
 }
 

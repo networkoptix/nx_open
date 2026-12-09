@@ -151,7 +151,8 @@ bool QnCameraBookmarksManager::submitBookmarkOperation(BookmarkOperation operati
             {
                 case BookmarkOperation::create:
                 {
-                    const auto bookmark = nx::vms::common::bookmarkFromApi(operationResult.value());
+                    const auto bookmark =
+                        nx::vms::common::bookmarkFromApi(std::move(*operationResult));
                     d->addOrUpdateBookmarkInQueries(bookmark);
                     emit bookmarkAdded(bookmark);
                     break;
@@ -159,7 +160,8 @@ bool QnCameraBookmarksManager::submitBookmarkOperation(BookmarkOperation operati
 
                 case BookmarkOperation::update:
                 {
-                    const auto bookmark = nx::vms::common::bookmarkFromApi(operationResult.value());
+                    const auto bookmark =
+                        nx::vms::common::bookmarkFromApi(std::move(*operationResult));
                     d->addOrUpdateBookmarkInQueries(bookmark);
                     emit bookmarkUpdated(bookmark);
                     break;

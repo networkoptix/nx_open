@@ -127,10 +127,10 @@ private:
     void mergeSystemDryRun(const Context& ctx);
 
     void at_serverInfoReceived(
-        Context& ctx, const rest::ErrorOrData<nx::vms::api::ServerInformationV1>& errorOrData);
+        Context& ctx, rest::ErrorOrData<nx::vms::api::ServerInformationV1>&& errorOrData);
 
     void at_sessionCreated(
-        Context& ctx, const rest::ErrorOrData<nx::vms::api::LoginSession>& errorOrData);
+        Context& ctx, rest::ErrorOrData<nx::vms::api::LoginSession>&& errorOrData);
 
     void at_licensesReceived(
         Context& ctx, const rest::ErrorOrData<nx::vms::api::LicenseDataList>& errorOrData);

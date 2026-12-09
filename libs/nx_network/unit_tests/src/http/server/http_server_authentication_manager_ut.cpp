@@ -101,7 +101,7 @@ public:
 
         std::optional<Response> response;
         if (client.response())
-            response.emplace(std::move(*client.response()));
+            response.emplace(*client.response());
 
         client.pleaseStopSync();
 

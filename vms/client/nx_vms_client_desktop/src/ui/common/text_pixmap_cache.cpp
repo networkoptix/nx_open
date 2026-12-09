@@ -2,23 +2,23 @@
 
 #include "text_pixmap_cache.h"
 
-#include <limits>
 #include <cmath>
+#include <limits>
 
 #include <QtCore/QCache>
 
 #include <QtGui/QFont>
-#include <QtGui/QPixmap>
-#include <QtGui/QPainter>
 #include <QtGui/QFontMetrics>
 #include <QtGui/QGuiApplication>
+#include <QtGui/QPainter>
+#include <QtGui/QPixmap>
 
-#include <ui/utils/blur_image.h>
 #include <nx/utils/log/assert.h>
 #include <nx/utils/math/fuzzy.h>
+#include <ui/utils/blur_image.h>
 
-#include "hashed_font.h"
 #include <utils/common/hash.h>
+#include "hashed_font.h"
 
 namespace {
 
@@ -219,7 +219,7 @@ const QnTextPixmap& QnTextPixmapCache::pixmap(
         d->pixmapByKey.remove(key);
     }
 
-    const auto textPixmapStruct = renderText(
+    auto textPixmapStruct = renderText(
         text, QPen(localColor, 0), font, devicePixelRatio, width, elideMode, shadowRadius);
 
     static const QnTextPixmap kEmptyTextPixmap;

@@ -310,7 +310,7 @@ ConnectionAcceptor::ConnectionAcceptor(const nx::Url& relayUrl, std::optional<in
     bindToAioThread(getAioThread());
 
     m_acceptor.setOnConnectionEstablished(
-        [this](auto&&... args) { onConnectionEstablished(std::move(args)...); });
+        [this](const auto& connection) { onConnectionEstablished(connection); });
 
     m_acceptor.setConnectErrorHandler(
         [this](auto&&... args) { reportAcceptorError(std::forward<decltype(args)>(args)...); });

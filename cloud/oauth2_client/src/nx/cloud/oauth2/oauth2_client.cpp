@@ -26,11 +26,10 @@ void Oauth2Client::issueToken(
     const db::api::IssueTokenRequest& request,
     nx::MoveOnlyFunc<void(db::api::ResultCode, db::api::IssueTokenResponse)> handler)
 {
-    base_type::template makeAsyncCall<db::api::IssueTokenResponse>(
-        nx::network::http::Method::post,
+    base_type::template makeAsyncCall<db::api::IssueTokenResponse>(nx::network::http::Method::post,
         api::kOauthTokenPath,
         {}, // query
-        std::move(request),
+        request,
         std::move(handler));
 }
 
@@ -38,11 +37,10 @@ void Oauth2Client::issueAuthorizationCode(
     const db::api::IssueTokenRequest& request,
     nx::MoveOnlyFunc<void(db::api::ResultCode, db::api::IssueCodeResponse)> handler)
 {
-    base_type::template makeAsyncCall<db::api::IssueCodeResponse>(
-        nx::network::http::Method::post,
+    base_type::template makeAsyncCall<db::api::IssueCodeResponse>(nx::network::http::Method::post,
         api::kOauthTokenPath,
         {}, // query
-        std::move(request),
+        request,
         std::move(handler));
 }
 
@@ -52,7 +50,7 @@ void Oauth2Client::issuePasswordResetCode(const api::IssuePasswordResetCodeReque
     base_type::template makeAsyncCall<db::api::IssueCodeResponse>(nx::network::http::Method::post,
         api::kOauthPasswordResetCodeV2Path,
         {}, // query
-        std::move(request),
+        request,
         std::move(handler));
 }
 
@@ -64,7 +62,7 @@ void Oauth2Client::introspectToken(
         nx::network::http::Method::post,
         api::kOauthIntrospectPath,
         {}, // query
-        std::move(request),
+        request,
         std::move(handler));
 }
 
@@ -134,11 +132,10 @@ void Oauth2Client::notifyAccountUpdated(
     const db::api::AccountChangedEvent& event,
     nx::MoveOnlyFunc<void(db::api::ResultCode)> completionHandler)
 {
-    base_type::template makeAsyncCall<void>(
-        nx::network::http::Method::post,
+    base_type::template makeAsyncCall<void>(nx::network::http::Method::post,
         api::kAccountChangedEventHandler,
         {}, // query
-        std::move(event),
+        event,
         std::move(completionHandler));
 }
 
@@ -150,7 +147,7 @@ void Oauth2Client::issueServiceToken(
         nx::network::http::Method::post,
         api::kOauthServiceToken,
         {}, // query
-        std::move(request),
+        request,
         std::move(completionHandler));
 }
 
@@ -161,7 +158,7 @@ void Oauth2Client::issueServiceAccountToken(const api::IssueServiceAccountTokenR
         nx::network::http::Method::post,
         api::kServiceAccountTokenPath,
         {}, // query
-        std::move(request),
+        request,
         std::move(completionHandler));
 }
 
@@ -173,7 +170,7 @@ void Oauth2Client::createServiceAccount(
         nx::network::http::Method::post,
         api::kServiceAccountsPath,
         {}, // query
-        std::move(request),
+        request,
         std::move(handler));
 }
 

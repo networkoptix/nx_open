@@ -1419,13 +1419,13 @@ bool MessageBus::handlePushTransactionData(
         return false;
     }
 
-    return handleTransaction(
-        this,
+    return handleTransaction(this,
         connection->localPeer().dataFormat,
-        std::move(serializedTran),
+        serializedTran,
         tranObject["tran"],
         std::bind(GotTransactionFuction(), this, _1, connection, TransportHeader(), lock),
-        [](Qn::SerializationFormat, const QnAbstractTransaction&, const QByteArray&) { return false; });
+        [](Qn::SerializationFormat, const QnAbstractTransaction&, const QByteArray&)
+        { return false; });
 }
 
 bool MessageBus::isSubscribedTo(const PersistentIdData& peer) const

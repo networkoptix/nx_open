@@ -161,21 +161,13 @@ bool TokenDataProvider::requestTokenDataUpdate()
 
 bool TokenDataProvider::requestTokenDataReset()
 {
-    const auto request =
-        [](jint callbackId)
-        {
-            QJniObject::callStaticMethod<void>(
-                kStorageClass,
-                "deleteToken",
-                "(I)V",
-                callbackId);
-        };
+    auto request = [](jint callbackId)
+    {
+        QJniObject::callStaticMethod<void>(kStorageClass, "deleteToken", "(I)V", callbackId);
+    };
 
-    const auto requestCallback = threadGuarded(
-        [](bool /*success*/, const QString& /*token*/)
-        {
-            TokenDataWatcher::instance().resetData();
-        });
+    auto requestCallback = threadGuarded([](bool /*success*/, const QString& /*token*/)
+        { TokenDataWatcher::instance().resetData(); });
 
     return makeFirebaseRequest(
         std::move(request), std::move(requestCallback), /*triesCount*/ 3, "DELETE TOKEN");

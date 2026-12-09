@@ -94,9 +94,9 @@ protected:
             {}, //query
             [this](auto&&... args) {
                 // Using post to make sure that the completion handler has returned before saving the result.
-                m_client->post([this, args = std::make_tuple(std::forward<decltype(args)>(args)...)]() {
-                    m_results.push(std::move(args));
-                });
+                m_client->post(
+                    [this, args = std::make_tuple(std::forward<decltype(args)>(args)...)]() mutable
+                    { m_results.push(std::move(args)); });
             });
     }
 

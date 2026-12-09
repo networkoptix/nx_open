@@ -114,13 +114,10 @@ void ConnectorExecutor::startConnectors()
 void ConnectorExecutor::startConnector(
     std::list<ConnectorContext>::iterator connectorIter)
 {
-    connectorIter->tunnelCtx.connector->connect(
-        m_response,
+    connectorIter->tunnelCtx.connector->connect(m_response,
         m_connectTimeout,
-        [this, connectorIter](auto&& ... args)
-        {
-            onConnectorFinished(std::move(connectorIter), std::forward<decltype(args)>(args)...);
-        });
+        [this, connectorIter](auto&&... args)
+        { onConnectorFinished(connectorIter, std::forward<decltype(args)>(args)...); });
 }
 
 void ConnectorExecutor::onConnectorFinished(

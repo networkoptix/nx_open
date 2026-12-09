@@ -317,13 +317,10 @@ void UserGroupRequestChain::Private::runRequests(
         return;
     }
 
-    currentRequest = q->connectedServerApi()->jsonRpcBatchCall(
-        q->tokenHelper(),
+    currentRequest = q->connectedServerApi()->jsonRpcBatchCall(q->tokenHelper(),
         std::move(requests),
-        nx::utils::guarded(
-            q,
-            [this, onSuccess = std::move(onSuccess)](
-                rest::Status status,
+        nx::utils::guarded(q,
+            [this, onSuccess = std::forward<Callback>(onSuccess)](rest::Status status,
                 rest::Handle handle,
                 const std::vector<api::JsonRpcResponse>& result)
             {
@@ -408,11 +405,7 @@ std::function<void(const T&)> UserGroupRequestChain::Private::request(
 
             gatherRequests<T>(requests, kMaxRequestsPerBatch);
 
-            runRequests<Result>(std::move(requests),
-                [callback = std::move(callback)](const Result& result)
-                {
-                    callback(result);
-                });
+            runRequests<Result>(std::move(requests), callback);
         };
 }
 
@@ -427,11 +420,7 @@ std::function<void(const T&)> UserGroupRequestChain::Private::request(
 
             gatherRequests<T>(requests, kMaxRequestsPerBatch);
 
-            runRequests<void>(std::move(requests),
-                [callback = std::move(callback)]
-                {
-                    callback();
-                });
+            runRequests<void>(std::move(requests), callback);
         };
 }
 

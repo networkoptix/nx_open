@@ -16,8 +16,8 @@
 #include <gtest/gtest.h>
 
 #include <nx/reflect/json/deserializer.h>
-#include <nx/reflect/json/raw_json_text.h>
 #include <nx/reflect/json/object.h>
+#include <nx/reflect/json/raw_json_text.h>
 #include <nx/reflect/json/serializer.h>
 
 #include "serialization_acceptance_tests.h"
@@ -49,13 +49,13 @@ struct JsonTypeSet
     template<typename... Args>
     static auto serialize(Args&&... args)
     {
-        return nx::reflect::json::serialize(std::move(args)...);
+        return nx::reflect::json::serialize(std::forward<Args>(args)...);
     }
 
     template<typename... Args>
     static auto deserialize(Args&&... args)
     {
-        return nx::reflect::json::deserialize(std::move(args)...);
+        return nx::reflect::json::deserialize(std::forward<Args>(args)...);
     }
 };
 

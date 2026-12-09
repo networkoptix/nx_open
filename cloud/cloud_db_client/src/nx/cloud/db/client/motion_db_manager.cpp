@@ -69,12 +69,11 @@ void MotionDbManager::getMotionPeriods(
 {
     auto query = filter.toUrlQuery();
     query.addQueryItem("resultInIntervals", "true");
-    requestExecutor()->makeAsyncCall<std::vector<int64_t>>(
-        Method::get,
+    requestExecutor()->makeAsyncCall<std::vector<int64_t>>(Method::get,
         kGetMotionPath,
         query,
-        [handler = std::move(completionHandler), filter = std::move(filter)]
-        (api::ResultCode code, std::vector<int64_t> compressed)
+        [handler = std::move(completionHandler), filter](
+            api::ResultCode code, std::vector<int64_t> compressed)
         {
             using namespace nx::cloud::db::client;
             handler(code,

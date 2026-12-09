@@ -12,8 +12,8 @@
 #include <core/resource_access/subject_hierarchy.h>
 #include <core/resource_management/resource_pool.h>
 #include <nx/vms/api/types/access_rights_types.h>
-#include <nx/vms/client/desktop/application_context.h>
 #include <nx/vms/client/desktop/access/access_controller.h>
+#include <nx/vms/client/desktop/application_context.h>
 #include <nx/vms/client/desktop/system_administration/models/user_list_model.h>
 #include <nx/vms/client/desktop/system_administration/watchers/non_editable_users_and_groups.h>
 #include <nx/vms/client/desktop/system_context.h>
@@ -486,11 +486,9 @@ void MembersModel::readUsersAndGroups()
     std::set<nx::Uuid> memberGroups;
     nx::vms::common::getUsersAndGroups(systemContext()->resourcePool(), systemContext()->userGroupManager(), m_subjectContext->subjectHierarchy()->directMembers(m_subjectId), memberUsers, memberGroups, /*includeHidden*/ false);
 
-    m_subjectMembers.users =
-        {std::make_move_iterator(memberUsers.begin()), std::make_move_iterator(memberUsers.end())};
+    m_subjectMembers.users = {memberUsers.cbegin(), memberUsers.cend()};
 
-    m_subjectMembers.groups =
-        {std::make_move_iterator(memberGroups.begin()), std::make_move_iterator(memberGroups.end())};
+    m_subjectMembers.groups = {memberGroups.cbegin(), memberGroups.cend()};
 
     loadModelData();
 }

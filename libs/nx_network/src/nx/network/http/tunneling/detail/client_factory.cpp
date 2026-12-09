@@ -31,7 +31,8 @@ static constexpr auto kMaxTunnelTypeSinkDepth = 600;
 static constexpr auto kTunnelTypeRestoreSpeed = 1;
 
 ClientFactory::ClientFactory():
-    base_type([this](auto&&... args) { return defaultFactoryFunction(std::move(args)...); })
+    base_type([this](auto&&... args)
+        { return defaultFactoryFunction(std::forward<decltype(args)>(args)...); })
 {
     reset();
 }

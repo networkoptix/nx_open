@@ -102,13 +102,12 @@ void mergeDescriptors(Descriptor* first, Descriptor* second)
         }
     }
 
-    for (auto& scope: first->scopes)
+    for (const auto& scope: first->scopes)
     {
         if (auto it = second->scopes.find(scope); it != second->scopes.cend())
             it->hasTypeEverBeenSupportedInThisScope |= scope.hasTypeEverBeenSupportedInThisScope;
-        else
-            second->scopes.insert(std::move(scope));
     }
+    second->scopes.merge(first->scopes);
 
     *first = std::move(*second);
 }

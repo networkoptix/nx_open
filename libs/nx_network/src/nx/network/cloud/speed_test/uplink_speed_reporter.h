@@ -26,8 +26,7 @@ class CloudModuleUrlFetcher;
 namespace speed_test {
 
 using FetchMediatorAddressHandler =
-    nx::MoveOnlyFunc<void(
-        http::StatusCode::Value statusCode,
+    nx::MoveOnlyFunc<void(nx::network::http::StatusCode::Value statusCode,
         const hpm::api::MediatorAddress& mediatorAddress)>;
 
 class NX_NETWORK_API UplinkSpeedReporter:
@@ -80,15 +79,13 @@ private:
     void onSystemCredentialsSet(std::optional<hpm::api::SystemCredentials> credentials);
 
     void onFetchSpeedTestUrlComplete(
-        http::StatusCode::Value statusCode,
-        nx::Url speedTestUrl);
+        nx::network::http::StatusCode::Value statusCode, nx::Url speedTestUrl);
 
     void onSpeedTestComplete(
         SystemError::ErrorCode errorCode,
         std::optional<hpm::api::ConnectionSpeed> connectionSpeed);
 
-    void onFetchMediatorAddressComplete(
-        http::StatusCode::Value statusCode,
+    void onFetchMediatorAddressComplete(nx::network::http::StatusCode::Value statusCode,
         hpm::api::MediatorAddress mediatorAddress,
         hpm::api::PeerConnectionSpeed peerConnectionSpeed);
 

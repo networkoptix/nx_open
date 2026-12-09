@@ -80,7 +80,7 @@ public:
             path,
             [func = std::move(func), requestBodyDeliveryType]()
             {
-                auto handler = std::make_unique<RequestHandlerType>(std::move(func));
+                auto handler = std::make_unique<RequestHandlerType>(func);
                 handler->setRequestBodyDeliveryType(requestBodyDeliveryType);
                 return handler;
             },

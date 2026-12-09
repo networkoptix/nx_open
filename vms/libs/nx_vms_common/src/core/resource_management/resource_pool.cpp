@@ -108,7 +108,7 @@ void QnResourcePool::addResources(const QnResourceList& resources, AddResourceFl
         if (resource->getId().isNull())
             continue;
 
-        if (const auto updateExisting = insertOrUpdateResource(resource, &m_resources))
+        if (auto updateExisting = insertOrUpdateResource(resource, &m_resources))
         {
             updateExistingResources.push_back(std::move(updateExisting));
         }

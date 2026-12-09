@@ -15,17 +15,15 @@ static OutgoingProcessor::Id toId(const ResponseId& id)
 
 void OutgoingProcessor::clear(SystemError::ErrorCode error)
 {
-    auto response =
-        [error](const auto& id)
-        {
-            return Response::makeError(
-                std::holds_alternative<NumericId>(id)
-                    ? ResponseId{std::get<NumericId>(id)}
-                    : ResponseId{std::get<StringId>(std::move(id))},
-                Error::transportError,
-                    NX_FMT("Connection closed with error %1: %2", error, SystemError::toString(error))
-                        .toStdString());
-        };
+    auto response = [error](const auto& id)
+    {
+        return Response::makeError(std::holds_alternative<NumericId>(id)
+                ? ResponseId{std::get<NumericId>(id)}
+                : ResponseId{std::get<StringId>(id)},
+            Error::transportError,
+            NX_FMT("Connection closed with error %1: %2", error, SystemError::toString(error))
+                .toStdString());
+    };
     auto awaiting = std::exchange(m_awaitingResponses, {});
     for (const auto& [id, handler]: awaiting)
     {

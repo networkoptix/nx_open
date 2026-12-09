@@ -70,7 +70,7 @@ void GetPostTunnelClient::onDownChannelOpened()
     NX_VERBOSE(this, "%1. Open down channel succeeded", m_tunnelUrl);
 
     m_connection = m_httpClient->takeSocket();
-    m_openTunnelResponse = std::move(*m_httpClient->response());
+    m_openTunnelResponse = *m_httpClient->response();
     m_httpClient.reset();
 
     openUpChannel();

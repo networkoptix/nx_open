@@ -81,14 +81,14 @@ bool AbstractAsyncSearchListModel::fetchData(const FetchRequest& request)
     data.id = nx::Uuid::createUuid();
     data.request = request;
 
-    const auto completionHandler =
+    auto completionHandler =
         [this, id = data.id](EventSearch::FetchResult result,
             const FetchedDataRanges& fetchedRanges,
             const OptionalTimePeriod& timeWindow)
-        {
-            if (d->requestData && d->requestData->id == id)
-                d->finishFetch(result, fetchedRanges, timeWindow);
-        };
+    {
+        if (d->requestData && d->requestData->id == id)
+            d->finishFetch(result, fetchedRanges, timeWindow);
+    };
 
     d->requestData = data;
 

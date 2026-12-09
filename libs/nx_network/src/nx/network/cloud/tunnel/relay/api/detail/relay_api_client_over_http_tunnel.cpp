@@ -82,18 +82,16 @@ void ClientOverHttpTunnel::openServerTunnel(
 
     openTunnel(
         std::make_unique<network::http::tunneling::Client>(
-            serverTunnelBaseUrl,
-            "",
-            m_forcedHttpTunnelType,
-            options),
-        [](auto&&... args) { return std::make_unique<detail::TunnelValidator>(
-            std::forward<decltype(args)>(args)...); },
-        [this, completionHandler = std::move(completionHandler)](
-            auto&&... args) mutable
+            serverTunnelBaseUrl, "", m_forcedHttpTunnelType, options),
+        [](auto&&... args)
+        {
+            return std::make_unique<detail::TunnelValidator>(
+                std::forward<decltype(args)>(args)...);
+        },
+        [this, completionHandler = std::move(completionHandler)](auto&&... args) mutable
         {
             processServerTunnelResult(
-                std::move(completionHandler),
-                std::move(args)...);
+                std::move(completionHandler), std::forward<decltype(args)>(args)...);
         });
 }
 

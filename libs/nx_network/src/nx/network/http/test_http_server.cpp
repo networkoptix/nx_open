@@ -74,11 +74,11 @@ bool TestHttpServer::registerStaticProcessor(
     const Method& method)
 {
     return registerRequestProcessor(
-        path, [=]()
+        path,
+        [=]()
         {
             return std::make_unique<nx::network::http::server::handler::StaticData>(
-                mimeType,
-                std::move(msgBody));
+                mimeType, msgBody);
         },
         method);
 }

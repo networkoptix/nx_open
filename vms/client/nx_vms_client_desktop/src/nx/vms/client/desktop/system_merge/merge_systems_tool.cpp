@@ -115,7 +115,7 @@ nx::Uuid MergeSystemsTool::pingSystem(
         [this, ctxId](rest::ErrorOrData<nx::vms::api::ServerInformationV1> errorOrData)
         {
             if (auto ctx = findContext(ctxId))
-                at_serverInfoReceived(*ctx, errorOrData);
+                at_serverInfoReceived(*ctx, std::move(errorOrData));
         };
 
     auto certificateSaveFunc =
@@ -288,8 +288,8 @@ void MergeSystemsTool::reportSystemFound(
     emit systemFound(status, errorText, targetInfo.getModuleInformation(), reply);
 }
 
-void MergeSystemsTool::at_serverInfoReceived(Context& ctx,
-    const rest::ErrorOrData<api::ServerInformationV1>& serverInfo)
+void MergeSystemsTool::at_serverInfoReceived(
+    Context& ctx, rest::ErrorOrData<api::ServerInformationV1>&& serverInfo)
 {
     if (serverInfo)
     {
@@ -308,7 +308,7 @@ void MergeSystemsTool::at_serverInfoReceived(Context& ctx,
                 rest::ErrorOrData<nx::vms::api::LoginSession> errorOrData)
             {
                 if (auto ctx = findContext(ctxId))
-                    at_sessionCreated(*ctx, errorOrData);
+                    at_sessionCreated(*ctx, std::move(errorOrData));
             };
 
         nx::vms::api::LoginSessionRequest request;
@@ -344,8 +344,7 @@ void MergeSystemsTool::at_serverInfoReceived(Context& ctx,
 }
 
 void MergeSystemsTool::at_sessionCreated(
-    Context& ctx,
-    const rest::ErrorOrData<nx::vms::api::LoginSession>& loginSession)
+    Context& ctx, rest::ErrorOrData<nx::vms::api::LoginSession>&& loginSession)
 {
     if (loginSession)
     {

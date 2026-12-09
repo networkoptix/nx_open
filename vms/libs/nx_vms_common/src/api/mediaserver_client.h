@@ -472,14 +472,13 @@ protected:
                         result.errorId = toApiErrorCode(sysErrorCode, statusCode);
                     }
 
-                    reportApiRequestResult(std::move(result), std::move(completionHandler));
+                    reportApiRequestResult(std::move(result), completionHandler);
                 }));
     }
 
     template<typename Output>
-    void reportApiRequestResult(
-        nx::network::rest::JsonResult result,
-        std::function<void(nx::network::rest::JsonResult, Output)> completionHandler)
+    void reportApiRequestResult(nx::network::rest::JsonResult result,
+        const std::function<void(nx::network::rest::JsonResult, Output)>& completionHandler)
     {
         Output output;
         if (result.errorId == nx::network::rest::ErrorId::ok)
@@ -488,9 +487,8 @@ protected:
         completionHandler(std::move(result), std::move(output));
     }
 
-    void reportApiRequestResult(
-        nx::network::rest::JsonResult result,
-        std::function<void(nx::network::rest::JsonResult)> completionHandler)
+    void reportApiRequestResult(nx::network::rest::JsonResult result,
+        const std::function<void(nx::network::rest::JsonResult)>& completionHandler)
     {
         completionHandler(std::move(result));
     }

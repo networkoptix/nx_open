@@ -2,17 +2,17 @@
 
 #include <gtest/gtest.h>
 
-#include <nx/network/url/url_builder.h>
 #include <nx/network/http/http_client.h>
 #include <nx/network/http/test_http_server.h>
 #include <nx/network/maintenance/log/client.h>
-#include <nx/network/maintenance/log/utils.h>
-#include <nx/network/maintenance/log/server.h>
 #include <nx/network/maintenance/log/request_path.h>
+#include <nx/network/maintenance/log/server.h>
+#include <nx/network/maintenance/log/utils.h>
+#include <nx/network/url/url_builder.h>
 #include <nx/reflect/json.h>
 
-#include <nx/utils/log/logger_collection.h>
 #include <nx/utils/log/log_level.h>
+#include <nx/utils/log/logger_collection.h>
 #include <nx/utils/string.h>
 
 namespace nx::network::maintenance::log::test {
@@ -227,7 +227,7 @@ protected:
         const auto messageBody = m_httpClient->fetchEntireMessageBody();
         ASSERT_TRUE(messageBody);
 
-        const auto [loggerReturnedByServer, result] =
+        auto [loggerReturnedByServer, result] =
             nx::reflect::json::deserialize<Logger>(*messageBody);
         ASSERT_TRUE(result.success);
 

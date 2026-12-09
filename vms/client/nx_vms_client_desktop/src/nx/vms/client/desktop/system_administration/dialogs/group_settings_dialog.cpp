@@ -301,7 +301,7 @@ void GroupSettingsDialog::onDeleteRequested()
 
     d->isSaving = true;
 
-    const auto handleRemove = nx::utils::guarded(this,
+    auto handleRemove = nx::utils::guarded(this,
         [this](rest::Status status, const QString& errorString)
         {
             d->isSaving = false;
@@ -424,8 +424,7 @@ GroupSettingsDialogState GroupSettingsDialog::createState(const nx::Uuid& groupI
         nx::vms::common::getUsersAndGroups(resourcePool(), userGroupManager(),
             subjectHierarchy->directMembers(groupId), users, state.groups, /*includeHidden*/ false);
 
-        state.users =
-            {std::make_move_iterator(users.begin()), std::make_move_iterator(users.end())};
+        state.users = {users.cbegin(), users.cend()};
 
         state.permissionsEditable = systemContext()->accessController()->hasPermissions(
             state.groupId,

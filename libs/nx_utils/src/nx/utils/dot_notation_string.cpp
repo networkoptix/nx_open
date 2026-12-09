@@ -16,10 +16,10 @@ static auto popFront(const QString& hierarchicalName)
 
 void DotNotationString::add(const QString& str)
 {
-    auto [item, subitem] = popFront(std::move(str));
+    auto [item, subitem] = popFront(str);
     DotNotationString& nested = (*this)[item];
     if (!subitem.isEmpty())
-        nested.add(std::move(subitem));
+        nested.add(subitem);
 }
 
 void DotNotationString::add(const DotNotationString& map)
@@ -28,7 +28,7 @@ void DotNotationString::add(const DotNotationString& map)
     {
         DotNotationString& nested = (*this)[item.key()];
         if (!item.value().isEmpty())
-            nested.add(std::move(item.value()));
+            nested.add(item.value());
     }
 }
 

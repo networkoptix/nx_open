@@ -70,12 +70,12 @@ void TimestampedObjectMetadata::setConfidence(float confidence)
 
 void TimestampedObjectMetadata::setTrackId(const Uuid& value)
 {
-    m_objectMetadata->setTrackId(std::move(value));
+    m_objectMetadata->setTrackId(value);
 }
 
 void TimestampedObjectMetadata::setSubtype(const std::string& value)
 {
-    m_objectMetadata->setSubtype(std::move(value));
+    m_objectMetadata->setSubtype(value);
 }
 
 void TimestampedObjectMetadata::addAttribute(nx::sdk::Ptr<Attribute> attribute)
@@ -90,7 +90,7 @@ void TimestampedObjectMetadata::addAttributes(const std::vector<nx::sdk::Ptr<Att
 
 void TimestampedObjectMetadata::setBoundingBox(const Rect& rect)
 {
-    m_objectMetadata->setBoundingBox(std::move(rect));
+    m_objectMetadata->setBoundingBox(rect);
 }
 
 void TimestampedObjectMetadata::setTimestampUs(int64_t timestamp)

@@ -224,16 +224,17 @@ public:
         nx::Buffer data,
         Callback<Data> callback)
     {
-        auto onConnect = [this,
-                             callback = std::move(callback),
-                             path,
-                             method,
-                             token,
-                             target,
-                             proxyName = proxy->getName(),
-                             data = std::move(data),
-                             targetAdapterFunc = std::move(targetAdapterFunc)](
-                             std::shared_ptr<nx::network::http::AsyncClient> client)
+        auto onConnect =
+            [this,
+                callback = std::move(callback),
+                path,
+                method,
+                token,
+                target,
+                proxyName = proxy->getName(),
+                data = std::move(data),
+                targetAdapterFunc = std::move(targetAdapterFunc)](
+                std::shared_ptr<nx::network::http::AsyncClient> client) mutable
         {
             if (!client || client->failed() || !client->response()
                 || (client->response()->statusLine.statusCode

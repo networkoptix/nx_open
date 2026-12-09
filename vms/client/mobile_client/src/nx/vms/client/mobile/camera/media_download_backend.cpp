@@ -252,7 +252,7 @@ void MediaDownloadBackend::downloadVideo(qint64 startTimeMs,
                 {
                     if (session)
                     {
-                        d->runDownloadForContext(std::move(context), session->token.c_str());
+                        d->runDownloadForContext(context, session->token.c_str());
                         return;
                     }
 

@@ -128,9 +128,7 @@ QnResourceList getVideowalls(const List& items)
             result.insert(std::move(videowall));
     }
 
-    return QnResourceList(
-        std::make_move_iterator(result.begin()),
-        std::make_move_iterator(result.end()));
+    return QnResourceList(result.cbegin(), result.cend());
 }
 
 } // anonymous namespace

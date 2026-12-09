@@ -56,7 +56,7 @@ void ConnectionUpgradeTunnelClient::processOpenTunnelResponse()
     }
 
     m_connection = m_httpClient->takeSocket();
-    m_openTunnelResponse = std::move(*m_httpClient->response());
+    m_openTunnelResponse = *m_httpClient->response();
     m_httpClient.reset();
 
     reportSuccess();

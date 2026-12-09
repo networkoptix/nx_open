@@ -46,9 +46,7 @@ std::vector<QString> Enumeration::items() const
             mergedItems.insert(QString::fromStdString(item));
     }
 
-    d->cachedItems = std::vector<QString>(
-        std::make_move_iterator(mergedItems.begin()),
-        std::make_move_iterator(mergedItems.end()));
+    d->cachedItems = std::vector<QString>(mergedItems.cbegin(), mergedItems.cend());
 
     return *d->cachedItems;
 }
