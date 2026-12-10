@@ -10489,20 +10489,20 @@ Anda masih dapat mengubah kualitas dan FPS langsung di kamera.</translation>
     <message>
       <source>Objects
  + Lo-Res</source>
-      <translation type="unfinished">Objects
- + Lo-Res</translation>
+      <translation>Objek
+ + Resolusi Rendah</translation>
     </message>
     <message>
       <source>Motion, Objects
  + Lo-Res</source>
-      <translation type="unfinished">Motion, Objects
- + Lo-Res</translation>
+      <translation>Gerakan, Objek
+ + Resolusi Rendah</translation>
     </message>
     <message>
       <source>Motion
  + Lo-Res</source>
-      <translation type="unfinished">Motion
- + Lo-Res</translation>
+      <translation>Gerakan
+ + Resolusi Rendah</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected I/O modules</source>
