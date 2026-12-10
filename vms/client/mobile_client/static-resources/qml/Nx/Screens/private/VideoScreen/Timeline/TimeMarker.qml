@@ -19,8 +19,9 @@ Rectangle
 
     property real margin: 11
     property real lineSpacing: 5
-    property real topRoundingRadius: 6
-    property real bottomRoundingRadius: topRoundingRadius
+    property real roundingRadius: 6
+    property real topRoundingRadius: roundingRadius
+    property real bottomRoundingRadius: roundingRadius
 
     visible: relevant
     color: ColorTheme.colors.mobileTimeline.timeMarker.background

@@ -1,6 +1,7 @@
 // Copyright 2018-present Network Optix, Inc. Licensed under MPL 2.0: www.mozilla.org/MPL/2.0/
 
 import QtQuick
+import QtQuick.Effects
 import QtQuick.Layouts
 
 import Nx.Core
@@ -34,6 +35,28 @@ Item
     // with the `actionButtonContainer.visible` binding, since the container visibility is
     // controlled by LayoutItemProxy.
     property bool hasActionButton: false
+
+    // The timeline, shown while `timelineShown`. In landscape it's reparented to the right edge,
+    // shifting the other controls left by its width. In portrait a horizontal view of it is shown
+    // under the bottom controls, while the timeline itself is reparented to a hidden holder as
+    // tall as the view is wide. Its parent is restored when it's no longer shown.
+    property DataTimeline timeline: null
+    property bool timelineShown: false
+
+    readonly property bool hasSideTimeline:
+        timelineShown && !!timeline && !LayoutController.isPortrait
+
+    readonly property bool hasBottomTimeline:
+        timelineShown && !!timeline && LayoutController.isPortrait
+
+    // The item shown blurred under the timeline, normally the video.
+    property Item timelineBackgroundSource
+
+    // Whether a press started on the timeline is in progress. The items under the overlay should
+    // ignore the input meanwhile: the timeline pointer handlers don't stop the press propagation,
+    // e.g. a PinchHandler which activates while the press of the second finger is delivered.
+    readonly property bool timelinePressed: timelinePressTracker.active
+        || portraitTimelinePressTracker.active
 
     // Overrides the controls visibility driven by user activity. The controls hidden by the
     // override stay hidden after it is reset, until the user shows them.
@@ -126,15 +149,19 @@ Item
         readonly property bool keepShown: control.controlsVisibilityOverride
                 === FullscreenControlsOverlay.ForceControlsVisible
             || speedControl.menuOpened
+            || (portraitTimelineLoader.item?.gestureActive ?? false)
+            || control.timelinePressed
 
         readonly property bool controlsShown: control.controlsVisibilityOverride
                 !== FullscreenControlsOverlay.ForceControlsHidden
             && (overlayVisible || keepShown)
 
         // Opacity value expected for any overlay control or block unless otherwise specified.
-        property real defaultControlsOpacity: controlsShown && !control.scrubbingActive
-            ? 1.0
-            : 0.0
+        // While scrubbing or pressing a timeline, only the speed control or the timeline is shown.
+        property real defaultControlsOpacity:
+            controlsShown && !control.scrubbingActive && !control.timelinePressed
+                ? 1.0
+                : 0.0
 
         Behavior on defaultControlsOpacity
         {
@@ -146,11 +173,24 @@ Item
         }
 
         // Opacity value for the speed controller.
-        property real speedControlOpacity: control.scrubbingActive || controlsShown
-            ? 1.0
-            : 0.0
+        property real speedControlOpacity:
+            control.scrubbingActive || (controlsShown && !control.timelinePressed)
+                ? 1.0
+                : 0.0
 
         Behavior on speedControlOpacity
+        {
+            NumberAnimation
+            {
+                duration: 300
+                easing.type: Easing.InOutQuad
+            }
+        }
+
+        // Opacity value for the timelines.
+        property real timelineOpacity: controlsShown && !control.scrubbingActive ? 1.0 : 0.0
+
+        Behavior on timelineOpacity
         {
             NumberAnimation
             {
@@ -213,17 +253,31 @@ Item
     function isInTapRewindControl(position)
     {
         return [leftTapRewindControl, rightTapRewindControl].some(
-            (item) => item.visible && item.contains(control.mapToItem(item, position)))
+            (item) => item.visible
+                && item.enabled
+                && item.contains(control.mapToItem(item, position)))
+    }
+
+    function isInTimeline(position)
+    {
+        return [landscapeTimelinePanel, portraitTimelineHolder].some(
+            (item) => item.visible
+                && item.enabled
+                && item.contains(control.mapToItem(item, position)))
     }
 
     // Taps outside of the rewind tap controls toggle the controls immediately. The rewind tap
-    // controls report their single taps themselves, after making sure no sequence follows.
+    // controls report their single taps themselves, after making sure no sequence follows. Taps on
+    // the timeline are handled by the timeline only.
     PassiveTapHandler
     {
         onTapped: (eventPoint) =>
         {
-            if (control.isInTapRewindControl(eventPoint.position))
+            if (control.isInTapRewindControl(eventPoint.position)
+                || control.isInTimeline(eventPoint.position))
+            {
                 return
+            }
 
             leftTapRewindControl.cancelTaps()
             rightTapRewindControl.cancelTaps()
@@ -231,7 +285,8 @@ Item
         }
     }
 
-    // Rewind tap controls.
+    // Rewind tap controls. Disabled while the controls are shown, then any tap outside of the
+    // controls just hides them.
     FullscreenTapRewindControl
     {
         id: leftTapRewindControl
@@ -246,6 +301,7 @@ Item
         hintText: tapRewindHintText("-", seekCount)
 
         visible: showPlaybackControls
+        enabled: !opacityController.controlsShown
 
         onTapped: control.toggle()
         onActivated:
@@ -274,6 +330,7 @@ Item
         seekBlocked: controller.mediaPlayer.liveMode
 
         visible: showPlaybackControls
+        enabled: !opacityController.controlsShown
 
         onTapped: control.toggle()
         onActivated:
@@ -333,6 +390,7 @@ Item
         id: controlsContainer
 
         anchors.fill: parent
+        anchors.rightMargin: landscapeTimelinePanel.width
 
         visible: opacityController.defaultControlsOpacity > 0
         opacity: opacityController.defaultControlsOpacity
@@ -527,8 +585,11 @@ Item
     Item
     {
         anchors.fill: parent
+        anchors.rightMargin: landscapeTimelinePanel.width
+
         visible: opacityController.defaultControlsOpacity > 0
             || opacityController.speedControlOpacity > 0
+            || opacityController.timelineOpacity > 0
 
         // Left controls.
         Column
@@ -560,7 +621,10 @@ Item
             anchors.left: parent.left
             anchors.right: parent.right
 
-            height: LayoutController.isPortrait ? 164 : 100
+            // In portrait, 44 pixels above the top of the bottom controls.
+            height: LayoutController.isPortrait
+                ? parent.height - portraitBottomControlsLayout.y + 44
+                : 100
             from: "transparent"
             to: ColorTheme.transparent(ColorTheme.colors.dark3, 0.8)
             opacity: opacityController.defaultControlsOpacity
@@ -591,7 +655,9 @@ Item
                 Layout.preferredWidth: speedControl.implicitWidth
 
                 target: speedControl
-                visible: control.showPlaybackControls && opacityController.speedControlOpacity > 0
+                // Keeps its place while hidden by a timeline press, so the timeline doesn't move.
+                visible: control.showPlaybackControls
+                    && (opacityController.speedControlOpacity > 0 || control.timelinePressed)
             }
 
             Item
@@ -615,6 +681,10 @@ Item
             anchors.right: parent.right
             anchors.margins: 16
 
+            anchors.bottomMargin: control.hasBottomTimeline
+                ? (portraitTimelineHolder.height + spacing)
+                : anchors.margins
+
             visible: LayoutController.isPortrait
 
             spacing: 16
@@ -624,7 +694,9 @@ Item
                 Layout.fillWidth: true
 
                 target: speedControl
-                visible: control.showPlaybackControls && opacityController.speedControlOpacity > 0
+                // Keeps its place while hidden by a timeline press, so the timeline doesn't move.
+                visible: control.showPlaybackControls
+                    && (opacityController.speedControlOpacity > 0 || control.timelinePressed)
             }
 
             RowLayout
@@ -660,6 +732,122 @@ Item
                     target: exitFullscreenButton
                 }
             }
+        }
+
+        Item
+        {
+            id: portraitTimelineHolder
+
+            anchors.bottom: parent.bottom
+            anchors.left: parent.left
+            anchors.right: parent.right
+
+            implicitHeight: portraitTimelineLoader.implicitHeight
+
+            visible: control.hasBottomTimeline
+            opacity: opacityController.timelineOpacity
+            layer.enabled: opacity < 1.0
+
+            // Not interactive as soon as the controls start hiding, as the timeline panel.
+            enabled: opacityController.controlsShown
+
+            BlurredBackdrop
+            {
+                anchors.fill: parent
+
+                source: control.hasBottomTimeline ? control.timelineBackgroundSource : null
+                sourceRect: source?.mapFromItem(portraitTimelineHolder.parent,
+                    portraitTimelineHolder.x, portraitTimelineHolder.y,
+                    portraitTimelineHolder.width, portraitTimelineHolder.height)
+                    ?? Qt.rect(0, 0, 0, 0)
+            }
+
+            Loader
+            {
+                id: portraitTimelineLoader
+
+                anchors.fill: parent
+                active: control.hasBottomTimeline
+
+                sourceComponent: HorizontalTimelineProxy
+                {
+                    timeline: control.timeline
+                }
+            }
+
+            // Above the timeline, see the tracker of the timeline panel.
+            Item
+            {
+                anchors.fill: parent
+
+                PointHandler { id: portraitTimelinePressTracker }
+            }
+
+            // The timeline gets the same scale as the view: it keeps its scale when resized,
+            // around the current position or its center, like on any other resize.
+            Item
+            {
+                id: bottomTimelineHolder
+
+                visible: false
+                width: portraitTimelineLoader.width
+                height: portraitTimelineLoader.width
+            }
+        }
+    }
+
+    // The timeline at the right edge, over the blurred video.
+    Item
+    {
+        id: landscapeTimelinePanel
+
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        width: control.hasSideTimeline ? timelineContainer.implicitWidth : 0
+
+        visible: control.hasSideTimeline && opacity > 0
+        opacity: opacityController.timelineOpacity
+        layer.enabled: opacity < 1.0
+
+        // Not interactive as soon as the controls start hiding, when the rewind tap controls
+        // become enabled.
+        enabled: opacityController.controlsShown
+
+        BlurredBackdrop
+        {
+            anchors.fill: parent
+
+            source: control.hasSideTimeline ? control.timelineBackgroundSource : null
+            sourceRect: source?.mapFromItem(control,
+                landscapeTimelinePanel.x, landscapeTimelinePanel.y,
+                landscapeTimelinePanel.width, landscapeTimelinePanel.height) ?? Qt.rect(0, 0, 0, 0)
+        }
+
+        Item
+        {
+            id: timelineContainer
+
+            anchors.fill: parent
+            implicitWidth: children[0]?.implicitWidth ?? 0
+
+            Binding
+            {
+                target: control.timeline
+                property: "parent"
+                value: control.hasSideTimeline ? timelineContainer : bottomTimelineHolder
+                when: control.hasSideTimeline || control.hasBottomTimeline
+                restoreMode: Binding.RestoreBindingOrValue
+            }
+        }
+
+        // Above the timeline, so it gets a press before any timeline handler can grab it. It only
+        // grabs passively, so it doesn't prevent anything from handling the press.
+        Item
+        {
+            anchors.fill: parent
+
+            PointHandler { id: timelinePressTracker }
         }
     }
 
@@ -766,6 +954,9 @@ Item
         // Lives outside of the controls container to stay visible while the controls are hidden,
         // but is placed under the camera title.
         anchors.horizontalCenter: parent.horizontalCenter
+        anchors.horizontalCenterOffset: landscapeTimelinePanel.visible
+            ? (-landscapeTimelinePanel.width / 2)
+            : 0
         y: topControls.y + topBar.y + titleLabels.y + titleLabels.height + 8
             + (controlsContainer.visible ? actionVisualizerContainer.implicitHeight : 0)
 
@@ -832,6 +1023,37 @@ Item
     }
 
     // Components.
+
+    // The specified area of `source` (in its coordinates), blurred.
+    component BlurredBackdrop: Item
+    {
+        id: backdrop
+
+        property Item source
+        property rect sourceRect
+
+        ShaderEffectSource
+        {
+            id: backdropTexture
+
+            sourceItem: backdrop.source
+            sourceRect: backdrop.sourceRect
+
+            visible: false //< Only a texture for the blur.
+        }
+
+        MultiEffect
+        {
+            anchors.fill: backdrop
+
+            source: backdropTexture
+            autoPaddingEnabled: false
+            blurEnabled: true
+            blur: 1.0
+            blurMax: 32
+        }
+    }
+
     component OverlayControlButton: ControlButton
     {
         implicitWidth: 48

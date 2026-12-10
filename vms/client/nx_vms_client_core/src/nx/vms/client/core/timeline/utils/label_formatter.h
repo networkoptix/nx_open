@@ -27,6 +27,12 @@ class NX_VMS_CLIENT_CORE_API LabelFormatter: public QObject
     Q_PROPERTY(bool amPm READ isAmPm NOTIFY localeChanged)
     Q_PROPERTY(bool rtl READ isRtl NOTIFY localeChanged)
 
+    /**
+     * One sample of every tick label kind, with the widest variable parts (every month name,
+     * two-digit numbers, both AM and PM), to measure the maximum label size.
+     */
+    Q_PROPERTY(QStringList tickLabelSamples READ tickLabelSamples NOTIFY localeChanged)
+
 public:
     explicit LabelFormatter(QObject* parent = nullptr);
     virtual ~LabelFormatter() override;
@@ -56,6 +62,8 @@ public:
 
     bool isAmPm() const;
     bool isRtl() const;
+
+    QStringList tickLabelSamples() const;
 
     static void registerQmlType();
 

@@ -40,6 +40,11 @@ Item
 
     property bool interactive: true
 
+    // Whether the list loads the objects without displaying them: no delegates are created, while
+    // the data derived from the objects (`bookmarkChunks`, `hasContent`, `topBoundMs`) and the
+    // preloader delegates stay available.
+    property bool headless: false
+
     property alias maxObjectsPerBucket: loader.maxObjectsPerBucket
 
     readonly property alias bookmarkChunks: loader.bookmarkChunks
@@ -162,6 +167,7 @@ Item
                 readonly property ObjectsList objectsList: view
 
                 sourceComponent: view.delegate
+                active: !view.headless
 
                 y: view.spacing / 2
                 width: delegateHolder.width
@@ -285,6 +291,7 @@ Item
                 id: tapHandler
 
                 enabled: view.interactive
+                    && !view.headless
                     && delegateHolder.bucket?.state === Timeline.ObjectBucket.Ready
 
                 // Ensure the handler takes exclusive grab on press.

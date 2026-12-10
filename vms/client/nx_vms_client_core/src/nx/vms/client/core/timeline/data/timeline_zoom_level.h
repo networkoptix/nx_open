@@ -23,9 +23,14 @@ struct NX_VMS_CLIENT_CORE_API TimelineZoomLevel
     LevelType type;
     qint64 interval;
 
+    /**
+     * A lower bound of the interval between two adjacent ticks, which are not equally spaced as
+     * months differ in length. *DST changes are ignored*: one can actually produce a shorter tick.
+     */
+    qint64 minimumTickLength() const;
+
     bool testTick(qint64 tick, const QTimeZone& tz = QTimeZone::LocalTime) const;
     qint64 nextTick(qint64 tick, const QTimeZone& tz = QTimeZone::LocalTime) const;
-    qint64 averageTickLength() const;
     qint64 alignTick(qint64 tick, const QTimeZone& tz = QTimeZone::LocalTime) const;
     int tickCount(qint64 start, qint64 end, const QTimeZone& tz = QTimeZone::LocalTime) const;
     bool isMonotonic() const;

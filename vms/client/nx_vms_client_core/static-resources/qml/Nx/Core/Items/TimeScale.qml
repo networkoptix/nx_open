@@ -5,16 +5,20 @@ import QtQuick.Shapes
 
 import nx.vms.client.core.timeline as Timeline
 
+// Time scale with ticks starting from the specified `edge` and labels next to them. Vertical (time
+// goes upward) for the left and right edges, horizontal (time goes rightward) for the top and
+// bottom ones. With LayoutMirroring, the left and right edges are swapped.
 Item
 {
     id: item
 
-    enum Direction { Upward, Downward }
-    property int direction: VerticalTimeScale.Upward
+    property int edge: Qt.RightEdge
+
+    readonly property bool vertical: edge === Qt.LeftEdge || edge === Qt.RightEdge
 
     property alias startTimeMs: d.startTimeMs
     property alias durationMs: d.durationMs
-    readonly property real millisecondsPerPixel: durationMs / Math.max(height, 1)
+    readonly property real millisecondsPerPixel: durationMs / Math.max(d.length, 1)
 
     property alias timeZone: d.timeZone
 
@@ -27,7 +31,17 @@ Item
 
     property color transitionTickColor: majorTickColor
 
-    property real minimumTickSpacing: 12
+    // The minimum distance between minor ticks.
+    property real minimumMinorSpacing: 12
+
+    // The minimum distance between major ticks, where labels are put. By default it's derived from
+    // the largest label extent along the scale, which keeps the labels from overlapping. Where a
+    // daylight saving time change makes major ticks closer, one of the colliding labels is not
+    // shown.
+    property real minimumMajorSpacing: d.maximumLabelExtent + minimumLabelSpacing
+
+    // The minimum gap between adjacent labels, used for the default `minimumMajorSpacing`.
+    property real minimumLabelSpacing: 8
 
     property color textColor: "grey"
     property font font
@@ -58,19 +72,23 @@ Item
             text: item.labelFormatter.tickLabel(
                 modelData.timestampMs, d.timeZone, modelData.zoomLevel)
 
-            horizontalAlignment: Qt.AlignRight
+            // For the left edge with LayoutMirroring, Text mirrors the alignment itself.
+            horizontalAlignment: item.vertical
+                ? (item.edge === Qt.LeftEdge ? Qt.AlignLeft : Qt.AlignRight)
+                : Qt.AlignHCenter
         }
     }
 
+    // Position along the scale: y for a vertical scale, x for a horizontal one.
     function timeToPosition(timeMs)
     {
         const pos = (timeMs - startTimeMs) / millisecondsPerPixel
-        return direction === VerticalTimeScale.Upward ? (height - pos) : pos
+        return vertical ? (height - pos) : pos
     }
 
-    function positionToTime(y)
+    function positionToTime(position)
     {
-        const pos = direction === VerticalTimeScale.Upward ? (height - y) : y
+        const pos = vertical ? (height - position) : position
         return startTimeMs + pos * millisecondsPerPixel
     }
 
@@ -78,16 +96,14 @@ Item
     {
         id: shape
 
-        x: item.LayoutMirroring.enabled ? 0 : item.width
-        height: item.parentHeight
-
-        transform: Scale { xScale: item.LayoutMirroring.enabled ? 1 : -1 }
+        width: item.width
+        height: item.height
 
         ShapePath
         {
             id: majorTicks
 
-            strokeColor: majorTickColor
+            strokeColor: item.majorTickColor
             strokeWidth: 1
             fillColor: "transparent"
             capStyle: ShapePath.FlatCap
@@ -96,11 +112,7 @@ Item
             PathMultiline
             {
                 paths: d.majorTicks.filter(tickMs => !d.transitionTickSet.has(tickMs)).map(
-                    (tickMs) =>
-                    {
-                        const y = item.timeToPosition(tickMs)
-                        return [Qt.point(0.0, y), Qt.point(item.majorTickLength, y)]
-                    })
+                    (tickMs) => d.tick(tickMs, 0, item.majorTickLength))
             }
         }
 
@@ -108,7 +120,7 @@ Item
         {
             id: transitionTicks
 
-            strokeColor: transitionTickColor
+            strokeColor: item.transitionTickColor
             strokeWidth: 1
             fillColor: "transparent"
             capStyle: ShapePath.FlatCap
@@ -117,11 +129,7 @@ Item
             PathMultiline
             {
                 paths: d.transitionTicks.map(
-                    (tickMs) =>
-                    {
-                        const y = item.timeToPosition(tickMs)
-                        return [Qt.point(0.0, y), Qt.point(item.majorTickLength, y)]
-                    })
+                    (tickMs) => d.tick(tickMs, 0, item.majorTickLength))
             }
         }
 
@@ -129,7 +137,7 @@ Item
         {
             id: minorTicks
 
-            strokeColor: minorTickColor
+            strokeColor: item.minorTickColor
             strokeWidth: 1
             fillColor: "transparent"
             capStyle: ShapePath.FlatCap
@@ -137,13 +145,8 @@ Item
 
             PathMultiline
             {
-                paths: d.minorTicks.map(
-                    (tickMs) =>
-                    {
-                        const y = item.timeToPosition(tickMs)
-                        return [Qt.point(item.minorTickOffset, y),
-                            Qt.point(item.minorTickOffset + item.minorTickLength, y)]
-                    })
+                paths: d.minorTicks.map((tickMs) => d.tick(tickMs,
+                    item.minorTickOffset, item.minorTickOffset + item.minorTickLength))
             }
         }
     }
@@ -159,13 +162,31 @@ Item
             property var modelData
             property Item label
 
+            readonly property real position: item.timeToPosition(modelData.timestampMs)
+            readonly property bool collides: d.collidingTickSet.has(modelData?.timestampMs)
+
             width: label?.width ?? 0
             height: label?.height ?? 0
 
-            anchors.right: item.right
-            anchors.rightMargin: item.labelOffset
+            x:
+            {
+                if (!item.vertical)
+                    return position - width / 2
 
-            y: item.timeToPosition(modelData.timestampMs) - height / 2
+                return d.effectiveEdge === Qt.RightEdge
+                    ? (item.width - item.labelOffset - width)
+                    : item.labelOffset
+            }
+
+            y:
+            {
+                if (item.vertical)
+                    return position - height / 2
+
+                return item.edge === Qt.TopEdge
+                    ? item.labelOffset
+                    : (item.height - item.labelOffset - height)
+            }
 
             opacity: 0 //< Default state means the label is pooled or just created.
 
@@ -173,19 +194,19 @@ Item
                 State
                 {
                     name: "AddedInstantly"
-                    PropertyChanges { target: labelHolder; opacity: 1 }
+                    PropertyChanges { labelHolder.opacity: 1 }
                 },
 
                 State
                 {
                     name: "Added"
-                    PropertyChanges { target: labelHolder; opacity: 1 }
+                    PropertyChanges { labelHolder.opacity: 1 }
                 },
 
                 State
                 {
                     name: "Removed"
-                    PropertyChanges { target: labelHolder; opacity: 0 }
+                    PropertyChanges { labelHolder.opacity: 0 }
                 }
             ]
 
@@ -219,19 +240,69 @@ Item
         }
     }
 
+    FontMetrics
+    {
+        id: fontMetrics
+
+        font: item.font
+    }
+
     Timeline.ZoomCalculator
     {
         id: d
 
-        minimumTickSpacingMs: item.minimumTickSpacing * item.millisecondsPerPixel
+        length: item.vertical ? item.height : item.width
+        minimumMinorSpacing: item.minimumMinorSpacing
+        minimumMajorSpacing: item.minimumMajorSpacing
+
+        readonly property int effectiveEdge:
+        {
+            if (!item.LayoutMirroring.enabled)
+                return item.edge
+
+            switch (item.edge)
+            {
+                case Qt.LeftEdge: return Qt.RightEdge
+                case Qt.RightEdge: return Qt.LeftEdge
+                default: return item.edge
+            }
+        }
+
+        // The largest label size along the scale: the height for a vertical scale, the widest
+        // label the formatter can produce otherwise. `fontMetrics.advanceWidth` is not notifying,
+        // so an artificial dependency from `fontMetrics.font` is required.
+        readonly property real maximumLabelExtent: item.vertical
+            ? fontMetrics.height
+            : (fontMetrics.font, Math.max(0, ...labelFormatter.tickLabelSamples.map(
+                (label) => fontMetrics.advanceWidth(label))))
 
         property var transitionTickSet: new Set(d.transitionTicks)
+        property var collidingTickSet: new Set(d.collidingTicks)
 
         property var labels: new Map()
         property var pooledLabels: []
 
         property real prevStartTimeMs: 0
         property real prevDurationMs: 0
+
+        // A tick from `from` to `to` distance from the tick edge, as a polyline.
+        function tick(timeMs, from, to)
+        {
+            const position = item.timeToPosition(timeMs)
+
+            const point = (distance) =>
+            {
+                switch (d.effectiveEdge)
+                {
+                    case Qt.LeftEdge: return Qt.point(distance, position)
+                    case Qt.RightEdge: return Qt.point(item.width - distance, position)
+                    case Qt.TopEdge: return Qt.point(position, distance)
+                    default: return Qt.point(position, item.height - distance)
+                }
+            }
+
+            return [point(from), point(to)]
+        }
 
         onMajorTicksChanged:
         {
@@ -246,6 +317,9 @@ Item
                 const label = d.labels.get(timeMs)
                 console.assert(label, `${label} label for ${timeMs}`)
 
+                const start = item.vertical ? label.y : label.x
+                const size = item.vertical ? label.height : label.width
+
                 if (newTicks.has(timeMs))
                 {
                     if (label.modelData.zoomLevel !== d.majorTicksLevel)
@@ -254,7 +328,7 @@ Item
                     label.state = isInserted(timeMs) ? "Added" : "AddedInstantly"
                     newTicks.delete(timeMs)
                 }
-                else if (label.y >= item.height || label.y + label.height <= 0)
+                else if (start >= d.length || start + size <= 0)
                 {
                     d.labels.delete(timeMs)
                     d.poolLabel(label)
@@ -291,8 +365,9 @@ Item
             const labelHolder = labelHolderComponent.createObject(item, {modelData: modelData})
             if (item.labelDelegate)
             {
-                labelHolder.label = item.labelDelegate.createObject(
-                    labelHolder, {modelData: Qt.binding(() => labelHolder.modelData)})
+                labelHolder.label = item.labelDelegate.createObject(labelHolder, {
+                    modelData: Qt.binding(() => labelHolder.modelData),
+                    visible: Qt.binding(() => !labelHolder.collides)})
             }
 
             d.labels.set(modelData.timestampMs, labelHolder)

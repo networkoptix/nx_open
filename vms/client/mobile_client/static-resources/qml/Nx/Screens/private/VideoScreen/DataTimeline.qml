@@ -17,9 +17,20 @@ Rectangle
 {
     id: timeline
 
+    enum Mode
+    {
+        Normal,
+        Fullscreen //< Only the chunk bar and the time scale, over a translucent background.
+    }
+
+    property int mode: DataTimeline.Normal
+
     property real positionMs: NxGlobals.syncNowMs()
     property bool positionAtLive: true //< Position marker is at live.
-    readonly property alias positioning: timeMarkers.positioning
+    readonly property bool positioning: timeMarkers.positioning || externalPositioning
+
+    // Whether the position is being dragged in another view of the timeline.
+    property bool externalPositioning: false
 
     readonly property alias startTimeMs: timeScale.startTimeMs
     readonly property alias durationMs: timeScale.durationMs
@@ -43,6 +54,11 @@ Rectangle
 
     readonly property alias bottomBoundMs: d.bottomBoundMs
 
+    // An item of another view of the timeline to show the chunk bar in, instead of the timeline:
+    // the chunk bar, with its loading indication, is reparented there to fill it, with the later
+    // times upward, in the scale of the timeline. Back in the timeline when the item is gone.
+    property Item chunkBarHost: null
+
     property real timeScaleWidth: 76
 
     property bool interactive: true
@@ -52,9 +68,18 @@ Rectangle
     property bool pullInEnabled: false
     property real pullInThreshold: 64
 
+    // Whether the user drags, pinches or wheel-scrolls the timeline, or presses a time marker.
+    readonly property bool gestureActive: dragHandler.active || pinchHandler.active
+        || wheelHandler.active || timeMarkers.pressed
+
     signal detailsRequested(Timeline.MultiObjectData data, Item item)
 
-    color: ColorTheme.colors.mobileTimeline.background
+    // The width of the chunk bar and the time scale: the whole width in the fullscreen mode.
+    implicitWidth: timeScale.width
+
+    color: mode === DataTimeline.Fullscreen
+        ? ColorTheme.colors.mobileTimeline.fullscreen.background
+        : ColorTheme.colors.mobileTimeline.background
 
     // Whether the current window contains the specified time.
     function contains(timeMs)
@@ -62,11 +87,14 @@ Rectangle
         return timeMs >= startTimeMs && (windowAtLive || timeMs < (startTimeMs + durationMs))
     }
 
-    // Perform animated scroll to align the center of the window with the specified time.
+    // Perform animated scroll to align the center of the window with the specified time. -1 means
+    // live: the window ends at live then, and follows it.
     function scrollTo(timeMs)
     {
         const nowMs = NxGlobals.syncNowMs()
-        const scrollToLive = timeMs == nowMs
+        const scrollToLive = timeMs === -1
+        if (scrollToLive)
+            timeMs = nowMs
 
         content.cancelAnimations()
 
@@ -82,11 +110,11 @@ Rectangle
     }
 
     // Change current position and, if it's outside of the window, perform animated scroll to align
-    // the center of the window with the new position.
+    // the center of the window with the new position. -1 means live, as does any time from now on.
     function setPosition(timeMs)
     {
         const nowMs = NxGlobals.syncNowMs()
-        if (timeMs >= nowMs)
+        if (timeMs === -1 || timeMs >= nowMs)
         {
             positionMs = nowMs
             positionAtLive = true
@@ -98,7 +126,7 @@ Rectangle
         }
 
         if (!contains(positionMs))
-            scrollTo(positionMs)
+            scrollTo(positionAtLive ? -1 : positionMs)
     }
 
     // Perform animated scroll and zoom into the specified window.
@@ -146,15 +174,48 @@ Rectangle
         }
     }
 
-    // Perform instant zoom by the specified factor.
-    // The zoom is performed either around the current position if it is within the window,
-    // or around the center of the window otherwise.
-    function zoom(factor)
+    // Perform instant scroll to start the window at the specified time, bounded by the bottom
+    // bound and live. Stops the animated scroll and zoom.
+    function setWindowStart(timeMs)
     {
-        if (!positionAtLive && contains(positionMs))
-            timeScale.zoom(factor, timeScale.timeToPosition(positionMs))
-        else
-            timeScale.zoom(factor)
+        content.cancelWindowAnimations()
+        content.setWindowStart(timeMs)
+    }
+
+    // Perform instant zoom by the specified factor around the pivot time, which keeps its place in
+    // the window. The default pivot is the current position if it is within the window. Otherwise
+    // the zoom is performed at live if the window is at live, or around its center. The animated
+    // scroll and zoom go on, e.g. through a resize.
+    function zoom(factor, pivotMs)
+    {
+        if (factor <= 0.001)
+            return
+
+        if (pivotMs === undefined && !timeline.positionAtLive
+            && timeline.contains(timeline.positionMs))
+        {
+            pivotMs = timeline.positionMs
+        }
+
+        const nowMs = NxGlobals.syncNowMs()
+        const newDurationMs = Math.max(timeline.minimumDurationMs,
+            Math.min(nowMs - timeline.bottomBoundMs, timeScale.durationMs * factor))
+
+        if (pivotMs === undefined && timeline.windowAtLive)
+        {
+            timeScale.durationMs = newDurationMs
+            timeScale.startTimeMs = nowMs - timeScale.durationMs
+            return
+        }
+
+        if (pivotMs === undefined)
+            pivotMs = timeScale.startTimeMs + timeScale.durationMs / 2.0
+
+        const pivotFraction = (pivotMs - timeScale.startTimeMs) / timeScale.durationMs
+        timeline.windowAtLive = false
+
+        timeScale.durationMs = newDurationMs
+        content.setWindowStart(pivotMs - pivotFraction * timeScale.durationMs)
     }
 
     function invalidateData(timestampMs)
@@ -162,11 +223,12 @@ Rectangle
         objects.invalidateData(timestampMs)
     }
 
-    // Header bar with the current view date range.
+    // Header bar with the current view date range. Not shown in the fullscreen mode.
     Rectangle
     {
         id: header
 
+        visible: timeline.mode !== DataTimeline.Fullscreen
         color: ColorTheme.colors.mobileTimeline.header.background
 
         width: timeline.width
@@ -210,23 +272,38 @@ Rectangle
     {
         id: content
 
-        anchors.topMargin: header.height
+        anchors.topMargin: timeline.mode === DataTimeline.Fullscreen ? 0 : header.height
         anchors.fill: timeline
 
         function cancelAnimations()
         {
             kineticScroll.stop()
+            cancelWindowAnimations()
+        }
+
+        // Stops the animated scroll and zoom.
+        function cancelWindowAnimations()
+        {
             animatedScroll.stop()
             animatedScroll.toLive = false
             animatedZoom.stop()
         }
 
+        // As `timeline.setWindowStart()`, but the animated scroll and zoom go on.
+        function setWindowStart(timeMs)
+        {
+            timeline.windowAtLive = timeMs + timeScale.durationMs >= NxGlobals.syncNowMs()
+
+            timeScale.startTimeMs = MathUtils.bound(timeline.bottomBoundMs,
+                timeMs, objects.topBoundMs - timeScale.durationMs)
+        }
+
         // Scale with ticks and labels.
-        VerticalTimeScale
+        TimeScale
         {
             id: timeScale
 
-            width: recordingChunks.width + timeline.timeScaleWidth
+            width: chunkBarArea.width + timeline.timeScaleWidth
             clip: true
 
             startTimeMs: NxGlobals.syncNowMs() - durationMs
@@ -238,111 +315,22 @@ Rectangle
             font.pixelSize: 12
             font.weight: 400
 
-            textColor: ColorTheme.colors.mobileTimeline.scale.labels
-            majorTickColor: ColorTheme.colors.mobileTimeline.scale.ticks
-            transitionTickColor: ColorTheme.colors.mobileTimeline.scale.transitionTicks
+            textColor: mode === DataTimeline.Fullscreen
+                ? ColorTheme.colors.mobileTimeline.fullscreen.scale.labels
+                : ColorTheme.colors.mobileTimeline.scale.labels
 
-            function setPosition(y)
-            {
-                if (timeline.windowAtLive && y < 0.01)
-                    timeline.setPosition(NxGlobals.syncNowMs())
-                else
-                    timeline.setPosition(positionToTime(Math.max(0, Math.min(y, height - 1))))
-            }
+            majorTickColor: mode === DataTimeline.Fullscreen
+                ? ColorTheme.colors.mobileTimeline.fullscreen.scale.ticks
+                : ColorTheme.colors.mobileTimeline.scale.ticks
 
-            function setStartTimeMs(value)
-            {
-                const nowMs = NxGlobals.syncNowMs()
-                timeline.windowAtLive = value + timeScale.durationMs >= nowMs
+            minorTickColor: mode === DataTimeline.Fullscreen
+                ? ColorTheme.colors.mobileTimeline.fullscreen.scale.minorTicks
+                : ColorTheme.colors.mobileTimeline.scale.minorTicks
 
-                timeScale.startTimeMs = MathUtils.bound(timeline.bottomBoundMs,
-                    value, objects.topBoundMs - timeScale.durationMs)
-            }
+            transitionTickColor: mode === DataTimeline.Fullscreen
+                ? ColorTheme.colors.mobileTimeline.fullscreen.scale.transitionTicks
+                : ColorTheme.colors.mobileTimeline.scale.transitionTicks
 
-            // Zoom around specified pivot y-coordinate.
-            // If pivot is undefined, either the live position is chosen if `windowAtLive` is true,
-            // or center of the window otherwise.
-            function zoom(factor, pivot)
-            {
-                if (factor <= 0.001)
-                    return
-
-                if (pivot === undefined)
-                {
-                    if (timeline.windowAtLive)
-                    {
-                        // Zoom at live.
-                        const nowMs = NxGlobals.syncNowMs()
-                        const maximumDurationMs = nowMs - timeline.bottomBoundMs
-
-                        timeScale.durationMs = Math.max(timeline.minimumDurationMs,
-                            Math.min(maximumDurationMs, timeScale.durationMs * factor))
-
-                        timeScale.startTimeMs = nowMs - timeScale.durationMs
-                        return
-                    }
-                    else
-                    {
-                        // Choose center of the window.
-                        pivot = height / 2.0
-                    }
-                }
-
-                const oldPivotMs = positionToTime(pivot)
-                timeline.windowAtLive = false
-
-                const maximumDurationMs = NxGlobals.syncNowMs() - timeline.bottomBoundMs
-
-                timeScale.durationMs = Math.max(timeline.minimumDurationMs,
-                    Math.min(maximumDurationMs, timeScale.durationMs * factor))
-
-                const newPivotMs = positionToTime(pivot)
-
-                setStartTimeMs(Math.max(timeline.bottomBoundMs,
-                    timeScale.startTimeMs + (oldPivotMs - newPivotMs)))
-            }
-
-            ProximityScrollHelper
-            {
-                id: proximityScrollHelper
-
-                clipping: false
-                baseVelocity: 10
-                sensitiveAreaLength: inset + outset
-
-                readonly property real inset: timeMarkers.markerHeight / 2.0
-                readonly property real outset: 64
-
-                property real lastTimeMs: 0
-
-                function scrollByTimeMarker(currentTimeMs)
-                {
-                    if (!timeMarkers.positioning)
-                        return
-
-                    // Advanced every frame, so time spent outside the sensitive area isn't
-                    // accumulated into the first scroll step inside it.
-                    const elapsedMs = currentTimeMs - lastTimeMs
-                    lastTimeMs = currentTimeMs
-
-                    const geometry = Qt.rect(
-                        0, -outset, timeScale.width, timeScale.height + outset * 2)
-
-                    const velocity = -proximityScrollHelper.velocity(geometry,
-                        timeScale.mapFromItem(null, timeMarkers.dragScenePosition))
-
-                    if (!velocity)
-                        return
-
-                    const deltaMs = velocity * elapsedMs * timeScale.millisecondsPerPixel
-                    const maxStartTimeMs = currentTimeMs - timeScale.durationMs
-
-                    timeScale.startTimeMs = Math.max(timeline.bottomBoundMs,
-                        Math.min(timeScale.startTimeMs + deltaMs, maxStartTimeMs))
-
-                    timeline.windowAtLive = timeScale.startTimeMs === maxStartTimeMs
-                }
-            }
         }
 
         component AnimatedStripePattern: StripePattern
@@ -396,6 +384,9 @@ Rectangle
 
             interactive: timeline.interactive
 
+            // In the fullscreen mode the objects are still loaded for the chunk bar.
+            headless: timeline.mode === DataTimeline.Fullscreen
+
             property real zoomInMarginFraction: 0.1
 
             function isZoomable(modelData)
@@ -443,7 +434,10 @@ Rectangle
 
                         y: preloader.parent.parent.y
                         height: preloader.parent.parent.height
-                        visible: preloader.visible
+
+                        // Not the effective visibility of the preloader: the timeline may be
+                        // hidden while another view shows its chunk preloaders.
+                        visible: preloader.parent.opacity > 0.0
 
                         color: eventChunks.chunkColor
                         backgroundColor: recordingChunks.backgroundColor
@@ -501,23 +495,32 @@ Rectangle
             id: contentPlaceholder
 
             anchors.fill: objects
-            anchors.rightMargin: recordingChunks.width
+            anchors.rightMargin: chunkBarArea.width
 
-            active: objects.hasContent === false
+            active: !objects.headless && objects.hasContent === false
             objectsType: timeline.objectsType
         }
 
-        // Archive chunks.
+        // The place of the chunk bar, at the left edge of the time scale.
+        Item
+        {
+            id: chunkBarArea
+
+            width: 8
+            height: content.height
+            anchors.left: timeScale.left
+        }
+
+        // The chunk bar: archive chunks, under the event chunks.
         Timeline.ChunkBar
         {
             id: recordingChunks
 
             objectName: "recordingChunks"
 
-            width: 8
-            height: content.height
-            anchors.left: timeScale.left
-            mirrored: timeScale.direction === VerticalTimeScale.Upward
+            parent: timeline.chunkBarHost ?? chunkBarArea
+            anchors.fill: parent
+            mirrored: true //< Time goes upward.
 
             chunks: recordingChunkProvider.chunks
             startTimeMs: timeline.startTimeMs
@@ -525,6 +528,116 @@ Rectangle
 
             backgroundColor: ColorTheme.colors.mobileTimeline.chunks.background
             chunkColor: ColorTheme.colors.mobileTimeline.chunks.recording
+
+            // Motion or Objects chunks.
+            Timeline.ChunkBar
+            {
+                id: eventChunks
+
+                objectName: "eventChunks"
+
+                anchors.fill: parent
+                mirrored: true //< Time goes upward.
+
+                chunks:
+                {
+                    switch (timeline.objectsType)
+                    {
+                        case Timeline.ObjectsLoader.ObjectsType.motion:
+                            return motionChunkProvider.chunks
+
+                        case Timeline.ObjectsLoader.ObjectsType.analytics:
+                            return objectsChunkProvider.chunks
+
+                        case Timeline.ObjectsLoader.ObjectsType.bookmarks:
+                            return objects.bookmarkChunks
+                    }
+
+                    console.assert(false, `Unknown objectsType (${timeline.objectsType})`)
+                    return []
+                }
+
+                startTimeMs: timeline.startTimeMs
+                durationMs: timeline.durationMs
+
+                backgroundColor: "transparent"
+
+                chunkColor:
+                {
+                    switch (timeline.objectsType)
+                    {
+                        case Timeline.ObjectsLoader.ObjectsType.motion:
+                            return ColorTheme.colors.mobileTimeline.chunks.motion
+
+                        case Timeline.ObjectsLoader.ObjectsType.analytics:
+                            return ColorTheme.colors.mobileTimeline.chunks.analytics
+
+                        default:
+                            return ColorTheme.colors.mobileTimeline.chunks.bookmarks
+                    }
+                }
+
+                Item
+                {
+                    id: chunkPreloaders
+
+                    anchors.fill: parent
+                    clip: true
+
+                    AnimatedStripePattern
+                    {
+                        id: initialLoadingIndicator
+
+                        active: color.a > 0.0
+                        anchors.fill: chunkPreloaders
+
+                        backgroundColor: recordingChunks.backgroundColor
+
+                        color:
+                        {
+                            if (objects.hasContent === false)
+                                return "transparent"
+
+                            if (timeline.chunkProvider.loading)
+                                return ColorTheme.colors.mobileTimeline.chunks.lastSecond
+
+                            if (timeline.objectsType === Timeline.ObjectsLoader.ObjectsType.motion
+                                && timeline.chunkProvider.loadingMotion)
+                            {
+                                return ColorTheme.colors.mobileTimeline.chunks.motion
+                            }
+
+                            if (timeline.objectsType
+                                    === Timeline.ObjectsLoader.ObjectsType.analytics
+                                && timeline.chunkProvider.loadingAnalytics)
+                            {
+                                return ColorTheme.colors.mobileTimeline.chunks.analytics
+                            }
+
+                            return "transparent"
+                        }
+                    }
+
+                    AnimatedStripePattern
+                    {
+                        id: lastSecondsIndicator
+
+                        readonly property real kLastSecondsDurationMs: 3000
+
+                        color: ColorTheme.colors.mobileTimeline.chunks.lastSecond
+                        width: parent.width
+
+                        active: !initialLoadingIndicator.active
+
+                        // Update height each animation step when animated parameter t changes.
+                        height: t, Math.max(0, timeScale.timeToPosition(
+                            NxGlobals.syncNowMs() - kLastSecondsDurationMs))
+                    }
+
+                    // This container is further populated by reparenting preloader delegates from
+                    // `objects` Timeline.ObjectsList.
+                }
+            }
         }
 
         TypedChunkProvider
@@ -533,115 +646,6 @@ Rectangle
 
             sourceProvider: timeline.chunkProvider
             contentType: ChunkProvider.RecordingContent
-        }
-
-        // Motion or Objects chunks.
-        Timeline.ChunkBar
-        {
-            id: eventChunks
-
-            objectName: "eventChunks"
-
-            anchors.fill: recordingChunks
-            mirrored: timeScale.direction === VerticalTimeScale.Upward
-
-            chunks:
-            {
-                switch (timeline.objectsType)
-                {
-                    case Timeline.ObjectsLoader.ObjectsType.motion:
-                        return motionChunkProvider.chunks
-
-                    case Timeline.ObjectsLoader.ObjectsType.analytics:
-                        return objectsChunkProvider.chunks
-
-                    case Timeline.ObjectsLoader.ObjectsType.bookmarks:
-                        return objects.bookmarkChunks
-                }
-
-                console.assert(false, `Unknown objectsType (${timeline.objectsType})`)
-                return []
-            }
-
-            startTimeMs: timeline.startTimeMs
-            durationMs: timeline.durationMs
-
-            backgroundColor: "transparent"
-
-            chunkColor:
-            {
-                switch (timeline.objectsType)
-                {
-                    case Timeline.ObjectsLoader.ObjectsType.motion:
-                        return ColorTheme.colors.mobileTimeline.chunks.motion
-
-                    case Timeline.ObjectsLoader.ObjectsType.analytics:
-                        return ColorTheme.colors.mobileTimeline.chunks.analytics
-
-                    default:
-                        return ColorTheme.colors.mobileTimeline.chunks.bookmarks
-                }
-            }
-
-            Item
-            {
-                id: chunkPreloaders
-
-                anchors.fill: eventChunks
-                clip: true
-
-                AnimatedStripePattern
-                {
-                    id: initialLoadingIndicator
-
-                    active: color.a > 0.0
-                    anchors.fill: chunkPreloaders
-
-                    backgroundColor: recordingChunks.backgroundColor
-
-                    color:
-                    {
-                        if (objects.hasContent === false)
-                            return "transparent"
-
-                        if (timeline.chunkProvider.loading)
-                            return ColorTheme.colors.mobileTimeline.chunks.lastSecond
-
-                        if (timeline.objectsType === Timeline.ObjectsLoader.ObjectsType.motion
-                            && timeline.chunkProvider.loadingMotion)
-                        {
-                            return ColorTheme.colors.mobileTimeline.chunks.motion
-                        }
-
-                        if (timeline.objectsType === Timeline.ObjectsLoader.ObjectsType.analytics
-                            && timeline.chunkProvider.loadingAnalytics)
-                        {
-                            return ColorTheme.colors.mobileTimeline.chunks.analytics
-                        }
-
-                        return "transparent"
-                    }
-                }
-
-                AnimatedStripePattern
-                {
-                    id: lastSecondsIndicator
-
-                    readonly property real kLastSecondsDurationMs: 3000
-
-                    color: ColorTheme.colors.mobileTimeline.chunks.lastSecond
-                    width: recordingChunks.width
-
-                    active: !initialLoadingIndicator.active
-
-                    // Update height each animation step when animated parameter t changes.
-                    height: t, Math.max(0,
-                        timeScale.timeToPosition(NxGlobals.syncNowMs() - kLastSecondsDurationMs))
-                }
-
-                // This container is further populated by reparenting preloader delegates from
-                // `objects` Timeline.ObjectsList.
-            }
         }
 
         TypedChunkProvider
@@ -662,47 +666,19 @@ Rectangle
             enabled: timeline.objectsType === Timeline.ObjectsLoader.ObjectsType.analytics
         }
 
-        Timeline.TimeMarkersLayer
+        // Scrolls the timeline when a time marker is dragged close to the edges.
+        Timeline.EdgeScroller
         {
-            id: timeMarkers
-
-            anchors.fill: content
-            z: 1
-
             timeScale: timeScale
-            lineParent: content
 
-            positionMs: timeline.positionMs
-            positionAtLive: timeline.positionAtLive
-            windowAtLive: timeline.windowAtLive
+            // Not while the marker is only pressed, e.g. held near an edge.
+            active: timeMarkers.positioning && timeMarkers.dragging
+            scenePosition: timeMarkers.dragScenePosition
+            outset: timeline.mode === DataTimeline.Fullscreen ? 0 : 64
+            inset: timeline.mode === DataTimeline.Fullscreen ? 64 : (timeMarkers.markerHeight / 2)
 
-            // Not while a gesture is already in progress on the timeline.
-            interactive: timeline.interactive && !tapHandler.pressed && !dragHandler.active
-                && !pinchHandler.active
-
-            pullInEnabled: timeline.pullInEnabled
-            pullInThreshold: timeline.pullInThreshold
-
-            markerWidth: timeScale.width - recordingChunks.width
-            externalMarkerHeight: header.height
-
-            onPressedChanged:
-            {
-                if (timeMarkers.pressed)
-                    content.cancelAnimations()
-            }
-
-            onPositioningChanged:
-            {
-                if (timeMarkers.positioning)
-                    proximityScrollHelper.lastTimeMs = NxGlobals.syncNowMs()
-            }
-
-            onPositionRequested: (timeMs) =>
-                timeline.setPosition(timeMs)
-
-            onScrollRequested: (timeMs) =>
-                timeline.scrollTo(timeMs)
+            onScrollRequested: (startTimeMs) =>
+                content.setWindowStart(startTimeMs)
         }
 
         // Seeks new position when the timeline area is tapped outside of the time markers.
@@ -719,7 +695,7 @@ Rectangle
             onTapped: (point) =>
             {
                 content.cancelAnimations()
-                timeScale.setPosition(point.position.y)
+                timeMarkers.seek(point.scenePosition)
             }
         }
 
@@ -745,7 +721,7 @@ Rectangle
             {
                 if (kineticScroll.state === KineticAnimation.Running || draggingTimeline)
                 {
-                    timeScale.setStartTimeMs(startTimeMs + (timeScale.millisecondsPerPixel
+                    content.setWindowStart(startTimeMs + (timeScale.millisecondsPerPixel
                         * (y - kineticScroll.startPosition.y)))
                 }
             }
@@ -809,11 +785,11 @@ Rectangle
             dragThreshold: 1
 
             onScaleChanged: (delta) =>
-                timeScale.zoom(1.0 / delta, centroid.position.y)
+                timeline.zoom(1.0 / delta, timeScale.positionToTime(centroid.position.y))
 
             onTranslationChanged: (delta) =>
             {
-                timeScale.setStartTimeMs(timeScale.startTimeMs
+                content.setWindowStart(timeScale.startTimeMs
                     + delta.y * timeScale.millisecondsPerPixel)
             }
 
@@ -827,8 +803,13 @@ Rectangle
         // Zooms the timeline.
         WheelHandler
         {
+            id: wheelHandler
+
             onWheel: (wheel) =>
-                timeScale.zoom(Math.pow(2.0, -wheel.angleDelta.y / 1200.0), wheel.y)
+            {
+                timeline.zoom(Math.pow(2.0, -wheel.angleDelta.y / 1200.0),
+                    timeScale.positionToTime(wheel.y))
+            }
         }
 
         NumberAnimation
@@ -860,6 +841,44 @@ Rectangle
             target: timeScale
             property: "durationMs"
         }
+    }
+
+    // Over the whole timeline, the header included, so the markers are inside of it.
+    Timeline.TimeMarkersLayer
+    {
+        id: timeMarkers
+
+        anchors.fill: timeline
+
+        timeScale: timeScale
+
+        positionMs: timeline.positionMs
+        positionAtLive: timeline.positionAtLive
+        windowAtLive: timeline.windowAtLive
+
+        // Not while a gesture is already in progress on the timeline.
+        interactive: timeline.interactive && !tapHandler.pressed && !dragHandler.active
+            && !pinchHandler.active
+
+        pullInEnabled: timeline.pullInEnabled
+        pullInThreshold: timeline.pullInThreshold
+
+        markerWidth: timeScale.width - chunkBarArea.width
+        externalMarkerHeight: header.height
+
+        preciseExternalMarker: timeline.mode !== DataTimeline.Fullscreen
+
+        onPressedChanged:
+        {
+            if (timeMarkers.pressed)
+                content.cancelAnimations()
+        }
+
+        onPositionRequested: (timeMs) =>
+            timeline.setPosition(timeMs)
+
+        onScrollRequested: (timeMs) =>
+            timeline.scrollTo(timeMs)
     }
 
     // When the archive data becomes available for each opened camera:
@@ -931,8 +950,6 @@ Rectangle
 
             if (timeline.positionAtLive)
                 timeline.positionMs = nowMs
-            else if (timeMarkers.positioning)
-                proximityScrollHelper.scrollByTimeMarker(nowMs)
 
             if (timeline.windowAtLive)
             {
