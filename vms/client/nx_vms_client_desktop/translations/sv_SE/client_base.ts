@@ -2557,10 +2557,6 @@ Licensnyckel: %2</translation>
       <translation>Bekräftar serverns tillgänglighet.</translation>
     </message>
     <message>
-      <source>Evaluating media stream for errors.</source>
-      <translation>Utvärderar medieström för fel.</translation>
-    </message>
-    <message>
       <source>Diagnostics for device %1</source>
       <translation>Diagnostik för enhet %1</translation>
     </message>
@@ -2585,12 +2581,28 @@ Licensnyckel: %2</translation>
       <translation>Bekräftar kameran är tillgänglig.</translation>
     </message>
     <message>
-      <source>Confirming target device provides media stream.</source>
-      <translation>Bekräftar målenheten ger media stream.</translation>
+      <source>Confirming target device provides primary media stream.</source>
+      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
     </message>
     <message>
-      <source>Confirming target camera provides media stream.</source>
-      <translation>Bekräftar att kamera ger media ström.</translation>
+      <source>Confirming target camera provides primary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides primary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target device provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target camera provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>
@@ -2603,10 +2615,6 @@ Licensnyckel: %2</translation>
     <message>
       <source>Confirming I/O module is accessible.</source>
       <translation>Bekräftar att I/O-modul är tillgänglig.</translation>
-    </message>
-    <message>
-      <source>Confirming target I/O module provides media stream.</source>
-      <translation>Bekräftar att I/O enheten ger media ström.</translation>
     </message>
     <message>
       <source>Diagnostics complete</source>

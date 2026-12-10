@@ -2584,10 +2584,6 @@ License Key: %2</translation>
       <translation>מוודא זמינות שרת.</translation>
     </message>
     <message>
-      <source>Evaluating media stream for errors.</source>
-      <translation>מבצע הערכת טעויות בזרמי המדיה.</translation>
-    </message>
-    <message>
       <source>Diagnostics for device %1</source>
       <translation>אבחון להתקן %1</translation>
     </message>
@@ -2612,12 +2608,28 @@ License Key: %2</translation>
       <translation>מוודא שהמצלמה נגישה.</translation>
     </message>
     <message>
-      <source>Confirming target device provides media stream.</source>
-      <translation>מוודא שההתקן מספק תזרים מדיה.</translation>
+      <source>Confirming target device provides primary media stream.</source>
+      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
     </message>
     <message>
-      <source>Confirming target camera provides media stream.</source>
-      <translation>מוודא שהמצלמה מספקת תזרים מדיה.</translation>
+      <source>Confirming target camera provides primary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides primary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target device provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target camera provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>
@@ -2630,10 +2642,6 @@ License Key: %2</translation>
     <message>
       <source>Confirming I/O module is accessible.</source>
       <translation>מוודא שמודול הקלט/פלט נגיש.</translation>
-    </message>
-    <message>
-      <source>Confirming target I/O module provides media stream.</source>
-      <translation>מוודא שמודול הקלט/פלט ביעד מספק תזרים מדיה.</translation>
     </message>
     <message>
       <source>Diagnostics complete</source>

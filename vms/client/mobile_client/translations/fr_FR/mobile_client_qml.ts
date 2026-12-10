@@ -1659,6 +1659,13 @@
     </message>
   </context>
   <context>
+    <name>UiController</name>
+    <message>
+      <source>Failed to access organization</source>
+      <translation>Impossible d'accéder à l'organisation</translation>
+    </message>
+  </context>
+  <context>
     <name>UnknownSslCertificateDialog</name>
     <message>
       <source>Cancel</source>

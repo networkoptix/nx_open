@@ -1663,6 +1663,13 @@
     </message>
   </context>
   <context>
+    <name>UiController</name>
+    <message>
+      <source>Failed to access organization</source>
+      <translation>فشل الوصول إلى المؤسسة</translation>
+    </message>
+  </context>
+  <context>
     <name>UnknownSslCertificateDialog</name>
     <message>
       <source>Cancel</source>

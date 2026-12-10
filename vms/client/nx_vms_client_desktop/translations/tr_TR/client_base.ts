@@ -2556,10 +2556,6 @@ License Key: %2</source>
       <translation>Sunucu Kullanılabilirliği Doğrulanıyor.</translation>
     </message>
     <message>
-      <source>Evaluating media stream for errors.</source>
-      <translation>Hatalar İçin Medya Akışı Değerlendiriliyor.</translation>
-    </message>
-    <message>
       <source>Diagnostics for device %1</source>
       <translation>%1 Aygıtı İçin Tanılamalar</translation>
     </message>
@@ -2584,12 +2580,28 @@ License Key: %2</source>
       <translation>Kamera Erişilebilirliği Doğrulanıyor.</translation>
     </message>
     <message>
-      <source>Confirming target device provides media stream.</source>
-      <translation>Hedef Aygıtın Medya Akışı Sağlayabilirliği Doğrulanıyor.</translation>
+      <source>Confirming target device provides primary media stream.</source>
+      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
     </message>
     <message>
-      <source>Confirming target camera provides media stream.</source>
-      <translation>Hedef Kameranın Medya Akışı Sağlayabilirliği Doğrulanıyor.</translation>
+      <source>Confirming target camera provides primary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides primary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target device provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target camera provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>
@@ -2602,10 +2614,6 @@ License Key: %2</source>
     <message>
       <source>Confirming I/O module is accessible.</source>
       <translation>I/O Modül Erişilebilirliği Doğrulanıyor.</translation>
-    </message>
-    <message>
-      <source>Confirming target I/O module provides media stream.</source>
-      <translation>Hedef I/O Modülün Medya Akışı Sağlayabilirliği Doğrulanıyor.</translation>
     </message>
     <message>
       <source>Diagnostics complete</source>

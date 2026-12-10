@@ -1658,6 +1658,13 @@
     </message>
   </context>
   <context>
+    <name>UiController</name>
+    <message>
+      <source>Failed to access organization</source>
+      <translation>組織へのアクセスに失敗しました</translation>
+    </message>
+  </context>
+  <context>
     <name>UnknownSslCertificateDialog</name>
     <message>
       <source>Cancel</source>

@@ -2530,10 +2530,6 @@ License Key: %2</translation>
       <translation>การตรวจสอบความพร้อมของเซิร์ฟเวอร์.</translation>
     </message>
     <message>
-      <source>Evaluating media stream for errors.</source>
-      <translation>ตรวจสอบข้อผิดพลาดสำหรับการสตรีม.</translation>
-    </message>
-    <message>
       <source>Diagnostics for device %1</source>
       <translation>การตรวจสอบ อุปกรณ์ %1</translation>
     </message>
@@ -2558,12 +2554,28 @@ License Key: %2</translation>
       <translation>ยืนยันกล้องสามารถเข้าถึงได้.</translation>
     </message>
     <message>
-      <source>Confirming target device provides media stream.</source>
-      <translation>ยืนยันอุปกรณ์ที่จัดเตรียมให้ มีเดียสตรีม.</translation>
+      <source>Confirming target device provides primary media stream.</source>
+      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
     </message>
     <message>
-      <source>Confirming target camera provides media stream.</source>
-      <translation>ยืนยันอุปกล้องที่จัดเตรียมให้ มีเดียสตรีม.</translation>
+      <source>Confirming target camera provides primary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides primary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target device provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target camera provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>
@@ -2576,10 +2588,6 @@ License Key: %2</translation>
     <message>
       <source>Confirming I/O module is accessible.</source>
       <translation>ยืนยันโมดูล I/O สามารถเข้าถึงได้.</translation>
-    </message>
-    <message>
-      <source>Confirming target I/O module provides media stream.</source>
-      <translation>ยืนยันเป้าหมายโมดูล I/O ให้ สตรีม.</translation>
     </message>
     <message>
       <source>Diagnostics complete</source>

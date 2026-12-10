@@ -2557,10 +2557,6 @@ License Key: %2</translation>
       <translation>Palvelimen saatavuuden vahvistaminen.</translation>
     </message>
     <message>
-      <source>Evaluating media stream for errors.</source>
-      <translation>Mediastreamin arviointi virheiden varalta.</translation>
-    </message>
-    <message>
       <source>Diagnostics for device %1</source>
       <translation>Laitteen %1 diagnostiikka</translation>
     </message>
@@ -2585,12 +2581,28 @@ License Key: %2</translation>
       <translation>Vahvistetetaan, että kamera on käytettävissä.</translation>
     </message>
     <message>
-      <source>Confirming target device provides media stream.</source>
-      <translation>Vahvistetaan, että kohde laite lähettää mediastreamia.</translation>
+      <source>Confirming target device provides primary media stream.</source>
+      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
     </message>
     <message>
-      <source>Confirming target camera provides media stream.</source>
-      <translation>Vahvistetaan, että kohde kamera lähettää mediastreamia.</translation>
+      <source>Confirming target camera provides primary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides primary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target device provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target camera provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>
@@ -2603,10 +2615,6 @@ License Key: %2</translation>
     <message>
       <source>Confirming I/O module is accessible.</source>
       <translation>Vahvistetaan, että I/O-moduuli on käytettävissä.</translation>
-    </message>
-    <message>
-      <source>Confirming target I/O module provides media stream.</source>
-      <translation>Vahvistetaan, että I/O-moduuli lähettää mediastreamia.</translation>
     </message>
     <message>
       <source>Diagnostics complete</source>

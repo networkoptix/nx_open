@@ -2557,10 +2557,6 @@ License Key: %2</translation>
       <translation>S'està confirmant la disponibilitat del servidor.</translation>
     </message>
     <message>
-      <source>Evaluating media stream for errors.</source>
-      <translation>S'està avaluant el flux de suports per detectar errors.</translation>
-    </message>
-    <message>
       <source>Diagnostics for device %1</source>
       <translation>Diagnòstic del dispositiu %1</translation>
     </message>
@@ -2585,12 +2581,28 @@ License Key: %2</translation>
       <translation>S'està confirmant que la càmera és accessible.</translation>
     </message>
     <message>
-      <source>Confirming target device provides media stream.</source>
-      <translation>S'està confirmant que el dispositiu de destinació proporciona un flux de suports.</translation>
+      <source>Confirming target device provides primary media stream.</source>
+      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
     </message>
     <message>
-      <source>Confirming target camera provides media stream.</source>
-      <translation>S'està confirmant que la càmera de destinació proporciona un flux de suports.</translation>
+      <source>Confirming target camera provides primary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides primary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target device provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target camera provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>
@@ -2603,10 +2615,6 @@ License Key: %2</translation>
     <message>
       <source>Confirming I/O module is accessible.</source>
       <translation>S'està confirmant que el mòdul I/O és accessible.</translation>
-    </message>
-    <message>
-      <source>Confirming target I/O module provides media stream.</source>
-      <translation>S'està confirmant que el mòdul I/O de destinació proporciona un flux de suports.</translation>
     </message>
     <message>
       <source>Diagnostics complete</source>

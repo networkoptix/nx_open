@@ -2530,10 +2530,6 @@ Khóa giấy phép: %2</translation>
       <translation>Kiểm tra tính sẵn sàng chủ.</translation>
     </message>
     <message>
-      <source>Evaluating media stream for errors.</source>
-      <translation>Kiểm tra các lỗi dòng phương tiện truyền thông.</translation>
-    </message>
-    <message>
       <source>Diagnostics for device %1</source>
       <translation>Chẩn đoán cho thiết bị %1</translation>
     </message>
@@ -2558,12 +2554,28 @@ Khóa giấy phép: %2</translation>
       <translation>Xác nhận máy ảnh có thể truy cập.</translation>
     </message>
     <message>
-      <source>Confirming target device provides media stream.</source>
-      <translation>Xác nhận thiết bị mục tiêu cung cấp các dòng phương tiện truyền thông.</translation>
+      <source>Confirming target device provides primary media stream.</source>
+      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
     </message>
     <message>
-      <source>Confirming target camera provides media stream.</source>
-      <translation>Xác nhận máy ảnh mục tiêu cung cấp các dòng phương tiện truyền thông.</translation>
+      <source>Confirming target camera provides primary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides primary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target device provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target camera provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>
@@ -2576,10 +2588,6 @@ Khóa giấy phép: %2</translation>
     <message>
       <source>Confirming I/O module is accessible.</source>
       <translation>Khẳng định I/O module có thể truy cập.</translation>
-    </message>
-    <message>
-      <source>Confirming target I/O module provides media stream.</source>
-      <translation>Khẳng định mục tiêu I/O module cung cấp dòng phương tiện truyền thông.</translation>
     </message>
     <message>
       <source>Diagnostics complete</source>

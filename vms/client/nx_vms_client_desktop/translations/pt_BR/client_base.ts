@@ -1050,7 +1050,7 @@
     </message>
     <message>
       <source>Site Administration...</source>
-      <translation type="unfinished">Site Administration...</translation>
+      <translation>Administração do portal...</translation>
     </message>
     <message>
       <source>Site Update...</source>
@@ -1957,7 +1957,7 @@ Chave de licença: %2</translation>
     </message>
     <message>
       <source>Emails</source>
-      <translation type="unfinished">Emails</translation>
+      <translation>Emails</translation>
     </message>
     <message>
       <source>RHI backend</source>
@@ -2557,10 +2557,6 @@ Chave de licença: %2</translation>
       <translation>Confirmando a disponibilidade do servidor.</translation>
     </message>
     <message>
-      <source>Evaluating media stream for errors.</source>
-      <translation>Avaliando o fluxo de mídia em busca de erros.</translation>
-    </message>
-    <message>
       <source>Diagnostics for device %1</source>
       <translation>Diagnósticos do dispositivos %1</translation>
     </message>
@@ -2585,12 +2581,28 @@ Chave de licença: %2</translation>
       <translation>Confirmando que a câmera está acessível.</translation>
     </message>
     <message>
-      <source>Confirming target device provides media stream.</source>
-      <translation>A confirmação do dispositivo de destino fornece fluxo de mídia.</translation>
+      <source>Confirming target device provides primary media stream.</source>
+      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
     </message>
     <message>
-      <source>Confirming target camera provides media stream.</source>
-      <translation>A confirmação da câmera de destino fornece fluxo de mídia.</translation>
+      <source>Confirming target camera provides primary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides primary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target device provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target camera provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>
@@ -2603,10 +2615,6 @@ Chave de licença: %2</translation>
     <message>
       <source>Confirming I/O module is accessible.</source>
       <translation>Confirmando que o módulo de I / O está acessível.</translation>
-    </message>
-    <message>
-      <source>Confirming target I/O module provides media stream.</source>
-      <translation>Confirmando que o módulo I/O de destino fornece fluxo de media.</translation>
     </message>
     <message>
       <source>Diagnostics complete</source>
@@ -2833,7 +2841,7 @@ Chave de licença: %2</translation>
     </message>
     <message>
       <source>The site will be accessible only via local network</source>
-      <translation type="unfinished">The site will be accessible only via local network</translation>
+      <translation>O portal será acessível apenas pela rede local</translation>
     </message>
     <message>
       <source>Existing data (site settings and archive) will be preserved</source>
@@ -4599,7 +4607,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>Shared</source>
-      <translation type="unfinished">Shared</translation>
+      <translation>Compartilhado</translation>
     </message>
     <message>
       <source>Isolated</source>
@@ -4751,7 +4759,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>Path</source>
-      <translation type="unfinished">Path</translation>
+      <translation>Caminho</translation>
     </message>
     <message>
       <source>Type</source>
@@ -4775,7 +4783,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>Shared</source>
-      <translation type="unfinished">Shared</translation>
+      <translation>Compartilhado</translation>
     </message>
     <message>
       <source>Undefined</source>
@@ -4791,7 +4799,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>The storage has different read-write policies across various Servers in the Site</source>
-      <translation type="unfinished">The storage has different read-write policies across various Servers in the Site</translation>
+      <translation>O armazenamento tem políticas de leitura e gravação diferentes nos vários servidores do portal</translation>
     </message>
     <message>
       <source>Click on the icon to see Servers list</source>
@@ -5205,7 +5213,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>Upgrade to Enterprise</source>
-      <translation type="unfinished">Upgrade to Enterprise</translation>
+      <translation>Atualizar para Enterprise</translation>
     </message>
     <message>
       <source>Unlock exclusive features for actionable video intelligence and data-driven operations at scale</source>
@@ -7119,7 +7127,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>Password protected</source>
-      <translation type="unfinished">Password protected</translation>
+      <translation>Protegido por senha</translation>
     </message>
     <message>
       <source>No password protection</source>
@@ -8254,7 +8262,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>Site Administration</source>
-      <translation type="unfinished">Site Administration</translation>
+      <translation>Administração do portal</translation>
     </message>
     <message>
       <source>Maximum number of Devices for the Site is reached</source>
@@ -9556,7 +9564,7 @@ Site performance is degraded.</translation>
     </message>
     <message>
       <source>Merging Sites...</source>
-      <translation type="unfinished">Merging Sites...</translation>
+      <translation>Mesclando portais...</translation>
     </message>
     <message>
       <source>This is the current Site URL.</source>
@@ -10682,7 +10690,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Suspended</source>
-      <translation type="unfinished">Suspended</translation>
+      <translation>Suspenso</translation>
     </message>
     <message>
       <source>Shut down</source>
@@ -10937,7 +10945,7 @@ You can still change quality and FPS directly on the camera.</translation>
     </message>
     <message>
       <source>Encrypting video traffic may significantly increase CPU usage</source>
-      <translation type="unfinished">Encrypting video traffic may significantly increase CPU usage</translation>
+      <translation>A criptografia do tráfego de vídeo aumentará significativamente o uso da CPU</translation>
     </message>
     <message>
       <source>Connection with cameras that do not support HTTPS will be lost</source>
@@ -11956,7 +11964,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>The user with the specified email already has Administrator access via the Channel Partner</source>
-      <translation type="unfinished">The user with the specified email already has Administrator access via the Channel Partner</translation>
+      <translation>O usuário com o email especificado já tem acesso de Administrador por meio do Parceiro de canal</translation>
     </message>
   </context>
   <context>
@@ -12990,7 +12998,7 @@ This web page presented an untrusted certificate. It is not recommended to open 
     </message>
     <message>
       <source>Site</source>
-      <translation type="unfinished">Site</translation>
+      <translation>Portal</translation>
     </message>
     <message numerus="yes">
       <source>Source and %n more Cameras</source>

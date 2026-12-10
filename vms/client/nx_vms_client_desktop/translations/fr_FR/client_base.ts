@@ -2557,10 +2557,6 @@ Clé de licence : %2</translation>
       <translation>Confirmation disponibilité serveur.</translation>
     </message>
     <message>
-      <source>Evaluating media stream for errors.</source>
-      <translation>Évaluation d'erreurs du flux média.</translation>
-    </message>
-    <message>
       <source>Diagnostics for device %1</source>
       <translation>Diagnostics pour périphérique %1</translation>
     </message>
@@ -2585,12 +2581,28 @@ Clé de licence : %2</translation>
       <translation>Confirmation que la caméra est accessible.</translation>
     </message>
     <message>
-      <source>Confirming target device provides media stream.</source>
-      <translation>Confirmation que le périphérique cible fournit un flux média.</translation>
+      <source>Confirming target device provides primary media stream.</source>
+      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
     </message>
     <message>
-      <source>Confirming target camera provides media stream.</source>
-      <translation>Confirmation que la caméra cible fournit un flux média.</translation>
+      <source>Confirming target camera provides primary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides primary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target device provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target camera provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>
@@ -2603,10 +2615,6 @@ Clé de licence : %2</translation>
     <message>
       <source>Confirming I/O module is accessible.</source>
       <translation>Confirmation que le module I/O est accessible.</translation>
-    </message>
-    <message>
-      <source>Confirming target I/O module provides media stream.</source>
-      <translation>Confirmation que le module I/O cible fournit un flux média.</translation>
     </message>
     <message>
       <source>Diagnostics complete</source>

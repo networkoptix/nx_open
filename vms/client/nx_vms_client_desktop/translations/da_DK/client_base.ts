@@ -2557,10 +2557,6 @@ Licensnøgle: %2</translation>
       <translation>Bekræfter server tilgængelighed.</translation>
     </message>
     <message>
-      <source>Evaluating media stream for errors.</source>
-      <translation>Evaluering af medie stream for fejl.</translation>
-    </message>
-    <message>
       <source>Diagnostics for device %1</source>
       <translation>Diagnostik for enhed %1</translation>
     </message>
@@ -2585,12 +2581,28 @@ Licensnøgle: %2</translation>
       <translation>Bekræftelse af kamera er tilgængelig.</translation>
     </message>
     <message>
-      <source>Confirming target device provides media stream.</source>
-      <translation>Bekræfter enhed leverer medie stream.</translation>
+      <source>Confirming target device provides primary media stream.</source>
+      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
     </message>
     <message>
-      <source>Confirming target camera provides media stream.</source>
-      <translation>Bekræfter at kameraet leverer medie stream.</translation>
+      <source>Confirming target camera provides primary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides primary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target device provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target camera provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>
@@ -2603,10 +2615,6 @@ Licensnøgle: %2</translation>
     <message>
       <source>Confirming I/O module is accessible.</source>
       <translation>Bekræfter at I/O-modulet er tilgængeligt.</translation>
-    </message>
-    <message>
-      <source>Confirming target I/O module provides media stream.</source>
-      <translation>Bekræfter at I/O-modulet leverer medie stream.</translation>
     </message>
     <message>
       <source>Diagnostics complete</source>

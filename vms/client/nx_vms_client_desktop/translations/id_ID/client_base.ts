@@ -1264,35 +1264,35 @@
     <name>ExternalLinks</name>
     <message>
       <source>Open external link?</source>
-      <translation type="unfinished">Open external link?</translation>
+      <translation>Buka link eksternal?</translation>
     </message>
     <message>
       <source>This link will open in your web browser:</source>
-      <translation type="unfinished">This link will open in your web browser:</translation>
+      <translation>Link ini akan dibuka di browser web Anda:</translation>
     </message>
     <message>
       <source>Make sure you trust this link before continuing.</source>
-      <translation type="unfinished">Make sure you trust this link before continuing.</translation>
+      <translation>Pastikan Anda mempercayai link ini sebelum melanjutkan.</translation>
     </message>
     <message>
       <source>Open this link?</source>
-      <translation type="unfinished">Open this link?</translation>
+      <translation>Buka link ini?</translation>
     </message>
     <message>
       <source>This link will open the following location outside of the application:</source>
-      <translation type="unfinished">This link will open the following location outside of the application:</translation>
+      <translation>Link ini akan membuka lokasi berikut di luar aplikasi:</translation>
     </message>
     <message>
       <source>Links like this can open files or programs on your computer and may be harmful. Open it only if you recognize this location.</source>
-      <translation type="unfinished">Links like this can open files or programs on your computer and may be harmful. Open it only if you recognize this location.</translation>
+      <translation>Link seperti ini dapat membuka file atau program di komputer Anda dan mungkin berbahaya. Buka hanya jika Anda mengenali lokasi ini.</translation>
     </message>
     <message>
       <source>Open Link</source>
-      <translation type="unfinished">Open Link</translation>
+      <translation>Buka link</translation>
     </message>
     <message>
       <source>Open Anyway</source>
-      <translation type="unfinished">Open Anyway</translation>
+      <translation>Tetap Buka</translation>
     </message>
   </context>
   <context>
@@ -1758,8 +1758,8 @@ Kunci Lisensi: %2</translation>
     <message numerus="yes">
       <source>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</source>
       <comment>Numerus: %n is the number of required categories, 2 or more</comment>
-      <translation type="unfinished">
-        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
+      <translation>
+        <numerusform>Kata sandi harus mengandung setidaknya %n dari berikut ini: huruf kecil, huruf besar, angka, karakter khusus</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -2530,10 +2530,6 @@ Kunci Lisensi: %2</translation>
       <translation>Mengkonfirmasi ketersediaan server.</translation>
     </message>
     <message>
-      <source>Evaluating media stream for errors.</source>
-      <translation>Mengevaluasi media stream untuk error.</translation>
-    </message>
-    <message>
       <source>Diagnostics for device %1</source>
       <translation>Diagnostik untuk perangkat %1</translation>
     </message>
@@ -2558,12 +2554,28 @@ Kunci Lisensi: %2</translation>
       <translation>Mengkonfirmasi kamera dapat diakses.</translation>
     </message>
     <message>
-      <source>Confirming target device provides media stream.</source>
-      <translation>Mengkonfirmasi perangkat target menyediakan media stream.</translation>
+      <source>Confirming target device provides primary media stream.</source>
+      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
     </message>
     <message>
-      <source>Confirming target camera provides media stream.</source>
-      <translation>Mengkonfirmasi kamera target menyediakan media stream.</translation>
+      <source>Confirming target camera provides primary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides primary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target device provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target camera provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>
@@ -2576,10 +2588,6 @@ Kunci Lisensi: %2</translation>
     <message>
       <source>Confirming I/O module is accessible.</source>
       <translation>Mengkonfirmasi modul I/O dapat diakses.</translation>
-    </message>
-    <message>
-      <source>Confirming target I/O module provides media stream.</source>
-      <translation>Mengkonfirmasi modul I/O target menyediakan media stream.</translation>
     </message>
     <message>
       <source>Diagnostics complete</source>
@@ -7483,7 +7491,7 @@ Jika Anda bermaksud memindahkan data analitik ke lokasi penyimpanan lain, harap 
     </message>
     <message>
       <source>Waiting for the camera to finish processing analytics settings.</source>
-      <translation type="unfinished">Waiting for the camera to finish processing analytics settings.</translation>
+      <translation>Menunggu kamera selesai memproses pengaturan analitik.</translation>
     </message>
     <message numerus="yes">
       <source>Changes to the following %n devices are not saved:</source>
@@ -10637,20 +10645,20 @@ Anda masih dapat mengubah kualitas dan FPS langsung di kamera.</translation>
     <message>
       <source>Objects
  + Lo-Res</source>
-      <translation type="unfinished">Objects
- + Lo-Res</translation>
+      <translation>Objek
+ + Resolusi Rendah</translation>
     </message>
     <message>
       <source>Motion, Objects
  + Lo-Res</source>
-      <translation type="unfinished">Motion, Objects
- + Lo-Res</translation>
+      <translation>Gerakan, Objek
+ + Resolusi Rendah</translation>
     </message>
     <message>
       <source>Motion
  + Lo-Res</source>
-      <translation type="unfinished">Motion
- + Lo-Res</translation>
+      <translation>Gerakan
+ + Resolusi Rendah</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected I/O modules</source>

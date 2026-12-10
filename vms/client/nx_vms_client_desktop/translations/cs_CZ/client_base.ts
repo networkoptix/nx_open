@@ -2611,10 +2611,6 @@ License Key: %2</translation>
       <translation>Potvrzení dostupnosti serveru.</translation>
     </message>
     <message>
-      <source>Evaluating media stream for errors.</source>
-      <translation>Vyhodnocování chyb media streamu.</translation>
-    </message>
-    <message>
       <source>Diagnostics for device %1</source>
       <translation>Diagnostika zařízení %1</translation>
     </message>
@@ -2639,12 +2635,28 @@ License Key: %2</translation>
       <translation>Potvrzená kamera je dostupná.</translation>
     </message>
     <message>
-      <source>Confirming target device provides media stream.</source>
-      <translation>Potvrzené cílové zařízení poskytuje media stream.</translation>
+      <source>Confirming target device provides primary media stream.</source>
+      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
     </message>
     <message>
-      <source>Confirming target camera provides media stream.</source>
-      <translation>Potvrzené cílová kamera poskytuje media stream.</translation>
+      <source>Confirming target camera provides primary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides primary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target device provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target camera provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>
@@ -2657,10 +2669,6 @@ License Key: %2</translation>
     <message>
       <source>Confirming I/O module is accessible.</source>
       <translation>Potvrzený I/O modul je dostupný.</translation>
-    </message>
-    <message>
-      <source>Confirming target I/O module provides media stream.</source>
-      <translation>Potvrzené cílový I/O modul poskytuje media stream.</translation>
     </message>
     <message>
       <source>Diagnostics complete</source>

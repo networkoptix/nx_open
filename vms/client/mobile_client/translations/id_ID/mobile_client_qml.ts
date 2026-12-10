@@ -820,7 +820,7 @@
     </message>
     <message>
       <source>Organization Structure</source>
-      <translation type="unfinished">Organization Structure</translation>
+      <translation>Struktur Organisasi</translation>
     </message>
     <message>
       <source>Log In</source>
@@ -1048,11 +1048,11 @@
     </message>
     <message>
       <source>Last 3 months</source>
-      <translation type="unfinished">Last 3 months</translation>
+      <translation>3 bulan terakhir</translation>
     </message>
     <message>
       <source>Last 12 months</source>
-      <translation type="unfinished">Last 12 months</translation>
+      <translation>12 bulan terakhir</translation>
     </message>
     <message>
       <source>Month to date</source>
@@ -1655,6 +1655,13 @@
     <message>
       <source>There isn&apos;t enough screen space. Resize the window or use a larger screen.</source>
       <translation>Ruang&apos; layar tidak mencukupi. Ubah ukuran jendela atau gunakan layar yang lebih besar.</translation>
+    </message>
+  </context>
+  <context>
+    <name>UiController</name>
+    <message>
+      <source>Failed to access organization</source>
+      <translation>Gagal mengakses organisasi</translation>
     </message>
   </context>
   <context>

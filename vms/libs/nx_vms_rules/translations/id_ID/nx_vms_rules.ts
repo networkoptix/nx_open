@@ -236,7 +236,7 @@
     </message>
     <message>
       <source>Unexpected field &quot;%1&quot;</source>
-      <translation type="unfinished">Unexpected field &quot;%1&quot;</translation>
+      <translation>Field &quot;%1&quot; tidak terduga</translation>
     </message>
     <message>
       <source>Event: %1 is not registered</source>
@@ -1218,7 +1218,7 @@
     </message>
     <message>
       <source>Archive Index Damaged at %1</source>
-      <translation type="unfinished">Archive Index Damaged at %1</translation>
+      <translation>Indeks Arsip Rusak di %1</translation>
     </message>
     <message>
       <source>HDD/SSD disk &quot;%1&quot; is full. Disk contains too much data that is not managed by VMS.</source>
@@ -1298,7 +1298,7 @@
     </message>
     <message>
       <source>The archive index on &quot;%1&quot; is damaged. The recordings on this storage will be indexed again. Check the storage for errors.</source>
-      <translation type="unfinished">The archive index on &quot;%1&quot; is damaged. The recordings on this storage will be indexed again. Check the storage for errors.</translation>
+      <translation>Indeks arsip pada &quot;%1&quot; rusak. Rekaman pada penyimpanan ini akan diindeks ulang. Periksa penyimpanan untuk mengetahui adanya kesalahan.</translation>
     </message>
   </context>
   <context>

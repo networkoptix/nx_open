@@ -2557,10 +2557,6 @@ License Key: %2</translation>
       <translation>Bevestigen van serverbeschikbaarheid.</translation>
     </message>
     <message>
-      <source>Evaluating media stream for errors.</source>
-      <translation>Beoordelen van mediastreams op fouten.</translation>
-    </message>
-    <message>
       <source>Diagnostics for device %1</source>
       <translation>Diagnose voor apparaat %1</translation>
     </message>
@@ -2585,12 +2581,28 @@ License Key: %2</translation>
       <translation>Bevestigen dat de camera toegankelijk is.</translation>
     </message>
     <message>
-      <source>Confirming target device provides media stream.</source>
-      <translation>Bevestiging dat het doelapparaat een mediastream levert.</translation>
+      <source>Confirming target device provides primary media stream.</source>
+      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
     </message>
     <message>
-      <source>Confirming target camera provides media stream.</source>
-      <translation>Bevestiging dat de camera een mediastream levert.</translation>
+      <source>Confirming target camera provides primary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides primary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target device provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target camera provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>
@@ -2603,10 +2615,6 @@ License Key: %2</translation>
     <message>
       <source>Confirming I/O module is accessible.</source>
       <translation>De I/O module is nu toegankelijk.</translation>
-    </message>
-    <message>
-      <source>Confirming target I/O module provides media stream.</source>
-      <translation>De I/O module levert nu een mediastream.</translation>
     </message>
     <message>
       <source>Diagnostics complete</source>

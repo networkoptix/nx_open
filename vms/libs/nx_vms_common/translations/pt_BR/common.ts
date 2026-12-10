@@ -167,7 +167,7 @@
     </message>
     <message>
       <source>Viewers</source>
-      <translation type="unfinished">Viewers</translation>
+      <translation>Visualizadores</translation>
     </message>
     <message>
       <source>Live Viewers</source>
@@ -1685,7 +1685,7 @@
     </message>
     <message>
       <source>Cloud Site ID.</source>
-      <translation type="unfinished">Cloud Site ID.</translation>
+      <translation>ID do portal em nuvem.</translation>
     </message>
     <message>
       <source>Cloud authorization key.</source>

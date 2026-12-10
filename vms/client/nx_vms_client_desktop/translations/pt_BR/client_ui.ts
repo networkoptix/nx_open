@@ -389,7 +389,7 @@
     </message>
     <message>
       <source>Stop Sharing</source>
-      <translation type="unfinished">Stop Sharing</translation>
+      <translation>Parar compartilhamento</translation>
     </message>
     <message>
       <source>Close</source>
@@ -408,7 +408,7 @@
     </message>
     <message>
       <source>Lifetime</source>
-      <translation type="unfinished">Lifetime</translation>
+      <translation>Vitalício</translation>
     </message>
     <message>
       <source>Password protection</source>
@@ -1229,7 +1229,7 @@
     <name>GeneralSystemAdministrationWidget</name>
     <message>
       <source>Site Settings</source>
-      <translation type="unfinished">Site Settings</translation>
+      <translation>Configurações do portal</translation>
     </message>
   </context>
   <context>
@@ -2009,7 +2009,7 @@ and click on the &quot;Search&quot; button</translation>
     <name>QnSystemAdministrationDialog</name>
     <message>
       <source>Site Administration</source>
-      <translation type="unfinished">Site Administration</translation>
+      <translation>Administração do portal</translation>
     </message>
   </context>
   <context>

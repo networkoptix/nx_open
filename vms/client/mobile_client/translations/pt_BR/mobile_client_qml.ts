@@ -467,7 +467,7 @@
     </message>
     <message>
       <source>Try changing the search parameters</source>
-      <translation type="unfinished">Try changing the search parameters</translation>
+      <translation>Tente mudar os parâmetros de pesquisa</translation>
     </message>
     <message>
       <source>No New Notifications</source>
@@ -706,21 +706,21 @@
     <name>MoveOnTapBanner</name>
     <message>
       <source>Tap anywhere on video to center view there</source>
-      <translation type="unfinished">Tap anywhere on video to center view there</translation>
+      <translation>Toque em qualquer lugar do vídeo para centralizar a visualização</translation>
     </message>
   </context>
   <context>
     <name>MoveOnTapPage</name>
     <message>
       <source>Tap anywhere on video to center view there</source>
-      <translation type="unfinished">Tap anywhere on video to center view there</translation>
+      <translation>Toque em qualquer lugar do vídeo para centralizar a visualização</translation>
     </message>
   </context>
   <context>
     <name>Notification</name>
     <message>
       <source>Show more</source>
-      <translation type="unfinished">Show more</translation>
+      <translation>Mostrar mais</translation>
     </message>
     <message>
       <source>No data</source>
@@ -1057,7 +1057,7 @@
     </message>
     <message>
       <source>Month to date</source>
-      <translation type="unfinished">Month to date</translation>
+      <translation>Mês até agora</translation>
     </message>
     <message>
       <source>Quarter to date</source>
@@ -1251,7 +1251,7 @@
     </message>
     <message>
       <source>Try changing the search parameters</source>
-      <translation type="unfinished">Try changing the search parameters</translation>
+      <translation>Tente mudar os parâmetros de pesquisa</translation>
     </message>
     <message>
       <source>No Organizations</source>
@@ -1275,7 +1275,7 @@
     </message>
     <message>
       <source>Partners</source>
-      <translation type="unfinished">Partners</translation>
+      <translation>Parceiros</translation>
     </message>
     <message>
       <source>No Sites</source>
@@ -1333,7 +1333,7 @@
     <name>ShareAction</name>
     <message>
       <source>Shared</source>
-      <translation type="unfinished">Shared</translation>
+      <translation>Compartilhado</translation>
     </message>
     <message>
       <source>Share</source>
@@ -1404,7 +1404,7 @@
     </message>
     <message>
       <source>Sharing</source>
-      <translation type="unfinished">Sharing</translation>
+      <translation>Compartilhando</translation>
     </message>
     <message>
       <source>Share Link</source>
@@ -1466,7 +1466,7 @@
     </message>
     <message>
       <source>Try changing the search parameters</source>
-      <translation type="unfinished">Try changing the search parameters</translation>
+      <translation>Tente mudar os parâmetros de pesquisa</translation>
     </message>
     <message>
       <source>Cloud</source>
@@ -1501,11 +1501,11 @@
     </message>
     <message>
       <source>SUSPENDED</source>
-      <translation type="unfinished">SUSPENDED</translation>
+      <translation>SUSPENSO</translation>
     </message>
     <message>
       <source>SHUTDOWN</source>
-      <translation type="unfinished">SHUTDOWN</translation>
+      <translation>DESLIGAR</translation>
     </message>
     <message>
       <source>PENDING</source>
@@ -1656,6 +1656,13 @@
     <message>
       <source>There isn&apos;t enough screen space. Resize the window or use a larger screen.</source>
       <translation type="unfinished">There isn&apos;t enough screen space. Resize the window or use a larger screen.</translation>
+    </message>
+  </context>
+  <context>
+    <name>UiController</name>
+    <message>
+      <source>Failed to access organization</source>
+      <translation>Falha ao acessar a organização</translation>
     </message>
   </context>
   <context>

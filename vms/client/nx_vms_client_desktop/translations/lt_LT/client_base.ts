@@ -2611,10 +2611,6 @@ Licencijos raktas: %2</translation>
       <translation>Serverio prieinamumo patvirtinimas.</translation>
     </message>
     <message>
-      <source>Evaluating media stream for errors.</source>
-      <translation>Medijos srauto klaidų vertinimas.</translation>
-    </message>
-    <message>
       <source>Diagnostics for device %1</source>
       <translation>Įrenginio %1 diagnostika</translation>
     </message>
@@ -2639,12 +2635,28 @@ Licencijos raktas: %2</translation>
       <translation>Patvirtinama, kad kamera pasiekiama.</translation>
     </message>
     <message>
-      <source>Confirming target device provides media stream.</source>
-      <translation>Patvirtinamas tikslinis įrenginys, teikiantis medijos srautą.</translation>
+      <source>Confirming target device provides primary media stream.</source>
+      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
     </message>
     <message>
-      <source>Confirming target camera provides media stream.</source>
-      <translation>Patvirtinant tikslinę kamerą, perduodamas medijos srautas.</translation>
+      <source>Confirming target camera provides primary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides primary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target device provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target camera provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>
@@ -2657,10 +2669,6 @@ Licencijos raktas: %2</translation>
     <message>
       <source>Confirming I/O module is accessible.</source>
       <translation>Patvirtinama, kad įvesties / išvesties modulis yra prieinamas.</translation>
-    </message>
-    <message>
-      <source>Confirming target I/O module provides media stream.</source>
-      <translation>Patvirtinamas tikslinio įvesties / išvesties modulio medijos srauto tiekimas.</translation>
     </message>
     <message>
       <source>Diagnostics complete</source>

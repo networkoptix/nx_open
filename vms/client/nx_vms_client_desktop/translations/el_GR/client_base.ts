@@ -2557,10 +2557,6 @@ License Key: %2</source>
       <translation>Επιβεβαίωση διαθεσιμότητας διακομιστή.</translation>
     </message>
     <message>
-      <source>Evaluating media stream for errors.</source>
-      <translation>Έλεγχος της ροής πολυμέσων για σφάλματα.</translation>
-    </message>
-    <message>
       <source>Diagnostics for device %1</source>
       <translation>Διαγνωστικά για τη συσκευή %1</translation>
     </message>
@@ -2585,12 +2581,28 @@ License Key: %2</source>
       <translation>Επιβεβαίωση προσβασιμότητας της κάμερας.</translation>
     </message>
     <message>
-      <source>Confirming target device provides media stream.</source>
-      <translation>Επιβεβαίωση ότι η συσκευή-στόχος παρέχει ροή πολυμέσων.</translation>
+      <source>Confirming target device provides primary media stream.</source>
+      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
     </message>
     <message>
-      <source>Confirming target camera provides media stream.</source>
-      <translation>Η επιβεβαίωση ότι η κάμερα-στόχος παρέχει ροή πολυμέσων.</translation>
+      <source>Confirming target camera provides primary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides primary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target device provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target camera provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>
@@ -2603,10 +2615,6 @@ License Key: %2</source>
     <message>
       <source>Confirming I/O module is accessible.</source>
       <translation>Επιβεβαίωση ότι η μονάδα εισόδου/εξόδου είναι προσβάσιμη.</translation>
-    </message>
-    <message>
-      <source>Confirming target I/O module provides media stream.</source>
-      <translation>Επιβεβαίωση ότι η μονάδα εισόδου/εξόδου προορισμού παρέχει ροή πολυμέσων.</translation>
     </message>
     <message>
       <source>Diagnostics complete</source>

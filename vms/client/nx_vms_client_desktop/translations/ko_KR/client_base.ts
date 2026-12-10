@@ -2530,10 +2530,6 @@ License Key: %2</source>
       <translation>서버 가용성 확인.</translation>
     </message>
     <message>
-      <source>Evaluating media stream for errors.</source>
-      <translation>오류에 대한 미디어 스트림 확인 중.</translation>
-    </message>
-    <message>
       <source>Diagnostics for device %1</source>
       <translation>%1 장치 검사</translation>
     </message>
@@ -2558,12 +2554,28 @@ License Key: %2</source>
       <translation>카메라 연결 확인중.</translation>
     </message>
     <message>
-      <source>Confirming target device provides media stream.</source>
-      <translation>선택된 장치 미디어 스트림 확인중.</translation>
+      <source>Confirming target device provides primary media stream.</source>
+      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
     </message>
     <message>
-      <source>Confirming target camera provides media stream.</source>
-      <translation>선택된 카메라 미디어 스트림 확인중.</translation>
+      <source>Confirming target camera provides primary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides primary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target device provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target camera provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+    </message>
+    <message>
+      <source>Confirming target I/O module provides secondary media stream.</source>
+      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>
@@ -2576,10 +2588,6 @@ License Key: %2</source>
     <message>
       <source>Confirming I/O module is accessible.</source>
       <translation>I/O모듈접속 확인중</translation>
-    </message>
-    <message>
-      <source>Confirming target I/O module provides media stream.</source>
-      <translation>선택된 I/O모듈 영상 확인중</translation>
     </message>
     <message>
       <source>Diagnostics complete</source>
