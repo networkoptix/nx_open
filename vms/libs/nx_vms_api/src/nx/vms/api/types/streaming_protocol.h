@@ -3,6 +3,7 @@
 #pragma once
 
 #include <string>
+#include <string_view>
 
 namespace nx::vms::api {
 
@@ -16,11 +17,20 @@ inline const StreamingProtocol kRtsp = "rtsp";
 /** RTSP over a TLS connection. */
 inline const StreamingProtocol kRtsps = "rtsps";
 
+/**
+ * RTSP tunnelled through HTTPS (RTP/RTSP/HTTPS/TCP in the ONVIF Streaming Spec): RTSP requests
+ * go in a POST connection, responses and interleaved media come in a GET connection.
+ */
+inline const StreamingProtocol kRtspOverHttps = "rtsp-over-https";
+
 /** Whether the protocol protects the media stream from eavesdropping. */
 inline bool isSecure(const StreamingProtocol& protocol)
 {
-    return protocol == kRtsps;
+    return protocol == kRtsps || protocol == kRtspOverHttps;
 }
+
+/** Whether a stream URL with the scheme (case-insensitive) can be opened with the protocol. */
+NX_VMS_API bool isUrlSchemeOf(const StreamingProtocol& protocol, std::string_view scheme);
 
 } // namespace streaming_protocol
 

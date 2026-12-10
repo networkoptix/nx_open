@@ -52,6 +52,7 @@ struct NX_VMS_API CameraMediaCapability
      * Protocols the Device supports but has disabled are not listed. When camera control is
      * allowed, the Server enables a disabled protocol on the Device initialization if the stream
      * security policy would use it (e.g. a secure one if the Site requires secure streaming).
+     * Known values: "rtsp", "rtsps", "rtsp-over-https" (RTSP tunnelled through HTTPS).
      * %example ["rtsp", "rtsps"]
      */
     std::set<StreamingProtocol> streamingProtocols;

@@ -447,6 +447,10 @@ private:
         std::string_view requestName, nx::network::http::HttpHeaders* outHeaders);
     QString parseContentBase(const QString& buffer);
     void setTcpSocket(std::unique_ptr<nx::network::AbstractStreamSocket> socket);
+    bool isSecureUrl() const;
+    bool isTunnel() const;
+    nx::Url requestUrl() const;
+    CameraDiagnostics::Result openTunnel(const nx::Url& url);
     CameraDiagnostics::Result parseErrorResponse(const nx::network::rtsp::RtspResponse& response);
 
     Config m_config;

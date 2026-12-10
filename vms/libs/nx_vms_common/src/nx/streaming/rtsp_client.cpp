@@ -22,6 +22,7 @@ extern "C" {
 #include <nx/network/http/custom_headers.h>
 #include <nx/network/http/http_client.h>
 #include <nx/network/nettools.h>
+#include <nx/network/rtsp/http_tunnel.h>
 #include <nx/network/rtsp/rtsp_types.h>
 #include <nx/network/url/url_parse_helper.h>
 #include <nx/rtp/rtp.h>
@@ -489,14 +490,12 @@ bool QnRtspClient::parseSDP(const QByteArray& response)
 
     m_sdp.parse(QString(response.mid(sdpIndex + 4)));
 
-    // At this moment we do not support different transport for streams, so use first.
-    if (m_sdp.media.size() > 0 && m_sdp.media[0].connectionAddress.isMulticast())
+    // The media of a tunnel is always interleaved into it.
+    if (!isTunnel() && m_sdp.media.size() > 0 && m_sdp.media[0].connectionAddress.isMulticast())
         m_transport = nx::vms::api::RtpTransportType::multicast;
 
-    const bool isSecureScheme =
-        m_url.scheme().toLower() == nx::network::rtsp::kSecureUrlSchemeName;
     for (auto& stream:
-        selectStreamMedia(m_sdp, isSecureScheme, m_isDirectTlsConnection, m_transport))
+        selectStreamMedia(m_sdp, isSecureUrl(), m_isDirectTlsConnection, m_transport))
     {
         auto& track =
             m_sdpTracks.emplace_back(stream.media, this, m_transport, stream.media.serverPort);
@@ -590,6 +589,69 @@ void QnRtspClient::parseRangeHeader(const QString& rangeStr)
     }
 }
 
+bool QnRtspClient::isSecureUrl() const
+{
+    const auto scheme = m_url.scheme().toLower();
+    return scheme == nx::network::rtsp::kSecureUrlSchemeName
+        || scheme == nx::network::http::kSecureUrlSchemeName;
+}
+
+bool QnRtspClient::isTunnel() const
+{
+    return nx::network::http::isUrlScheme(m_url.scheme());
+}
+
+nx::Url QnRtspClient::requestUrl() const
+{
+    if (!isTunnel())
+        return m_url;
+
+    // RTSP inside the tunnel addresses the stream by rtsp://, the HTTP URL addresses the tunnel.
+    nx::Url url = m_url;
+    url.setPort(nx::network::url::getEndpoint(m_url).port);
+    url.setScheme(nx::network::rtsp::kUrlSchemeName);
+    return url;
+}
+
+CameraDiagnostics::Result QnRtspClient::openTunnel(const nx::Url& url)
+{
+    if (m_proxySocket || m_proxyAddress)
+    {
+        NX_DEBUG(this, "RTSP over HTTP can't be used through a proxy: %1", url);
+        return CameraDiagnostics::UnsupportedProtocolResult(url, url.scheme());
+    }
+
+    auto tunnel = nx::network::rtsp::openHttpTunnel(url,
+        m_credentials,
+        nx::network::ssl::kAcceptAnyCertificate,
+        m_tcpConnectionTimeout,
+        m_tcpTimeout);
+    if (!tunnel)
+    {
+        using nx::network::rtsp::HttpTunnelError;
+        const int port = nx::network::url::getEndpoint(url).port;
+        switch (tunnel.error())
+        {
+            case HttpTunnelError::unreachable:
+                return CameraDiagnostics::CannotOpenCameraMediaPortResult(url, port);
+            case HttpTunnelError::connectionLost:
+                return CameraDiagnostics::ConnectionClosedUnexpectedlyResult(url.host(), port);
+            case HttpTunnelError::unauthorized:
+                return CameraDiagnostics::NotAuthorisedResult(url);
+            case HttpTunnelError::notSupported:
+                return CameraDiagnostics::UnsupportedProtocolResult(url, url.scheme());
+        }
+        NX_ASSERT(false, "Unexpected tunnel error %1", static_cast<int>(tunnel.error()));
+        return CameraDiagnostics::UnsupportedProtocolResult(url, url.scheme());
+    }
+
+    setTcpSocket(std::move(*tunnel));
+
+    // The media can only be interleaved into the tunnel.
+    m_transport = nx::vms::api::RtpTransportType::tcp;
+    return CameraDiagnostics::NoErrorResult();
+}
+
 void QnRtspClient::setTcpSocket(std::unique_ptr<nx::network::AbstractStreamSocket> socket)
 {
     NX_MUTEX_LOCKER lock(&m_socketMutex);
@@ -620,14 +682,11 @@ CameraDiagnostics::Result QnRtspClient::open(const nx::Url& url, qint64 startTim
     else
         m_responseAuthenticate.reset();
 
-    bool isSslRequired = false;
-    const auto urlScheme = m_url.scheme().toLower().toUtf8();
-    if (urlScheme == nx::network::rtsp::kUrlSchemeName)
-        isSslRequired = false;
-    else if (urlScheme == nx::network::rtsp::kSecureUrlSchemeName)
-        isSslRequired = true;
-    else
+    if (!isTunnel() && !nx::network::rtsp::isUrlScheme(m_url.scheme()))
+    {
         return CameraDiagnostics::UnsupportedProtocolResult(m_url, m_url.scheme());
+    }
+    const bool isSslRequired = isSecureUrl();
 
     if (!NX_ASSERT(!m_credentials.authToken.isBearerToken() || isSslRequired, "Url: %1", m_url))
     {
@@ -636,7 +695,12 @@ CameraDiagnostics::Result QnRtspClient::open(const nx::Url& url, qint64 startTim
     }
 
     m_isDirectTlsConnection = isSslRequired && !m_proxySocket && !m_proxyAddress;
-    if (m_proxySocket)
+    if (isTunnel())
+    {
+        if (auto result = openTunnel(url); !result)
+            return result;
+    }
+    else if (m_proxySocket)
     {
         setTcpSocket(std::move(m_proxySocket));
     }
@@ -662,7 +726,7 @@ CameraDiagnostics::Result QnRtspClient::open(const nx::Url& url, qint64 startTim
         m_actualTransport = m_transport == nx::vms::api::RtpTransportType::automatic
             ? nx::vms::api::RtpTransportType::tcp
             : m_transport;
-        m_contentBase = m_url.toString();
+        m_contentBase = requestUrl().toString();
         return CameraDiagnostics::NoErrorResult();
     }
 
@@ -734,7 +798,7 @@ QString QnRtspClient::parseContentBase(const QString& response)
         NX_DEBUG(this, "Invalid Content-Location url: [%1], ignore it", contentBase);
     }
 
-    return m_url.toString(); // TODO remove url params?
+    return requestUrl().toString(); // TODO remove url params?
 }
 
 bool QnRtspClient::play(qint64 positionStart, qint64 positionEnd, double scale)
@@ -803,13 +867,12 @@ void QnRtspClient::fillRequestAuthorizationByResponseAuthenticate(
     if (m_responseAuthenticate->authScheme == header::AuthScheme::digest)
     {
         header::DigestAuthorization authorization;
-        if (calcDigestResponse(
-            request->requestLine.method,
-            m_credentials,
-            m_url.toStdString(),
-            *m_responseAuthenticate,
-            &authorization,
-            ++m_nonceCount))
+        if (calcDigestResponse(request->requestLine.method,
+                m_credentials,
+                requestUrl().toStdString(),
+                *m_responseAuthenticate,
+                &authorization,
+                ++m_nonceCount))
         {
             insertOrReplaceHeader(
                 &request->headers, HttpHeader(headerName, authorization.serialized()));
@@ -905,7 +968,7 @@ nx::network::http::Request QnRtspClient::createDescribeRequest()
 
     nx::network::http::Request request;
     request.requestLine.method = kDescribeCommand;
-    request.requestLine.url = m_url;
+    request.requestLine.url = requestUrl();
     request.requestLine.version = nx::network::rtsp::rtsp_1_0;
     addCommonHeaders(request.headers);
     request.headers.insert( nx::network::http::HttpHeader( "Accept", "application/sdp" ) );
@@ -931,7 +994,7 @@ CameraDiagnostics::Result QnRtspClient::sendOptions()
 {
     nx::network::http::Request request;
     request.requestLine.method = kOptionsCommand;
-    request.requestLine.url = m_url;
+    request.requestLine.url = requestUrl();
     request.requestLine.version = nx::network::rtsp::rtsp_1_0;
     addCommonHeaders(request.headers);
     QByteArray response;
@@ -1342,7 +1405,7 @@ bool QnRtspClient::sendSetParameter(const QByteArray& paramName, const QByteArra
     request.messageBody.append("\r\n");
 
     request.requestLine.method = kSetParameterCommand;
-    request.requestLine.url = m_url;
+    request.requestLine.url = requestUrl();
     request.requestLine.version = nx::network::rtsp::rtsp_1_0;
     addCommonHeaders(request.headers);
     request.headers.insert( nx::network::http::HttpHeader( "Session", m_SessionId.toLatin1() ) );
@@ -1486,7 +1549,7 @@ bool QnRtspClient::sendPause()
 {
     nx::network::http::Request request;
     request.requestLine.method = kPauseCommand;
-    request.requestLine.url = m_url;
+    request.requestLine.url = requestUrl();
     request.requestLine.version = nx::network::rtsp::rtsp_1_0;
     addCommonHeaders(request.headers);
     request.headers.insert( nx::network::http::HttpHeader( "Session", m_SessionId.toLatin1() ) );
@@ -1497,7 +1560,7 @@ bool QnRtspClient::sendTeardown()
 {
     nx::network::http::Request request;
     request.requestLine.method = kTeardownCommand;
-    request.requestLine.url = m_url;
+    request.requestLine.url = requestUrl();
     request.requestLine.version = nx::network::rtsp::rtsp_1_0;
     addCommonHeaders(request.headers);
     request.headers.insert( nx::network::http::HttpHeader( "Session", m_SessionId.toLatin1() ) );
@@ -1524,7 +1587,7 @@ bool QnRtspClient::sendKeepAlive()
         m_keepAliveTimeOut, m_url);
     nx::network::http::Request request;
     request.requestLine.method = kGetParameterCommand;
-    request.requestLine.url = m_url;
+    request.requestLine.url = requestUrl();
     request.requestLine.version = nx::network::rtsp::rtsp_1_0;
     addCommonHeaders(request.headers);
     request.headers.insert( nx::network::http::HttpHeader( "Session", m_SessionId.toLatin1() ) );
