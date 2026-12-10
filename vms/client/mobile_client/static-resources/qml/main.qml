@@ -139,6 +139,14 @@ Controls.ApplicationWindow
         }
     }
 
+    Connections
+    {
+        target: uiContainer.stackView
+
+        function onWidthChanged() { autoScrollDelayTimer.restart() }
+        function onHeightChanged() { autoScrollDelayTimer.restart() }
+    }
+
     CloudUserProfileWatcher
     {
         id: cloudUserProfileWatcher

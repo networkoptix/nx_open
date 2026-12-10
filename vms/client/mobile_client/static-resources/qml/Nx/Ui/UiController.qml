@@ -1,14 +1,14 @@
 // Copyright 2018-present Network Optix, Inc. Licensed under MPL 2.0: www.mozilla.org/MPL/2.0/
 
-import QtQuick 2.6
-import QtQuick.Controls 2.4
+import QtQuick
+import QtQuick.Controls
 
-import Nx.Core 1.0
-import Nx.Mobile 1.0
-import Nx.Mobile.Controls 1.0
-import Nx.Ui 1.0
+import Nx.Core
+import Nx.Mobile
+import Nx.Mobile.Controls
+import Nx.Ui
 
-import nx.vms.client.mobile 1.0
+import nx.vms.client.mobile
 
 NxObject
 {

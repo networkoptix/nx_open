@@ -17,6 +17,14 @@ function openDefaultScreen()
     }
 }
 
+function disconnect()
+{
+    if (windowContext.organizationSessionManager.active)
+        windowContext.organizationSessionManager.logOut()
+    else
+        windowContext.sessionManager.stopSessionByUser()
+}
+
 function focusCurrentScreen()
 {
     if (stackView.currentItem)
@@ -36,7 +44,15 @@ function goBack(isEscKeyPressed)
         return
     }
 
-    if (windowContext.sessionManager.hasActiveSession
+    if (windowContext.organizationSessionManager.active)
+    {
+        if (stackView.currentItem?.objectName !== "organizationScreen")
+        {
+            openOrganizationScreen()
+            return
+        }
+    }
+    else if (windowContext.sessionManager.hasActiveSession
         && stackView.currentItem?.objectName !== "resourcesScreen")
     {
         openResourcesScreen(windowContext.sessionManager.systemName)

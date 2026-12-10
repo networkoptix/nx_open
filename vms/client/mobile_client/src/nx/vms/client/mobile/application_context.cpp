@@ -338,6 +338,11 @@ ApplicationContext::ApplicationContext(
         d->localSettings = std::make_unique<LocalSettings>();
         d->settingsAdaptor = std::make_unique<nx::client::mobile::QmlSettingsAdaptor>();
         d->initializeMainSystemContext();
+
+        // Required for FeedStateProvider. Created without the cloud credentials tracking and the
+        // notification storage, since the tests have no cloud user.
+        d->pushManager = std::make_unique<PushNotificationManager>();
+
         return;
     }
 

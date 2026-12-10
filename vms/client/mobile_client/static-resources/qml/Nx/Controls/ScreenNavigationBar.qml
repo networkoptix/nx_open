@@ -32,6 +32,11 @@ Rectangle
             return windowContext.mainSystemContext?.hasSearchObjectsPermission
                 || windowContext.mainSystemContext?.hasViewBookmarksPermission
         }
+
+        readonly property bool organizationMode: windowContext.organizationSessionManager.active
+
+        // TODO: MOBILE-3538: Show Search when a search option is available in the Organization.
+        readonly property bool searchVisible: !organizationMode && hasObjectsOrBookmarkPermissions
     }
 
     component NavigationButton : MouseArea
@@ -120,7 +125,7 @@ Rectangle
         LayoutItemProxy
         {
             target: switchToEventSearchMenuScreenButton
-            visible: d.hasObjectsOrBookmarkPermissions
+            visible: d.searchVisible
         }
 
         LayoutItemProxy
@@ -150,7 +155,7 @@ Rectangle
         LayoutItemProxy
         {
             target: switchToEventSearchMenuScreenButton
-            visible: d.hasObjectsOrBookmarkPermissions
+            visible: d.searchVisible
         }
 
         LayoutItemProxy
@@ -160,10 +165,14 @@ Rectangle
 
         NavigationButton
         {
+            id: addServerButton
+
             objectName: "qrButton"
             iconSource: "image://skin/24x24/Outline/qr.svg"
             screenId: Controller.UnknownScreen
-            visible: windowContext.mainSystemContext?.featureAccess.canUseDeployByQrFeature ?? false
+            visible: !d.organizationMode
+                && (windowContext.mainSystemContext?.featureAccess.canUseDeployByQrFeature
+                    ?? false)
             onClicked: windowContext.mainSystemContext.deploymentManager.deployNewServer()
         }
 
@@ -198,7 +207,7 @@ Rectangle
                 }
                 else
                 {
-                    windowContext.sessionManager.stopSessionByUser()
+                    Workflow.disconnect()
                 }
             }
         }
@@ -210,8 +219,8 @@ Rectangle
 
         objectName: "switchToResourcesScreenButton"
         iconSource: "image://skin/24x24/Outline/camera.svg"
-        screenId: Controller.ResourcesScreen
-        onClicked: Workflow.openResourcesScreen(windowContext.sessionManager.systemName)
+        screenId: d.organizationMode ? Controller.OrganizationScreen : Controller.ResourcesScreen
+        onClicked: Workflow.openDefaultScreen()
     }
 
     NavigationButton
@@ -245,5 +254,6 @@ Rectangle
         onClicked: Workflow.openMenuScreen()
     }
 
+    // TODO: MOBILE-3537: Show notifications of the Organization sites in the organization mode.
     FeedStateProvider { id: feedStateProvider }
 }

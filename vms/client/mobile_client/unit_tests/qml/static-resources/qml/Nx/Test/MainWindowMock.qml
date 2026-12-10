@@ -22,14 +22,25 @@ QtObject
     property int width: 0
     property int height: 0
 
+    // UiContainer sets it to the background color of the current screen.
+    property color color: "transparent"
+
     // A test sets it when the tested component shows banners.
     property WindowBanner banner: null
+
+    signal backHandlerCalled()
+
+    function backHandler()
+    {
+        backHandlerCalled()
+    }
 
     function reset()
     {
         contentItem = null
         width = 0
         height = 0
+        color = "transparent"
         banner = null
     }
 }

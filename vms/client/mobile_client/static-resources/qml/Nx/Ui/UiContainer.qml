@@ -55,8 +55,10 @@ Item
 
             visible: !LayoutController.fullscreen
                 && !stackView.longContent
-                && windowContext.sessionManager.hasActiveSession
+                && (windowContext.sessionManager.hasActiveSession
+                    || windowContext.organizationSessionManager.active)
                 && [Controller.ResourcesScreen,
+                    Controller.OrganizationScreen,
                     Controller.EventSearchScreen,
                     Controller.FeedScreen,
                     Controller.MenuScreen].includes(windowContext.deprecatedUiController.currentScreen)
@@ -80,8 +82,10 @@ Item
             target: screenNavigationBar
 
             visible: !LayoutController.fullscreen
-                && windowContext.sessionManager.hasActiveSession
+                && (windowContext.sessionManager.hasActiveSession
+                    || windowContext.organizationSessionManager.active)
                 && [Controller.ResourcesScreen,
+                    Controller.OrganizationScreen,
                     Controller.EventSearchScreen,
                     Controller.FeedScreen,
                     Controller.SettingsScreen].includes(windowContext.deprecatedUiController.currentScreen)
@@ -172,8 +176,6 @@ Item
             // previous screen.
             Qt.callLater(() => currentItem.forceActiveFocus())
         }
-        onWidthChanged: autoScrollDelayTimer.restart()
-        onHeightChanged: autoScrollDelayTimer.restart()
     }
 
     UiController

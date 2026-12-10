@@ -14,6 +14,12 @@ ControlTestCase
 
     component: LogoutConfirmationPopup {}
 
+    function init()
+    {
+        initBase()
+        logOutSpy.clear()
+    }
+
     function openControl()
     {
         control.open()
@@ -67,6 +73,17 @@ ControlTestCase
         compare(control.messages[0], "Disconnect Cloud User from Site?")
     }
 
+    function test_organizationSessionMessage()
+    {
+        windowContext.mainSystemContext.userWatcher.userFullName = "Local User"
+        windowContext.sessionManager.systemName = "Site"
+        windowContext.organizationSessionManager.active = true
+        windowContext.organizationSessionManager.organizationName = "Organization"
+        cloudUserProfileWatcher.fullName = "Cloud User"
+        compare(control.messages.length, 1)
+        compare(control.messages[0], "Disconnect Cloud User from Organization?")
+    }
+
     function test_cancelCloses()
     {
         openControl()
@@ -74,6 +91,7 @@ ControlTestCase
         mouseClick(findById("cancelButton"))
         tryCompare(control, "visible", false)
         compare(stopSessionSpy.count, 0)
+        compare(logOutSpy.count, 0)
     }
 
     function test_disconnectStopsSession()
@@ -83,6 +101,18 @@ ControlTestCase
         mouseClick(findById("disconnectButton"))
         tryCompare(stopSessionSpy, "count", 1)
         tryCompare(control, "visible", false)
+        compare(logOutSpy.count, 0)
+    }
+
+    function test_disconnectEndsOrganizationSession()
+    {
+        windowContext.organizationSessionManager.active = true
+        openControl()
+        watchStopSession()
+        mouseClick(findById("disconnectButton"))
+        tryCompare(logOutSpy, "count", 1)
+        tryCompare(control, "visible", false)
+        compare(stopSessionSpy.count, 0)
     }
 
     SignalSpy
@@ -90,5 +120,13 @@ ControlTestCase
         id: stopSessionSpy
 
         signalName: "stopSessionByUserCalled"
+    }
+
+    SignalSpy
+    {
+        id: logOutSpy
+
+        target: windowContext.organizationSessionManager
+        signalName: "logOutCalled"
     }
 }

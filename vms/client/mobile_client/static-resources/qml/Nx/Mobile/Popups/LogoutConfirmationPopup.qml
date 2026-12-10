@@ -2,6 +2,8 @@
 
 import QtQuick
 
+import Nx.Ui
+
 PopupBase
 {
     id: popup
@@ -34,7 +36,7 @@ PopupBase
             onClicked:
             {
                 popup.close()
-                windowContext.sessionManager.stopSessionByUser()
+                Workflow.disconnect()
             }
         }
     ]
@@ -43,9 +45,14 @@ PopupBase
     {
         id: d
 
-        readonly property string user: windowContext.sessionManager.isCloudSession
-            ? cloudUserProfileWatcher.fullName
-            : windowContext.mainSystemContext?.userWatcher.userFullName
-        readonly property string system: windowContext.sessionManager.systemName
+        readonly property bool organizationMode: windowContext.organizationSessionManager.active
+
+        readonly property string user:
+            (organizationMode || windowContext.sessionManager.isCloudSession)
+                ? cloudUserProfileWatcher.fullName
+                : windowContext.mainSystemContext?.userWatcher.userFullName ?? ""
+        readonly property string system: organizationMode
+            ? windowContext.organizationSessionManager.organizationName
+            : windowContext.sessionManager.systemName
     }
 }

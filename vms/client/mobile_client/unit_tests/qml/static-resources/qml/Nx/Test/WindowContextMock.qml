@@ -43,6 +43,14 @@ QtObject
     {
         readonly property QtObject mainSystemContext: QtObject
         {
+            property bool hasSearchObjectsPermission: false
+            property bool hasViewBookmarksPermission: false
+
+            readonly property QtObject featureAccess: QtObject
+            {
+                property bool canUseDeployByQrFeature: false
+            }
+
             readonly property QtObject userWatcher: QtObject
             {
                 property string userFullName
@@ -52,6 +60,8 @@ QtObject
         // Functions only report the call, for SignalSpy.
         readonly property QtObject sessionManager: QtObject
         {
+            property bool hasActiveSession: false
+            property bool hasReconnectingSession: false
             property bool hasSession: false
             property bool isCloudSession: false
             property string systemName
@@ -130,10 +140,15 @@ QtObject
     {
         deprecatedUiController.currentScreen = Controller.UnknownScreen
         mainSystemContext = defaults.mainSystemContext
+        mainSystemContext.hasSearchObjectsPermission = false
+        mainSystemContext.hasViewBookmarksPermission = false
+        mainSystemContext.featureAccess.canUseDeployByQrFeature = false
         mainSystemContext.userWatcher.userFullName = ""
         organizationSessionManager.active = false
         organizationSessionManager.organizationName = ""
         sessionManager = defaults.sessionManager
+        sessionManager.hasActiveSession = false
+        sessionManager.hasReconnectingSession = false
         sessionManager.hasSession = false
         sessionManager.isCloudSession = false
         sessionManager.systemName = ""
