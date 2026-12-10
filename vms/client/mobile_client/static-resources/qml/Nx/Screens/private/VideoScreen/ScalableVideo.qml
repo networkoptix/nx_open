@@ -24,6 +24,10 @@ ScalableContentHolder
     property bool showAnalytics: false
     property string analyticsTextFilter: ""
 
+    // Whether the input areas ignore the input, e.g. while a gesture started on a control over the
+    // video is in progress.
+    property bool inputSuppressed: false
+
     property alias mediaPlayer: videoContent.mediaPlayer
     property alias resourceHelper: videoContent.resourceHelper
     property alias roiController: roiController
@@ -35,7 +39,7 @@ ScalableContentHolder
     signal hideRoiHint()
 
     interactive: !fisheyeMode
-    inputAreasEnabled: interactive || fisheyeMode
+    inputAreasEnabled: (interactive || fisheyeMode) && !inputSuppressed
 
     content: videoContent
 

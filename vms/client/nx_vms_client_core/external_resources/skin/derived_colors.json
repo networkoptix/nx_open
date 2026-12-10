@@ -333,6 +333,21 @@
 
     "mobileTimeline": {
         "background": "dark5",
+        "scale": {
+            "ticks": "dark10",
+            "minorTicks": "dark10",
+            "transitionTicks": "light16",
+            "labels": "light10"
+        },
+        "fullscreen": {
+            "background": "dark1.setAlpha(127)",
+            "scale": {
+                "ticks": "light10.setAlpha(140)",
+                "minorTicks": "light10.setAlpha(70)",
+                "transitionTicks": "light10",
+                "labels": "light10"
+            }
+        },
         "chunks": {
             "background": "dark8",
             "recording": "attention.green_light.setAlpha(127)",
@@ -340,11 +355,6 @@
             "analytics": "attention.yellow_dark",
             "bookmarks": "attention.blue",
             "lastSecond": "light1.setAlpha(77)"
-        },
-        "scale": {
-            "ticks": "dark10",
-            "transitionTicks": "light16",
-            "labels": "light10"
         },
         "timeMarker": {
             "background": "light4",

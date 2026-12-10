@@ -5,20 +5,21 @@ import QtQuick
 import Nx.Core
 import Nx.Core.Items
 
-// Interactive area of a timeline item that can be tapped and dragged vertically.
+// Interactive area of a timeline item that can be tapped and dragged along `timeScale`.
 // Must stay visible while dragged, otherwise the drag is cancelled; its geometry may change.
+// Positions are along `timeScale`: y for a vertical one, x for a horizontal one.
 //
 // An item can also be "pulled in": the pointer must first travel `pullInThreshold` pixels towards
-// the inside of the time window (down from the upper half of `timeScale`, up from the lower half)
-// before the drag starts. Until then, nothing is positioned and `dragged` is not emitted; when the
-// threshold is crossed, positioning starts and `dragged` is emitted at once. If `pullInEnabled`
-// becomes false meanwhile (e.g. the item comes into the window by itself), the pull-in turns into
-// a regular drag from the current pointer position.
+// the inside of the time window (towards the center of `timeScale`) before the drag starts.
+// Until then, nothing is positioned and `dragged` is not emitted; when the threshold is crossed,
+// positioning starts and `dragged` is emitted at once. If `pullInEnabled` becomes false meanwhile
+// (e.g. the item comes into the window by itself), the pull-in turns into a regular drag from the
+// current pointer position.
 Item
 {
     id: draggable
 
-    required property VerticalTimeScale timeScale
+    required property TimeScale timeScale
 
     property bool interactive: true
     property bool dragEnabled: true
@@ -47,13 +48,13 @@ Item
 
     readonly property point scenePosition: dragHandler.centroid.scenePosition
 
-    // Vertical position of the press (or of the pointer when a pull-in turned into a regular
-    // drag), in `timeScale` coordinates.
-    readonly property alias pressY: d.pressY
+    // Position of the press (or of the pointer when a pull-in turned into a regular drag) along
+    // `timeScale`, in its coordinates.
+    readonly property alias pressPosition: d.pressPosition
 
     // Emitted when the pointer moves while dragged, and when the time window moves under it.
-    // `y` is in `timeScale` coordinates.
-    signal dragged(real y)
+    // `position` is along `timeScale`, in its coordinates.
+    signal dragged(real position)
 
     signal tapped()
 
@@ -72,7 +73,7 @@ Item
         // Positioning starts before pulling in ends, so `pressed` stays true.
         if (dragEnabled)
         {
-            d.pressY = d.pointerY()
+            d.pressPosition = d.pointerPosition()
             d.positioning = true
         }
 
@@ -123,12 +124,11 @@ Item
             switch (transition)
             {
                 case PointerDevice.GrabPassive:
-                    d.pressY = draggable.timeScale.mapFromItem(
-                        null, eventPoint.scenePressPosition).y
+                    d.pressPosition = d.alongScale(eventPoint.scenePressPosition)
 
                     if (draggable.pullInEnabled)
                     {
-                        d.pullInDirection = d.pressY < draggable.timeScale.height / 2 ? 1 : -1
+                        d.pullInDirection = d.pressPosition < d.scaleLength() / 2 ? 1 : -1
                         d.pullingIn = true
                     }
                     else
@@ -171,24 +171,36 @@ Item
         property bool positioning: false
         property bool pullingIn: false
         property real pullInFraction: 0
-        property int pullInDirection: 1 //< 1 is down, -1 is up.
-        property real pressY: 0
+        property int pullInDirection: 1 //< 1 is down or right, -1 is up or left.
+        property real pressPosition: 0
 
-        function pointerY()
+        function alongScale(scenePosition)
         {
-            return draggable.timeScale.mapFromItem(null, dragHandler.centroid.scenePosition).y
+            const position = draggable.timeScale.mapFromItem(null, scenePosition)
+            return draggable.timeScale.vertical ? position.y : position.x
+        }
+
+        function scaleLength()
+        {
+            const scale = draggable.timeScale
+            return scale.vertical ? scale.height : scale.width
+        }
+
+        function pointerPosition()
+        {
+            return alongScale(dragHandler.centroid.scenePosition)
         }
 
         function emitDraggedIfPositioning()
         {
             if (positioning)
-                draggable.dragged(dragHandler.active ? pointerY() : pressY)
+                draggable.dragged(dragHandler.active ? pointerPosition() : pressPosition)
         }
 
         function updatePullIn()
         {
-            const y = pointerY()
-            const travel = (y - pressY) * pullInDirection
+            const position = pointerPosition()
+            const travel = (position - pressPosition) * pullInDirection
 
             if (travel < draggable.pullInThreshold)
             {
@@ -200,7 +212,7 @@ Item
             positioning = true
             pullingIn = false
             pullInFraction = 0
-            draggable.dragged(y)
+            draggable.dragged(position)
         }
 
         function reset()

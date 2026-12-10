@@ -2,7 +2,10 @@
 
 #include "zoom_calculator.h"
 
+#include <algorithm>
 #include <chrono>
+#include <cmath>
+#include <optional>
 
 #include <QtQml/QtQml>
 
@@ -79,6 +82,42 @@ bool isTransition(qint64 timestampMs, TimelineZoomLevel::LevelType zoom, const Q
     return false;
 }
 
+// Returns a virtual index of a zoom level from kZoomLevels or a further level extrapolated by
+// multiplying its interval by 10 each step.
+int virtualIndexOfDensestZoomLevel(qreal minimumSpacingMs)
+{
+    const auto it = std::lower_bound(kZoomLevels.cbegin(),
+        kZoomLevels.cend(),
+        minimumSpacingMs,
+        [](const TimelineZoomLevel& left, qreal rightMs)
+        { return left.minimumTickLength() < rightMs; });
+
+    if (it != kZoomLevels.end())
+        return (int) (it - kZoomLevels.cbegin());
+
+    TimelineZoomLevel level = kZoomLevels.back();
+    int index = (int) (it - kZoomLevels.cbegin() - 1);
+
+    do
+    {
+        level.interval *= 10;
+        ++index;
+    } while (minimumSpacingMs > level.minimumTickLength());
+
+    return index;
+}
+
+TimelineZoomLevel zoomLevelAt(int virtualIndex)
+{
+    if (virtualIndex < (int) kZoomLevels.size())
+        return kZoomLevels[virtualIndex];
+
+    const qint64 power = virtualIndex - (int) kZoomLevels.size() + 1;
+    auto level = kZoomLevels.back();
+    level.interval *= (qint64) std::pow(10ll, power);
+    return level;
+}
+
 } // namespace
 
 struct ZoomCalculator::Private
@@ -89,15 +128,19 @@ struct ZoomCalculator::Private
 
     qint64 startTimeMs{0};
     qint64 durationMs{60 * 60 * 1000};
-    qreal minimumTickSpacingMs{1000};
+    qreal length{0};
+    qreal minimumMinorSpacing{0};
+    qreal minimumMajorSpacing{0};
 
     TimelineZoomLevel::LevelType majorTicksLevel{};
     QList<qint64> majorTicks; //< Including transition ticks.
 
     QList<qint64> minorTicks;
     QList<qint64> transitionTicks;
+    QList<qint64> collidingTicks;
 
-    int maximumTickCount = 100;
+    // A safety limit for absurd input, e.g. a nearly zero minimum minor spacing.
+    static constexpr qreal kMaximumTickCount = 1000;
 
     void update();
 };
@@ -149,18 +192,50 @@ void ZoomCalculator::setDurationMs(qint64 value)
     d->update();
 }
 
-qreal ZoomCalculator::minimumTickSpacingMs() const
+qreal ZoomCalculator::length() const
 {
-    return d->minimumTickSpacingMs;
+    return d->length;
 }
 
-void ZoomCalculator::setMinimumTickSpacingMs(qreal value)
+void ZoomCalculator::setLength(qreal value)
 {
-    if (qFuzzyEquals(d->minimumTickSpacingMs, value))
+    if (qFuzzyEquals(d->length, value))
         return;
 
-    d->minimumTickSpacingMs = value;
-    emit minimumTickSpacingChanged();
+    d->length = value;
+    emit lengthChanged();
+
+    d->update();
+}
+
+qreal ZoomCalculator::minimumMinorSpacing() const
+{
+    return d->minimumMinorSpacing;
+}
+
+void ZoomCalculator::setMinimumMinorSpacing(qreal value)
+{
+    if (qFuzzyEquals(d->minimumMinorSpacing, value))
+        return;
+
+    d->minimumMinorSpacing = value;
+    emit minimumMinorSpacingChanged();
+
+    d->update();
+}
+
+qreal ZoomCalculator::minimumMajorSpacing() const
+{
+    return d->minimumMajorSpacing;
+}
+
+void ZoomCalculator::setMinimumMajorSpacing(qreal value)
+{
+    if (qFuzzyEquals(d->minimumMajorSpacing, value))
+        return;
+
+    d->minimumMajorSpacing = value;
+    emit minimumMajorSpacingChanged();
 
     d->update();
 }
@@ -183,6 +258,11 @@ QList<qint64> ZoomCalculator::minorTicks() const
 QList<qint64> ZoomCalculator::transitionTicks() const
 {
     return d->transitionTicks;
+}
+
+QList<qint64> ZoomCalculator::collidingTicks() const
+{
+    return d->collidingTicks;
 }
 
 QTimeZone ZoomCalculator::timeZone() const
@@ -211,10 +291,11 @@ void ZoomCalculator::registerQmlType()
 
 void ZoomCalculator::Private::update()
 {
-    // A safety check.
-    // As durationMs and minimumTickSpacingMs can be assigned in arbitrary order, it can lead to
-    // very computational-heavy situations.
-    if ((durationMs / minimumTickSpacingMs) > maximumTickCount)
+    // There are at most `length / minimumMinorSpacing` minor ticks, whatever the time window.
+    const bool valid =
+        length > 0 && minimumMinorSpacing > 0 && length / minimumMinorSpacing <= kMaximumTickCount;
+
+    if (!valid)
     {
         if (!transitionTicks.empty())
         {
@@ -228,6 +309,12 @@ void ZoomCalculator::Private::update()
             emit q->majorTicksChanged();
         }
 
+        if (!collidingTicks.empty())
+        {
+            collidingTicks = {};
+            emit q->collidingTicksChanged();
+        }
+
         if (!minorTicks.empty())
         {
             minorTicks = {};
@@ -237,27 +324,27 @@ void ZoomCalculator::Private::update()
         return;
     }
 
-    const auto it = std::upper_bound(kZoomLevels.cbegin(), kZoomLevels.cend(), minimumTickSpacingMs,
-        [](qreal minStep, const TimelineZoomLevel& level)
-        {
-            return minStep <= level.averageTickLength();
-        });
+    const qreal millisecondsPerPixel = durationMs / length;
+    const qreal minimumMinorSpacingMs = minimumMinorSpacing * millisecondsPerPixel;
+    const qreal minimumMajorSpacingMs = minimumMajorSpacing * millisecondsPerPixel;
 
-    TimelineZoomLevel minorZoomLevel = it != kZoomLevels.end() ? (*it) : kZoomLevels.back();
-    if (it == kZoomLevels.end())
-    {
-        do { minorZoomLevel.interval *= 10; }
-        while(minimumTickSpacingMs > minorZoomLevel.averageTickLength());
-    }
+    const int minorIndex = std::max(
+        virtualIndexOfDensestZoomLevel(std::min(minimumMinorSpacingMs, (qreal) durationMs)),
+        virtualIndexOfDensestZoomLevel(std::min(minimumMajorSpacingMs, (qreal) durationMs)) - 1);
+
+    const int majorIndex = minorIndex + 1;
+
+    const auto minorZoomLevel = zoomLevelAt(minorIndex);
+    const auto majorZoomLevel = zoomLevelAt(majorIndex);
 
     QList<qint64> newMajorTicks;
     QList<qint64> newMinorTicks;
     QList<qint64> newTransitionTicks;
+    QList<qint64> newCollidingTicks;
 
-    const auto nextIt = it == kZoomLevels.end() ? it : (it + 1);
-    const auto majorZoomLevel = nextIt != kZoomLevels.end()
-        ? *nextIt
-        : TimelineZoomLevel{minorZoomLevel.type, minorZoomLevel.interval * 10};
+    // The last major tick which is not colliding.
+    std::optional<qint64> keptTickMs;
+    bool keptTickIsTransition = false;
 
     qint64 previousMinorTickMs = minorZoomLevel.alignTick(startTimeMs, timeZone);
     qint64 previousMajorTickMs = majorZoomLevel.alignTick(startTimeMs, timeZone);
@@ -279,10 +366,30 @@ void ZoomCalculator::Private::update()
         }
         else
         {
-            if (isTransition(majorTickMs, majorZoomLevel.type, timeZone))
+            const bool isTransitionTick = isTransition(majorTickMs, majorZoomLevel.type, timeZone);
+            if (isTransitionTick)
                 newTransitionTicks.push_back(majorTickMs);
 
             newMajorTicks.push_back(majorTickMs);
+
+            if (keptTickMs && majorTickMs - *keptTickMs < minimumMajorSpacingMs)
+            {
+                if (isTransitionTick && !keptTickIsTransition)
+                {
+                    newCollidingTicks.push_back(*keptTickMs);
+                    keptTickMs = majorTickMs;
+                    keptTickIsTransition = true;
+                }
+                else
+                {
+                    newCollidingTicks.push_back(majorTickMs);
+                }
+            }
+            else
+            {
+                keptTickMs = majorTickMs;
+                keptTickIsTransition = isTransitionTick;
+            }
             minorTickMs = majorTickMs;
 
             previousMajorTickMs = majorTickMs;
@@ -304,6 +411,12 @@ void ZoomCalculator::Private::update()
         majorTicks = newMajorTicks;
         majorTicksLevel = majorZoomLevel.type;
         emit q->majorTicksChanged();
+    }
+
+    if (collidingTicks != newCollidingTicks)
+    {
+        collidingTicks = newCollidingTicks;
+        emit q->collidingTicksChanged();
     }
 
     if (minorTicks != newMinorTicks)

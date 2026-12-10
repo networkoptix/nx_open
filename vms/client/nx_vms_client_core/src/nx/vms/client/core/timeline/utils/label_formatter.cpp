@@ -89,6 +89,10 @@ struct LabelFormatter::Private
         return timeLocale.toString(dt, hoursMinutesFormat);
     }
 
+    static QString secondsLabel(int value) { return nx::format(u"%1s"_qs, value); }
+
+    static QString millisecondsLabel(int value) { return nx::format(u"%1ms"_qs, value); }
+
     QString hoursMinutesSeconds(const QDateTime& dt) const
     {
         return timeLocale.toString(dt, hoursMinutesSecondsFormat);
@@ -140,7 +144,7 @@ QString LabelFormatter::tickLabel(
         case TimelineZoomLevel::Seconds:
         {
             if (dt.time().second() > 0)
-                return nx::format(u"%1s"_qs, dt.time().second());
+                return d->secondsLabel(dt.time().second());
 
             return d->hoursMinutes(dt);
         }
@@ -148,11 +152,11 @@ QString LabelFormatter::tickLabel(
         case TimelineZoomLevel::Milliseconds:
         {
             if (dt.time().msec() > 0)
-                return nx::format(u"%1ms"_qs, dt.time().msec());
+                return d->millisecondsLabel(dt.time().msec());
 
             return dt.time().second() == 0
                 ? isolateLtr(d->hoursMinutes(dt))
-                : nx::format(u"%1s"_qs, dt.time().second()).toQString();
+                : d->secondsLabel(dt.time().second());
         }
     }
 
@@ -290,6 +294,24 @@ void LabelFormatter::setLocale(QLocale value)
 bool LabelFormatter::isAmPm() const
 {
     return d->amPm;
+}
+
+QStringList LabelFormatter::tickLabelSamples() const
+{
+    const auto dateTime = [](int month, int hour)
+    {
+        return QDateTime(QDate(2000, month, 28), QTime(hour, 58), QTimeZone::UTC);
+    };
+
+    QStringList result{d->year(dateTime(1, 0)), d->secondsLabel(58), d->millisecondsLabel(958)};
+
+    for (int month = 1; month <= 12; ++month)
+        result.push_back(d->dayMonth(dateTime(month, 0)));
+
+    for (const int hour: {10, 22}) //< Two-digit hours, both AM and PM.
+        result.push_back(d->hoursMinutes(dateTime(1, hour)));
+
+    return result;
 }
 
 bool LabelFormatter::isRtl() const

@@ -114,18 +114,26 @@ qint64 TimelineZoomLevel::nextTick(qint64 tick, const QTimeZone& tz) const
     }
 }
 
-qint64 TimelineZoomLevel::averageTickLength() const
+qint64 TimelineZoomLevel::minimumTickLength() const
 {
-    static constexpr auto kDayMsecs = 1000ll * 60 * 60 * 24;
+    static constexpr qint64 kDayMs = 24ll * kOneHourMs;
 
     switch (type)
     {
         case Days:
-            return kDayMsecs * interval;
+            // Multiple-day ticks are put at the 1st day of a month and then at the multiples of
+            // the interval, so the first interval of a month is one day shorter. (The last one,
+            // to the next 1st, is not shorter than that with the used intervals: 5 and 10.)
+            return (interval > 1 ? (interval - 1) : 1) * kDayMs;
+
         case Months:
-            return kDayMsecs * 30 * interval;
+            // Months are at least 28 days (February), and any N consecutive ones are at least
+            // 30 * N - 2 days.
+            return (30 * interval - 2) * kDayMs;
+
         case Years:
-            return kDayMsecs * 30 * 12 * interval;
+            return 365 * interval * kDayMs;
+
         default:
             return interval;
     }

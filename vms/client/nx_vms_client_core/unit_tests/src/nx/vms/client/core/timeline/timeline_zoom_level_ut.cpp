@@ -2,9 +2,11 @@
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <chrono>
 
 #include <QtCore/QDateTime>
+#include <QtCore/QList>
 #include <QtCore/QTimeZone>
 
 #include <nx/vms/client/core/timeline/data/timeline_zoom_level.h>
@@ -242,6 +244,74 @@ TEST(TimelineZoomLevel, monotonousNextStepNearTransition2)
     next = zoom.nextTick(next, kTestTimeZone);
     EXPECT_EQ(QDateTime::fromMSecsSinceEpoch(next, kTestTimeZone),
         QDateTime(transitionDate, QTime(4, 0), kTestTimeZone));
+}
+
+TEST(TimelineZoomLevel, minimumTickLength)
+{
+    // The zoom levels used by the timeline.
+    const QList<TimelineZoomLevel> levels{{TimelineZoomLevel::Milliseconds, 10},
+        {TimelineZoomLevel::Milliseconds, 50},
+        {TimelineZoomLevel::Milliseconds, 100},
+        {TimelineZoomLevel::Milliseconds, 500},
+        {TimelineZoomLevel::Seconds, milliseconds(1s).count()},
+        {TimelineZoomLevel::Seconds, milliseconds(5s).count()},
+        {TimelineZoomLevel::Seconds, milliseconds(10s).count()},
+        {TimelineZoomLevel::Seconds, milliseconds(30s).count()},
+        {TimelineZoomLevel::Minutes, milliseconds(1min).count()},
+        {TimelineZoomLevel::Minutes, milliseconds(5min).count()},
+        {TimelineZoomLevel::Minutes, milliseconds(10min).count()},
+        {TimelineZoomLevel::Minutes, milliseconds(30min).count()},
+        {TimelineZoomLevel::Hours, milliseconds(1h).count()},
+        {TimelineZoomLevel::Hours, milliseconds(3h).count()},
+        {TimelineZoomLevel::Hours, milliseconds(6h).count()},
+        {TimelineZoomLevel::Hours, milliseconds(12h).count()},
+        {TimelineZoomLevel::Days, 1},
+        {TimelineZoomLevel::Days, 5},
+        {TimelineZoomLevel::Days, 10},
+        {TimelineZoomLevel::Months, 1},
+        {TimelineZoomLevel::Months, 3},
+        {TimelineZoomLevel::Months, 6},
+        {TimelineZoomLevel::Years, 1},
+        {TimelineZoomLevel::Years, 5},
+        {TimelineZoomLevel::Years, 10},
+        {TimelineZoomLevel::Years, 50},
+        {TimelineZoomLevel::Years, 100}};
+
+    // Ticks are walked from these times, across daylight saving time changes and short months.
+    const QList<QDateTime> starts{
+        QDateTime(QDate(2025, 3, 9), QTime(1, 0), kTestTimeZone), //< Spring forward at 2:00am.
+        QDateTime(QDate(2025, 11, 2), QTime(0, 30), kTestTimeZone), //< Fall back at 2:00am.
+        QDateTime(QDate(2024, 2, 20), QTime(0, 0), kTestTimeZone), //< Leap year February.
+        QDateTime(QDate(2025, 2, 20), QTime(0, 0), kTestTimeZone)};
+
+    static constexpr int kTickCount = 200;
+
+    const auto offsetMs = [](qint64 timeMs)
+    {
+        return 1000ll
+            * kTestTimeZone.offsetFromUtc(QDateTime::fromMSecsSinceEpoch(timeMs, QTimeZone::UTC));
+    };
+
+    for (const auto& level: levels)
+    {
+        for (const auto& start: starts)
+        {
+            qint64 tick = level.alignTick(start.toMSecsSinceEpoch(), kTestTimeZone);
+            for (int i = 0; i < kTickCount; ++i)
+            {
+                const qint64 nextTick = level.nextTick(tick, kTestTimeZone);
+
+                // A daylight saving time change can shorten an interval by the time shift.
+                const qint64 dstShiftMs = std::max(0ll, offsetMs(nextTick) - offsetMs(tick));
+
+                EXPECT_GE(nextTick - tick + dstShiftMs, level.minimumTickLength())
+                    << "Level type " << level.type << ", interval " << level.interval
+                    << ", tick at " << QDateTime::fromMSecsSinceEpoch(tick, kTestTimeZone);
+
+                tick = nextTick;
+            }
+        }
+    }
 }
 
 } // namespace test

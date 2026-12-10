@@ -354,6 +354,9 @@ Page
         property int mode: VideoScreenUtils.VideoScreenMode.Navigation
         readonly property bool ptzMode: mode === VideoScreenUtils.VideoScreenMode.Ptz
 
+        // For bindings in objects with their own `timeline` property.
+        readonly property alias mainTimeline: timeline
+
         readonly property bool hasChunkNavigation:
             modernVideoScreen.selectedObjectsType !== Timeline.ObjectsLoader.ObjectsType.bookmarks
 
@@ -711,6 +714,8 @@ Page
 
         analyticsTextFilter: cameraChunkProvider.analyticsTextFilter
 
+        inputSuppressed: fullscreenControlsOverlay.timelinePressed
+
         roiController
         {
             enabled: video.supportsRoi
@@ -816,15 +821,22 @@ Page
         showPlaybackControls: d.hasArchive
         hasChunkNavigation: d.hasChunkNavigation
 
-        // For now we don't have any sort of timeline in the fullscreen, and calendar there is
-        // meaningless.
-        showCalendarControl: false
+        timeline: d.mainTimeline
+        timelineShown: LayoutController.fullscreen && d.hasArchive
+        timelineBackgroundSource: cameraSwitcher
+
+        // The calendar navigates the timeline, so it is offered only along with it.
+        showCalendarControl: fullscreenControlsOverlay.timelineShown
 
         hasActionButton: actionSheet.hasActions
         controlsVisibilityOverride:
         {
-            if (menu.opened || (actionSheet.externalMode && actionSheet.actionInProgress()))
+            if (menu.opened
+                || timeline.gestureActive
+                || (actionSheet.externalMode && actionSheet.actionInProgress()))
+            {
                 return FullscreenControlsOverlay.ForceControlsVisible
+            }
 
             if (calendarPanel?.opened || actionSheet.opened)
                 return FullscreenControlsOverlay.ForceControlsHidden
@@ -1243,27 +1255,52 @@ Page
             }
         }
 
-        DataTimeline
+        // The place of the timeline unless it is moved into the fullscreen controls.
+        Item
         {
-            id: timeline
+            id: timelineHolder
 
             width: navigator.width
             anchors.top: navigator.top
             anchors.bottom: bottomBar.top
+        }
+
+        DataTimeline
+        {
+            id: timeline
+
+            // Reparented by the fullscreen controls in landscape.
+            parent: timelineHolder
+
+            anchors.fill: parent
             visible: d.hasArchive
+
+            // Also in portrait, where only a view of it is shown: no object delegates needed.
+            mode: LayoutController.fullscreen ? DataTimeline.Fullscreen : DataTimeline.Normal
 
             chunkProvider: cameraChunkProvider
             objectsType: modernVideoScreen.selectedObjectsType
 
-            interactive: !objectsTypeSheet.opened
-                && !objectSelectionSheet.opened
-                && !objectActionsMenu.opened
-                && !objectActionsMenu.actionSheetOpened
-                && !ptz.active
-                && !actionSheet.opened
-                && !downloadMediaSheet.opened
-                && !mainWindow.banner.modalActive
-                && !speedControl.menuOpened
+            interactive:
+            {
+                // Shown in the fullscreen mode either by itself or by its horizontal view.
+                if (fullscreenControlsOverlay.timelineShown)
+                {
+                    return !actionSheet.opened
+                        && !downloadMediaSheet.opened
+                        && !mainWindow.banner.modalActive
+                }
+
+                return !objectsTypeSheet.opened
+                    && !objectSelectionSheet.opened
+                    && !objectActionsMenu.opened
+                    && !objectActionsMenu.actionSheetOpened
+                    && !ptz.active
+                    && !actionSheet.opened
+                    && !downloadMediaSheet.opened
+                    && !mainWindow.banner.modalActive
+                    && !speedControl.menuOpened
+            }
 
             timeZone: video.resourceHelper.timeZone
 

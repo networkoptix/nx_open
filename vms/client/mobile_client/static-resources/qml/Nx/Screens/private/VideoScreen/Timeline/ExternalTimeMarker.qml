@@ -20,13 +20,23 @@ Rectangle
 
     required property real widthAtLive
 
+    // Whether a position other than live is displayed precisely, as a date and time, with the
+    // marker width fitting the text. Otherwise it is displayed as "Back", with the width as at
+    // live.
+    property bool precise: true
+
+    // Whether the marker is at the top edge of the timeline, otherwise at the bottom one. The
+    // arrow displayed with "Back" points to this edge.
+    property bool atTop: true
+
     property real margin: 12
     property real topRoundingRadius: 6
+    property real bottomRoundingRadius: 0
 
     visible: relevant
     color: ColorTheme.colors.mobileTimeline.timeMarker.background
 
-    width: positionMs < 0
+    width: positionMs < 0 || !precise
         ? widthAtLive
         : (textItem.implicitWidth + margin * 2)
 
@@ -34,6 +44,8 @@ Rectangle
 
     topLeftRadius: LayoutMirroring.enabled ? 0 : topRoundingRadius
     topRightRadius: LayoutMirroring.enabled ? topRoundingRadius : 0
+    bottomLeftRadius: LayoutMirroring.enabled ? 0 : bottomRoundingRadius
+    bottomRightRadius: LayoutMirroring.enabled ? bottomRoundingRadius : 0
 
     Text
     {
@@ -53,26 +65,39 @@ Rectangle
             if (externalTimeMarker.positionMs < 0)
                 return "Live"
 
+            if (!externalTimeMarker.precise)
+                return qsTr("Back")
+
             return externalTimeMarker.labelFormatter.externalTimeMarker(
                 externalTimeMarker.positionMs, externalTimeMarker.timeZone)
         }
 
         font.pixelSize: 12
+        font.weight: externalTimeMarker.precise ? Font.Normal : Font.Medium
         color: ColorTheme.colors.mobileTimeline.timeMarker.text
         verticalAlignment: Qt.AlignVCenter
     }
 
     ColoredImage
     {
-        id: liveIcon
+        id: iconItem
 
-        visible: externalTimeMarker.positionMs < 0
+        visible: externalTimeMarker.positionMs < 0 || !externalTimeMarker.precise
 
         anchors.right: textItem.left
         anchors.rightMargin: 2
         anchors.verticalCenter: externalTimeMarker.verticalCenter
 
-        sourcePath: "image://skin/16x16/Solid/play_arrow.svg"
+        sourcePath:
+        {
+            if (externalTimeMarker.positionMs < 0)
+                return "image://skin/16x16/Solid/play_arrow.svg"
+
+            return externalTimeMarker.atTop
+                ? "image://skin/16x16/Outline/arrow_up.svg"
+                : "image://skin/16x16/Outline/arrow_down.svg"
+        }
+
         sourceSize: Qt.size(16, 16)
         primaryColor: textItem.color
     }
