@@ -12306,7 +12306,7 @@ Wir empfehlen Ihnen, diese Webseite nicht zu öffnen. Wenn Sie die Risiken verst
     </message>
     <message>
       <source>All Shared Layouts</source>
-      <translation>Alle freigegebenen Layouts</translation>
+      <translation>Alle gemeinsamen Layouts</translation>
     </message>
     <message>
       <source>Cameras &amp; Resources</source>
@@ -12314,7 +12314,7 @@ Wir empfehlen Ihnen, diese Webseite nicht zu öffnen. Wenn Sie die Risiken verst
     </message>
     <message>
       <source>Shared Layouts</source>
-      <translation>Freigegebene Layouts</translation>
+      <translation>Gemeinsame Layouts</translation>
     </message>
     <message>
       <source>Health Monitors</source>

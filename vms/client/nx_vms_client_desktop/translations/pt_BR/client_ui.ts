@@ -1152,7 +1152,7 @@
     <name>GeneralSystemAdministrationWidget</name>
     <message>
       <source>Site Settings</source>
-      <translation type="unfinished">Site Settings</translation>
+      <translation>Configurações do portal</translation>
     </message>
   </context>
   <context>
@@ -1932,7 +1932,7 @@ and click on the &quot;Search&quot; button</translation>
     <name>QnSystemAdministrationDialog</name>
     <message>
       <source>Site Administration</source>
-      <translation type="unfinished">Site Administration</translation>
+      <translation>Administração do portal</translation>
     </message>
   </context>
   <context>

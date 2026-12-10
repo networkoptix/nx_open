@@ -182,7 +182,7 @@
     </message>
     <message>
       <source>This user has been disabled by a site administrator.</source>
-      <translation type="unfinished">This user has been disabled by a site administrator.</translation>
+      <translation>Este usuário foi desabilitado por um administrador do portal.</translation>
     </message>
     <message>
       <source>Failed to access site</source>
@@ -389,7 +389,7 @@
     </message>
     <message>
       <source>Sites</source>
-      <translation type="unfinished">Sites</translation>
+      <translation>Portais</translation>
     </message>
     <message>
       <source>Partners</source>
