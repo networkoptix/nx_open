@@ -40,6 +40,13 @@ public:
 
     virtual void deleteTotpKey(std::function<void(api::ResultCode)> completionHandler) = 0;
 
+    /**
+     * Disables 2FA on the account and deletes the TOTP key. Requires a valid 2FA code unless the
+     * key has never been confirmed with a code.
+     */
+    virtual void deleteKey(const api::DeleteTotpKeyRequest& request,
+        std::function<void(api::ResultCode)> completionHandler) = 0;
+
     virtual void getBackupCodes(
         std::function<void(api::ResultCode, api::BackupCodes)>
             completionHandler) = 0;

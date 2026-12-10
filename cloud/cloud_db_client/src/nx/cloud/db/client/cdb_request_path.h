@@ -99,6 +99,7 @@ static constexpr char kTwoFactorAuthGetKey[] = "/cdb/account/self/2fa/totp/key";
 static constexpr char kTwoFactorAuthValidateKey[] = "/cdb/account/self/2fa/totp/key/{key}";
 static constexpr char kTwoFactorAuthBackupCodes[] = "/cdb/account/self/2fa/backup-code/";
 static constexpr char kTwoFactorAuthBackupCode[] = "/cdb/account/self/2fa/backup-code/{code}";
+static constexpr char kTwoFactorAuthDeleteKey[] = "/cdb/v1/account/self/2fa/deleteKey";
 static constexpr char kKeyParam[] = "key";
 static constexpr char kCodeParam[] = "code";
 

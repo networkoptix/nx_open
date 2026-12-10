@@ -37,6 +37,9 @@ public:
 
     virtual void deleteTotpKey(std::function<void(api::ResultCode)> completionHandler) override;
 
+    virtual void deleteKey(const api::DeleteTotpKeyRequest& request,
+        std::function<void(api::ResultCode)> completionHandler) override;
+
     virtual void getBackupCodes(
         std::function<void(api::ResultCode, api::BackupCodes)> completionHandler) override;
 

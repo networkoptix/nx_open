@@ -33,6 +33,14 @@ struct ValidateBackupCodeRequest
     std::string token;
 };
 
+struct DeleteTotpKeyRequest
+{
+    /**%apidoc[opt] A code from the authenticator app or a backup code. Can be omitted only if
+     * the key has never been confirmed with a code.
+     */
+    std::string mfaCode;
+};
+
 struct BackupCodeInfo
 {
     /**%apidoc The code itself. */

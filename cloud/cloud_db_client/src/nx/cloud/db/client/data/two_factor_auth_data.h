@@ -18,6 +18,7 @@ NX_REFLECTION_INSTRUMENT(GenerateKeyResponse, (keyUrl));
 NX_REFLECTION_INSTRUMENT(GenerateBackupCodesRequest, (count));
 NX_REFLECTION_INSTRUMENT(ValidateKeyRequest, (token));
 NX_REFLECTION_INSTRUMENT(ValidateBackupCodeRequest, (token));
+NX_REFLECTION_INSTRUMENT(DeleteTotpKeyRequest, (mfaCode));
 NX_REFLECTION_INSTRUMENT(BackupCodeInfo, (backup_code));
 
 bool fromString(const std::string& str, SecondFactorState* state);

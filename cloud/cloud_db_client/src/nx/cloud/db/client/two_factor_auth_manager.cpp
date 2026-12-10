@@ -85,6 +85,16 @@ void TwoFactorAuthManager::deleteTotpKey(std::function<void(api::ResultCode)> co
         std::move(completionHandler));
 }
 
+void TwoFactorAuthManager::deleteKey(const api::DeleteTotpKeyRequest& request,
+    std::function<void(api::ResultCode)> completionHandler)
+{
+    m_requestsExecutor->makeAsyncCall</*Output*/ void>(nx::network::http::Method::post,
+        kTwoFactorAuthDeleteKey,
+        {}, // query
+        request,
+        std::move(completionHandler));
+}
+
 void TwoFactorAuthManager::getBackupCodes(
     std::function<void(api::ResultCode, api::BackupCodes)> completionHandler)
 {
