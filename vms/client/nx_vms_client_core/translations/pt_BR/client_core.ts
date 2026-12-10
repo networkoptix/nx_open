@@ -303,7 +303,7 @@
     <name>nx::vms::client::core::DirectSystemFinder</name>
     <message>
       <source>Site</source>
-      <translation type="unfinished">Site</translation>
+      <translation>Portal</translation>
     </message>
     <message>
       <source>Site (%1)</source>
@@ -376,7 +376,7 @@
     </message>
     <message>
       <source>Try changing the search parameters</source>
-      <translation type="unfinished">Try changing the search parameters</translation>
+      <translation>Tente mudar os parâmetros de pesquisa</translation>
     </message>
   </context>
   <context>
@@ -395,7 +395,7 @@
     </message>
     <message>
       <source>Partners</source>
-      <translation type="unfinished">Partners</translation>
+      <translation>Parceiros</translation>
     </message>
     <message>
       <source>Cloud</source>
