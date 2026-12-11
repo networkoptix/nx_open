@@ -333,19 +333,19 @@
     </message>
     <message>
       <source>Cannot establish an encrypted connection to %1.</source>
-      <translation type="unfinished">Cannot establish an encrypted connection to %1.</translation>
+      <translation>無法與 %1建立加密連線。</translation>
     </message>
     <message>
       <source>Cannot establish an encrypted connection to the device.</source>
-      <translation type="unfinished">Cannot establish an encrypted connection to the device.</translation>
+      <translation>無法與裝置建立加密連線。</translation>
     </message>
     <message>
       <source>Details: &quot;%1&quot;.</source>
-      <translation type="unfinished">Details: &quot;%1&quot;.</translation>
+      <translation>詳情： &quot;%1&quot;。</translation>
     </message>
     <message>
       <source>Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</source>
-      <translation type="unfinished">Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</translation>
+      <translation>請確認裝置已啟用加密連線，或在站點設定中允許不安全的裝置連線。</translation>
     </message>
     <message>
       <source>Parameters:</source>

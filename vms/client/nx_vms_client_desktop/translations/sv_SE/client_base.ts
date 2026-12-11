@@ -2582,27 +2582,27 @@ Licensnyckel: %2</translation>
     </message>
     <message>
       <source>Confirming target device provides primary media stream.</source>
-      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
+      <translation>Bekräftar att målenheten tillhandahåller primär medieström.</translation>
     </message>
     <message>
       <source>Confirming target camera provides primary media stream.</source>
-      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+      <translation>Bekräftar att målkameran tillhandahåller primär medieström.</translation>
     </message>
     <message>
       <source>Confirming target I/O module provides primary media stream.</source>
-      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+      <translation>Bekräftar att mål-I/O-modulen tillhandahåller primär medieström.</translation>
     </message>
     <message>
       <source>Confirming target device provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+      <translation>Bekräftar att målenheten tillhandahåller en sekundär medieström.</translation>
     </message>
     <message>
       <source>Confirming target camera provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+      <translation>Bekräftar att målkameran tillhandahåller en sekundär medieström.</translation>
     </message>
     <message>
       <source>Confirming target I/O module provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
+      <translation>Bekräftar att mål-I/O-modulen tillhandahåller en sekundär medieström.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>

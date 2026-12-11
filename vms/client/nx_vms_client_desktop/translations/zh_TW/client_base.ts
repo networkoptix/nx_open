@@ -1758,8 +1758,8 @@ License Key: %2</source>
     <message numerus="yes">
       <source>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</source>
       <comment>Numerus: %n is the number of required categories, 2 or more</comment>
-      <translation type="unfinished">
-        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
+      <translation>
+        <numerusform>密碼必須至少包含以下元素中的 %n 項：小寫字母、大寫字母、數字、特殊字元</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -2555,27 +2555,27 @@ License Key: %2</source>
     </message>
     <message>
       <source>Confirming target device provides primary media stream.</source>
-      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
+      <translation>正在確認目標裝置是否有提供主串流。</translation>
     </message>
     <message>
       <source>Confirming target camera provides primary media stream.</source>
-      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+      <translation>正在確認目標攝影機是否有提供主串流。</translation>
     </message>
     <message>
       <source>Confirming target I/O module provides primary media stream.</source>
-      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+      <translation>正在確認目標 I/O 模組是否有提供主串流。</translation>
     </message>
     <message>
       <source>Confirming target device provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+      <translation>正在確認目標裝置是否有提供次串流。</translation>
     </message>
     <message>
       <source>Confirming target camera provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+      <translation>正在確認目標攝影機是否有提供次串流。</translation>
     </message>
     <message>
       <source>Confirming target I/O module provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
+      <translation>正在確認目標 I/O 模組是否有提供次串流。</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>
@@ -7491,7 +7491,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Waiting for the camera to finish processing analytics settings.</source>
-      <translation type="unfinished">Waiting for the camera to finish processing analytics settings.</translation>
+      <translation>正在等待攝影機處理完分析設定。</translation>
     </message>
     <message numerus="yes">
       <source>Changes to the following %n devices are not saved:</source>
@@ -10645,20 +10645,20 @@ You can still change quality and FPS directly on the camera.</source>
     <message>
       <source>Objects
  + Lo-Res</source>
-      <translation type="unfinished">Objects
- + Lo-Res</translation>
+      <translation>物件
+ + 低解析度</translation>
     </message>
     <message>
       <source>Motion, Objects
  + Lo-Res</source>
-      <translation type="unfinished">Motion, Objects
- + Lo-Res</translation>
+      <translation>位移偵測、物件
+ + 低解析度</translation>
     </message>
     <message>
       <source>Motion
  + Lo-Res</source>
-      <translation type="unfinished">Motion
- + Lo-Res</translation>
+      <translation>位移偵測
+ + 低解析度</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected I/O modules</source>

@@ -2582,27 +2582,27 @@ Lizenzschlüssel: %2</translation>
     </message>
     <message>
       <source>Confirming target device provides primary media stream.</source>
-      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
+      <translation>Bestätigen, dass das Zielgerät den primären Medienstream bereitstellt.</translation>
     </message>
     <message>
       <source>Confirming target camera provides primary media stream.</source>
-      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+      <translation>Bestätigen, dass die Zielkamera den primären Medienstream bereitstellt.</translation>
     </message>
     <message>
       <source>Confirming target I/O module provides primary media stream.</source>
-      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+      <translation>Bestätigen, dass das Ziel-I/O-Gerät den primären Medienstream bereitstellt.</translation>
     </message>
     <message>
       <source>Confirming target device provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+      <translation>Bestätigen, dass das Zielgerät den sekundären Medienstream bereitstellt.</translation>
     </message>
     <message>
       <source>Confirming target camera provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+      <translation>Bestätigen, dass die Zielkamera den sekundären Medienstream bereitstellt.</translation>
     </message>
     <message>
       <source>Confirming target I/O module provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
+      <translation>Bestätigen, dass das Ziel-I/O-Gerät den sekundären Medienstream bereitstellt.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>

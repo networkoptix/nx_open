@@ -2582,27 +2582,27 @@ License Key: %2</source>
     </message>
     <message>
       <source>Confirming target device provides primary media stream.</source>
-      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
+      <translation>Επιβεβαίωση ότι η συσκευή-στόχος παρέχει την κύρια ροή πολυμέσων.</translation>
     </message>
     <message>
       <source>Confirming target camera provides primary media stream.</source>
-      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+      <translation>Η επιβεβαίωση ότι η κάμερα-στόχος παρέχει την κύρια ροή πολυμέσων.</translation>
     </message>
     <message>
       <source>Confirming target I/O module provides primary media stream.</source>
-      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+      <translation>Επιβεβαίωση ότι η μονάδα-στόχος εισόδου/εξόδου παρέχει την κύρια ροή πολυμέσων.</translation>
     </message>
     <message>
       <source>Confirming target device provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+      <translation>Η επιβεβαίωση ότι η συσκευή-στόχος παρέχει δευτερεύουσα ροή πολυμέσων.</translation>
     </message>
     <message>
       <source>Confirming target camera provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+      <translation>Η επιβεβαίωση της ότι η κάμερα-στόχος παρέχει δευτερεύουσα ροή πολυμέσων.</translation>
     </message>
     <message>
       <source>Confirming target I/O module provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
+      <translation>Επιβεβαίωση ότι η μονάδα-στόχος εισόδου/εξόδου παρέχει την δευτερεύουσα ροή πολυμέσων.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>

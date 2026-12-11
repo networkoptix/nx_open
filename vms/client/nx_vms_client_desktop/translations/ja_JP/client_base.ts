@@ -2555,27 +2555,27 @@ License Key: %2</source>
     </message>
     <message>
       <source>Confirming target device provides primary media stream.</source>
-      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
+      <translation>対象デバイスによるプライマリメディアストリーム提供の確認</translation>
     </message>
     <message>
       <source>Confirming target camera provides primary media stream.</source>
-      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+      <translation>対象カメラによるプライマリメディアストリーム提供の確認</translation>
     </message>
     <message>
       <source>Confirming target I/O module provides primary media stream.</source>
-      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+      <translation>対象I/Oモジュールによるプライマリメディアストリーム提供の確認</translation>
     </message>
     <message>
       <source>Confirming target device provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+      <translation>対象デバイスによるセカンダリメディアストリーム提供の確認</translation>
     </message>
     <message>
       <source>Confirming target camera provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+      <translation>対象カメラによるセカンダリメディアストリーム提供の確認</translation>
     </message>
     <message>
       <source>Confirming target I/O module provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
+      <translation>対象I/Oモジュールによるセカンダリメディアストリーム提供の確認</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>

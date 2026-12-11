@@ -435,6 +435,13 @@
     </message>
   </context>
   <context>
+    <name>ExternalTimeMarker</name>
+    <message>
+      <source>Back</source>
+      <translation>뒤로</translation>
+    </message>
+  </context>
+  <context>
     <name>Feed</name>
     <message>
       <source>Notifications Off</source>
@@ -535,6 +542,13 @@
     <message>
       <source>Close</source>
       <translation>닫기</translation>
+    </message>
+  </context>
+  <context>
+    <name>HorizontalExternalTimeMarker</name>
+    <message>
+      <source>Back</source>
+      <translation>뒤로</translation>
     </message>
   </context>
   <context>

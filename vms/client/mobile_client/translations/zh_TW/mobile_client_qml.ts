@@ -435,6 +435,13 @@
     </message>
   </context>
   <context>
+    <name>ExternalTimeMarker</name>
+    <message>
+      <source>Back</source>
+      <translation>上一步</translation>
+    </message>
+  </context>
+  <context>
     <name>Feed</name>
     <message>
       <source>Notifications Off</source>
@@ -535,6 +542,13 @@
     <message>
       <source>Close</source>
       <translation>關閉​​​</translation>
+    </message>
+  </context>
+  <context>
+    <name>HorizontalExternalTimeMarker</name>
+    <message>
+      <source>Back</source>
+      <translation>上一步</translation>
     </message>
   </context>
   <context>
@@ -1048,11 +1062,11 @@
     </message>
     <message>
       <source>Last 3 months</source>
-      <translation type="unfinished">Last 3 months</translation>
+      <translation>過去 3 個月</translation>
     </message>
     <message>
       <source>Last 12 months</source>
-      <translation type="unfinished">Last 12 months</translation>
+      <translation>過去 12 個月</translation>
     </message>
     <message>
       <source>Month to date</source>

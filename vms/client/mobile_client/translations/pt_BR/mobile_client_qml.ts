@@ -436,6 +436,13 @@
     </message>
   </context>
   <context>
+    <name>ExternalTimeMarker</name>
+    <message>
+      <source>Back</source>
+      <translation>Votlar</translation>
+    </message>
+  </context>
+  <context>
     <name>Feed</name>
     <message>
       <source>Notifications Off</source>
@@ -536,6 +543,13 @@
     <message>
       <source>Close</source>
       <translation>Fechar</translation>
+    </message>
+  </context>
+  <context>
+    <name>HorizontalExternalTimeMarker</name>
+    <message>
+      <source>Back</source>
+      <translation>Votlar</translation>
     </message>
   </context>
   <context>
@@ -955,7 +969,7 @@
     <name>PushExpertModePage</name>
     <message>
       <source>Sites</source>
-      <translation type="unfinished">Sites</translation>
+      <translation>Portais</translation>
     </message>
     <message>
       <source>Notifications</source>
@@ -1247,7 +1261,7 @@
     </message>
     <message>
       <source>Sites</source>
-      <translation type="unfinished">Sites</translation>
+      <translation>Portais</translation>
     </message>
     <message>
       <source>Try changing the search parameters</source>
@@ -1368,7 +1382,7 @@
     </message>
     <message>
       <source>Protect with Password (optional)</source>
-      <translation type="unfinished">Protect with Password (optional)</translation>
+      <translation>Proteger com senha (opcional)</translation>
     </message>
     <message>
       <source>Cancel</source>
