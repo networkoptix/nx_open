@@ -28,7 +28,7 @@ static const http::PasswordCredentials kCredentials("user", "password");
 class TunnelServer
 {
 public:
-    bool requireDigest = false;
+    std::atomic<bool> requireDigest = false;
     std::optional<http::StatusCode::Value> getStatus; //< Overrides 200 OK.
     std::string getContentType{kHttpTunnelContentType};
     std::string dataAfterGetResponse; //< Sent with the GET response.
@@ -70,6 +70,13 @@ public:
 
     const nx::Url& url() const { return m_url; }
 
+    /** Makes the nonce of the authorizations made so far stale. */
+    void renewNonce()
+    {
+        NX_MUTEX_LOCKER lock(&m_mutex);
+        m_nonce = http::generateNonce();
+    }
+
 private:
     const bool m_isSecure;
     TCPServerSocket m_server{AF_INET};
@@ -81,7 +88,7 @@ private:
     nx::WaitCondition m_condition;
     std::vector<std::shared_ptr<AbstractStreamSocket>> m_connections;
     std::map<std::string, std::shared_ptr<AbstractStreamSocket>> m_getConnections;
-    const std::string m_nonce = http::generateNonce();
+    std::string m_nonce = http::generateNonce();
 
     void acceptConnections()
     {
@@ -148,13 +155,19 @@ private:
         return response.toString();
     }
 
-    bool isAuthorized(const http::Request& request) const
+    std::string nonce()
     {
-        if (!requireDigest)
-            return true;
+        NX_MUTEX_LOCKER lock(&m_mutex);
+        return m_nonce;
+    }
+
+    bool isAuthorized(const http::Request& request)
+    {
+        const auto value = http::getHeaderValue(request.headers, http::header::kAuthorization);
+        if (value.empty())
+            return !requireDigest;
         http::header::DigestAuthorization authorization;
-        return authorization.parse(
-                   http::getHeaderValue(request.headers, http::header::kAuthorization))
+        return authorization.parse(value) && authorization.digest->params["nonce"] == nonce()
             && http::validateAuthorization(
                 request.requestLine.method, kCredentials, authorization);
     }
@@ -180,12 +193,12 @@ private:
                 return;
             }
 
-            if (!isAuthorized(*request))
+            if (requireDigest && !isAuthorized(*request))
             {
                 sendAll(connection.get(),
                     response(http::StatusCode::unauthorized,
                         {{"WWW-Authenticate",
-                             http::generateWwwAuthenticateDigestHeader(m_nonce, "test")
+                             http::generateWwwAuthenticateDigestHeader(nonce(), "test")
                                  .serialized()
                                  .toStdString()},
                             {http::header::kContentLength, "0"}}));
@@ -310,7 +323,20 @@ TEST_F(HttpTunnel, digestAuthorizationOfBothConnections)
     whenOpenTunnel();
     thenRequestIsEchoed();
 
-    // The second tunnel reuses the cached nonce.
+    // The second tunnel is authorized on a new challenge as well.
+    whenOpenTunnel();
+    thenRequestIsEchoed();
+}
+
+TEST_F(HttpTunnel, postIsNotAuthorizedWithStaleCachedNonce)
+{
+    givenServer();
+    server->requireDigest = true;
+    whenOpenTunnel(); //< Caches the nonce.
+    thenRequestIsEchoed();
+
+    server->requireDigest = false;
+    server->renewNonce();
     whenOpenTunnel();
     thenRequestIsEchoed();
 }

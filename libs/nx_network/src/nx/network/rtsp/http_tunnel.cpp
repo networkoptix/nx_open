@@ -154,6 +154,8 @@ std::expected<std::unique_ptr<AbstractStreamSocket>, HttpTunnelError> openHttpTu
 
     http::HttpClient getClient(adapterFunc);
     getClient.setCredentials(credentials);
+    // The POST gets no response, so it may reuse only the nonce of a challenge to this GET.
+    getClient.setDisablePrecalculatedAuthorization(true);
     getClient.setSendTimeout(connectTimeout); //< HttpClient connects within the send timeout.
     getClient.setResponseReadTimeout(ioTimeout);
     getClient.setMessageBodyReadTimeout(ioTimeout);
