@@ -460,6 +460,27 @@ TEST(HttpTypesHeaderAcceptEncoding, parse)
     }
 }
 
+TEST(HttpTypesHeaderAcceptEncoding, malformed_quality_value_is_ignored)
+{
+    for (const char* value: {"gzip;q=",
+             "gzip;q=x",
+             "gzip;q=1e999",
+             "gzip;q=-1",
+             "gzip;q=2",
+             "gzip;q=nan",
+             "gzip;q=0.5x"})
+    {
+        header::AcceptEncodingHeader acceptEncoding(value);
+        ASSERT_FALSE(acceptEncoding.encodingIsAllowed("gzip")) << value;
+        ASSERT_TRUE(acceptEncoding.encodingIsAllowed("identity")) << value;
+    }
+
+    header::AcceptEncodingHeader acceptEncoding("gzip;q=x, deflate;q=0.5, *;q=");
+    ASSERT_FALSE(acceptEncoding.encodingIsAllowed("gzip"));
+    ASSERT_TRUE(acceptEncoding.encodingIsAllowed("deflate"));
+    ASSERT_TRUE(acceptEncoding.encodingIsAllowed("identity"));
+}
+
 //-------------------------------------------------------------------------------------------------
 // WWWAuthenticate header tests.
 

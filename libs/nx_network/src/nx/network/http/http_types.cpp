@@ -1330,7 +1330,14 @@ void AcceptEncodingHeader::parse(std::string_view str)
             {
                 const auto qValueStr = nx::utils::trim(tokens[1]);
                 if (nx::utils::startsWith(qValueStr, "q="))
-                    qValue = std::stod(std::string(qValueStr.substr(2)));
+                {
+                    const auto valueStr = qValueStr.substr(2);
+                    std::size_t pos = 0;
+                    qValue = nx::utils::stod(valueStr, &pos);
+                    // Ignore a coding with a malformed quality value (RFC 9110, 12.4.2).
+                    if (pos == 0 || pos != valueStr.size() || !(qValue >= 0.0 && qValue <= 1.0))
+                        return;
+                }
             }
 
             if (contentCoding == ANY_CODING)
