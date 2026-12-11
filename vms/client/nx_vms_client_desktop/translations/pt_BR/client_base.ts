@@ -2764,7 +2764,7 @@ Chave de licença: %2</translation>
     </message>
     <message>
       <source>You will be logged out of the site. The site will be accessible only via local network</source>
-      <translation type="unfinished">You will be logged out of the site. The site will be accessible only via local network</translation>
+      <translation>Você será desconectado do portal. Ele ficará acessível somente pela rede local</translation>
     </message>
     <message>
       <source>The site will be accessible only via local network</source>
@@ -4718,7 +4718,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>removable</source>
-      <translation type="unfinished">removable</translation>
+      <translation>removível</translation>
     </message>
     <message>
       <source>Unknown size</source>
@@ -12235,7 +12235,7 @@ Recomendamos que você não abra esta página da ‘web’. Se você entender os
     </message>
     <message>
       <source>Title</source>
-      <translation type="unfinished">Title</translation>
+      <translation>Título</translation>
     </message>
     <message>
       <source>Camera</source>
