@@ -13,6 +13,11 @@ struct NX_VMS_COMMON_API Ini: nx::kit::IniConfig
     NX_INI_STRING("https://licensing.vmsproxy.com",
         defaultLicenseServerUrl,
         "License server URL (can be overridden in the system settings)");
+
+    NX_INI_FLAG(false,
+        noMulticastDiscovery,
+        "Do not send or receive Server discovery multicasts; known endpoints are still "
+        "connected.");
 };
 
 NX_VMS_COMMON_API Ini& ini();

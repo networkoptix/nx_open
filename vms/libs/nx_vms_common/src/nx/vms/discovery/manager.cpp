@@ -11,6 +11,7 @@
 #include <nx/utils/log/log.h>
 #include <nx/utils/scoped_connections.h>
 #include <nx/vms/common/application_context.h>
+#include <nx/vms/common/nx_vms_common_ini.h>
 #include <nx/vms/common/system_settings.h>
 #include <nx_ec/data/api_conversion_functions.h>
 #include <utils/common/synctime.h>
@@ -264,6 +265,8 @@ void Manager::start(QnResourcePool* resourcePool)
         [this]()
         {
             d->moduleConnector->activate();
+            if (nx::vms::common::ini().noMulticastDiscovery)
+                return;
             d->multicastFinder->updateInterfaces();
             d->legacyMulticastFinder->start();
         });
