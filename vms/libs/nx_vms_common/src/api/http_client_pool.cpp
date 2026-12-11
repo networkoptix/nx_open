@@ -204,8 +204,10 @@ struct AsyncClientStopper
         if (NX_ASSERT(client))
         {
             promise = std::make_shared<std::promise<void>>();
+            // The promise is shared with the handler: the destructor may release its own reference
+            // as soon as the value is set, while set_value() is still returning.
             client->pleaseStop(
-                [this]()
+                [this, promise = promise]()
                 {
                     stopped = true;
                     promise->set_value();
