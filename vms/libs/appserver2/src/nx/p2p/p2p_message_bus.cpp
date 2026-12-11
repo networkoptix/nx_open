@@ -83,6 +83,8 @@ struct GotUnicastTransactionFuction
         const TransportHeader& transportHeader,
         nx::Locker<nx::Mutex>* lock) const
     {
+        if (bus->refuseClientTransaction(transaction, connection))
+            return;
         bus->gotUnicastTransaction(transaction, connection, transportHeader, lock);
     }
 };
@@ -257,6 +259,29 @@ void MessageBus::addOutgoingConnectionToPeer(
         peerName(localPeer().id),
         peerName(peer), peerType, _url);
     executeInThread(m_thread.get(), [this]() {doPeriodicTasks();});
+}
+
+void MessageBus::dropRefusedClientTransaction(const ec2::QnAbstractTransaction& transaction,
+    const P2pConnectionPtr& connection,
+    const ec2::Result& result)
+{
+    NX_WARNING(this,
+        "Dropped transaction %1 from client peer %2: %3",
+        transaction.command,
+        connection->remotePeer().id,
+        result.toString());
+}
+
+void MessageBus::closeRefusedClientConnection(const ec2::QnAbstractTransaction& transaction,
+    const P2pConnectionPtr& connection,
+    const ec2::Result& result)
+{
+    const auto message = nx::format("Refused transaction %1 from client peer %2: %3",
+        transaction.command,
+        connection->remotePeer().id,
+        result.toString());
+    NX_WARNING(this, message);
+    connection->setState(ConnectionBase::State::Error, message);
 }
 
 void MessageBus::deleteRemoveUrlById(const nx::Uuid& id)
