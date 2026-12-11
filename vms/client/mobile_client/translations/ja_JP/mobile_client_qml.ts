@@ -427,6 +427,13 @@
     </message>
   </context>
   <context>
+    <name>ExternalTimeMarker</name>
+    <message>
+      <source>Back</source>
+      <translation>戻る</translation>
+    </message>
+  </context>
+  <context>
     <name>Feed</name>
     <message>
       <source>Notifications Off</source>
@@ -527,6 +534,13 @@
     <message>
       <source>Close</source>
       <translation>閉じる</translation>
+    </message>
+  </context>
+  <context>
+    <name>HorizontalExternalTimeMarker</name>
+    <message>
+      <source>Back</source>
+      <translation>戻る</translation>
     </message>
   </context>
   <context>
