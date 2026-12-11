@@ -124,6 +124,25 @@ protected:
         const ec2::QnAbstractTransaction& tran,
     Connection::Direction direction) const;
 
+    /**
+     * A client sends a transaction with the permissions of its user, as through the API: one
+     * that is not persistent is checked by the save permission checker of its descriptor and
+     * dropped if refused. A server closes the connection of a client that sends a persistent
+     * transaction.
+     * @return Whether the transaction is refused.
+     */
+    template<typename T>
+    bool refuseClientTransaction(
+        const ec2::QnTransaction<T>& transaction, const P2pConnectionPtr& connection);
+
+    void dropRefusedClientTransaction(const ec2::QnAbstractTransaction& transaction,
+        const P2pConnectionPtr& connection,
+        const ec2::Result& result);
+
+    void closeRefusedClientConnection(const ec2::QnAbstractTransaction& transaction,
+        const P2pConnectionPtr& connection,
+        const ec2::Result& result);
+
     void deleteRemoveUrlById(const nx::Uuid& id);
 
     virtual void doPeriodicTasks();
@@ -314,6 +333,35 @@ private:
     const nx::vms::api::PeerType m_localPeerType;
     ConnectionGuardSharedState m_connectionGuardSharedState;
 };
+
+template<typename T>
+bool MessageBus::refuseClientTransaction(
+    const ec2::QnTransaction<T>& transaction, const P2pConnectionPtr& connection)
+{
+    if (!localPeer().isServer() || !connection->remotePeer().isClient())
+        return false;
+
+    // TODO: #skolesnik Ad hoc: InvalidAccess, the save permission checker of the transactions
+    // that only servers send, asserts, so a client sending such a transaction fires the assert.
+    // Give those descriptors a checker that refuses without an assert.
+    const auto descriptor = ec2::getTransactionDescriptorByTransaction(transaction);
+    if (descriptor->isPersistent)
+    {
+        closeRefusedClientConnection(transaction,
+            connection,
+            ec2::Result(ec2::ErrorCode::forbidden, "Only servers send persistent transactions"));
+        return true;
+    }
+
+    const ec2::Result result = descriptor->checkSavePermissionFunc(systemContext(),
+        connection.staticCast<Connection>()->userAccessData(),
+        transaction.params);
+    if (result)
+        return false;
+
+    dropRefusedClientTransaction(transaction, connection, result);
+    return true;
+}
 
 } // namespace p2p
 } // namespace nx
