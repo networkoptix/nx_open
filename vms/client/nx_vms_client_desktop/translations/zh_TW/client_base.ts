@@ -10489,20 +10489,20 @@ You can still change quality and FPS directly on the camera.</source>
     <message>
       <source>Objects
  + Lo-Res</source>
-      <translation type="unfinished">Objects
- + Lo-Res</translation>
+      <translation>物件
+ + 低解析度</translation>
     </message>
     <message>
       <source>Motion, Objects
  + Lo-Res</source>
-      <translation type="unfinished">Motion, Objects
- + Lo-Res</translation>
+      <translation>位移偵測、物件
+ + 低解析度</translation>
     </message>
     <message>
       <source>Motion
  + Lo-Res</source>
-      <translation type="unfinished">Motion
- + Lo-Res</translation>
+      <translation>位移偵測
+ + 低解析度</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected I/O modules</source>
