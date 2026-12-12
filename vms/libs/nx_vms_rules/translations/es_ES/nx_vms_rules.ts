@@ -5,7 +5,7 @@
     <name>BasicAction</name>
     <message>
       <source>Tooltip text</source>
-      <translation type="unfinished">Tooltip text</translation>
+      <translation>Texto de información emergente</translation>
     </message>
   </context>
   <context>
@@ -1233,7 +1233,7 @@
     </message>
     <message>
       <source>Archive Index Damaged at %1</source>
-      <translation type="unfinished">Archive Index Damaged at %1</translation>
+      <translation>Índice de archivo dañado en %1</translation>
     </message>
     <message>
       <source>HDD/SSD disk &quot;%1&quot; is full. Disk contains too much data that is not managed by VMS.</source>
@@ -1313,7 +1313,7 @@
     </message>
     <message>
       <source>The archive index on &quot;%1&quot; is damaged. The recordings on this storage will be indexed again. Check the storage for errors.</source>
-      <translation type="unfinished">The archive index on &quot;%1&quot; is damaged. The recordings on this storage will be indexed again. Check the storage for errors.</translation>
+      <translation>El índice de archivo en &quot;%1&quot; está dañado. Las grabaciones en este almacenamiento se indexarán de nuevo. Compruebe si hay errores en el almacenamiento.</translation>
     </message>
   </context>
   <context>

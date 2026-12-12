@@ -343,19 +343,19 @@
     </message>
     <message>
       <source>Cannot establish an encrypted connection to %1.</source>
-      <translation type="unfinished">Cannot establish an encrypted connection to %1.</translation>
+      <translation>No se puede establecer una conexión cifrada con %1.</translation>
     </message>
     <message>
       <source>Cannot establish an encrypted connection to the device.</source>
-      <translation type="unfinished">Cannot establish an encrypted connection to the device.</translation>
+      <translation>No se puede establecer una conexión cifrada con el dispositivo.</translation>
     </message>
     <message>
       <source>Details: &quot;%1&quot;.</source>
-      <translation type="unfinished">Details: &quot;%1&quot;.</translation>
+      <translation>Detalles: &quot;%1&quot;.</translation>
     </message>
     <message>
       <source>Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</source>
-      <translation type="unfinished">Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</translation>
+      <translation>Asegúrese de que las conexiones cifradas estén habilitadas en el dispositivo o permita conexiones no seguras en la configuración del sitio.</translation>
     </message>
     <message>
       <source>Parameters:</source>
@@ -1985,7 +1985,7 @@
     </message>
     <message>
       <source>Encryption of video streams received from devices (e.g. RTSPS, SRTP): &quot;allowInsecureStream&quot; (not required), &quot;preferSecureStream&quot; (used if supported by the device), &quot;requireSecureStream&quot; (always used).</source>
-      <translation type="unfinished">Encryption of video streams received from devices (e.g. RTSPS, SRTP): &quot;allowInsecureStream&quot; (not required), &quot;preferSecureStream&quot; (used if supported by the device), &quot;requireSecureStream&quot; (always used).</translation>
+      <translation>Cifrado de flujos de vídeo recibidos de dispositivos (por ejemplo, RTSPS, SRTP): &quot;allowInsecureStream&quot; (no es obligatorio), &quot;preferSecureStream&quot; (se usa si el dispositivo lo admite), &quot;requireSecureStream&quot; (siempre se usa).</translation>
     </message>
     <message>
       <source>Allow Power User editing Security Settings.</source>
