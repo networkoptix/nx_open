@@ -144,7 +144,7 @@ struct NX_VMS_CLIENT_CORE_API Ini: nx::kit::IniConfig
         "about them or their services. Takes feature names only. Possible values:\n"
         " * \"vmsClientCloudLayouts\" - disables UI for cloud layouts (needs the docdb service).\n"
         " * \"vmsClientPushNotifications\" - disables UI for push notifications service.\n"
-        " * \"vmsClientCrossSiteNotifications\" - disables UI for cross-site notifications.\n"
+        " * \"vmsClientCrossSiteNotifications\" - disables cross-site notifications.\n"
         " * \"vmsClientQrCodeDeployment\" - disables QR code deployment feature.\n"
         " * \"vmsClientCrashReporting\" - disables crash reporting feature.\n"
         "Features can be combined using space, comma or semicolon.");

@@ -10,6 +10,7 @@
 #include <nx/vms/api/data/bookmark_models.h>
 #include <nx/vms/api/rules/event_log.h>
 #include <nx/vms/client/core/access/access_controller.h>
+#include <nx/vms/client/core/cloud_features/cloud_feature_watcher.h>
 #include <nx/vms/client/core/utils/log_strings_format.h>
 #include <nx/vms/client/desktop/application_context.h>
 #include <nx/vms/client/desktop/bookmarks/bookmark_tags_watcher.h>
@@ -95,6 +96,15 @@ NotificationActionExecutor::NotificationActionExecutor(QObject* parent):
         &nx::vms::common::saas::ServiceManager::saasStateChanged,
         this,
         &NotificationActionExecutor::reinitializeCrossSystemNotificationsListener);
+
+    connect(appContext()->cloudFeatureWatcher(),
+        &core::CloudFeatureWatcher::featuresChanged,
+        this,
+        [this](core::CloudFeatures changedFeatures)
+        {
+            if (changedFeatures.testFlag(core::CloudFeature::vmsClientCrossSiteNotifications))
+                reinitializeCrossSystemNotificationsListener();
+        });
 
     connect(action(menu::AcknowledgeNotificationAction), &QAction::triggered,
         this, &NotificationActionExecutor::handleAcknowledgeAction);
@@ -227,7 +237,10 @@ void NotificationActionExecutor::reinitializeCrossSystemNotificationsListener()
 
     const auto user = context()->user();
 
-    if (user && user->isCloud() && common::saas::crossSiteNotificationsAllowed(systemContext()->saasServiceManager()))
+    if (user && user->isCloud()
+        && common::saas::crossSiteNotificationsAllowed(systemContext()->saasServiceManager())
+        && appContext()->cloudFeatureWatcher()->hasFeature(
+            core::CloudFeature::vmsClientCrossSiteNotifications))
     {
         m_listener = std::make_unique<CrossSystemNotificationsListener>();
         connect(m_listener.get(),
@@ -245,6 +258,13 @@ void NotificationActionExecutor::onNotificationActionReceived(
     const QSharedPointer<nx::vms::rules::NotificationActionBase>& notificationAction,
     const QString& cloudSystemId)
 {
+    // Notifications of the current site come from the rules engine through execute() with an
+    // empty cloudSystemId and must pass whether or not the listener exists. Notifications from
+    // the listener are queued from its network thread and may arrive after it has been removed:
+    // drop them.
+    if (!cloudSystemId.isEmpty() && !m_listener)
+        return;
+
     emit notificationActionReceived(notificationAction, cloudSystemId);
 
     if (notificationAction->state() == State::stopped)
