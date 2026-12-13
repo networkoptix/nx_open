@@ -10,8 +10,8 @@
 #include <nx/vms/api/data/bookmark_models.h>
 #include <nx/vms/api/rules/event_log.h>
 #include <nx/vms/client/core/access/access_controller.h>
-#include <nx/vms/client/core/cloud_features/cloud_feature_watcher.h>
 #include <nx/vms/client/core/utils/log_strings_format.h>
+#include <nx/vms/client/core/watchers/feature_access_watcher.h>
 #include <nx/vms/client/desktop/application_context.h>
 #include <nx/vms/client/desktop/bookmarks/bookmark_tags_watcher.h>
 #include <nx/vms/client/desktop/menu/action.h>
@@ -20,8 +20,6 @@
 #include <nx/vms/client/desktop/system_context.h>
 #include <nx/vms/client/desktop/workbench/workbench.h>
 #include <nx/vms/common/api/helpers/bookmark_api_converter.h>
-#include <nx/vms/common/saas/saas_service_manager.h>
-#include <nx/vms/common/saas/saas_utils.h>
 #include <nx/vms/common/user_management/user_management_helpers.h>
 #include <nx/vms/rules/actions/repeat_sound_action.h>
 #include <nx/vms/rules/actions/show_notification_action.h>
@@ -88,26 +86,15 @@ NotificationActionExecutor::NotificationActionExecutor(QObject* parent):
     engine->addActionExecutor(rules::utils::type<RepeatSoundAction>(), this);
     engine->addActionExecutor(rules::utils::type<ShowOnAlarmLayoutAction>(), this);
 
-    connect(context(), &QnWorkbenchContext::userChanged,
-        this, &NotificationActionExecutor::reinitializeCrossSystemNotificationsListener);
-
-    connect(
-        systemContext()->saasServiceManager(),
-        &nx::vms::common::saas::ServiceManager::saasStateChanged,
+    connect(systemContext()->featureAccess(),
+        &core::FeatureAccessWatcher::canUseCrossSiteNotificationsChanged,
         this,
         &NotificationActionExecutor::reinitializeCrossSystemNotificationsListener);
 
-    connect(appContext()->cloudFeatureWatcher(),
-        &core::CloudFeatureWatcher::featuresChanged,
-        this,
-        [this](core::CloudFeatures changedFeatures)
-        {
-            if (changedFeatures.testFlag(core::CloudFeature::vmsClientCrossSiteNotifications))
-                reinitializeCrossSystemNotificationsListener();
-        });
-
     connect(action(menu::AcknowledgeNotificationAction), &QAction::triggered,
         this, &NotificationActionExecutor::handleAcknowledgeAction);
+
+    reinitializeCrossSystemNotificationsListener();
 }
 
 NotificationActionExecutor::~NotificationActionExecutor()
@@ -233,14 +220,7 @@ void NotificationActionExecutor::handleAcknowledgeAction()
 
 void NotificationActionExecutor::reinitializeCrossSystemNotificationsListener()
 {
-    using namespace nx::vms;
-
-    const auto user = context()->user();
-
-    if (user && user->isCloud()
-        && common::saas::crossSiteNotificationsAllowed(systemContext()->saasServiceManager())
-        && appContext()->cloudFeatureWatcher()->hasFeature(
-            core::CloudFeature::vmsClientCrossSiteNotifications))
+    if (systemContext()->featureAccess()->canUseCrossSiteNotifications())
     {
         m_listener = std::make_unique<CrossSystemNotificationsListener>();
         connect(m_listener.get(),

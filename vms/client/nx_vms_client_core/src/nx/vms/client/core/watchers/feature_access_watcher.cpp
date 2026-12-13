@@ -2,12 +2,15 @@
 
 #include "feature_access_watcher.h"
 
+#include <core/resource/user_resource.h>
 #include <nx/vms/client/core/application_context.h>
 #include <nx/vms/client/core/cloud_features/cloud_feature_watcher.h>
 #include <nx/vms/client/core/network/remote_connection.h>
 #include <nx/vms/client/core/settings/client_core_settings.h>
 #include <nx/vms/client/core/system_context.h>
 #include <nx/vms/client/core/watchers/user_watcher.h>
+#include <nx/vms/common/saas/saas_service_manager.h>
+#include <nx/vms/common/saas/saas_utils.h>
 
 namespace nx::vms::client::core {
 
@@ -30,12 +33,14 @@ struct FeatureAccessWatcher::Private
     bool canUseShareBookmark = false;
     bool canUseDeployByQrFeature = false;
     bool canUseCrashReporting = false;
+    bool canUseCrossSiteNotifications = false;
 
     bool isAcceptableCloudSite(const CloudSiteFilter& filter) const;
 
     void updateCanUseShareBookmark();
     void updateCanUseDeployByQrFeature();
     void updateCanUseCrashReporting();
+    void updateCanUseCrossSiteNotifications();
 };
 
 bool FeatureAccessWatcher::Private::isAcceptableCloudSite(const CloudSiteFilter& filter) const
@@ -81,6 +86,22 @@ void FeatureAccessWatcher::Private::updateCanUseDeployByQrFeature()
     emit q->canUseDeployByQrFeatureChanged();
 }
 
+void FeatureAccessWatcher::Private::updateCanUseCrossSiteNotifications()
+{
+    const auto context = q->systemContext();
+    const auto user = context->user();
+    const bool newValue = user && user->isCloud()
+        && nx::vms::common::saas::crossSiteNotificationsAllowed(context->saasServiceManager())
+        && appContext()->cloudFeatureWatcher()->hasFeature(
+            CloudFeature::vmsClientCrossSiteNotifications);
+
+    if (newValue == canUseCrossSiteNotifications)
+        return;
+
+    canUseCrossSiteNotifications = newValue;
+    emit q->canUseCrossSiteNotificationsChanged();
+}
+
 FeatureAccessWatcher::FeatureAccessWatcher(SystemContext* context, QObject* parent):
     QObject(parent),
     SystemContextAware(context),
@@ -99,6 +120,16 @@ FeatureAccessWatcher::FeatureAccessWatcher(SystemContext* context, QObject* pare
         this, updateFeaturesAvailability);
     connect(context->userWatcher(), &UserWatcher::isAdministratorUserChanged, this,
         [this]() { d->updateCanUseDeployByQrFeature(); });
+    connect(context,
+        &SystemContext::userChanged,
+        this,
+        [this]() { d->updateCanUseCrossSiteNotifications(); });
+
+    // Unlike saasStateChanged, it is emitted on a tier change as well.
+    connect(context->saasServiceManager(),
+        &nx::vms::common::saas::ServiceManager::dataChanged,
+        this,
+        [this]() { d->updateCanUseCrossSiteNotifications(); });
 
     const auto settings = appContext()->coreSettings();
     connect(settings, &vms::client::core::Settings::changed, this,
@@ -115,8 +146,11 @@ FeatureAccessWatcher::FeatureAccessWatcher(SystemContext* context, QObject* pare
         {
             if (changedFeatures.testFlag(CloudFeature::vmsClientQrCodeDeployment))
                 d->updateCanUseDeployByQrFeature();
+            if (changedFeatures.testFlag(CloudFeature::vmsClientCrossSiteNotifications))
+                d->updateCanUseCrossSiteNotifications();
         });
     updateFeaturesAvailability();
+    d->updateCanUseCrossSiteNotifications();
 }
 
 FeatureAccessWatcher::~FeatureAccessWatcher() = default;
@@ -129,6 +163,11 @@ bool FeatureAccessWatcher::canUseShareBookmark() const
 bool FeatureAccessWatcher::canUseDeployByQrFeature() const
 {
     return d->canUseDeployByQrFeature;
+}
+
+bool FeatureAccessWatcher::canUseCrossSiteNotifications() const
+{
+    return d->canUseCrossSiteNotifications;
 }
 
 } // namespace nx::vms::client::core

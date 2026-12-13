@@ -1,5 +1,7 @@
 // Copyright 2018-present Network Optix, Inc. Licensed under MPL 2.0: www.mozilla.org/MPL/2.0/
 
+#pragma once
+
 #include <nx/vms/client/core/system_context_aware.h>
 
 #include <nx/utils/impl_ptr.h>
@@ -33,10 +35,14 @@ public:
 
     bool canUseDeployByQrFeature() const;
 
+    bool canUseCrossSiteNotifications() const;
+
 signals:
     void canUseShareBookmarkChanged();
 
     void canUseDeployByQrFeatureChanged();
+
+    void canUseCrossSiteNotificationsChanged();
 
 private:
     struct Private;

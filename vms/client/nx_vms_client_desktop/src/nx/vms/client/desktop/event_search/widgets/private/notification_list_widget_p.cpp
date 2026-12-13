@@ -14,15 +14,14 @@
 
 #include <client/client_globals.h>
 #include <core/resource/camera_resource.h>
-#include <core/resource/user_resource.h>
 #include <core/resource_management/resource_pool.h>
 #include <health/system_health_strings_helper.h>
 #include <nx/fusion/model_functions.h>
 #include <nx/utils/log/log.h>
-#include <nx/vms/client/core/cloud_features/cloud_feature_watcher.h>
 #include <nx/vms/client/core/network/cloud_status_watcher.h>
 #include <nx/vms/client/core/skin/color_theme.h>
 #include <nx/vms/client/core/skin/skin.h>
+#include <nx/vms/client/core/watchers/feature_access_watcher.h>
 #include <nx/vms/client/desktop/application_context.h>
 #include <nx/vms/client/desktop/common/models/subset_list_model.h>
 #include <nx/vms/client/desktop/common/utils/custom_painted.h>
@@ -43,13 +42,11 @@
 #include <nx/vms/client/desktop/utils/context_utils.h>
 #include <nx/vms/client/desktop/utils/user_notification_settings_manager.h>
 #include <nx/vms/common/saas/saas_service_manager.h>
-#include <nx/vms/common/saas/saas_utils.h>
 #include <nx/vms/event/migration_utils.h>
 #include <nx/vms/rules/strings.h>
 #include <ui/common/palette.h>
 #include <ui/statistics/modules/controls_statistics_module.h>
 #include <ui/workaround/hidpi_workarounds.h>
-#include <ui/workbench/workbench_context.h>
 #include <utils/common/event_processors.h>
 
 #include "tile_interaction_handler_p.h"
@@ -169,7 +166,9 @@ NotificationListWidget::Private::Private(NotificationListWidget* q):
 
     connect(m_eventRibbon, &EventRibbon::countChanged, this, onCountChanged);
 
-    connect(workbenchContext(), &QnWorkbenchContext::userChanged, this,
+    connect(system()->featureAccess(),
+        &core::FeatureAccessWatcher::canUseCrossSiteNotificationsChanged,
+        this,
         [this] { changeHeaderItemsVisibilityIfNeeded(); });
 
     NX_ASSERT(qnCloudStatusWatcher, "Cloud status watcher is not ready");
@@ -177,15 +176,6 @@ NotificationListWidget::Private::Private(NotificationListWidget* q):
         &nx::vms::client::core::CloudStatusWatcher::cloudSystemsChanged,
         this,
         [this] { changeHeaderItemsVisibilityIfNeeded(); });
-
-    connect(appContext()->cloudFeatureWatcher(),
-        &core::CloudFeatureWatcher::featuresChanged,
-        this,
-        [this](auto changedFeatures)
-        {
-            if (changedFeatures.testFlag(core::CloudFeature::vmsClientCrossSiteNotifications))
-                changeHeaderItemsVisibilityIfNeeded();
-        });
 
     connect(
         system()->userNotificationSettingsManager(),
@@ -320,13 +310,8 @@ void NotificationListWidget::Private::setupFilterNotificationsButton()
 
 void NotificationListWidget::Private::changeHeaderItemsVisibilityIfNeeded()
 {
-    using namespace nx::vms::common;
-
-    if (auto user = system()->user(); user && user->isCloud()
-        && qnCloudStatusWatcher->cloudSystems().size() > 1
-        && saas::crossSiteNotificationsAllowed(system()->saasServiceManager())
-        && appContext()->cloudFeatureWatcher()->hasFeature(
-            core::CloudFeature::vmsClientCrossSiteNotifications))
+    if (system()->featureAccess()->canUseCrossSiteNotifications()
+        && qnCloudStatusWatcher->cloudSystems().size() > 1)
     {
         m_filterSystemsButton->setVisible(true);
     }
