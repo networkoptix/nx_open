@@ -333,6 +333,10 @@ void NotificationListWidget::Private::changeHeaderItemsVisibilityIfNeeded()
     else
     {
         m_filterSystemsButton->setVisible(false);
+
+        // The filter cannot be changed while the button is hidden: fall back to the current site.
+        if (m_filterSystemsButton->state() != SelectableTextButton::State::deactivated)
+            m_systemSelectionActions[RightPanel::SystemSelection::current]->trigger();
     }
 }
 
