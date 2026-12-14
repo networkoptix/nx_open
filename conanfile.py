@@ -196,7 +196,7 @@ class NxOpenConan(ConanFile):
         self.install_system_requirements(packages)
 
     def build_requirements(self):
-        self.tool_requires("qt-host/6.11.1" "#7a3afd05696cd10e405f0bd38a7c4a09")
+        self.tool_requires("qt-host/6.11.3" "#22772e666a2fa2ee273c862e4de1ba3f")
         self.tool_requires("protobuf/5.27.0" "#56d591557e0fc6a4356fc1dbc6ffbe56")
         self.tool_requires("grpc/1.67.1" "#9ec6c393593dbf37a63241e09660d019")
         self.tool_requires("abseil/20240116.2" "#129b9a5c87da55d656811cb53e915b41")
@@ -254,7 +254,7 @@ class NxOpenConan(ConanFile):
         self.requires("boost/1.89.0" "#130a884f1529433238f4f2dc98d94ac8")
         self.requires(f"ffmpeg/{self.ffmpeg_version_and_revision}")
         self.requires("openssl/3.5.9" "#2cecfaf104cbf0db3bf84575e8317a90")
-        self.requires("qt/6.11.1" "#1f8a7ac54f152cf828b69e1c1ae97e8c")
+        self.requires("qt/6.11.3" "#2750b3902f372224c36dd806214f2901")
         self.requires("rapidjson/cci.20230929" "#9d79a3f161df66fa32001bb500c0898d")
         self.requires("zlib/1.3.1" "#a5b1285cce3a94ea5d51b5d60c1a1fbe")
         self.requires("stdexec/cci.20261024" "#b6223d8c4fadebf0ad9e8db5d65982f9")

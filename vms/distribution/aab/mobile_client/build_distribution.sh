@@ -197,6 +197,8 @@ prepareDeploymentSettings()
         echo "    \"$VAR\": \"${SETTINGS[$VAR]}\"," >>"$CURRENT_DEPLOYMENT_SETTINGS_FILE"
     done
 
+    # Must match android:extractNativeLibs="true" in the manifest, as in android-apk.cmake.
+    echo "    \"android-legacy-packaging\": true," >>"$CURRENT_DEPLOYMENT_SETTINGS_FILE"
     echo "    \"architectures\": { $ARCHITECTURES }," >>"$CURRENT_DEPLOYMENT_SETTINGS_FILE"
     echo "    \"application-binary\": \"mobile_client\"" >>"$CURRENT_DEPLOYMENT_SETTINGS_FILE"
     echo "}" >>"$CURRENT_DEPLOYMENT_SETTINGS_FILE"

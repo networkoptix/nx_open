@@ -85,6 +85,9 @@ function(add_android_apk target)
         "    \"ndk-host\": \"${ANDROID_HOST_TAG}\",\n"
         "    \"architectures\": {\"${CMAKE_ANDROID_ARCH_ABI}\": \"${CMAKE_LIBRARY_ARCHITECTURE}\"},\n"
         "    \"android-package-source-directory\": \"${PACKAGE_SOURCE}\",\n"
+        # Must match android:extractNativeLibs="true" in the manifest: Gradle rejects the APK if
+        # legacy packaging is off (Qt honors this setting since 6.11.3, QTBUG-146124).
+        "    \"android-legacy-packaging\": true,\n"
         "    \"android-extra-libs\": \"${extra_libs}\",\n"
         "    \"stdcpp-path\": \"${CMAKE_ANDROID_NDK}/toolchains/llvm/prebuilt/${ANDROID_HOST_TAG}/sysroot/usr/lib\",\n"
         "    \"qml-root-path\": \"${APK_QML_ROOT_PATH}\",\n"
