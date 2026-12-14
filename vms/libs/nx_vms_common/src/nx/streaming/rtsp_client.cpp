@@ -1300,6 +1300,22 @@ CameraDiagnostics::Result QnRtspClient::sendSetup()
         track.srtpDecryptor = std::move(setupResult->srtpDecryptor);
         track.srtpEncryptor = std::move(setupResult->srtpEncryptor);
         track.ioDevice->setSrtpSessions(track.srtpDecryptor, track.srtpEncryptor);
+
+        if (isSecureUrl() && !isEncrypted(track, setupTransport, m_isDirectTlsConnection))
+        {
+            NX_WARNING(this,
+                "%1 SDP media %2 of %3 is received over %4 without SRTP",
+                track.sdpMedia.mediaType,
+                i,
+                m_url,
+                setupTransport);
+            if (m_unencryptedMediaPolicy == UnencryptedMediaPolicy::reject)
+            {
+                return CameraDiagnostics::UnsupportedProtocolResult(
+                    m_url, nx::format("RTP over %1 without SRTP", setupTransport).toQString());
+            }
+        }
+
         if (!parseSetupResponse(setupResult->response, &track, i))
             return CameraDiagnostics::RequestFailedResult(
                 setupUrl.toString(), "Can't open RTSP stream: SETUP request has been failed");
@@ -2434,6 +2450,19 @@ QByteArray QnRtspClient::serverInfo() const
 const std::vector<QnRtspClient::SDPTrackInfo>& QnRtspClient::getTrackInfo() const
 {
     return m_sdpTracks;
+}
+
+void QnRtspClient::setUnencryptedMediaPolicy(UnencryptedMediaPolicy value)
+{
+    m_unencryptedMediaPolicy = value;
+}
+
+bool QnRtspClient::isEncrypted(const SDPTrackInfo& track,
+    nx::vms::api::RtpTransportType transport,
+    bool isDirectTlsConnection)
+{
+    return track.srtpDecryptor
+        || (isDirectTlsConnection && transport == nx::vms::api::RtpTransportType::tcp);
 }
 
 nx::network::AbstractStreamSocket* QnRtspClient::tcpSock()

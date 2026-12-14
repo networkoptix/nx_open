@@ -271,6 +271,20 @@ public:
     }
 
     const std::vector<SDPTrackInfo>& getTrackInfo() const;
+
+    /** What to do with unencrypted media received by a secure URL. */
+    enum class UnencryptedMediaPolicy
+    {
+        receive,
+        reject,
+    };
+    void setUnencryptedMediaPolicy(UnencryptedMediaPolicy value);
+
+    /** SRTP with a key, or interleaved into a direct TLS connection. */
+    static bool isEncrypted(const SDPTrackInfo& track,
+        nx::vms::api::RtpTransportType transport,
+        bool isDirectTlsConnection);
+
     QString getTrackCodec(int rtpChannelNum);
     int getTrackNum(int rtpChannelNum);
     bool isRtcp(int rtpChannelNum);
@@ -493,6 +507,7 @@ private:
     std::optional<nx::vms::api::RtpTransportType> m_actualTransport;
     bool m_doSendOptions = true;
     bool m_isDirectTlsConnection = false;
+    UnencryptedMediaPolicy m_unencryptedMediaPolicy = UnencryptedMediaPolicy::receive;
 
     struct RtpChannel
     {

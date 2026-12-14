@@ -237,6 +237,21 @@ TEST(Sdp, SelectStreamMediaDropsUnusableStream)
     ASSERT_EQ(nx::rtp::Sdp::MediaType::Metadata, streams[1].media.mediaType);
 }
 
+TEST(RtspClient, IsEncrypted)
+{
+    const QnRtspClient::SDPTrackInfo plain;
+    QnRtspClient::SDPTrackInfo srtp;
+    srtp.srtpDecryptor = std::make_shared<nx::rtsp::SrtpDecryptor>();
+
+    EXPECT_TRUE(QnRtspClient::isEncrypted(srtp, RtpTransportType::udp, false));
+    EXPECT_TRUE(QnRtspClient::isEncrypted(srtp, RtpTransportType::multicast, true));
+
+    EXPECT_TRUE(QnRtspClient::isEncrypted(plain, RtpTransportType::tcp, true));
+    EXPECT_FALSE(QnRtspClient::isEncrypted(plain, RtpTransportType::udp, true));
+    EXPECT_FALSE(QnRtspClient::isEncrypted(plain, RtpTransportType::multicast, true));
+    EXPECT_FALSE(QnRtspClient::isEncrypted(plain, RtpTransportType::tcp, false)); //< Proxy.
+}
+
 TEST(Rtsp, ParseTextMessage)
 {
     {
