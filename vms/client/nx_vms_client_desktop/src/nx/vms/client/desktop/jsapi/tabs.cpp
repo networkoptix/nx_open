@@ -5,10 +5,10 @@
 #include <core/resource/user_resource.h>
 #include <core/resource_management/resource_pool.h>
 #include <nx/utils/guarded_callback.h>
+#include <nx/vms/client/core/jsapi/detail/helpers.h>
 #include <nx/vms/client/core/resource/layout_resource.h>
 #include <nx/vms/client/core/resource/unified_resource_pool.h>
 #include <nx/vms/client/desktop/application_context.h>
-#include <nx/vms/client/desktop/jsapi/detail/resources_structures.h>
 #include <nx/vms/client/desktop/menu/action_manager.h>
 #include <nx/vms/client/desktop/menu/actions.h>
 #include <nx/vms/client/desktop/system_context.h>
@@ -18,8 +18,6 @@
 #include <ui/workbench/workbench_layout.h>
 #include <utils/common/delayed.h>
 
-#include "detail/globals_structures.h"
-#include "detail/helpers.h"
 #include "types.h"
 
 namespace nx::vms::client::desktop::jsapi {
@@ -159,7 +157,7 @@ Error Tabs::Private::remove(Tab* tab)
 
 Error Tabs::Private::open(const ResourceUniqueId& id)
 {
-    const auto resource = detail::getResourceIfAvailable(id);
+    const auto resource = core::jsapi::detail::getResourceIfAvailable(id);
     if (!resource || !resource->hasFlags(Qn::layout))
         return Error::failed();
 

@@ -12628,21 +12628,6 @@ Esta páxina web presentou un certificado non fiable. Non se recomenda abrir est
     </message>
   </context>
   <context>
-    <name>nx::vms::client::desktop::jsapi::detail::ResourcesApiBackend</name>
-    <message>
-      <source>Resource is not available for the usage with JS API</source>
-      <translation>O recurso non está dispoñible para o seu uso coa API de JS</translation>
-    </message>
-    <message>
-      <source>Resource not found</source>
-      <translation>Recurso non atopado</translation>
-    </message>
-    <message>
-      <source>Parameter not found</source>
-      <translation>Parámetro non atopado</translation>
-    </message>
-  </context>
-  <context>
     <name>nx::vms::client::desktop::jsapi::detail::TabApiBackend</name>
     <message>
       <source>Cannot specify a media parameters for the resource without media stream.</source>

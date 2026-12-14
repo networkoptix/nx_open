@@ -12448,21 +12448,6 @@ Trang web này hiển thị chứng chỉ không đáng tin cậy. Không nên m
     </message>
   </context>
   <context>
-    <name>nx::vms::client::desktop::jsapi::detail::ResourcesApiBackend</name>
-    <message>
-      <source>Resource is not available for the usage with JS API</source>
-      <translation>Tài nguyên không có sẵn để sử dụng với JS API</translation>
-    </message>
-    <message>
-      <source>Resource not found</source>
-      <translation>Không tìm thấy tài nguyên</translation>
-    </message>
-    <message>
-      <source>Parameter not found</source>
-      <translation>Không tìm thấy tham số</translation>
-    </message>
-  </context>
-  <context>
     <name>nx::vms::client::desktop::jsapi::detail::TabApiBackend</name>
     <message>
       <source>Cannot specify a media parameters for the resource without media stream.</source>

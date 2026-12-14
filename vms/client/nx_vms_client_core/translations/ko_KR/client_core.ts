@@ -518,4 +518,19 @@
       <translation>새 그룹 %1</translation>
     </message>
   </context>
+  <context>
+    <name>nx::vms::client::core::jsapi::detail::ResourcesApiBackend</name>
+    <message>
+      <source>Resource is not available for the usage with JS API</source>
+      <translation>JS API와 함께 사용할 수 있는 리소스가 없습니다.</translation>
+    </message>
+    <message>
+      <source>Resource not found</source>
+      <translation>리소스를 찾을 수 없습니다</translation>
+    </message>
+    <message>
+      <source>Parameter not found</source>
+      <translation>매개변수를 찾을 수 없습니다</translation>
+    </message>
+  </context>
 </TS>

@@ -520,4 +520,19 @@
       <translation>Nuevo grupo %1</translation>
     </message>
   </context>
+  <context>
+    <name>nx::vms::client::core::jsapi::detail::ResourcesApiBackend</name>
+    <message>
+      <source>Resource is not available for the usage with JS API</source>
+      <translation>El recurso no está disponible para el uso con la API JS</translation>
+    </message>
+    <message>
+      <source>Resource not found</source>
+      <translation>Recursos no encontrados</translation>
+    </message>
+    <message>
+      <source>Parameter not found</source>
+      <translation>Parámetro no encontrado</translation>
+    </message>
+  </context>
 </TS>

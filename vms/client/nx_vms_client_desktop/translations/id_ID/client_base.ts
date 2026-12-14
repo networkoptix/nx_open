@@ -12448,21 +12448,6 @@ Integrasi ini menampilkan sertifikat yang tidak tepercaya. Tidak disarankan untu
     </message>
   </context>
   <context>
-    <name>nx::vms::client::desktop::jsapi::detail::ResourcesApiBackend</name>
-    <message>
-      <source>Resource is not available for the usage with JS API</source>
-      <translation>Resource tidak tersedia untuk penggunaan dengan JS API</translation>
-    </message>
-    <message>
-      <source>Resource not found</source>
-      <translation>Resource tidak ditemukan</translation>
-    </message>
-    <message>
-      <source>Parameter not found</source>
-      <translation>Parameter tidak ditemukan</translation>
-    </message>
-  </context>
-  <context>
     <name>nx::vms::client::desktop::jsapi::detail::TabApiBackend</name>
     <message>
       <source>Cannot specify a media parameters for the resource without media stream.</source>

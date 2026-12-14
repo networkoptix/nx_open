@@ -8,7 +8,7 @@
 #include "detail/resources_api_backend.h"
 #include "types.h"
 
-namespace nx::vms::client::desktop::jsapi {
+namespace nx::vms::client::core::jsapi {
 
 Resources::Resources(QObject* parent)
     :
@@ -59,4 +59,4 @@ Error Resources::setParameter(
     return d->setParameter(resourceId, name, value);
 }
 
-} // namespace nx::vms::client::desktop::jsapi
+} // namespace nx::vms::client::core::jsapi

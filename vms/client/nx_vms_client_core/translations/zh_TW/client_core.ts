@@ -518,4 +518,19 @@
       <translation>新群組 %1</translation>
     </message>
   </context>
+  <context>
+    <name>nx::vms::client::core::jsapi::detail::ResourcesApiBackend</name>
+    <message>
+      <source>Resource is not available for the usage with JS API</source>
+      <translation>此資源項目無法使用於JS API</translation>
+    </message>
+    <message>
+      <source>Resource not found</source>
+      <translation>找不到資源</translation>
+    </message>
+    <message>
+      <source>Parameter not found</source>
+      <translation>找不到參數</translation>
+    </message>
+  </context>
 </TS>

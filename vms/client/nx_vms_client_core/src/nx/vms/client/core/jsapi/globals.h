@@ -4,10 +4,10 @@
 
 #include <QtCore/QObject>
 
-namespace nx::vms::client::desktop::jsapi {
+namespace nx::vms::client::core::jsapi {
 
 /** Class contains global constants and methods which may be used in the JS scripts. */
-class NX_VMS_CLIENT_DESKTOP_API Globals: public QObject
+class NX_VMS_CLIENT_CORE_API Globals: public QObject
 {
     Q_OBJECT
 
@@ -52,4 +52,4 @@ public:
     Q_INVOKABLE void openUrlExternally(const QString& url);
 };
 
-} // namespace nx::vms::client::desktop::jsapi
+} // namespace nx::vms::client::core::jsapi

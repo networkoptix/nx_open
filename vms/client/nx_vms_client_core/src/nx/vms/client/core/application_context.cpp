@@ -281,6 +281,9 @@ ApplicationContext::ApplicationContext(
             std::vector<std::unique_ptr<AbstractCloudFeatureSource>> sources;
             sources.push_back(std::make_unique<IniCloudFeatureSource>());
             d->cloudFeatureWatcher = std::make_unique<CloudFeatureWatcher>(std::move(sources));
+
+            // For the JS API tests.
+            d->unifiedResourcePool = std::make_unique<UnifiedResourcePool>();
             break;
         }
 

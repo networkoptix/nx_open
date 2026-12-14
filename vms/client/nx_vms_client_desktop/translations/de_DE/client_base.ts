@@ -12627,21 +12627,6 @@ Diese Webseite präsentierte ein nicht vertrauenswürdiges Zertifikat. Es wird n
     </message>
   </context>
   <context>
-    <name>nx::vms::client::desktop::jsapi::detail::ResourcesApiBackend</name>
-    <message>
-      <source>Resource is not available for the usage with JS API</source>
-      <translation>Ressource ist für die Verwendung mit JS API nicht verfügbar</translation>
-    </message>
-    <message>
-      <source>Resource not found</source>
-      <translation>Ressource nicht gefunden</translation>
-    </message>
-    <message>
-      <source>Parameter not found</source>
-      <translation>Parameter nicht gefunden</translation>
-    </message>
-  </context>
-  <context>
     <name>nx::vms::client::desktop::jsapi::detail::TabApiBackend</name>
     <message>
       <source>Cannot specify a media parameters for the resource without media stream.</source>

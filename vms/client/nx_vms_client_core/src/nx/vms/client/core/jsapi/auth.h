@@ -4,21 +4,25 @@
 
 #include <functional>
 
+#include <QtCore/QFuture>
 #include <QtCore/QObject>
 
-#include <nx/vms/client/desktop/system_context_aware.h>
+#include <nx/vms/client/core/system_context_aware.h>
 
-namespace nx::vms::client::desktop::jsapi {
+namespace nx::vms::client::core::jsapi {
 
-class Auth:
-    public QObject,
-    public SystemContextAware
+class NX_VMS_CLIENT_CORE_API Auth: public QObject, public SystemContextAware
 {
     Q_OBJECT
-public:
-    using AuthCondition = std::function<bool()>;
 
-    Auth(SystemContext* systemContext, AuthCondition authCondition, QObject* parent = nullptr);
+public:
+    /**
+     * Asks whether the page is allowed to get the authentication data. The answer may be given
+     * later, e.g. when the user responds to a prompt, or at once, e.g. after a modal dialog.
+     */
+    using ConsentRequest = std::function<QFuture<bool>()>;
+
+    Auth(SystemContext* systemContext, ConsentRequest consentRequest, QObject* parent = nullptr);
 
     /**
      * @addtogroup vms-auth
@@ -39,7 +43,7 @@ public:
      * currently connected System. If the Cloud User is not part of the System, or if the System is
      * not connected to the Cloud at all, a local bearer token will be returned.
      */
-    Q_INVOKABLE QString sessionToken() const;
+    Q_INVOKABLE QFuture<QString> sessionToken();
 
     /**
      * @return The Cloud System id or an empty string if the System is not connected to the Cloud.
@@ -54,7 +58,7 @@ public:
      *     (local user login).
      * - Returns nothing with no error message if the Client is not logged into the Cloud.
      */
-    Q_INVOKABLE QString cloudToken() const;
+    Q_INVOKABLE QFuture<QString> cloudToken();
 
     /** @return The cloud host. */
     Q_INVOKABLE QString cloudHost() const;
@@ -62,7 +66,9 @@ public:
     /** @} */ // group vms-auth
 
 private:
-    AuthCondition m_checkCondition;
+    QString bearerToken() const;
+
+    ConsentRequest m_consentRequest;
 };
 
-} // namespace nx::vms::client::desktop::jsapi
+} // namespace nx::vms::client::core::jsapi

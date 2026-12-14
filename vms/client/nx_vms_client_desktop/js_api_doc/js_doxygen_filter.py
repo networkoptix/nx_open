@@ -9,6 +9,7 @@ comment = re.compile("^\s+\*")
 array = re.compile("QList<(\w+)[&*]?>")
 args = re.compile("(const )?([\w]+)[&*] ")
 optional = re.compile("std::optional<(.*?)>")
+future = re.compile("QFuture<(.*?)>")
 function = re.compile("([^\s]+\s[^\s]+\(.*\))( const;|;)")
 defaultValue = re.compile(" = [^;()]+;")
 
@@ -35,6 +36,7 @@ def transform(line):
     result = array.sub("Array<\\1>", line)
     result = args.sub("\\2 ", result)
     result = optional.sub("\\1", result)
+    result = future.sub("\\1", result)
     result = defaultValue.sub(";", result)
     result = function.sub("async \\1;", result)
 

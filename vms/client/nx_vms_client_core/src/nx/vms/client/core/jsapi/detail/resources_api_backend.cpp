@@ -7,16 +7,14 @@
 #include <core/resource_management/resource_properties.h>
 #include <nx/reflect/json.h>
 #include <nx/utils/json/qjson.h>
+#include <nx/vms/client/core/application_context.h>
 #include <nx/vms/client/core/resource/unified_resource_pool.h>
-#include <nx/vms/client/desktop/application_context.h>
-#include <nx/vms/client/desktop/resource/resource_access_manager.h>
-#include <nx/vms/client/desktop/system_context.h>
-#include <ui/workbench/workbench_context.h>
+#include <nx/vms/common/system_context.h>
 
 #include "helpers.h"
 #include "resources_structures.h"
 
-namespace nx::vms::client::desktop::jsapi::detail {
+namespace nx::vms::client::core::jsapi::detail {
 namespace {
 
 Error resourceNotFound()
@@ -52,8 +50,8 @@ ResourcesApiBackend::ResourcesApiBackend(QObject* parent):
         };
 
     const auto pool = appContext()->unifiedResourcePool();
-    connect(pool, &core::UnifiedResourcePool::resourcesAdded, this, addResources);
-    connect(pool, &core::UnifiedResourcePool::resourcesRemoved, this, removeResources);
+    connect(pool, &UnifiedResourcePool::resourcesAdded, this, addResources);
+    connect(pool, &UnifiedResourcePool::resourcesRemoved, this, removeResources);
 }
 
 ResourcesApiBackend::~ResourcesApiBackend()
@@ -118,7 +116,7 @@ Error ResourcesApiBackend::setParameter(
     if (!resource)
         return resourceNotFound();
 
-    if (!ResourceAccessManager::hasPermissions(resource, Qn::ReadWriteSavePermission))
+    if (!hasPermissions(resource, Qn::ReadWriteSavePermission))
         return Error::denied();
 
     resource->setProperty(name, QString::fromStdString(nx::reflect::json::serialize(value)));
@@ -127,4 +125,4 @@ Error ResourcesApiBackend::setParameter(
         : Error::failed();
 }
 
-} // namespace nx::vms::client::desktop::jsapi::detail
+} // namespace nx::vms::client::core::jsapi::detail

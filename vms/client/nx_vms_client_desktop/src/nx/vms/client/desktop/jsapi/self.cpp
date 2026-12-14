@@ -9,7 +9,6 @@
 #include <ui/workbench/workbench_item.h>
 #include <ui/workbench/workbench_layout.h>
 
-#include "detail/globals_structures.h"
 #include "types.h"
 
 namespace nx::vms::client::desktop::jsapi {

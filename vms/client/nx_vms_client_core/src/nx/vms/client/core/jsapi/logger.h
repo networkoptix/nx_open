@@ -4,9 +4,9 @@
 
 #include <QtCore/QObject>
 
-namespace nx::vms::client::desktop::jsapi {
+namespace nx::vms::client::core::jsapi {
 
-class Logger: public QObject
+class NX_VMS_CLIENT_CORE_API Logger: public QObject
 {
     Q_OBJECT
     using base_type = QObject;
@@ -45,4 +45,4 @@ public:
     /** @} */ // group vms-log
 };
 
-} // namespace nx::vms::client::desktop::jsapi
+} // namespace nx::vms::client::core::jsapi

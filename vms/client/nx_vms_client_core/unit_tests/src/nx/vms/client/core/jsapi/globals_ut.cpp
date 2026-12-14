@@ -5,9 +5,9 @@
 #include <QtCore/QUrl>
 #include <QtGui/QDesktopServices>
 
-#include <nx/vms/client/desktop/jsapi/globals.h>
+#include <nx/vms/client/core/jsapi/globals.h>
 
-namespace nx::vms::client::desktop::test {
+namespace nx::vms::client::core::test {
 
 class UrlHandler: public QObject
 {
@@ -72,6 +72,6 @@ TEST_F(JsApiGlobalsTest, otherUrlsAreRefused)
     EXPECT_FALSE(opens("custom://example.com"));
 }
 
-} // namespace nx::vms::client::desktop::test
+} // namespace nx::vms::client::core::test
 
 #include "globals_ut.moc"

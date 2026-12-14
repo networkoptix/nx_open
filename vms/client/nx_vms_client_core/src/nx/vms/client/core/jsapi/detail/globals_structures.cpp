@@ -2,7 +2,7 @@
 
 #include "globals_structures.h"
 
-namespace nx::vms::client::desktop::jsapi {
+namespace nx::vms::client::core::jsapi {
 
 Error Error::make(Globals::ErrorCode code,
     const QString& description)
@@ -30,4 +30,4 @@ Error Error::invalidArguments(const QString& description)
     return make(Globals::invalid_args, description);
 }
 
-} // namespace nx::vms::client::desktop::jsapi
+} // namespace nx::vms::client::core::jsapi

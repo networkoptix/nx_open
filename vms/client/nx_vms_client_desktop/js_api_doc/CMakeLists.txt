@@ -9,8 +9,11 @@ else()
     set(PYTHON_EXECUTABLE_FOR_DOXYGEN "python")
 endif()
 
-set(DOXYGEN_SRC_DIR
-    "${CMAKE_SOURCE_DIR}/open/vms/client/nx_vms_client_desktop/src/nx/vms/client/desktop/jsapi")
+# The API objects common for all the clients are in the core library.
+set(doxygen_src_dirs
+    "${CMAKE_SOURCE_DIR}/open/vms/client/nx_vms_client_desktop/src/nx/vms/client/desktop/jsapi"
+    "${CMAKE_SOURCE_DIR}/open/vms/client/nx_vms_client_core/src/nx/vms/client/core/jsapi")
+list(JOIN doxygen_src_dirs " " DOXYGEN_SRC_DIR) #< Doxygen expects a space-separated list.
 
 nx_configure_file(
     Doxyfile.in
@@ -25,7 +28,9 @@ set(logs_dir ${CMAKE_BINARY_DIR}/build_logs)
 set(doxygen_log ${logs_dir}/js_api_doc_doxygen.log)
 set(zip_log ${logs_dir}/js_api_doc_zip.log)
 
-file(GLOB_RECURSE doxygen_src_files CONFIGURE_DEPENDS ${DOXYGEN_SRC_DIR}/*)
+set(doxygen_src_globs ${doxygen_src_dirs})
+list(TRANSFORM doxygen_src_globs APPEND "/*")
+file(GLOB_RECURSE doxygen_src_files CONFIGURE_DEPENDS ${doxygen_src_globs})
 
 # OUTPUT and BYPRODUCTS must be the last arguments - see the function definition.
 nx_add_custom_command(

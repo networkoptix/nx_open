@@ -194,7 +194,7 @@ INCLUDE_PATH           = @CMAKE_SOURCE_DIR@/open/libs/nx_reflect/src
 # recursively expanded use the := operator instead of the = operator.
 # This tag requires that the tag ENABLE_PREPROCESSING is set to YES.
 
-PREDEFINED             = NX_REFLECTION_INSTRUMENT(a,b)=
+PREDEFINED             = NX_REFLECTION_INSTRUMENT(a,b)= NX_VMS_CLIENT_CORE_API=
 
 # If the CLASS_GRAPH tag is set to YES or GRAPH or BUILTIN then doxygen will
 # generate a graph for each documented class showing the direct and indirect

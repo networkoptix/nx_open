@@ -520,4 +520,19 @@
       <translation>Ny grupp %1</translation>
     </message>
   </context>
+  <context>
+    <name>nx::vms::client::core::jsapi::detail::ResourcesApiBackend</name>
+    <message>
+      <source>Resource is not available for the usage with JS API</source>
+      <translation>Resursen är inte tillgänglig för användning med JS API</translation>
+    </message>
+    <message>
+      <source>Resource not found</source>
+      <translation>Resurs hittades inte</translation>
+    </message>
+    <message>
+      <source>Parameter not found</source>
+      <translation>Parametern kunde inte hittas</translation>
+    </message>
+  </context>
 </TS>

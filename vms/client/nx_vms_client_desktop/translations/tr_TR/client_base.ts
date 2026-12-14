@@ -12627,21 +12627,6 @@ This web page presented an untrusted certificate. It is not recommended to open 
     </message>
   </context>
   <context>
-    <name>nx::vms::client::desktop::jsapi::detail::ResourcesApiBackend</name>
-    <message>
-      <source>Resource is not available for the usage with JS API</source>
-      <translation>JS API ile kullanım için kaynak mevcut değil</translation>
-    </message>
-    <message>
-      <source>Resource not found</source>
-      <translation type="unfinished">Resource not found</translation>
-    </message>
-    <message>
-      <source>Parameter not found</source>
-      <translation type="unfinished">Parameter not found</translation>
-    </message>
-  </context>
-  <context>
     <name>nx::vms::client::desktop::jsapi::detail::TabApiBackend</name>
     <message>
       <source>Cannot specify a media parameters for the resource without media stream.</source>

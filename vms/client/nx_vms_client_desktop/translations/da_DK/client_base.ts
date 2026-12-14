@@ -12628,21 +12628,6 @@ Denne webside præsenterede et certifikat, der ikke er tillid til. Det anbefales
     </message>
   </context>
   <context>
-    <name>nx::vms::client::desktop::jsapi::detail::ResourcesApiBackend</name>
-    <message>
-      <source>Resource is not available for the usage with JS API</source>
-      <translation>Ressource er ikke tilgængelig til brug med JS API</translation>
-    </message>
-    <message>
-      <source>Resource not found</source>
-      <translation>Ressource ikke fundet</translation>
-    </message>
-    <message>
-      <source>Parameter not found</source>
-      <translation>Parameter ikke fundet</translation>
-    </message>
-  </context>
-  <context>
     <name>nx::vms::client::desktop::jsapi::detail::TabApiBackend</name>
     <message>
       <source>Cannot specify a media parameters for the resource without media stream.</source>

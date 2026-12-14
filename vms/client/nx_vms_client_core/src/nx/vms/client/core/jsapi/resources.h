@@ -9,16 +9,14 @@
 
 #include "detail/resources_structures.h"
 
-class QnWorkbenchContext;
-
-namespace nx::vms::client::desktop::jsapi {
+namespace nx::vms::client::core::jsapi {
 
 namespace detail { class ResourcesApiBackend; }
 
 /**
  * Contains methods and signals to work with available resources.
  */
-class Resources: public QObject
+class NX_VMS_CLIENT_CORE_API Resources: public QObject
 {
     Q_OBJECT
     using base_type = QObject;
@@ -123,4 +121,4 @@ private:
     nx::utils::ImplPtr<detail::ResourcesApiBackend> d;
 };
 
-} // namespace nx::vms::client::desktop::jsapi
+} // namespace nx::vms::client::core::jsapi

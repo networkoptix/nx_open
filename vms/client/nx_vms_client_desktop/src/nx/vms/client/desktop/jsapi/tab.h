@@ -8,7 +8,6 @@
 #include <nx/utils/uuid.h>
 
 #include "detail/tab_structures.h"
-#include "globals.h"
 
 class QnWorkbenchLayout;
 
@@ -68,8 +67,9 @@ public:
     Q_INVOKABLE ItemResult item(const QUuid& itemId) const;
 
     /**
-      * Adds an item from the Resource with the specified identifier and item parameters.
-      * @return Item description on success.
+     * Adds an item from the @ref core::jsapi::Resource "Resource" with the specified identifier
+     * and item parameters.
+     * @return Item description on success.
      */
     Q_INVOKABLE ItemResult addItem(const QString& resourceId, const ItemParams& params);
 

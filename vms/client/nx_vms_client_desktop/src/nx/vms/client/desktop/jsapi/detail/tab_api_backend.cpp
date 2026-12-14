@@ -7,6 +7,7 @@
 #include <nx/utils/guarded_callback.h>
 #include <nx/utils/pending_operation.h>
 #include <nx/utils/scoped_connections.h>
+#include <nx/vms/client/core/jsapi/detail/helpers.h>
 #include <nx/vms/client/core/resource/layout_resource.h>
 #include <nx/vms/client/core/resource/resource_descriptor_helpers.h>
 #include <nx/vms/client/core/resource/unified_resource_pool.h>
@@ -28,12 +29,13 @@
 #include <ui/workbench/workbench_navigator.h>
 #include <utils/common/delayed.h>
 
-#include "helpers.h"
-#include "resources_structures.h"
-
 namespace nx::vms::client::desktop::jsapi::detail {
 
 using namespace std::chrono;
+
+using core::jsapi::detail::getResourceIfAvailable;
+using core::jsapi::detail::hasMediaStream;
+using core::jsapi::detail::resourceType;
 
 namespace {
 

@@ -76,7 +76,7 @@ void installInjectionScripts(QQuickWebEngineProfile* profile)
 {
     auto scripts = profile->userScripts();
 
-    // QWebChannel is the only name the library exports, it is used by web_engine_inject.js.
+    // QWebChannel is the only name the library exports, it is used by web_channel_inject.js.
     scripts->insert(makeInjectionScript("QWebChannel",
         readResource(":/qtwebchannel/qwebchannel.js") + "\nwindow.QWebChannel = QWebChannel;",
         QWebEngineScript::DocumentCreation));
@@ -86,7 +86,7 @@ void installInjectionScripts(QQuickWebEngineProfile* profile)
         QWebEngineScript::DocumentCreation));
 
     scripts->insert(makeInjectionScript("ObjectInjectorScript",
-        readResource(":/qml/Nx/Controls/web_engine_inject.js"),
+        readResource(":/jsapi/web_channel_inject.js"),
         QWebEngineScript::DocumentReady));
 }
 

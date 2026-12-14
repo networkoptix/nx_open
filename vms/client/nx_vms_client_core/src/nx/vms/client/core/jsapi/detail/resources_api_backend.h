@@ -8,9 +8,7 @@
 
 #include "resources_structures.h"
 
-class QnWorkbenchContext;
-
-namespace nx::vms::client::desktop::jsapi::detail {
+namespace nx::vms::client::core::jsapi::detail {
 
 /** Class implements management functions for the resources. */
 class ResourcesApiBackend: public QObject
@@ -38,4 +36,4 @@ signals:
     void removed(const QString& resourceId);
 };
 
-} // namespace nx::vms::client::desktop::jsapi::detail
+} // namespace nx::vms::client::core::jsapi::detail

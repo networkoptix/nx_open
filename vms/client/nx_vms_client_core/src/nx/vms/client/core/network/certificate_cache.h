@@ -18,7 +18,7 @@ namespace nx::vms::client::core {
 /**
  * Per-session certificate cache.
  */
-class CertificateCache: public nx::vms::common::AbstractCertificateVerifier
+class NX_VMS_CLIENT_CORE_API CertificateCache: public nx::vms::common::AbstractCertificateVerifier
 {
     Q_OBJECT
     using base_type = nx::vms::common::AbstractCertificateVerifier;

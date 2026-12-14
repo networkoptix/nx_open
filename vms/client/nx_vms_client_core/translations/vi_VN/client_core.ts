@@ -518,4 +518,19 @@
       <translation>Nhóm mới %1</translation>
     </message>
   </context>
+  <context>
+    <name>nx::vms::client::core::jsapi::detail::ResourcesApiBackend</name>
+    <message>
+      <source>Resource is not available for the usage with JS API</source>
+      <translation>Tài nguyên không có sẵn để sử dụng với JS API</translation>
+    </message>
+    <message>
+      <source>Resource not found</source>
+      <translation>Không tìm thấy tài nguyên</translation>
+    </message>
+    <message>
+      <source>Parameter not found</source>
+      <translation>Không tìm thấy tham số</translation>
+    </message>
+  </context>
 </TS>

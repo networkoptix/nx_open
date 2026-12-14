@@ -11,7 +11,7 @@
 
 #include "globals_structures.h"
 
-namespace nx::vms::client::desktop::jsapi {
+namespace nx::vms::client::core::jsapi {
 
 /**
  * @ingroup vms
@@ -48,7 +48,7 @@ NX_REFLECTION_ENUM_CLASS(ResourceType,
 /**
  * @private
  */
-struct ResourceUniqueId
+struct NX_VMS_CLIENT_CORE_API ResourceUniqueId
 {
     nx::Uuid id;
     nx::Uuid localSystemId;
@@ -62,15 +62,15 @@ struct ResourceUniqueId
 };
 
 // Functions for serialization and deserialization.
-std::string toString(const ResourceUniqueId& id);
-bool fromString(const std::string& str, ResourceUniqueId* id);
+NX_VMS_CLIENT_CORE_API std::string toString(const ResourceUniqueId& id);
+NX_VMS_CLIENT_CORE_API bool fromString(const std::string& str, ResourceUniqueId* id);
 NX_REFLECTION_TAG_TYPE(ResourceUniqueId, useStringConversionForSerialization)
 
 /**
  * Resource description.
  * @ingroup vms
  */
-struct Resource
+struct NX_VMS_CLIENT_CORE_API Resource
 {
     /** Unique identifier. */
     ResourceUniqueId id;
@@ -114,4 +114,4 @@ struct ParameterResult
 };
 NX_REFLECTION_INSTRUMENT(ParameterResult, (error)(value))
 
-} // namespace nx::vms::client::desktop::jsapi
+} // namespace nx::vms::client::core::jsapi

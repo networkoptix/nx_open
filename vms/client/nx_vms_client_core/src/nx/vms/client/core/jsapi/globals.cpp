@@ -8,7 +8,7 @@
 #include <nx/network/http/http_types.h>
 #include <nx/utils/log/log.h>
 
-namespace nx::vms::client::desktop::jsapi {
+namespace nx::vms::client::core::jsapi {
 
 namespace {
 
@@ -37,4 +37,4 @@ void Globals::openUrlExternally(const QString& url)
     QDesktopServices::openUrl(parsedUrl);
 }
 
-} // namespace nx::vms::client::desktop::jsapi
+} // namespace nx::vms::client::core::jsapi

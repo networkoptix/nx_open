@@ -520,4 +520,19 @@
       <translation>Νέα Ομάδα %1</translation>
     </message>
   </context>
+  <context>
+    <name>nx::vms::client::core::jsapi::detail::ResourcesApiBackend</name>
+    <message>
+      <source>Resource is not available for the usage with JS API</source>
+      <translation>Ο πόρος δεν είναι διαθέσιμος για χρήση με το JS API</translation>
+    </message>
+    <message>
+      <source>Resource not found</source>
+      <translation>Δεν βρέθηκε πόρος</translation>
+    </message>
+    <message>
+      <source>Parameter not found</source>
+      <translation>Η παράμετρος δεν βρέθηκε</translation>
+    </message>
+  </context>
 </TS>

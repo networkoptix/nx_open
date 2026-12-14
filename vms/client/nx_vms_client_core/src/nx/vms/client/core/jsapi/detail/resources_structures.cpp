@@ -3,11 +3,11 @@
 #include "resources_structures.h"
 
 #include <core/resource/resource.h>
-#include <nx/vms/client/desktop/system_context.h>
+#include <nx/vms/client/core/system_context.h>
 
 #include "helpers.h"
 
-namespace nx::vms::client::desktop::jsapi {
+namespace nx::vms::client::core::jsapi {
 
 ResourceUniqueId::ResourceUniqueId(const QString& str)
 {
@@ -79,4 +79,4 @@ QList<Resource> Resource::from(const QnResourceList& resources)
     return result;
 }
 
-} // namespace nx::vms::client::desktop::jsapi
+} // namespace nx::vms::client::core::jsapi

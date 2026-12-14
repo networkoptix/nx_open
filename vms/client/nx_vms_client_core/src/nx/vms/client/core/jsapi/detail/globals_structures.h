@@ -6,13 +6,13 @@
 
 #include "../globals.h"
 
-namespace nx::vms::client::desktop::jsapi {
+namespace nx::vms::client::core::jsapi {
 
 /**
  * Represents the error description of some operation.
  * @ingroup vms
  */
-struct Error
+struct NX_VMS_CLIENT_CORE_API Error
 {
     using ErrorCode = Globals::ErrorCode;
 
@@ -34,4 +34,4 @@ struct Error
 };
 NX_REFLECTION_INSTRUMENT(Error, (code)(description))
 
-} // namespace nx::vms::client::desktop::jsapi
+} // namespace nx::vms::client::core::jsapi

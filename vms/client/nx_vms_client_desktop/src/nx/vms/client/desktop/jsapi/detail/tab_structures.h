@@ -2,18 +2,20 @@
 
 #pragma once
 
-#include <vector>
-
 #include <QtCore/QString>
 
 #include <nx/reflect/instrument.h>
 #include <nx/utils/uuid.h>
+#include <nx/vms/client/core/jsapi/detail/globals_structures.h>
+#include <nx/vms/client/core/jsapi/detail/resources_structures.h>
 
 #include "geometry_structures.h"
-#include "globals_structures.h"
-#include "resources_structures.h"
 
 namespace nx::vms::client::desktop::jsapi {
+
+using core::jsapi::Error;
+using core::jsapi::Resource;
+using core::jsapi::ResourceUniqueId;
 
 /**
  * Represents some period of time.
@@ -80,7 +82,7 @@ struct Item
     /** Unique item identifier. */
     nx::Uuid id;
 
-    /** Resource connected to the item. */
+    /** @ref core::jsapi::Resource "Resource" connected to the item. */
     Resource resource;
 
     /** Item parameters related to the appearance. */
@@ -95,7 +97,7 @@ NX_REFLECTION_INSTRUMENT(Item, (id)(resource)(params))
  */
 struct ItemResult
 {
-    /** Error description. */
+    /** @ref core::jsapi::Error "Error" description. */
     Error error;
 
     /** Related item description. */

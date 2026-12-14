@@ -4,14 +4,11 @@
 
 #include <nx/utils/log/log.h>
 
-#include "types.h"
-
-namespace nx::vms::client::desktop::jsapi {
+namespace nx::vms::client::core::jsapi {
 
 Logger::Logger(QObject* parent):
     base_type(parent)
 {
-    registerTypes();
 }
 
 void Logger::error(const QString& message) const
@@ -39,4 +36,4 @@ void Logger::verbose(const QString& message) const
     NX_VERBOSE(this, message);
 }
 
-} // namespace nx::vms::client::desktop::jsapi
+} // namespace nx::vms::client::core::jsapi

@@ -28,19 +28,20 @@
 #include <core/resource/webpage_resource.h>
 #include <core/resource_management/resource_pool.h>
 #include <nx/network/nx_network_ini.h>
+#include <nx/vms/client/core/jsapi/auth.h>
+#include <nx/vms/client/core/jsapi/globals.h>
+#include <nx/vms/client/core/jsapi/logger.h>
+#include <nx/vms/client/core/jsapi/resources.h>
 #include <nx/vms/client/core/qml/qml_ownership.h>
 #include <nx/vms/client/desktop/application_context.h>
 #include <nx/vms/client/desktop/common/utils/abstract_web_authenticator.h>
 #include <nx/vms/client/desktop/ini.h>
 #include <nx/vms/client/desktop/integrations/c2p/jsapi/external.h>
-#include <nx/vms/client/desktop/jsapi/auth.h>
-#include <nx/vms/client/desktop/jsapi/globals.h>
-#include <nx/vms/client/desktop/jsapi/logger.h>
-#include <nx/vms/client/desktop/jsapi/resources.h>
 #include <nx/vms/client/desktop/jsapi/self.h>
 #include <nx/vms/client/desktop/jsapi/tab.h>
 #include <nx/vms/client/desktop/jsapi/tabs.h>
 #include <nx/vms/client/desktop/resource_properties/camera/utils/camera_web_page_workarounds.h>
+#include <nx/vms/client/desktop/system_context.h>
 #include <nx/vms/client/desktop/ui/dialogs/client_api_auth_dialog.h>
 #include <nx/vms/client/desktop/webpage/web_page_data_cache.h>
 #include <nx/vms/client/desktop/window_context.h>
@@ -1037,38 +1038,30 @@ void WebViewController::initClientApiSupport(
         });
 
     registerApiObjectWithFactory("vms.resources",
-        [=](QObject* parent) -> QObject*
-        {
-            return new jsapi::Resources(parent);
-        });
+        [=](QObject* parent) -> QObject* { return new core::jsapi::Resources(parent); });
 
-    registerApiObjectWithFactory("vms.log",
-        [](QObject* parent) -> QObject*
-        {
-            return new jsapi::Logger(parent);
-        });
+    registerApiObjectWithFactory(
+        "vms.log", [](QObject* parent) -> QObject* { return new core::jsapi::Logger(parent); });
 
     registerApiObjectWithFactory("vms.auth",
         [=, this](QObject* parent) -> QObject*
         {
             // Objects may be used with another controller, so use webView to get current url.
-            return new jsapi::Auth(
+            return new core::jsapi::Auth(
                 context->system(),
                 [webView = QPointer(d->rootObject())]
                 {
-                    if (!NX_ASSERT(webView))
-                        return false;
+                    // The dialog is modal, so the answer is known at once.
+                    const bool isApproved = NX_ASSERT(webView)
+                        && ClientApiAuthDialog::isApproved(webView->property("url").toUrl());
 
-                    return ClientApiAuthDialog::isApproved(webView->property("url").toUrl());
+                    return QtFuture::makeReadyValueFuture(isApproved);
                 },
                 parent);
         });
 
-    registerApiObjectWithFactory("vms",
-        [](QObject* parent) -> QObject*
-        {
-            return new jsapi::Globals(parent);
-        });
+    registerApiObjectWithFactory(
+        "vms", [](QObject* parent) -> QObject* { return new core::jsapi::Globals(parent); });
 }
 
 void WebViewController::initClientApiSupport(QnWorkbenchItem* item)

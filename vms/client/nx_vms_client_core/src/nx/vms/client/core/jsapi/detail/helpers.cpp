@@ -3,12 +3,12 @@
 #include "helpers.h"
 
 #include <core/resource/resource.h>
+#include <nx/vms/client/core/access/access_controller.h>
+#include <nx/vms/client/core/application_context.h>
 #include <nx/vms/client/core/resource/unified_resource_pool.h>
-#include <nx/vms/client/desktop/application_context.h>
-#include <nx/vms/client/desktop/resource/resource_access_manager.h>
-#include <nx/vms/client/desktop/system_context.h>
+#include <nx/vms/client/core/system_context.h>
 
-namespace nx::vms::client::desktop::jsapi::detail {
+namespace nx::vms::client::core::jsapi::detail {
 
 ResourceType resourceType(const QnResourcePtr& resource)
 {
@@ -57,20 +57,27 @@ bool isResourceAvailable(const QnResourcePtr& resource)
         case ResourceType::layout:
         {
             return !resource->hasFlags(Qn::ResourceFlag::local) //< Ignore unsaved layouts.
-                && ResourceAccessManager::hasPermissions(resource, Qn::ReadPermission);
+                && hasPermissions(resource, Qn::ReadPermission);
         }
 
         case ResourceType::undefined:
             return false;
 
         default:
-            return ResourceAccessManager::hasPermissions(resource, Qn::ViewContentPermission);
+            return hasPermissions(resource, Qn::ViewContentPermission);
     }
+}
+
+bool hasPermissions(const QnResourcePtr& resource, Qn::Permissions permissions)
+{
+    const auto systemContext = SystemContext::fromResource(resource);
+    return systemContext
+        && systemContext->accessController()->hasPermissions(resource, permissions);
 }
 
 QnResourcePtr getResourceIfAvailable(const ResourceUniqueId& resourceId)
 {
-    const core::UnifiedResourcePool* pool = appContext()->unifiedResourcePool();
+    const UnifiedResourcePool* pool = appContext()->unifiedResourcePool();
     const auto resource = pool->resource(
         resourceId.id,
         resourceId.localSystemId.isNull()
@@ -80,4 +87,4 @@ QnResourcePtr getResourceIfAvailable(const ResourceUniqueId& resourceId)
     return isResourceAvailable(resource) ? resource : QnResourcePtr{};
 }
 
-} // namespace nx::vms::client::desktop::jsapi::detail
+} // namespace nx::vms::client::core::jsapi::detail
