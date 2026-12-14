@@ -65,7 +65,7 @@ Rectangle
 
     // Whether external time markers can be pulled in into the window by dragging them inwards for
     // `pullInThreshold` pixels; otherwise they are only tappable.
-    property bool pullInEnabled: false
+    property bool pullInEnabled: true
     property real pullInThreshold: 64
 
     // Whether the user drags, pinches or wheel-scrolls the timeline, or presses a time marker.
