@@ -874,14 +874,27 @@ ClientUpdateTool::SystemServersInfo ClientUpdateTool::getSystemServersInfo(
 
     SystemServersInfo result;
 
-    std::vector<std::future<std::optional<UuidList>>*> futureList;
-
-    std::promise<std::optional<UuidList>> installedVersionStorageServersPromise;
+    // The callbacks own the promises: a callback dropped uncalled breaks its promise.
+    using Promise = std::promise<std::optional<UuidList>>;
+    Promise installedVersionStorageServersPromise;
     auto installedVersionStorageServersFuture = installedVersionStorageServersPromise.get_future();
-    std::promise<std::optional<UuidList>> targetVersionStorageServersPromise;
+    Promise targetVersionStorageServersPromise;
     auto targetVersionStorageServersFuture = targetVersionStorageServersPromise.get_future();
-    std::promise<std::optional<UuidList>> serversWithInternetPromise;
+    Promise serversWithInternetPromise;
     auto serversWithInternetFuture = serversWithInternetPromise.get_future();
+
+    const auto valueOf =
+        [](std::future<std::optional<UuidList>>& future) -> std::optional<UuidList>
+    {
+        try
+        {
+            return future.get();
+        }
+        catch (const std::future_error&)
+        {
+            return std::nullopt;
+        }
+    };
 
     if (targetVersion >= kPersistentStorageIntroducedVersion)
     {
@@ -899,27 +912,25 @@ ClientUpdateTool::SystemServersInfo ClientUpdateTool::getSystemServersInfo(
         rest::Handle handle = m_serverConnection->getRawResult(
             "/rest/v1/system/settings/installedPersistentUpdateStorage",
             {},
-            [&](bool success, rest::Handle, const QByteArray& data, nx::network::http::HttpHeaders)
-            {
-                installedVersionStorageServersPromise.set_value(
-                    handlePersistentStorageInfo(success, data));
-            });
-        if (handle > 0)
-            futureList.push_back(&installedVersionStorageServersFuture);
-        else
+            [promise = std::move(installedVersionStorageServersPromise),
+                handlePersistentStorageInfo](bool success,
+                rest::Handle,
+                const QByteArray& data,
+                nx::network::http::HttpHeaders) mutable
+            { promise.set_value(handlePersistentStorageInfo(success, data)); });
+        if (handle <= 0)
             NX_WARNING(this, "Cannot request information about the installed update from server.");
 
         handle = m_serverConnection->getRawResult(
             "/rest/v1/system/settings/targetPersistentUpdateStorage",
             {},
-            [&](bool success, rest::Handle, const QByteArray& data, nx::network::http::HttpHeaders)
-            {
-                targetVersionStorageServersPromise.set_value(
-                    handlePersistentStorageInfo(success, data));
-            });
-        if (handle > 0)
-            futureList.push_back(&targetVersionStorageServersFuture);
-        else
+            [promise = std::move(targetVersionStorageServersPromise), handlePersistentStorageInfo](
+                bool success,
+                rest::Handle,
+                const QByteArray& data,
+                nx::network::http::HttpHeaders) mutable
+            { promise.set_value(handlePersistentStorageInfo(success, data)); });
+        if (handle <= 0)
             NX_WARNING(this, "Cannot request information about the installing update from server.");
     }
 
@@ -934,13 +945,12 @@ ClientUpdateTool::SystemServersInfo ClientUpdateTool::getSystemServersInfo(
         }
         NX_VERBOSE(this, "Requesting info about servers with internet using URL path %1.", path);
 
-        rest::Handle handle = m_serverConnection->getRawResult(
-            path,
+        rest::Handle handle = m_serverConnection->getRawResult(path,
             params,
-            [&](bool success,
+            [promise = std::move(serversWithInternetPromise)](bool success,
                 rest::Handle,
                 const QByteArray& data,
-                nx::network::http::HttpHeaders)
+                nx::network::http::HttpHeaders) mutable
             {
                 if (success)
                 {
@@ -953,34 +963,26 @@ ClientUpdateTool::SystemServersInfo ClientUpdateTool::getSystemServersInfo(
                             if (server.flags.testFlag(vms::api::SF_HasPublicIP))
                                 result.append(server.id);
                         }
-                        serversWithInternetPromise.set_value(result);
+                        promise.set_value(result);
                         return;
                     }
                 }
-                serversWithInternetPromise.set_value(std::nullopt);
+                promise.set_value(std::nullopt);
             });
-        if (handle > 0)
-            futureList.push_back(&serversWithInternetFuture);
-        else
+        if (handle <= 0)
             NX_WARNING(this, "Cannot request information about servers connected to Internet.");
-    }
-
-    while (!futureList.empty())
-    {
-        if (futureList.back()->wait_for(30s) == std::future_status::ready)
-            futureList.pop_back();
     }
 
     if (targetVersion >= kPersistentStorageIntroducedVersion)
     {
         UuidSet persistentStorageServers;
 
-        if (auto list = installedVersionStorageServersFuture.get())
+        if (auto list = valueOf(installedVersionStorageServersFuture))
             persistentStorageServers = UuidSet(list->begin(), list->end());
         else
             NX_WARNING(this, "Failed to get information about the installed update.");
 
-        if (auto list = targetVersionStorageServersFuture.get())
+        if (auto list = valueOf(targetVersionStorageServersFuture))
             persistentStorageServers.unite(UuidSet(list->begin(), list->end()));
         else
             NX_WARNING(this, "Failed to get information about the installing update.");
@@ -991,7 +993,7 @@ ClientUpdateTool::SystemServersInfo ClientUpdateTool::getSystemServersInfo(
 
     if (targetVersion >= kProxyRequestsSupportedVersion)
     {
-        if (auto list = serversWithInternetFuture.get())
+        if (auto list = valueOf(serversWithInternetFuture))
             result.serversWithInternet = *list;
         else
             NX_WARNING(this, "Failed to get information about servers connected to Internet.");

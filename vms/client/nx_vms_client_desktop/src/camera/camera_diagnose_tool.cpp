@@ -7,7 +7,6 @@
 #include <core/resource/media_server_resource.h>
 #include <core/resource_management/resource_pool.h>
 #include <nx/network/http/http_types.h>
-#include <nx/utils/guarded_callback.h>
 #include <nx/vms/client/desktop/system_context.h>
 #include <nx/vms/common/system_settings.h>
 
@@ -158,14 +157,15 @@ void DiagnoseTool::doNextStep(Step::Value nextStep)
     emit diagnosticsStepStarted( m_step );
 
     if (connectedServerApi()->doCameraDiagnosticsStep(
-        m_camera->getParentId(),
-        m_camera->getId(),
-        m_step,
-        nx::utils::guarded(this,
-            [this](bool success, int handle, const rest::ResultWithData<QnCameraDiagnosticsReply>& reply)
-            {
-                onCameraDiagnosticsStepResponse(success, handle, reply.data);
-            })) == -1 )
+            m_camera->getParentId(),
+            m_camera->getId(),
+            m_step,
+            [this](bool success,
+                int handle,
+                const rest::ResultWithData<QnCameraDiagnosticsReply>& reply)
+            { onCameraDiagnosticsStepResponse(success, handle, reply.data); },
+            this)
+        == 0)
     {
         m_errorMessage = mediaServerUnavailableResult(m_camera);
 
@@ -180,16 +180,14 @@ void DiagnoseTool::doMediaServerAvailabilityStep()
 {
     emit diagnosticsStepStarted(m_step);
 
-    auto callback = nx::utils::guarded(this,
-        [this](bool success, int handle, QString id)
-        {
-            onGetServerSystemIdResponse(success, handle, id);
-        });
+    auto callback = [this](bool success, int handle, QString id)
+    {
+        onGetServerSystemIdResponse(success, handle, id);
+    };
 
     const auto server = m_camera->getParentServer();
-    if (!connection()
-        || server->getStatus() != nx::vms::api::ResourceStatus::online
-        || connectedServerApi()->getSystemIdFromServer(server->getId(), callback, thread()) == -1)
+    if (!connection() || server->getStatus() != nx::vms::api::ResourceStatus::online
+        || connectedServerApi()->getSystemIdFromServer(server->getId(), callback, this) == 0)
     {
         m_errorMessage = tr("No connection to Server %1.").arg(serverHostAddress(m_camera));
         m_result = false;

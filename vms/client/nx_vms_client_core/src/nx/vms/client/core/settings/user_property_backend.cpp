@@ -114,16 +114,15 @@ bool UserPropertyBackend::sync()
     const api::ResourceWithParameters resourceWithParams{
         .parameters{{m_propertyName, m_originalValues}}};
 
-    connectedServerApi()->sendRequest<rest::ErrorOrData<QByteArray>>(
-        m_tokenHelperGetter(),
+    connectedServerApi()->sendRequest<rest::ErrorOrEmpty>(m_tokenHelperGetter(),
         nx::network::http::Method::patch,
         "/rest/v4/users/" + user->getId().toSimpleString(),
         {},
         nx::reflect::json::serialize(resourceWithParams),
-        [this](bool success, rest::Handle /*requestId*/, rest::ErrorOrData<QByteArray> /*reply*/)
-        {
-            NX_VERBOSE(this, "Settings save response received. Success: %1", success);
-        });
+        // May be called after this object is destroyed.
+        [logTag = nx::log::Tag(this)](
+            bool success, rest::Handle /*requestId*/, rest::ErrorOrEmpty /*reply*/)
+        { NX_VERBOSE(logTag, "Settings save response received. Success: %1", success); });
 
     return true;
 }

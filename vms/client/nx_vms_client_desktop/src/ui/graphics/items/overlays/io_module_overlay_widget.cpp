@@ -321,7 +321,9 @@ void QnIoModuleOverlayWidgetPrivate::toggleState(const QString& port)
     if (!systemContext->ioPortsInterface())
         return;
 
-    auto callback = [this, port, q](bool success)
+    // The IO ports interface, which delivers the reply, outlives this object.
+    auto callback = nx::utils::guarded(this,
+        [this, port, q](bool success)
         {
             auto it = states.find(port);
             if (it == states.end())
@@ -344,7 +346,7 @@ void QnIoModuleOverlayWidgetPrivate::toggleState(const QString& port)
                 QnSessionAwareMessageBox::warning(
                     q->windowContext()->mainWindowWidget(), message.arg(portName));
             }
-        };
+        });
 
     it->requestIsInProgress = true; //< Ensures setting it up before potential callback call.
 

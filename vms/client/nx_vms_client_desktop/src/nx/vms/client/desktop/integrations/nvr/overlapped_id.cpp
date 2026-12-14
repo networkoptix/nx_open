@@ -130,10 +130,7 @@ void OverlappedIdIntegration::openOverlappedIdDialog(WindowContext* context)
 
                 context->workbenchContext()->navigator()->setPlaying(false);
                 connection->setOverlappedId(
-                    groupId,
-                    m_store->state().currentId,
-                    callback,
-                    thread());
+                    groupId, m_store->state().currentId, callback, context);
             }
 
             dialog->deleteLater();

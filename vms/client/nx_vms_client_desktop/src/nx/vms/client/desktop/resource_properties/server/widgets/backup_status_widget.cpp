@@ -8,8 +8,6 @@
 #include <core/resource/camera_resource.h>
 #include <core/resource/device_dependent_strings.h>
 #include <core/resource_management/resource_pool.h>
-#include <nx/utils/guarded_callback.h>
-#include <nx/utils/thread/mutex.h>
 #include <nx/vms/client/core/resource/server.h>
 #include <nx/vms/client/core/skin/color_theme.h>
 #include <nx/vms/client/core/skin/skin.h>
@@ -21,7 +19,6 @@
 #include <nx/vms/time/formatter.h>
 #include <ui/common/palette.h>
 #include <ui/dialogs/common/message_box.h>
-#include <utils/common/delayed.h>
 #include <utils/common/synctime.h>
 
 using namespace std::chrono;
@@ -187,38 +184,27 @@ void BackupStatusWidget::setupSkipBackupButton()
             if (messageBox->clickedButton() != skipButton)
                 return;
 
-            const auto cameras = backupEnabledCameras(m_server);
             const auto userBackupPosition = backupPositionFromCurrentTime(m_server);
-            const auto mutex = std::make_shared<nx::Mutex>();
-            const auto requestHandles = std::make_shared<std::set<rest::Handle>>();
-
-            ui->skipQueuePushButton->setEnabled(false);
-
-            const auto callback =
-                [this, mutex, requestHandles]
-                (bool /*success*/, rest::Handle requestId, nx::vms::api::BackupPositionV4 /*result*/)
-                {
-                    NX_MUTEX_LOCKER lock(mutex.get());
-                    if (auto count = requestHandles->erase(requestId);
-                        count > 0 && requestHandles->empty())
-                    {
-                        QMetaObject::invokeMethod(
-                            ui->skipQueuePushButton,
-                            "setEnabled",
-                            Qt::QueuedConnection,
-                            Q_ARG(bool, true));
-
-                        QMetaObject::invokeMethod(this, "updateBackupStatus", Qt::QueuedConnection);
-                    }
-                };
 
             const auto context = SystemContext::fromResource(m_server);
             if (!NX_ASSERT(context->connection()))
                 return;
 
-            NX_MUTEX_LOCKER lock(mutex.get());
-            requestHandles->insert(context->connectedServerApi()->setBackupPositionsAsyncV4(
-                m_server->getId(), userBackupPosition, callback));
+            // The reply is queued to this object's thread, so it arrives after the button is
+            // disabled below.
+            const auto requestId = context->connectedServerApi()->setBackupPositionsAsyncV4(
+                m_server->getId(),
+                userBackupPosition,
+                [this](bool /*success*/,
+                    rest::Handle /*requestId*/,
+                    nx::vms::api::BackupPositionV4 /*result*/)
+                {
+                    ui->skipQueuePushButton->setEnabled(true);
+                    updateBackupStatus();
+                },
+                this);
+            if (requestId != 0)
+                ui->skipQueuePushButton->setEnabled(false);
         });
 }
 
@@ -256,75 +242,78 @@ void BackupStatusWidget::updateBackupStatus()
 
     ui->stackedWidget->setCurrentWidget(ui->preloaderPage);
 
-    const auto mutex = std::make_shared<nx::Mutex>();
     const auto backupPositionRequestHandles = std::make_shared<std::set<rest::Handle>>();
 
     const auto currentTimePoint = milliseconds(qnSyncTime->currentMSecsSinceEpoch());
     const auto backupTimePoints = std::make_shared<QList<milliseconds>>();
 
-    const auto actualPositionCallback = nx::utils::guarded(this,
-        [this, mutex, server = m_server, backupPositionRequestHandles, currentTimePoint,
-            backupTimePoints]
-        (bool success, rest::Handle requestId, nx::vms::api::BackupPositionExV4 actualPosition)
+    const auto onAllRepliesReceived = [this, server = m_server, backupTimePoints]()
+    {
+        backupTimePoints->removeAll(milliseconds::zero());
+        std::ranges::sort(*backupTimePoints);
+        onBackupTimePointCalculated(
+            server, backupTimePoints->empty() ? milliseconds::zero() : backupTimePoints->front());
+    };
+
+    const auto actualPositionCallback =
+        [this,
+            backupPositionRequestHandles,
+            currentTimePoint,
+            backupTimePoints,
+            onAllRepliesReceived](
+            bool success, rest::Handle requestId, nx::vms::api::BackupPositionExV4 actualPosition)
+    {
+        backupPositionRequestHandles->erase(requestId);
+
+        if (success)
         {
-            NX_MUTEX_LOCKER lock(mutex.get());
-            if (auto count = backupPositionRequestHandles->erase(requestId); count > 0 && success)
+            const auto backupTimePoint =
+                [currentTimePoint](
+                    system_clock::time_point backupPosition, milliseconds durationToBackup)
             {
-                const auto backupTimePoint =
-                    [currentTimePoint]
-                    (system_clock::time_point backupPosition, milliseconds durationToBackup)
-                    {
-                        if (backupPosition == nx::vms::api::kBackupFailurePosition)
-                        {
-                            NX_ASSERT(false,
-                                "An attempt to calculate backup position with no backup storage");
-                            return milliseconds::zero();
-                        }
-
-                        if (durationToBackup == milliseconds::zero())
-                            return currentTimePoint;
-
-                        if (backupPosition == nx::vms::api::kDefaultBackupPosition)
-                            return milliseconds::zero();
-
-                        return duration_cast<milliseconds>(backupPosition.time_since_epoch());
-                    };
-
-                auto effectiveMedia = actualPosition.getEffectiveMedia(
-                    usesCloudBackupStorage(m_server));
-
-                backupTimePoints->push_back(
-                    backupTimePoint(effectiveMedia.positionLowMs, actualPosition.toBackupLowMs));
-
-                backupTimePoints->push_back(
-                    backupTimePoint(effectiveMedia.positionHighMs, actualPosition.toBackupHighMs));
-
-                if (backupPositionRequestHandles->empty())
+                if (backupPosition == nx::vms::api::kBackupFailurePosition)
                 {
-                    backupTimePoints->removeAll(milliseconds::zero());
-                    std::ranges::sort(*backupTimePoints);
-                    milliseconds resultBackupTimePoint = backupTimePoints->empty()
-                        ? milliseconds::zero()
-                        : backupTimePoints->front();
-
-                    executeLater(
-                        [this, server, resultBackupTimePoint]
-                        {
-                            onBackupTimePointCalculated(server, resultBackupTimePoint);
-                        }, this);
+                    NX_ASSERT(
+                        false, "An attempt to calculate backup position with no backup storage");
+                    return milliseconds::zero();
                 }
-            }
-        });
+
+                if (durationToBackup == milliseconds::zero())
+                    return currentTimePoint;
+
+                if (backupPosition == nx::vms::api::kDefaultBackupPosition)
+                    return milliseconds::zero();
+
+                return duration_cast<milliseconds>(backupPosition.time_since_epoch());
+            };
+
+            auto effectiveMedia =
+                actualPosition.getEffectiveMedia(usesCloudBackupStorage(m_server));
+
+            backupTimePoints->push_back(
+                backupTimePoint(effectiveMedia.positionLowMs, actualPosition.toBackupLowMs));
+
+            backupTimePoints->push_back(
+                backupTimePoint(effectiveMedia.positionHighMs, actualPosition.toBackupHighMs));
+        }
+
+        if (backupPositionRequestHandles->empty())
+            onAllRepliesReceived();
+    };
 
     m_interruptBackupQueueSizeCalculation = false;
     for (const auto& camera: cameras)
     {
-        NX_MUTEX_LOCKER lock(mutex.get());
-        backupPositionRequestHandles->insert(m_server->restConnection()->backupPositionAsyncV4(
-            m_server->getId(),
-            camera->getId(),
-            actualPositionCallback));
+        // A request that is not sent returns 0, and its callback never runs.
+        if (const auto requestId = m_server->restConnection()->backupPositionAsyncV4(
+                m_server->getId(), camera->getId(), actualPositionCallback, this))
+        {
+            backupPositionRequestHandles->insert(requestId);
+        }
     }
+
+    if (backupPositionRequestHandles->empty())
+        onAllRepliesReceived();
 }
 
 void BackupStatusWidget::onBackupTimePointCalculated(
