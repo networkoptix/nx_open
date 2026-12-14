@@ -12,12 +12,12 @@
 #include <nx/vms/client/core/resource_views/entity_resource_tree/resource_source/accessible_resource_proxy_source.h>
 #include <nx/vms/client/core/resource_views/entity_resource_tree/resource_source/composite_resource_source.h>
 #include <nx/vms/client/core/resource_views/entity_resource_tree/resource_source/filtered_resource_proxy_source.h>
+#include <nx/vms/client/core/resource_views/entity_resource_tree/webpage_resource_index.h>
 #include <nx/vms/client/desktop/application_context.h>
 #include <nx/vms/client/desktop/cross_system/resource_tree/cloud_system_cameras_source.h>
 #include <nx/vms/client/desktop/ini.h>
 #include <nx/vms/client/desktop/system_context.h>
 
-#include "../webpage_resource_index.h"
 #include "parent_servers_proxy_source.h"
 #include "resource_sources/all_resource_key_sources.h"
 #include "resource_sources/edge_server_reducer_proxy_source.h"

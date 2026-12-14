@@ -11,15 +11,14 @@ class QnResourcePool;
 
 namespace nx::vms::api { enum class WebPageSubtype; }
 
-namespace nx::vms::client::desktop {
-namespace entity_resource_tree {
+namespace nx::vms::client::core::entity_resource_tree {
 
 class WebPageResourceIndex;
 
-class WebpageResourceSource: public core::entity_resource_tree::AbstractResourceSource
+class NX_VMS_CLIENT_CORE_API WebpageResourceSource: public AbstractResourceSource
 {
     Q_OBJECT
-    using base_type = core::entity_resource_tree::AbstractResourceSource;
+    using base_type = AbstractResourceSource;
 
 public:
     using WebPageSubtype = nx::vms::api::WebPageSubtype;
@@ -40,5 +39,4 @@ private:
     const bool m_includeProxied;
 };
 
-} // namespace entity_resource_tree
-} // namespace nx::vms::client::desktop
+} // namespace nx::vms::client::core::entity_resource_tree

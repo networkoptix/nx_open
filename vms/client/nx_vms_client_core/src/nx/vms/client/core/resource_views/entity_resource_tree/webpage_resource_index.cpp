@@ -5,8 +5,7 @@
 #include <core/resource_management/resource_pool.h>
 #include <core/resource/webpage_resource.h>
 
-namespace nx::vms::client::desktop {
-namespace entity_resource_tree {
+namespace nx::vms::client::core::entity_resource_tree {
 
 WebPageResourceIndex::WebPageResourceIndex(const QnResourcePool* resourcePool):
     base_type(),
@@ -109,5 +108,4 @@ void WebPageResourceIndex::indexWebPage(const QnWebPageResourcePtr& webPage)
     emit webPageAddedToServer(webPage, webPage->getParentResource());
 }
 
-} // namespace entity_resource_tree
-} // namespace nx::vms::client::desktop
+} // namespace nx::vms::client::core::entity_resource_tree

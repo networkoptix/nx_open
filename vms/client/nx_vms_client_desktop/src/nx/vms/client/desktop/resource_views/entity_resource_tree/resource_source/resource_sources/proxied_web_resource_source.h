@@ -6,10 +6,10 @@
 
 class QnResourcePool;
 
+namespace nx::vms::client::core::entity_resource_tree { class WebPageResourceIndex; }
+
 namespace nx::vms::client::desktop {
 namespace entity_resource_tree {
-
-class WebPageResourceIndex;
 
 class ProxiedWebResourceSource: public core::entity_resource_tree::AbstractResourceSource
 {
@@ -17,14 +17,13 @@ class ProxiedWebResourceSource: public core::entity_resource_tree::AbstractResou
     using base_type = core::entity_resource_tree::AbstractResourceSource;
 
 public:
-    ProxiedWebResourceSource(
-        const WebPageResourceIndex* webPagesIndex,
+    ProxiedWebResourceSource(const core::entity_resource_tree::WebPageResourceIndex* webPagesIndex,
         const QnMediaServerResourcePtr& server);
 
     virtual QVector<QnResourcePtr> getResources() override;
 
 private:
-    const WebPageResourceIndex* m_webPagesIndex;
+    const core::entity_resource_tree::WebPageResourceIndex* m_webPagesIndex;
     const QnMediaServerResourcePtr m_server;
 };
 

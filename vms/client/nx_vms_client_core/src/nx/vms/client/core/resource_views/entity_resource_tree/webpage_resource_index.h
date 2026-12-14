@@ -9,10 +9,9 @@
 
 class QnResourcePool;
 
-namespace nx::vms::client::desktop {
-namespace entity_resource_tree {
+namespace nx::vms::client::core::entity_resource_tree {
 
-class WebPageResourceIndex: public QObject
+class NX_VMS_CLIENT_CORE_API WebPageResourceIndex: public QObject
 {
     Q_OBJECT
     using base_type = QObject;
@@ -47,5 +46,4 @@ private:
     QHash<nx::Uuid, QSet<QnResourcePtr>> m_webPagesByServer;
 };
 
-} // namespace entity_resource_tree
-} // namespace nx::vms::client::desktop
+} // namespace nx::vms::client::core::entity_resource_tree

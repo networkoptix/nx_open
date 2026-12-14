@@ -2,11 +2,13 @@
 
 #include "proxied_web_resource_source.h"
 
-#include <nx/vms/client/desktop/resource_views/entity_resource_tree/webpage_resource_index.h>
 #include <core/resource/media_server_resource.h>
+#include <nx/vms/client/core/resource_views/entity_resource_tree/webpage_resource_index.h>
 
 namespace nx::vms::client::desktop {
 namespace entity_resource_tree {
+
+using core::entity_resource_tree::WebPageResourceIndex;
 
 ProxiedWebResourceSource::ProxiedWebResourceSource(
     const WebPageResourceIndex* webPagesIndex,

@@ -4,10 +4,9 @@
 
 #include <core/resource/media_server_resource.h>
 #include <core/resource/webpage_resource.h>
-#include <nx/vms/client/desktop/resource_views/entity_resource_tree/webpage_resource_index.h>
+#include <nx/vms/client/core/resource_views/entity_resource_tree/webpage_resource_index.h>
 
-namespace nx::vms::client::desktop {
-namespace entity_resource_tree {
+namespace nx::vms::client::core::entity_resource_tree {
 
 WebpageResourceSource::WebpageResourceSource(
     const WebPageResourceIndex* webPagesIndex,
@@ -73,5 +72,4 @@ bool WebpageResourceSource::isSubtypeMatched(const QnResourcePtr& resource) cons
     return !m_subtype || webPage->subtype() == m_subtype;
 }
 
-} // namespace entity_resource_tree
-} // namespace nx::vms::client::desktop
+} // namespace nx::vms::client::core::entity_resource_tree

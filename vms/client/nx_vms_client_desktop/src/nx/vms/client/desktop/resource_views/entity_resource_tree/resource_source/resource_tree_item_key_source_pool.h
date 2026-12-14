@@ -6,13 +6,17 @@
 #include <nx/vms/client/core/resource_views/entity_item_model/entity/unique_key_source.h>
 #include <nx/vms/client/desktop/system_context_aware.h>
 
-namespace nx::vms::client::core::entity_resource_tree { class CameraResourceIndex; }
+namespace nx::vms::client::core::entity_resource_tree {
+
+class CameraResourceIndex;
+class WebPageResourceIndex;
+
+} // namespace nx::vms::client::core::entity_resource_tree
 
 namespace nx::vms::client::desktop {
 namespace entity_resource_tree {
 
 class UserRolesProvider;
-class WebPageResourceIndex;
 
 class NX_VMS_CLIENT_DESKTOP_API ResourceTreeItemKeySourcePool: public SystemContextAware
 {
@@ -136,7 +140,7 @@ public:
 
 private:
     const core::entity_resource_tree::CameraResourceIndex* m_cameraResourceIndex;
-    QScopedPointer<WebPageResourceIndex> m_webPageResourceIndex;
+    QScopedPointer<core::entity_resource_tree::WebPageResourceIndex> m_webPageResourceIndex;
 };
 
 } // namespace entity_resource_tree
