@@ -2482,6 +2482,52 @@ struct PowerUserAccessOut
     }
 };
 
+// Same rule as `PermissionHelper::checkAdministratorPermissionsOrThrow()` with
+// `adminApiForPowerUsers`, so that `/ec2/` and `/rest/` routes to the same data agree.
+Result administratorAccess(
+    SystemContext* systemContext, const nx::network::rest::UserAccessData& accessData)
+{
+    if (hasSystemAccess(accessData))
+        return {};
+
+    const auto resPool = systemContext->resourcePool();
+    const auto user = resPool->getResourceById<QnUserResource>(accessData.userId);
+    if (user && user->isAdministrator())
+        return {};
+
+    const auto server = resPool->getResourceById<QnMediaServerResource>(systemContext->peerId());
+    if (server && server->getServerFlags().testFlag(api::SF_AdminApiForPowerUsers))
+        return userHasGlobalAccess(systemContext, accessData, GlobalPermission::powerUser);
+
+    return {ErrorCode::forbidden,
+        nx::format(ServerApiErrors::tr("User %1 is not an Administrator."),
+            user ? user->getName() : accessData.userId.toSimpleString())};
+}
+
+struct AdministratorAccess
+{
+    template<typename Param>
+    Result operator()(SystemContext* systemContext,
+        const nx::network::rest::UserAccessData& accessData,
+        const Param&)
+    {
+        return administratorAccess(systemContext, accessData);
+    }
+};
+
+struct AdministratorAccessOut
+{
+    template<typename Param>
+    RemotePeerAccess operator()(SystemContext* systemContext,
+        const nx::network::rest::UserAccessData& accessData,
+        const Param&)
+    {
+        return administratorAccess(systemContext, accessData)
+            ? RemotePeerAccess::Allowed
+            : RemotePeerAccess::Forbidden;
+    }
+};
+
 struct SaveUserRoleAccess
 {
     Result operator()(
