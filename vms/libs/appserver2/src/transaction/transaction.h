@@ -102,6 +102,7 @@ struct NotDefinedApiData
  * checker functions. For example, setResourceParam and getResourceParam have the same checker for
  * read access - ReadResourceParamAccess.
  */
+// clang-format off
 #define TRANSACTION_DESCRIPTOR_LIST(APPLY) \
 APPLY(1, tranSyncRequest, nx::vms::api::SyncRequestData, \
     false, /*< isPersistent */ \
@@ -1335,10 +1336,10 @@ APPLY(9005, dumpDatabase, nx::vms::api::DatabaseDumpData, \
     { \
         emit notificationParams.ecConnection->databaseDumped(); \
     }, \
-    PowerUserAccess(), /*< save permission checker */ \
-    PowerUserAccess(), /*< read permission checker */ \
+    AdministratorAccess(), /*< save permission checker */ \
+    AdministratorAccess(), /*< read permission checker */ \
     InvalidFilterFunc(), /*< filter read func */ \
-    PowerUserAccessOut(), /*< check remote peer rights for outgoing transaction */ \
+    AdministratorAccessOut(), /*< check remote peer rights for outgoing transaction */ \
     LocalTransactionType()) /*< local transaction type */ \
 /**%apidoc */ \
 APPLY(9006, restoreDatabase, nx::vms::api::DatabaseDumpData, \
@@ -1351,10 +1352,10 @@ APPLY(9006, restoreDatabase, nx::vms::api::DatabaseDumpData, \
     { \
         emit notificationParams.ecConnection->databaseDumped(); \
     }, \
-    PowerUserAccess(), /*< save permission checker */ \
-    PowerUserAccess(), /*< read permission checker */ \
+    AdministratorAccess(), /*< save permission checker */ \
+    AdministratorAccess(), /*< read permission checker */ \
     InvalidFilterFunc(), /*< filter read func */ \
-    PowerUserAccessOut(), /*< check remote peer rights for outgoing transaction */ \
+    AdministratorAccessOut(), /*< check remote peer rights for outgoing transaction */ \
     LocalTransactionType()) /*< local transaction type */ \
 /**%apidoc */ \
 APPLY(9009, updatePersistentSequence, nx::vms::api::UpdateSequenceData, \
@@ -1585,8 +1586,9 @@ APPLY(10602, removeLookupList, nx::vms::api::IdData, \
     AllowForAllAccess(), /*< read permission checker */ \
     InvalidFilterFunc(), /*< filter read func */ \
     AllowForAllAccessOut(), /*< check remote peer rights for outgoing transaction */ \
-    RegularTransactionType()) \
+    RegularTransactionType())
 
+// clang-format on
 //-------------------------------------------------------------------------------------------------
 
 namespace ApiCommand
