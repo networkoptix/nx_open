@@ -143,6 +143,13 @@ bool NameContains::operator()(const ObjectIterator& root) const
     return name.find(m_namePart) != std::string_view::npos;
 }
 
+bool NameContainedIn::operator()(const ObjectIterator& root) const
+{
+    const std::string_view name{root->name.GetString(), root->name.GetStringLength()};
+    // Rewrite it once macOS supports C++23
+    return std::ranges::find(m_names, name) != m_names.end();
+}
+
 Compare::Compare(std::string_view key, const QString& val):
     m_pointer(pointerFromKey(key)),
     m_value(val)

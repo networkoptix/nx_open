@@ -3,6 +3,7 @@
 #pragma once
 
 #include <optional>
+#include <span>
 
 #include <QtCore/QString>
 
@@ -692,6 +693,18 @@ public:
 
 private:
     std::string m_namePart;
+};
+
+class NX_UTILS_API NameContainedIn
+{
+public:
+    /** Doesn't own the names: they must outlive the predicate. */
+    explicit NameContainedIn(std::span<const std::string_view> names): m_names(names) {}
+
+    bool operator()(const ObjectIterator& root) const;
+
+private:
+    std::span<const std::string_view> m_names;
 };
 
 class NX_UTILS_API HasMember

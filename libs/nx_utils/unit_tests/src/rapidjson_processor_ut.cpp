@@ -1,5 +1,9 @@
 // Copyright 2018-present Network Optix, Inc. Licensed under MPL 2.0: www.mozilla.org/MPL/2.0/
 
+#include <array>
+#include <functional>
+#include <span>
+
 #include <gtest/gtest.h>
 
 #include <nx/utils/rapidjson/processor.h>
@@ -53,6 +57,7 @@ using Comp = nx::utils::rapidjson::predicate::Compare;
 using Cont = nx::utils::rapidjson::predicate::ContainedIn;
 using All = nx::utils::rapidjson::predicate::All;
 using NameCont = nx::utils::rapidjson::predicate::NameContains;
+using NameContIn = nx::utils::rapidjson::predicate::NameContainedIn;
 using HasMember = nx::utils::rapidjson::predicate::HasMember;
 
 struct SmallObject
@@ -689,6 +694,64 @@ TEST(Processor, Negation)
     const auto v3 = rManyFields.getAllValues<std::string>("/[?]",
         std::not_fn(std::not_fn(NameCont("name"))));
     ASSERT_EQ(v2, v3);
+}
+
+TEST(Processor, NameContainedIn)
+{
+    using Strings = std::vector<std::string>;
+    const Processor r{manyFieldsObject.toUtf8()};
+
+    // Values come in document order, not in the order of the names.
+    constexpr std::array<std::string_view, 2> kNames{"B2", "A1"};
+    ASSERT_EQ(r.getAllValues<std::string>("/[?]", NameContIn(kNames)), (Strings{"1", "5"}));
+    ASSERT_EQ(r.getValue<std::string>("/[?]", NameContIn(kNames)), "1");
+
+    // Names match exactly: no substrings, no prefixes, case-sensitive.
+    constexpr std::array<std::string_view, 5> kInexactNames{"A", "B", "nam", "a1", "A1 "};
+    ASSERT_TRUE(r.getAllValues<std::string>("/[?]", NameContIn(kInexactNames)).empty());
+    ASSERT_FALSE(r.getValue<std::string>("/[?]", NameContIn(kInexactNames)).has_value());
+
+    // No names match nothing.
+    const NameContIn noNames{std::span<const std::string_view>{}};
+    ASSERT_TRUE(r.getAllValues<std::string>("/[?]", noNames).empty());
+
+    // A name that occurs only in nested objects doesn't match at the top level.
+    constexpr std::array<std::string_view, 1> kNestedOnlyName{"A11"};
+    ASSERT_TRUE(r.getAllValues<std::string>("/[?]", NameContIn(kNestedOnlyName)).empty());
+
+    // Nested objects: "A1" doesn't match "A11".
+    constexpr std::array<std::string_view, 3> kNestedNames{"A1", "A11", "B21"};
+    ASSERT_EQ(r.getAllValues<std::string>("/[?]/[?]", All(), NameContIn(kNestedNames)),
+        (Strings{"11", "22"}));
+
+    // Selecting objects by name, then going deeper by a plain key.
+    constexpr std::array<std::string_view, 2> kObjectNames{"object2", "A1"};
+    ASSERT_EQ(r.getAllValues<std::string>("/[?]/A21", NameContIn(kObjectNames)), (Strings{"21"}));
+
+    // Negation.
+    constexpr std::array<std::string_view, 8> kNotB{
+        "name", "A1", "A2", "A3", "A4", "A5", "A6", "A7"};
+    ASSERT_EQ(r.getAllValues<std::string>("/[?]", std::not_fn(NameContIn(kNotB))),
+        (Strings{"3", "5", "8"}));
+
+    // Names viewing strings owned by the caller.
+    const Strings ownedNames{"A3", "B3"};
+    const std::vector<std::string_view> nameViews(ownedNames.cbegin(), ownedNames.cend());
+    ASSERT_EQ(r.getAllValues<std::string>("/[?]", NameContIn(nameViews)), (Strings{"4", "8"}));
+
+    // The predicate applies to objects only: it never matches array elements.
+    const Processor sections{json.toUtf8()};
+    constexpr std::array<std::string_view, 1> kSectionsName{"name"};
+    ASSERT_TRUE(
+        sections.getAllValues<std::string>("/sections/[?]", NameContIn(kSectionsName)).empty());
+
+    // Erasing.
+    Processor rToErase{manyFieldsObject.toUtf8()};
+    ASSERT_EQ(rToErase.eraseAllValues("/[?]", NameContIn(kNames)), 2);
+    ASSERT_FALSE(rToErase.getValue<std::string>("/A1").has_value());
+    ASSERT_FALSE(rToErase.getValue<std::string>("/B2").has_value());
+    ASSERT_EQ(rToErase.getValue<std::string>("/A2"), "2");
+    ASSERT_EQ(rToErase.getValue<std::string>("/B1"), "3");
 }
 
 TEST(Processor, CopyValueFromOneProcessorToAnother)
