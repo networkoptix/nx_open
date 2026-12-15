@@ -29,20 +29,18 @@ public:
     MediaTranscoder(const Config& config, nx::metric::Storage* metrics);
 
     /*
-    * Set ffmpeg video codec and params
-    * @return Returns OperationResult::Success if no error or error code otherwise
-    * @param codec codec to transcode
-    * @param method how to transcode: no transcode, software, GPU e.t.c
-    * @resolution output resolution. If not valid, than source resolution will be used. Not used if transcode method TM_NoTranscode
-    * @param bitrate Bitrate after transcode. By default bitrate is autodetected. Not used if transcode method TM_NoTranscode
-    * @param addition codec params. Not used if transcode method TM_NoTranscode
-    */
-    bool setVideoCodec(
-        AVCodecID codec,
+     * Set ffmpeg video codec and params
+     * @return Returns OperationResult::Success if no error or error code otherwise
+     * @param codec codec to transcode
+     * @param method how to transcode: no transcode, software, GPU e.t.c
+     * @resolution output resolution. If not valid, than source resolution will be used. Not used
+     * if transcode method TM_NoTranscode
+     * @param addition codec params. Not used if transcode method TM_NoTranscode
+     */
+    bool setVideoCodec(AVCodecID codec,
         Qn::StreamQuality quality,
         const QSize& sourceResolution,
         const QSize& resolution = QSize(),
-        int bitrate = -1,
         QnCodecParams::Value params = QnCodecParams::Value());
 
     bool setVideoCodec(

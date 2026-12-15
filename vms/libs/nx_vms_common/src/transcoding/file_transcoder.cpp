@@ -48,21 +48,17 @@ bool FileTranscoder::addTag( const QString& name, const QString& value )
     return m_transcoder.muxer().addTag(name.toUtf8().constData(), value.toUtf8().constData());
 }
 
-bool FileTranscoder::setVideoCodec(
-    AVCodecID codec,
+bool FileTranscoder::setVideoCodec(AVCodecID codec,
     QnFfmpegTranscoder::TranscodeMethod transcodeMethod,
     Qn::StreamQuality quality,
     const QSize& resolution,
-    int bitrate,
-    QnCodecParams::Value params )
+    QnCodecParams::Value params)
 {
-    return m_transcoder.setVideoCodec(
-        codec,
+    return m_transcoder.setVideoCodec(codec,
         transcodeMethod,
         quality,
         /*sourceResolution*/ QSize(),
         resolution,
-        bitrate,
         params);
 }
 

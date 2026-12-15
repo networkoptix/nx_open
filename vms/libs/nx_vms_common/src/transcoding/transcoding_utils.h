@@ -17,6 +17,9 @@ extern "C" {
 #include <libavutil/hwcontext.h>
 }
 
+struct AVCodecContext;
+namespace nx::media::ffmpeg { class AvOptions; }
+
 namespace nx::transcoding {
 
 // What transcoding uses on a device of each type.
@@ -59,6 +62,11 @@ NX_VMS_COMMON_API QSize roundSize(const QSize& size);
 
 NX_VMS_COMMON_API AVCodecID findEncoderCodecId(const QString& codecName);
 
+// Constant QP for the quality, not a bitrate: encoders budget bits per frame from time_base, which
+// is not the frame rate.
+NX_VMS_COMMON_API void setConstantQuality(
+    AVCodecContext* context, nx::media::ffmpeg::AvOptions& options, Qn::StreamQuality quality);
+
 QSize maxResolution(AVCodecID codec);
 NX_VMS_COMMON_API QSize normalizeResolution(const QSize& target, const QSize& source);
 NX_VMS_COMMON_API QSize adjustCodecRestrictions(AVCodecID codec, const QSize& source);
@@ -75,11 +83,7 @@ namespace QnCodecParams
 {
     typedef QMap<QByteArray, QVariant> Value;
 
-    static const QByteArray quality( "quality" );
-    static const QByteArray qmin( "qmin" );
-    static const QByteArray qmax( "qmax" );
-    static const QByteArray qscale( "qscale" );
-    static const QByteArray global_quality( "global_quality" );
+    static const QByteArray quality("quality");
     static const QByteArray gop_size( "gop_size" );
 }
 
@@ -87,14 +91,4 @@ namespace QnCodecParams
  * Selects media stream parameters based on codec, resolution and quality
  */
 QnCodecParams::Value NX_VMS_COMMON_API suggestMediaStreamParams(
-    AVCodecID codec,
-    Qn::StreamQuality quality);
-
-/**
- * Suggest media bitrate based on codec, resolution and quality
- */
-int NX_VMS_COMMON_API suggestBitrate(
-    AVCodecID codec,
-    QSize resolution,
-    Qn::StreamQuality quality,
-    const char* codecName = nullptr);
+    AVCodecID codec, Qn::StreamQuality quality);

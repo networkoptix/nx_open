@@ -53,13 +53,11 @@ QString codecNameForId(AVCodecID c)
 
 } // namespace
 
-bool QnFfmpegTranscoder::setVideoCodec(
-    AVCodecID codec,
+bool QnFfmpegTranscoder::setVideoCodec(AVCodecID codec,
     TranscodeMethod method,
     Qn::StreamQuality quality,
     const QSize& sourceResolition,
     const QSize& resolution,
-    int bitrate,
     QnCodecParams::Value params)
 {
     m_videoCodec = codec;
@@ -69,7 +67,7 @@ bool QnFfmpegTranscoder::setVideoCodec(
             m_mediaTranscoder.resetVideo();
             break;
         case TM_FfmpegTranscode:
-            m_mediaTranscoder.setVideoCodec(codec, quality, sourceResolition, resolution, bitrate, params);
+            m_mediaTranscoder.setVideoCodec(codec, quality, sourceResolition, resolution, params);
             break;
         default:
             NX_ERROR(this, "Unknown transcoding method.");

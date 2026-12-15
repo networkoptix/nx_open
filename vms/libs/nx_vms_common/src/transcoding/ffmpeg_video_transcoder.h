@@ -43,8 +43,6 @@ public:
         // in that case result will be transcoded to low quality resolution). So if source stream
         // has mixed high/low video data, set this option to high quality resolution.
         QSize sourceResolution;
-        // Set output stream bitrate (bps).
-        int bitrate = -1;
         int fixedFrameRate = 0;
         // Set codec-specific params for output stream.
         QnCodecParams::Value params;

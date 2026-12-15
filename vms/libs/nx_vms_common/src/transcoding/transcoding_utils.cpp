@@ -2,9 +2,12 @@
 
 #include "transcoding_utils.h"
 
+#include <algorithm>
 #include <array>
 #include <atomic>
 #include <charconv>
+#include <cmath>
+#include <string_view>
 
 #if defined(_WIN32)
     #include <dxgi.h>
@@ -23,6 +26,7 @@
 #include <nx/codec/h263/h263_utils.h>
 #include <nx/fusion/serialization/json.h>
 #include <nx/media/codec_parameters.h>
+#include <nx/media/ffmpeg/av_options.h>
 #include <nx/media/ffmpeg/ffmpeg_utils.h>
 #include <nx/media/ffmpeg_helper.h>
 #include <nx/streaming/abstract_stream_data_provider.h>
@@ -307,6 +311,67 @@ AVCodecID findEncoderCodecId(const QString& codecName)
     return AV_CODEC_ID_NONE;
 }
 
+void setConstantQuality(
+    AVCodecContext* context, nx::media::ffmpeg::AvOptions& options, Qn::StreamQuality quality)
+{
+    // H.264 QP; 6 steps halve the bitrate.
+    int qp = 32;
+    switch (quality)
+    {
+        case Qn::StreamQuality::lowest:
+            qp = 42;
+            break;
+        case Qn::StreamQuality::low:
+            qp = 37;
+            break;
+        case Qn::StreamQuality::high:
+            qp = 27;
+            break;
+        case Qn::StreamQuality::highest:
+        case Qn::StreamQuality::rapidReview:
+            qp = 22;
+            break;
+        default:
+            break;
+    }
+    // I-frames at the QP of P-frames, as libopenh264 can't do otherwise. NVENC defaults to 0.8.
+    context->i_quant_factor = 1;
+
+    // Other scales are matched to the H.264 QP by PSNR on a test stream.
+    const std::string_view name = context->codec->name;
+    if (context->codec_id == AV_CODEC_ID_AV1 && name != "libsvtav1")
+        qp = qp * 13 / 2 - 63; //< Quantizer index, 0-255.
+
+    if (name.ends_with("_nvenc"))
+    {
+        options.set("rc", "constqp");
+        options.set("qp", qp, 0);
+    }
+    else if (name == "libsvtav1")
+    {
+        options.set("crf", std::min(qp * 8 / 5 + 12, 63), 0);
+    }
+    else if (name == "libopenh264" || name.starts_with("libvpx"))
+    {
+        // No constant QP mode: rate control kept to one QP. libvpx's scale is 0-63, and its
+        // constant quality level must lie in it.
+        if (name != "libopenh264")
+        {
+            qp = qp * 2 - 28;
+            options.set("crf", qp, 0);
+        }
+        context->qmin = context->qmax = qp;
+    }
+    else
+    {
+        // VAAPI and D3D12VA encoders take the QP; FFmpeg's own, an MPEG-4 qscale (1-31).
+        if (!context->hw_frames_ctx)
+            qp = std::clamp((int) std::lround(std::exp2((qp - 12) / 6.0)), 1, 31);
+        context->flags |= AV_CODEC_FLAG_QSCALE;
+        context->global_quality = FF_QP2LAMBDA * qp;
+    }
+}
+
 QSize downscaleByHeight(const QSize& source, int newHeight)
 {
     float ar = source.width() / (float)source.height();
@@ -403,59 +468,6 @@ QSize normalizeResolution(const QSize& target, const QSize& source)
 
 } // namespace nx::transcoding
 
-int suggestBitrate(
-    AVCodecID /*codec*/,
-    QSize resolution,
-    Qn::StreamQuality quality,
-    const char* codecName)
-{
-    // I assume for a Qn::StreamQuality::highest quality 30 fps for 1080 we need 10 mbps
-    // I assume for a Qn::StreamQuality::lowest quality 30 fps for 1080 we need 1 mbps
-
-    if (resolution.width() == 0)
-        resolution.setWidth(resolution.height() * 4 / 3);
-
-    int hiEnd;
-    switch (quality)
-    {
-        case Qn::StreamQuality::lowest:
-            hiEnd = 1024;
-            break;
-        case Qn::StreamQuality::low:
-            hiEnd = 1024 + 512;
-            break;
-        case Qn::StreamQuality::normal:
-            hiEnd = 1024 * 2;
-            break;
-        case Qn::StreamQuality::high:
-            hiEnd = 1024 * 3;
-            break;
-        case Qn::StreamQuality::rapidReview:
-            hiEnd = 1024 * 10;
-            break;
-        case Qn::StreamQuality::highest:
-        default:
-            hiEnd = 1024 * 5;
-            break;
-    }
-
-    float resolutionFactor = resolution.width()*resolution.height() / 1920.0 / 1080;
-    resolutionFactor = pow(resolutionFactor, (float)0.63); // 256kbps for 320x240 for Mq quality
-
-    float codecFactor = 1;
-    if (codecName)
-    {
-        // Increase bitrate due to bad quality of libopenh264 coding.
-        if (strcmp(codecName, "mpeg4") == 0)
-            codecFactor = 1.2f;
-        else if (strcmp(codecName, "libopenh264") == 0)
-            codecFactor = 4.0f;
-    }
-
-    int result = hiEnd * resolutionFactor * codecFactor;
-    return qMax(128, result) * 1024;
-}
-
 QnCodecParams::Value suggestMediaStreamParams(
     AVCodecID codec,
     Qn::StreamQuality quality)
@@ -464,35 +476,6 @@ QnCodecParams::Value suggestMediaStreamParams(
 
     switch (codec)
     {
-        case AV_CODEC_ID_MJPEG:
-        {
-            int qVal = 1;
-            switch( quality )
-            {
-                case Qn::StreamQuality::lowest:
-                    qVal = 8;
-                    break;
-                case Qn::StreamQuality::low:
-                    qVal = 4;
-                    break;
-                case Qn::StreamQuality::normal:
-                    qVal = 3;
-                    break;
-                case Qn::StreamQuality::high:
-                    qVal = 2;
-                    break;
-                case Qn::StreamQuality::highest:
-                case Qn::StreamQuality::rapidReview:
-                    qVal = 1;
-                    break;
-                default:
-                    break;
-            }
-
-            params.insert( QnCodecParams::qmin, qVal );
-            params.insert( QnCodecParams::qmax, 20);
-        }
-        break;
         case AV_CODEC_ID_VP8:
         {
             int cpuUsed = 0;
@@ -535,8 +518,6 @@ QnCodecParams::Value suggestMediaStreamParams(
             params.insert("kf-max-dist", 360);
             params.insert("token-parts", 2);
             params.insert("static-thresh", staticThreshold);
-            params.insert("min-q", 0);
-            params.insert("max-q", 63);
             break;
         }
         default:

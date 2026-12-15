@@ -16,12 +16,10 @@ MediaTranscoder::MediaTranscoder(const Config& config, nx::metric::Storage* metr
     QThread::currentThread()->setPriority(QThread::LowPriority);
 }
 
-bool MediaTranscoder::setVideoCodec(
-    AVCodecID codec,
+bool MediaTranscoder::setVideoCodec(AVCodecID codec,
     Qn::StreamQuality quality,
     const QSize& sourceResolution,
     const QSize& resolution,
-    int bitrate,
     QnCodecParams::Value params)
 {
     if (params.isEmpty())
@@ -30,7 +28,6 @@ bool MediaTranscoder::setVideoCodec(
     QnFfmpegVideoTranscoder::Config config;
     config.sourceResolution = sourceResolution;
     config.outputResolutionLimit = resolution;
-    config.bitrate = bitrate;
     config.params = params;
     config.quality = quality;
     config.useRealTimeOptimization = m_config.useRealTimeOptimization;

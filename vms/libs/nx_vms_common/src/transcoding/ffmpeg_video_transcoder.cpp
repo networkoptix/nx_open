@@ -191,10 +191,7 @@ void QnFfmpegVideoTranscoder::configureEncoder(
     AVCodecContext* context, nx::media::ffmpeg::AvOptions& options) const
 {
     context->flags |= AV_CODEC_FLAG_GLOBAL_HEADER;
-    context->bit_rate = m_config.bitrate != -1
-        ? m_config.bitrate
-        : suggestBitrate(
-              m_config.targetCodecId, m_targetResolution, m_config.quality, context->codec->name);
+    nx::transcoding::setConstantQuality(context, options, m_config.quality);
     context->gop_size = 32;
     context->time_base.num = 1;
     context->time_base.den = m_config.fixedFrameRate ? m_config.fixedFrameRate : 60;
@@ -207,26 +204,7 @@ void QnFfmpegVideoTranscoder::configureEncoder(
 
     for (auto it = m_config.params.begin(); it != m_config.params.end(); ++it)
     {
-        if( it.key() == QnCodecParams::global_quality )
-        {
-            //100 - 1;
-            //0 - FF_LAMBDA_MAX;
-            context->global_quality = INT_MAX / 50 * (it.value().toInt() - 50);
-        }
-        else if( it.key() == QnCodecParams::qscale )
-        {
-            context->flags |= AV_CODEC_FLAG_QSCALE;
-            context->global_quality = FF_QP2LAMBDA * it.value().toInt();
-        }
-        else if( it.key() == QnCodecParams::qmin )
-        {
-            context->qmin = it.value().toInt();
-        }
-        else if( it.key() == QnCodecParams::qmax )
-        {
-            context->qmax = it.value().toInt();
-        }
-        else if (it.key() == QnCodecParams::gop_size)
+        if (it.key() == QnCodecParams::gop_size)
         {
             context->gop_size = it.value().toInt();
         }
