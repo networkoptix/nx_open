@@ -2,6 +2,9 @@
 
 #include "resource_media_layout.h"
 
+#include <nx/media/config.h>
+#include <nx/utils/log/log.h>
+
 QnCustomResourceVideoLayout::QnCustomResourceVideoLayout(const QSize &size) :
     m_size(size)
 {
@@ -28,10 +31,19 @@ QnCustomResourceVideoLayoutPtr QnCustomResourceVideoLayout::fromString(const QSt
         }
     }
 
-    QnCustomResourceVideoLayoutPtr result( new QnCustomResourceVideoLayout(QSize(width, height)) );
-    for (int i = 0; i < sensors.size(); ++i)
-        result->setChannel(i, sensors[i].toInt());
-    return result;
+    // The value may come from a device or a user, and the server keeps objects per channel.
+    if (width >= 1 && height >= 1 && width <= CL_MAX_CHANNELS && height <= CL_MAX_CHANNELS)
+    {
+        QnCustomResourceVideoLayoutPtr result(
+            new QnCustomResourceVideoLayout(QSize(width, height)));
+        for (int i = 0; i < sensors.size(); ++i)
+            result->setChannel(i, sensors[i].toInt());
+        if (result->channelCount() <= CL_MAX_CHANNELS)
+            return result;
+    }
+
+    NX_WARNING(NX_SCOPE_TAG, "Invalid video layout, using a single channel: %1", value);
+    return QnCustomResourceVideoLayoutPtr(new QnCustomResourceVideoLayout(QSize(1, 1)));
 }
 
 QString QnCustomResourceVideoLayout::toString() const
