@@ -81,7 +81,8 @@ public:
 
     /**
      * Converts from a string representation produced by toString(). Ignores all errors, setting
-     * to 0 all values that are omitted or cannot be parsed.
+     * to 0 all values that are omitted or cannot be parsed. A layout with more than
+     * CL_MAX_CHANNELS channels, rows or columns becomes a single channel layout.
      */
     static QnCustomResourceVideoLayoutPtr fromString(const QString &value);
 
