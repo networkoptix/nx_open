@@ -524,7 +524,7 @@
     <name>nx::vms::client::core::jsapi::detail::ResourcesApiBackend</name>
     <message>
       <source>Resource is not available for the usage with JS API</source>
-      <translation type="unfinished">Resource is not available for the usage with JS API</translation>
+      <translation>JS API ile kullanım için kaynak mevcut değil</translation>
     </message>
     <message>
       <source>Resource not found</source>

@@ -524,15 +524,15 @@
     <name>nx::vms::client::core::jsapi::detail::ResourcesApiBackend</name>
     <message>
       <source>Resource is not available for the usage with JS API</source>
-      <translation type="unfinished">Resource is not available for the usage with JS API</translation>
+      <translation>Ressource er ikke tilgængelig til brug med JS API</translation>
     </message>
     <message>
       <source>Resource not found</source>
-      <translation type="unfinished">Resource not found</translation>
+      <translation>Ressource ikke fundet</translation>
     </message>
     <message>
       <source>Parameter not found</source>
-      <translation type="unfinished">Parameter not found</translation>
+      <translation>Parameter ikke fundet</translation>
     </message>
   </context>
 </TS>

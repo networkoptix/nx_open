@@ -257,7 +257,7 @@
     </message>
     <message>
       <source>User %1 is not an Administrator.</source>
-      <translation type="unfinished">User %1 is not an Administrator.</translation>
+      <translation>Benutzer %1 ist kein Administrator.</translation>
     </message>
     <message>
       <source>Creation of a non-local (%1) User Group is forbidden for VMS.</source>

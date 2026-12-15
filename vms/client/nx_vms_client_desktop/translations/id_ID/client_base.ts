@@ -2555,27 +2555,27 @@ Kunci Lisensi: %2</translation>
     </message>
     <message>
       <source>Confirming target device provides primary media stream.</source>
-      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
+      <translation>Mengkonfirmasi perangkat target menyediakan media stream utama.</translation>
     </message>
     <message>
       <source>Confirming target camera provides primary media stream.</source>
-      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+      <translation>Mengkonfirmasi kamera target menyediakan media stream utama.</translation>
     </message>
     <message>
       <source>Confirming target I/O module provides primary media stream.</source>
-      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+      <translation>Mengonfirmasi modul I/O target menyediakan media stream utama.</translation>
     </message>
     <message>
       <source>Confirming target device provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+      <translation>Mengkonfirmasi bahwa perangkat target menyediakan media stream sekunder.</translation>
     </message>
     <message>
       <source>Confirming target camera provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+      <translation>Mengkonfirmasi bahwa kamera target menyediakan stream media sekunder.</translation>
     </message>
     <message>
       <source>Confirming target I/O module provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
+      <translation>Mengkonfirmasi bahwa modul I/O target menyediakan media stream sekunder.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>
