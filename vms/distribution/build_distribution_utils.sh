@@ -663,6 +663,7 @@ distrib_copyGlLibs()
 # [in] CURRENT_BUILD_DIR
 # [in] ENABLE_ROOT_TOOL
 # [in] ENABLE_PLUGIN_HOST
+# [in] ENABLE_ANALYTICS_VECTORIZATION
 # [in] OPEN_SOURCE_DIR
 # [in] SERVER_SCRIPTS_DIR
 distrib_copyServerBins() # additional_bins_to_copy...
@@ -716,6 +717,13 @@ distrib_copyServerBins() # additional_bins_to_copy...
         install -m 750 "${BUILD_DIR}/bin/plugin-host" "${stage_bin}/"
     fi
 
+    # if ENABLE_ANALYTICS_VECTORIZATION is not set, consider it to be "false".
+    if [[ "${ENABLE_ANALYTICS_VECTORIZATION-"FALSE"}" == "TRUE" ]]; then
+        echo "Copying the local vector index: Qdrant and its process guard"
+        install -m 755 "${BUILD_DIR}/bin/nx_process_guard" "${stage_bin}/"
+        install -m 755 "${BUILD_DIR}/bin/qdrant" "${stage_bin}/"
+    fi
+
     echo "Copying nx_log_viewer.html"
     install -m 755 "${OPEN_SOURCE_DIR}/nx_log_viewer.html" "${stage_bin}/"
 
@@ -739,6 +747,8 @@ distrib_copyServerBins() # additional_bins_to_copy...
 
 # [in] SERVER_PLUGINS[]
 # [in] SERVER_PLUGINS_OPTIONAL[]
+# [in] VECTORIZER_PLUGINS_OPTIONAL[] Vectorizer modules, installed into
+#     plugins_vectorizer_optional.
 # [in] SERVER_PLUGINS_TO_MOVE_TO_OPTIONAL[]
 # [in] STAGE
 # [in] BIN_INSTALL_PATH
@@ -749,6 +759,10 @@ distrib_copyMediaserverPlugins()
 
     distrib_copyMediaserverPluginsToDir "plugins" "${SERVER_PLUGINS[@]}"
     distrib_copyMediaserverPluginsToDir "plugins_optional" "${SERVER_PLUGINS_OPTIONAL[@]}"
+    if checkArrayNotEmpty VECTORIZER_PLUGINS_OPTIONAL; then
+        distrib_copyMediaserverPluginsToDir \
+            "plugins_vectorizer_optional" "${VECTORIZER_PLUGINS_OPTIONAL[@]}"
+    fi
 
     local -r main_plugin_dir="${STAGE}/${BIN_INSTALL_PATH}/plugins"
     local -r optional_plugin_dir="${STAGE}/${BIN_INSTALL_PATH}/plugins_optional"
@@ -891,7 +905,8 @@ distrib_stripDistributionIfNeeded()
     echo ""
     echo "Stripping distribution"
 
-    local -a server_executables=("mediaserver" "root-tool" "testcamera")
+    local -a server_executables=(
+        "mediaserver" "root-tool" "testcamera" "nx_process_guard" "qdrant")
     distrib_stripDirectory "${STAGE}/${BIN_INSTALL_PATH}" "${server_executables[@]}"
 
     local -r lib_path="${ALT_LIB_INSTALL_PATH-"${LIB_INSTALL_PATH}"}"

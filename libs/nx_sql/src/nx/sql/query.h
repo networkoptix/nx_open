@@ -38,6 +38,7 @@ public:
 
     virtual void bindValue(int pos, const QVariant& value) noexcept = 0;
     virtual void bindValue(int pos, std::string_view value) noexcept = 0;
+    void bindValue(int pos, const QByteArray& value) noexcept;
 
     virtual void exec() = 0;
     virtual void exec(std::string_view query) = 0;
@@ -95,6 +96,9 @@ public:
     SqlQuery(QSqlDatabase connection);
     SqlQuery(AbstractDbConnection* connection);
     SqlQuery(QSqlDatabase connection, StatisticsCollector* statisticsCollector);
+
+    using AbstractSqlQuery::addBindValue;
+    using AbstractSqlQuery::bindValue;
 
     virtual void setForwardOnly(bool val) override;
     virtual void prepare(std::string_view query) override;

@@ -43,6 +43,10 @@ void TaskRunner::activateObjectHook()
 {
     NX_ASSERT(m_impl->threadPool.empty());
 
+    m_impl->ioServiceWork.reset();
+
+    m_impl->ioService.restart();
+
     // Make sure that ioService run() will not return.
     m_impl->ioServiceWork.emplace(m_impl->ioService.get_executor());
 

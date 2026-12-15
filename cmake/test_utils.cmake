@@ -125,15 +125,19 @@ function(nx_add_server_plugin_test target) # [NO_GTEST] [NO_QT]
     endif()
 endfunction()
 
+# NOT_IN_DISTRIBUTION stages the test out of functional_tests_output_dir and of the
+# functional_tests target, and thus out of the functional tests archive, which the FT runner
+# rejects whole if it has no runner for a test.
 function(nx_add_functional_test target)
     if (NOT withTests OR NOT LINUX)
         return()
     endif()
 
+    set(options NOT_IN_DISTRIBUTION)
     set(one_value_args FOLDER)
     set(multi_value_args
         DEPENDS FILES BINARIES QT_PLUGIN_GROUPS EXTRA_LIBS)
-    cmake_parse_arguments(FT_TEST "" "${one_value_args}" "${multi_value_args}" ${ARGN})
+    cmake_parse_arguments(FT_TEST "${options}" "${one_value_args}" "${multi_value_args}" ${ARGN})
 
     if(FT_TEST_UNPARSED_ARGUMENTS)
         message(FATAL_ERROR
@@ -141,7 +145,13 @@ function(nx_add_functional_test target)
             " ${FT_TEST_UNPARSED_ARGUMENTS}")
     endif()
 
-    set(dest_dir "${functional_tests_output_dir}/${target}")
+    if(FT_TEST_NOT_IN_DISTRIBUTION)
+        set(dest_dir "${CMAKE_BINARY_DIR}/functional_tests_not_in_distribution/${target}")
+        # Staged there by an earlier build, it would be archived still.
+        file(REMOVE_RECURSE "${functional_tests_output_dir}/${target}")
+    else()
+        set(dest_dir "${functional_tests_output_dir}/${target}")
+    endif()
     set(stamp_file "${CMAKE_CURRENT_BINARY_DIR}/${target}.stamp")
 
     # Never created, so the staging command stays out of date and re-verifies dest_dir on every
@@ -201,7 +211,9 @@ function(nx_add_functional_test target)
     if(FT_TEST_DEPENDS)
         add_dependencies(${target} ${FT_TEST_DEPENDS})
     endif()
-    add_dependencies(functional_tests ${target})
+    if(NOT FT_TEST_NOT_IN_DISTRIBUTION)
+        add_dependencies(functional_tests ${target})
+    endif()
     set_target_properties(${target} PROPERTIES FOLDER ${FT_TEST_FOLDER})
 
 endfunction()

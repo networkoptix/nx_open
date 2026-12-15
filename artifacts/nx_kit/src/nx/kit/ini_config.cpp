@@ -263,9 +263,13 @@ bool Param<const char*>::reload(const std::string* value, std::ostream* output)
 class IniConfig::Impl
 {
 public:
-    Impl(const char* iniFile):
-        iniFile(validateIniFile(iniFile))
+    Impl(const char* iniFile, IniFilePathMode pathMode):
+        iniFile(validateIniFile(pathMode == IniFilePathMode::exactPath && iniFile
+            ? nx::kit::utils::baseName(iniFile).c_str()
+            : iniFile))
     {
+        if (pathMode == IniFilePathMode::exactPath && iniFile && iniFile[0] != '\0')
+            m_cachedIniFilePath = iniFile;
     }
 
     static bool& isEnabled()
@@ -544,7 +548,12 @@ bool IniConfig::Impl::getParamTypeAndValue(
 }
 
 IniConfig::IniConfig(const char* iniFile):
-    d(new Impl(iniFile))
+    IniConfig(iniFile, IniFilePathMode::relativeToIniFilesDir)
+{
+}
+
+IniConfig::IniConfig(const char* iniFile, IniFilePathMode pathMode):
+    d(new Impl(iniFile, pathMode))
 {
 }
 

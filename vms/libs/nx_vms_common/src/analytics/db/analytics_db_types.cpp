@@ -138,6 +138,14 @@ bool Filter::empty() const
     return *this == Filter();
 }
 
+TextScope Filter::effectiveTextScope() const
+{
+    if (referenceBestShotId && !referenceBestShotId->isNull())
+        return TextScope::vector;
+
+    return freeText.trimmed().isEmpty() ? TextScope::attributes : textScope;
+}
+
 bool Filter::acceptsMetadata(
     const nx::Uuid& deviceId,
     const Uuid& analyticsEngineId,
@@ -456,7 +464,12 @@ bool deserializeFromParams(
 
     if (params.contains("referenceBestShotId"))
     {
-        filter->referenceBestShotId = nx::Uuid::fromStringSafe(params.value("referenceBestShotId"));
+        // The clients send the null id for none.
+        if (const auto id = nx::Uuid::fromStringSafe(params.value("referenceBestShotId"));
+            !id.isNull())
+        {
+            filter->referenceBestShotId = id;
+        }
     }
 
     if (params.contains("analyticsEngineId"))

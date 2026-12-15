@@ -406,10 +406,19 @@ struct NX_VMS_API ObjectTrackV4
     std::optional<ObjectTrackTitle> title = std::nullopt;
 
     nx::Uuid analyticsEngineId;
+
+    /**%apidoc
+     * Similarity of the Track to the query of a vector search (`textScope` `vector` or
+     * `referenceBestShotId`), the greater the closer; the Tracks of such a search come ordered by
+     * it. Absent for other searches, and for a search whose scores are not comparable.
+     */
+    std::optional<float> similarity;
 };
+// clang-format off
 #define ObjectTrackV4_Fields \
     (id)(deviceId)(objectTypeId)(startTimeMs)(endTimeMs) \
-    (objectRegion)(attributes)(bestShot)(title)(analyticsEngineId)
+    (objectRegion)(attributes)(bestShot)(title)(analyticsEngineId)(similarity)
+// clang-format on
 NX_VMS_API_DECLARE_STRUCT_EX(ObjectTrackV4, (json));
 NX_REFLECTION_INSTRUMENT(ObjectTrackV4, ObjectTrackV4_Fields)
 

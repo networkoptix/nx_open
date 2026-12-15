@@ -40,6 +40,22 @@ if(DEFINED withAnalyticsServer AND NOT withAnalyticsServer)
     list(APPEND _additional_conan_parameters "-o withAnalyticsServer=False")
 endif()
 
+if(DEFINED withAnalyticsVectorization AND NOT withAnalyticsVectorization)
+    list(APPEND _additional_conan_parameters "-o withAnalyticsVectorization=False")
+endif()
+
+if(withTorchVectorizerPlugin)
+    list(APPEND _additional_conan_parameters "-o withTorchVectorizerPlugin=True")
+endif()
+
+if(withTensorRtVectorizerBackend)
+    list(APPEND _additional_conan_parameters "-o withTensorRtVectorizerBackend=True")
+endif()
+
+if(withVectorizerServiceProxyPlugin)
+    list(APPEND _additional_conan_parameters "-o withVectorizerServiceProxyPlugin=True")
+endif()
+
 string(JOIN "," _flavors ${distribution_flavor_list})
 if(NOT openSourceBuild)
     list(APPEND _additional_conan_parameters "-o flavors=${_flavors}")

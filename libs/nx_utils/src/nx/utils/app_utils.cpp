@@ -6,7 +6,7 @@
 
 #include <nx/utils/log/log.h>
 
-namespace nx::analytics::app_utils {
+namespace nx::utils::app_utils {
 
 OptionCont OptionCont::operator||(const OptionCont& right) noexcept
 {
@@ -246,4 +246,4 @@ void Args::usage(std::ostream& output) const
     }
 }
 
-} // namespace nx::analytics::app_utils
+} // namespace nx::utils::app_utils

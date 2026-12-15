@@ -52,6 +52,19 @@ TEST(HttpMultipartBodySerializer, general)
     }
 }
 
+TEST(HttpMultipartBodySerializer, contentTypeSubtypes)
+{
+    MultipartBodySerializer serializer(
+        "boundary", std::make_shared<nx::utils::bstream::BufferOutputStream>());
+
+    EXPECT_EQ("multipart/x-mixed-replace;boundary=boundary", serializer.contentType());
+    EXPECT_EQ("multipart/form-data; boundary=boundary", serializer.formDataContentType());
+
+    const header::ContentType formData(serializer.formDataContentType());
+    EXPECT_EQ("multipart/form-data", formData.value);
+    EXPECT_EQ("boundary", formData.boundary);
+}
+
 TEST(HttpMultipartBodySerializer, onlyEpilogue)
 {
     auto bufferOutputStream = std::make_shared<nx::utils::bstream::BufferOutputStream>();

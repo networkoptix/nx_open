@@ -85,6 +85,8 @@ struct NX_VMS_API EngineManifest
      * Plugin could provide vector attached to a best shot.
      * At this case plugin should provide vectorization model name.
      * List of supported vectorization models can be read via UtilityProvider.
+     * The vector is pooled with the other vectors of the Track. With a Vectorizer module loaded,
+     * a vector of another model is ignored, and the module vectorizes the Best Shot frame.
      */
     std::string vectorizationModel;
 

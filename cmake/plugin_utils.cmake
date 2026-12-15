@@ -5,8 +5,12 @@ include_guard(GLOBAL)
 add_custom_target(server_plugins)
 set_target_properties(server_plugins PROPERTIES FOLDER server/plugins)
 
+add_custom_target(vectorizer_plugins)
+set_target_properties(vectorizer_plugins PROPERTIES FOLDER server/plugins)
+
 set_property(GLOBAL PROPERTY nx_server_plugins_list)
 set_property(GLOBAL PROPERTY nx_server_plugins_optional_list)
+set_property(GLOBAL PROPERTY nx_vectorizer_plugins_optional_list)
 
 function(nx_add_server_plugin target)
     cmake_parse_arguments(PLUGIN "OPTIONAL;DEDICATED_DIR" "EXTRA_FILES_SUBDIR"
@@ -90,5 +94,32 @@ function(nx_add_server_plugin_test_library plugin)
     )
     target_compile_options(${target}
         INTERFACE $<TARGET_PROPERTY:${plugin},COMPILE_OPTIONS>
+    )
+endfunction()
+
+function(nx_add_vectorizer_plugin target)
+    # Every module which is built is built into plugins_vectorizer_optional, and every module
+    # which is built goes into the distribution. Which of them vectorizes is not a build-time
+    # decision: the Server loads the one module lying in plugins_vectorizer, so moving a module
+    # directory from plugins_vectorizer_optional to plugins_vectorizer - by the final
+    # distribution, or by an operator - is what puts it to work. Building a module never
+    # activates it, which is what lets several of them be built at once. A module directory is a
+    # whole: whatever the module brings with it moves along.
+    set(outputDirectory "bin/plugins_vectorizer_optional/${target}")
+    set_output_directories(RUNTIME "${outputDirectory}" LIBRARY "${outputDirectory}")
+
+    set_property(GLOBAL APPEND PROPERTY nx_vectorizer_plugins_optional_list ${target})
+
+    nx_add_target(${target}
+        LIBRARY
+        FOLDER server/plugins
+        ${ARGN})
+
+    set_property(TARGET ${target} PROPERTY add_to_distribution ON)
+    add_dependencies(vectorizer_plugins ${target})
+
+    target_compile_definitions(${target}
+        PRIVATE NX_VECTORIZER_PLUGIN_API=${API_EXPORT_MACRO}
+        INTERFACE NX_VECTORIZER_PLUGIN_API=${API_IMPORT_MACRO}
     )
 endfunction()

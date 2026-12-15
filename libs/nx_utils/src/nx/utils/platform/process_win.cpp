@@ -2,9 +2,14 @@
 
 #include "process.h"
 
+#include <algorithm>
+#include <memory>
+#include <vector>
+
 #include <windows.h>
 
 #include <QtCore/QProcess>
+#include <QtCore/QProcessEnvironment>
 
 namespace {
 
@@ -19,6 +24,90 @@ std::unique_ptr<QProcess> createProcess(
     if (!workingDirectory.isNull())
         process->setWorkingDirectory(workingDirectory);
     return process;
+}
+
+/**
+ * Makes the started process inherit only the pipes of its standard channels, which QProcess puts
+ * into the startup info.
+ */
+void inheritStandardChannelsOnly(QProcess* process)
+{
+    struct Inheritance
+    {
+        STARTUPINFOEXW startupInfo{};
+        std::vector<char> attributeList;
+        std::vector<HANDLE> handles;
+
+        ~Inheritance() { reset(); }
+
+        void reset()
+        {
+            if (startupInfo.lpAttributeList)
+                DeleteProcThreadAttributeList(startupInfo.lpAttributeList);
+            startupInfo.lpAttributeList = nullptr;
+            handles.clear();
+        }
+    };
+
+    auto inheritance = std::make_shared<Inheritance>();
+    process->setCreateProcessArgumentsModifier(
+        [inheritance](QProcess::CreateProcessArguments* args)
+        {
+            inheritance->reset();
+
+            const auto inheritNothing = [args]()
+            {
+                args->startupInfo->dwFlags &= ~DWORD(STARTF_USESTDHANDLES);
+                args->inheritHandles = false;
+            };
+
+            auto& handles = inheritance->handles;
+            if (args->startupInfo->dwFlags & STARTF_USESTDHANDLES)
+            {
+                const auto& info = *args->startupInfo;
+                for (const HANDLE handle: {info.hStdInput, info.hStdOutput, info.hStdError})
+                {
+                    // A handle in the list which is not inheritable fails CreateProcess().
+                    DWORD flags = 0;
+                    if (handle && handle != INVALID_HANDLE_VALUE
+                        && GetHandleInformation(handle, &flags) && (flags & HANDLE_FLAG_INHERIT)
+                        && std::find(handles.begin(), handles.end(), handle) == handles.end())
+                    {
+                        handles.push_back(handle);
+                    }
+                }
+            }
+            if (handles.empty())
+                return inheritNothing();
+
+            SIZE_T size = 0;
+            InitializeProcThreadAttributeList(nullptr, /*attributeCount*/ 1, 0, &size);
+            inheritance->attributeList.resize(size);
+            const auto list = (LPPROC_THREAD_ATTRIBUTE_LIST) inheritance->attributeList.data();
+            if (!InitializeProcThreadAttributeList(list, /*attributeCount*/ 1, 0, &size))
+                return inheritNothing();
+
+            auto& startupInfo = inheritance->startupInfo;
+            startupInfo.lpAttributeList = list;
+            if (!UpdateProcThreadAttribute(list,
+                    0,
+                    PROC_THREAD_ATTRIBUTE_HANDLE_LIST,
+                    handles.data(),
+                    handles.size() * sizeof(HANDLE),
+                    /*previousValue*/ nullptr,
+                    /*returnSize*/ nullptr))
+            {
+                inheritance->reset();
+                return inheritNothing();
+            }
+
+            // The startup info is read by CreateProcess(), which QProcess calls right after this.
+            startupInfo.StartupInfo = *args->startupInfo;
+            startupInfo.StartupInfo.cb = sizeof(startupInfo);
+            args->startupInfo = &startupInfo.StartupInfo;
+            args->flags |= EXTENDED_STARTUPINFO_PRESENT;
+            args->inheritHandles = true;
+        });
 }
 
 } // anonymous namespace
@@ -71,6 +160,18 @@ bool checkProcessExists(qint64 pid)
     return exists;
 }
 
+bool waitForProcessExit(qint64 pid, std::chrono::milliseconds timeout)
+{
+    auto handle = OpenProcess(SYNCHRONIZE, /*inheritHandle*/ FALSE, (DWORD) pid);
+    if (!handle)
+        return !checkProcessExists(pid); //< Most likely gone; let the query tell for sure.
+
+    const DWORD result = WaitForSingleObject(handle, (DWORD) timeout.count());
+    CloseHandle(handle);
+
+    return result == WAIT_OBJECT_0;
+}
+
 std::unique_ptr<QProcess> startProcess(
     const QString& executablePath,
     const QStringList& arguments,
@@ -82,6 +183,25 @@ std::unique_ptr<QProcess> startProcess(
         {
             args->inheritHandles = false;
         });
+    p->start();
+    return p;
+}
+
+std::unique_ptr<QProcess> startProcess(const QString& executablePath,
+    const QStringList& arguments,
+    const QString& workingDirectory,
+    const std::map<std::string, std::string>& env,
+    bool inheritHandles)
+{
+    auto p = createProcess(executablePath, arguments, workingDirectory);
+    if (!inheritHandles)
+        inheritStandardChannelsOnly(p.get());
+
+    auto processEnvironment = QProcessEnvironment::systemEnvironment();
+    for (const auto& [key, value]: env)
+        processEnvironment.insert(QString::fromStdString(key), QString::fromStdString(value));
+    p->setProcessEnvironment(processEnvironment);
+
     p->start();
     return p;
 }

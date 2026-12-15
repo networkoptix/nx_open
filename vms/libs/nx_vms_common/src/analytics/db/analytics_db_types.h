@@ -62,6 +62,97 @@ struct NX_VMS_COMMON_API ObjectRegion: nx::vms::api::BaseObjectRegion
 QN_FUSION_DECLARE_FUNCTIONS(ObjectRegion, (json)(ubjson), NX_VMS_COMMON_API);
 NX_REFLECTION_INSTRUMENT(ObjectRegion, ObjectRegion_analytics_storage_Fields)
 
+/**
+ * A single marked region of a frame submitted to AbstractEventsStorage::markFrameForVectorization,
+ * e.g. a Best Shot or an explicit IObjectTrackVectorizationMarkPacket mark.
+ */
+struct VectorizationRegion
+{
+    nx::Uuid trackId;
+    QRectF boundingBox;
+
+    /** May be empty if the source packet does not provide it. */
+    std::string objectType;
+};
+
+/** Identifies a frame in the vectorize_frames candidate table. */
+struct VectorizationCandidateKey
+{
+    nx::Uuid deviceId;
+    int streamIndex = 0;
+    std::chrono::milliseconds timestampMs{0};
+};
+
+/**
+ * The whole frame of a vectorization candidate, given with the mark for a stream the archive will
+ * not have - see nx::sdk::analytics::IObjectTrackVectorizationMarkPacket::imageData().
+ */
+struct VectorizationFrameImage
+{
+    QByteArray data;
+
+    /** E.g. "image/jpeg". */
+    QByteArray format;
+};
+
+/**
+ * A frame awaiting vectorization, with every region marked on it - see
+ * AbstractEventsStorage::lookupFramesForVectorization().
+ */
+struct VectorizationCandidate
+{
+    VectorizationCandidateKey key;
+    std::vector<VectorizationRegion> regions;
+
+    /** If absent, the frame is to be read from the archive. */
+    std::optional<VectorizationFrameImage> frameImage;
+};
+
+/** See AbstractEventsStorage::lookupVectorizationQueueStats(). */
+struct VectorizationQueueStats
+{
+    int64_t pendingFrames = 0;
+    int64_t failedFrames = 0;
+};
+
+/**
+ * A vector of one frame of a Track, waiting to be pooled into the Track's aggregate - see
+ * AbstractEventsStorage::commitFramesVectorization().
+ */
+struct TrackFrameVector
+{
+    nx::Uuid trackId;
+    std::chrono::milliseconds timestampMs{0};
+    nx::common::metadata::VectorData vector;
+
+    /** Grows in the order the vectors are stored; filled in by the storage. */
+    int64_t sequence = 0;
+};
+
+/**
+ * The vectors representing a Track in the search, as the Vectorizer module pooled them - see
+ * AbstractEventsStorage::saveTrackAggregate().
+ */
+struct TrackAggregate
+{
+    struct Vector
+    {
+        /** As the module named it - not unique. */
+        std::string marker;
+
+        /** Of the module, given back with the vector the next time it pools. */
+        std::string state;
+
+        QByteArray data;
+    };
+
+    /** In the order the module returned them. */
+    std::vector<Vector> vectors;
+
+    /** The greatest TrackFrameVector::sequence of the Track the vectors include. */
+    int64_t lastSequence = 0;
+};
+
 struct Image
 {
     QnLatin1Array imageDataFormat;
@@ -307,6 +398,12 @@ struct NX_VMS_COMMON_API Filter
         const ObjectTrackEx& track,
         const AbstractObjectTypeDictionary& objectTypeDictionary,
         Options options = Option::none) const;
+
+    /**
+     * The scope the search is to be done in: a search of the Tracks similar to a reference one is
+     * a vector one, and else, without text, there is nothing to vectorize.
+     */
+    TextScope effectiveTextScope() const;
 
     bool operator==(const Filter& right) const;
 

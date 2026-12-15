@@ -48,6 +48,10 @@ std::ostream& operator<<(std::ostream& s, IniConfig::ParamType value)
 struct TestIni: IniConfig
 {
     TestIni(): IniConfig(kIniFile) {}
+    explicit TestIni(const char* exactPath):
+        IniConfig(exactPath, IniFilePathMode::exactPath)
+    {
+    }
 
     NX_INI_FLAG(0, enableOutput, "Enable Output.");
     NX_INI_FLAG(1, enableTime, "Enable Time.");
@@ -233,6 +237,42 @@ test.ini [{iniFilePath}]
 )");
 
     testReload(__LINE__, savedIni, &ini(), "values not changed, silent", "");
+}
+
+TEST(iniConfig, testExactPath)
+{
+    if (!IniConfig::isEnabled())
+        return;
+
+    const std::string exactPath = std::string(nx::kit::test::tempDir()) + "exact_path.ini";
+    nx::kit::test::createFile(exactPath.c_str(), "intNumber=42\n");
+
+    TestIni ini(exactPath.c_str());
+    ASSERT_STREQ(exactPath.c_str(), ini.iniFilePath());
+
+    // The name labels the instance in the logs and stays a file name, whatever the path is.
+    ASSERT_STREQ("exact_path.ini", ini.iniFile());
+
+    IniConfig::setOutput(nullptr);
+    ini.reload();
+    IniConfig::setOutput(&std::cerr);
+    ASSERT_EQ(42, ini.intNumber);
+}
+
+TEST(iniConfig, testMissingExactPath)
+{
+    if (!IniConfig::isEnabled())
+        return;
+
+    IniConfig::setIniFilesDir(nx::kit::test::tempDir());
+
+    IniConfig::setOutput(nullptr); //< Suppress the expected warning about the .ini file name.
+    TestIni ini(""); //< Empty exactPath falls back to iniFilesDir() with the "[empty]" placeholder.
+    ini.reload();
+    IniConfig::setOutput(&std::cerr);
+
+    ASSERT_EQ(std::string(nx::kit::test::tempDir()) + ini.iniFile(), ini.iniFilePath());
+    ASSERT_EQ(defaultIni.intNumber, ini.intNumber);
 }
 
 TEST(iniConfig, testParsingErrors)

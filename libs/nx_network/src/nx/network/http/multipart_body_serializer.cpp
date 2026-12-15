@@ -21,6 +21,11 @@ std::string MultipartBodySerializer::contentType() const
     return "multipart/x-mixed-replace;boundary=" + m_boundary;
 }
 
+std::string MultipartBodySerializer::formDataContentType() const
+{
+    return "multipart/form-data; boundary=" + m_boundary;
+}
+
 void MultipartBodySerializer::beginPart(
     const std::string& contentType,
     const nx::network::http::HttpHeaders& headers,

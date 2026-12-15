@@ -28,6 +28,11 @@ public:
     std::string contentType() const;
 
     /**
+     * @return 'multipart/form-data' with the boundary.
+     */
+    std::string formDataContentType() const;
+
+    /**
      * Starts new part and ends the current one (if any).
      * @param headers Should not contain Content-Type header since it is inserted with contentType value.
      */

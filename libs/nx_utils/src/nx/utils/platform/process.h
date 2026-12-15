@@ -2,6 +2,11 @@
 
 #pragma once
 
+#include <chrono>
+#include <map>
+#include <memory>
+#include <string>
+
 #include <QtCore/QString>
 #include <QtCore/QStringList>
 
@@ -46,6 +51,20 @@ NX_UTILS_API std::unique_ptr<QProcess> startProcess(
     const QStringList& arguments = QStringList(),
     const QString& workingDirectory = QString());
 
+/**
+ * Start process with extra environment variables inherited from system environment.
+ *
+ * @param inheritHandles Windows only, ignored elsewhere. If false, the started process inherits
+ *     only the pipes of its standard channels, so that its output can still be read.
+ */
+NX_UTILS_API std::unique_ptr<QProcess> startProcess(const QString& executablePath,
+    const QStringList& arguments,
+    const QString& workingDirectory,
+    const std::map<std::string, std::string>& env,
+    bool inheritHandles = false);
+
 NX_UTILS_API bool checkProcessExists(qint64 pid);
+
+NX_UTILS_API bool waitForProcessExit(qint64 pid, std::chrono::milliseconds timeout);
 
 } // namespace nx::utils

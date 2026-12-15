@@ -71,6 +71,10 @@ class NxOpenConan(ConanFile):
         "installRuntimeDependencies": [True, False],
         "withAnalyticsServer": [True, False],
         "cmakeBuildType": [None, "ANY"],
+        "withAnalyticsVectorization": [True, False],
+        "withTorchVectorizerPlugin": [True, False],
+        "withTensorRtVectorizerBackend": [True, False],
+        "withVectorizerServiceProxyPlugin": [True, False],
     }
     default_options = {
         "targetDevice": None,
@@ -80,6 +84,10 @@ class NxOpenConan(ConanFile):
         "customization": "metavms",
         "installRuntimeDependencies": True,
         "withAnalyticsServer": True,
+        "withAnalyticsVectorization": True,
+        "withTorchVectorizerPlugin": False,
+        "withTensorRtVectorizerBackend": False,
+        "withVectorizerServiceProxyPlugin": False,
         "quick_start_guide/*:format": "pdf",
         "mobile_user_manual/*:format": "pdf",
     }
@@ -289,7 +297,7 @@ class NxOpenConan(ConanFile):
         if self.isWindows or self.isLinux:
             self.requires("vulkan-headers/1.3.290.0" "#6a0d12455e50dca266c79b88fda818b3")
             if self.settings.arch == "x86_64":
-                self.requires("cuda-toolkit/12.5.1" "#d3a6ce515fbfdb0e5487ea4ca7a471de")
+                self.requires("cuda-toolkit/12.8.1" "#c7ad29ebf7dee647788882f1c2391116")
                 self.requires("libpq/15.5" "#21f4f264e8a3e8627735414ba856999b")
 
         if self.isLinux:
@@ -318,7 +326,9 @@ class NxOpenConan(ConanFile):
         if self.isArm32 or self.isArm64:
             self.requires("sse2neon/1.7.0" "#188c824e380c1a5ad666d1229226b7c8")
 
-        if self.settings.os in ("Android", "iOS") or self.haveAnalyticsServer:
+        # The service-proxy Vectorizer module crops the regions of a frame out of its JPEG.
+        if (self.settings.os in ("Android", "iOS") or self.haveAnalyticsServer
+                or self.options.withVectorizerServiceProxyPlugin):
             self.requires("libjpeg-turbo/3.0.3" "#79ebbd04ba41032d43a11f47c19de3b5")
 
         if self.haveDesktopClient or self.haveMediaserver:
@@ -491,6 +501,19 @@ class NxOpenConan(ConanFile):
     @property
     def haveAnalyticsServer(self):
         return self.options.withAnalyticsServer and self.isLinux and self.settings.arch == "x86_64"
+
+    @property
+    def analyticsVectorization(self):
+        # Qdrant, which serves the local vector index, has no 32-bit build.
+        return bool(self.options.withAnalyticsVectorization) and not self.isArm32
+
+    @property
+    def torchVectorizerPlugin(self):
+        return bool(self.options.withTorchVectorizerPlugin) and self.settings.arch == "x86_64"
+
+    @property
+    def tensorRtVectorizerBackend(self):
+        return bool(self.options.withTensorRtVectorizerBackend) and self.torchVectorizerPlugin
 
     @property
     def _lib_path(self):

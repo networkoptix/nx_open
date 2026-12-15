@@ -355,6 +355,64 @@ QN_FUSION_DECLARE_FUNCTIONS(ApiObjectTitleMetadataPacket, (json), NX_VMS_API)
 NX_REFLECTION_INSTRUMENT(ApiObjectTitleMetadataPacket,
     nx_vms_api_analytics_ApiObjectTitleMetadataPacket_Fields)
 
+/**
+ * Marks a frame of an Object Track to be vectorized, independently of its Best Shot. No
+ * streamIndex: like the Best Shot, it is the stream the Server currently analyzes this device on.
+ */
+struct NX_VMS_API VectorizationMarkMetadataPacketBase
+{
+    /**%apidoc[opt] */
+    nx::Uuid trackId;
+
+    /**%apidoc[opt] */
+    Flags flags = Flags::none;
+
+    /**%apidoc[opt] */
+    std::chrono::milliseconds timestampMs;
+
+    /**%apidoc[opt]:string
+     * Coordinates of the bounding box on a video frame where an Object is shown; in range [0..1].
+     * The format is: `{x},{y},{width}x{height}`
+     */
+    RectAsString boundingBox = {0, 0, 0, 0};
+
+    /**%apidoc[opt] */
+    std::string objectType;
+
+    /**%apidoc[opt] */
+    std::string imageUrl;
+
+    /**%apidoc[opt] */
+    std::vector<char> imageData;
+
+    /**%apidoc[opt] */
+    std::string imageDataFormat;
+
+    bool operator==(const VectorizationMarkMetadataPacketBase& other) const = default;
+};
+#define nx_vms_api_analytics_VectorizationMarkMetadataPacketBase_Fields \
+    (trackId)(flags)( \
+        timestampMs) (boundingBox) (objectType) (imageUrl) (imageData) (imageDataFormat)
+QN_FUSION_DECLARE_FUNCTIONS(VectorizationMarkMetadataPacketBase, (json), NX_VMS_API)
+NX_REFLECTION_INSTRUMENT(VectorizationMarkMetadataPacketBase,
+    nx_vms_api_analytics_VectorizationMarkMetadataPacketBase_Fields)
+
+/**%apidoc
+ * Vectorization mark metadata packet.
+ */
+struct NX_VMS_API ApiVectorizationMarkMetadataPacket:
+    ApiTarget,
+    VectorizationMarkMetadataPacketBase
+{
+    bool operator==(const ApiVectorizationMarkMetadataPacket& other) const = default;
+};
+#define nx_vms_api_analytics_ApiVectorizationMarkMetadataPacket_Fields \
+    nx_vms_api_analytics_ApiTarget_Fields \
+        nx_vms_api_analytics_VectorizationMarkMetadataPacketBase_Fields
+QN_FUSION_DECLARE_FUNCTIONS(ApiVectorizationMarkMetadataPacket, (json), NX_VMS_API)
+NX_REFLECTION_INSTRUMENT(ApiVectorizationMarkMetadataPacket,
+    nx_vms_api_analytics_ApiVectorizationMarkMetadataPacket_Fields)
+
 /**%apidoc
  * Event metadata.
  */

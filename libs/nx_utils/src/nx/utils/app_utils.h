@@ -10,7 +10,7 @@
 
 #include <nx/utils/log/log.h>
 
-namespace nx::analytics::app_utils {
+namespace nx::utils::app_utils {
 
 struct NX_UTILS_API OptionCont
 {
@@ -448,4 +448,4 @@ void Args::add(const OptionCont& cont, Option& opt, const char* comment, const c
     m_usage[flags].swap(usage);
 }
 
-} // namespace nx::analytics
+} // namespace nx::utils::app_utils

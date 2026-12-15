@@ -77,6 +77,12 @@ namespace kit {
 class NX_KIT_API IniConfig
 {
 public:
+    enum class IniFilePathMode
+    {
+        relativeToIniFilesDir,
+        exactPath
+    };
+
     /**
      * @return Whether reading .ini files is enabled. If disabled, the values are frozen at
      *     defaults. Enabled by default, can be disabled by setEnabled(false) or by defining a macro
@@ -108,6 +114,12 @@ public:
 
     /** @param iniFile Name of .ini file without a path but including ".ini" suffix. */
     explicit IniConfig(const char* iniFile);
+
+    /**
+     * @param iniFile Name or path of the .ini file, depending on pathMode.
+     * @param pathMode Whether iniFile is relative to iniFilesDir() or is the exact path to use.
+     */
+    IniConfig(const char* iniFile, IniFilePathMode pathMode);
 
     virtual ~IniConfig();
 

@@ -31,6 +31,10 @@ The SDK supports four types of Integrations:
 Plugins can contain Integrations of different types. Sample implementations are available for each
 Integration type; detailed information can be found in the corresponding sections of this document.
 
+The SDK also supports [Vectorizer Modules](#vectorizer-modules), which are not Integrations: a
+Vectorizer Module converts video frames and search queries into embedding vectors, which lets the
+Server search Object Tracks by a text query or by similarity to a given Track.
+
 ## Common Technical Details
 
 ### General Information
@@ -77,6 +81,10 @@ by a Plugin:
         developing an Analytics Integration
         (see [Analytics Integrations](#analytics-integrations)).
     - `pixel_format.h`: Utilities for `enum IUncompressedFrame::PixelFormat`.
+
+- `src/nx/sdk/vectorizer/helpers/` - classes implementing the data interfaces of Vectorizer
+    Modules, such as `ImageEmbeddings` and `PooledVector`
+    (see [Vectorizer Modules](#vectorizer-modules)).
 
 - Pure C++ library `nx_kit` (which itself is an independent project with its own
     [documentation](nx_kit/readme.md)) that offers convenient debug output (logging) and support
@@ -335,6 +343,34 @@ Cloud Storage Integrations should be written.
 The second sample is called `Stub Cloud Storage Plugin`, located at
 `samples/cloud_storage/stub_cloud_storage_plugin/`. It works using the local file system as the
 underlying storage, and tends to use every feature available in the SDK.
+
+## Vectorizer Modules
+
+A Vectorizer Module lets the Server search Object Tracks by what they look like: by a text query,
+such as "a man in a red jacket", or by similarity to a given Track. The module converts images and
+texts into embedding vectors of a single model; the Server chooses the frames to vectorize, keeps
+the vectors, and searches them.
+
+The frames come from Analytics Integrations: the Best Shot of every Object Track is vectorized,
+and an Analytics Integration can mark more frames of a Track with
+`nx::sdk::analytics::IObjectTrackVectorizationMarkPacket`
+(`src/nx/sdk/analytics/i_object_track_vectorization_mark_packet.h`).
+
+A Vectorizer Module is a dynamic library which exports `createNxVectorizer()`
+(`src/nx/sdk/vectorizer/entry_point.h`), returning an `nx::sdk::vectorizer::IVectorizerModule`
+(`src/nx/sdk/vectorizer/i_vectorizer_module.h`). The module provides:
+- a Vision Vectorizer, `IVisionVectorizer` (`src/nx/sdk/vectorizer/i_vision_vectorizer.h`), which
+    vectorizes regions of video frames;
+- a Text Vectorizer, `ITextVectorizer` (`src/nx/sdk/vectorizer/i_text_vectorizer.h`), which
+    vectorizes search queries;
+- or both of them, which is what the search by text needs.
+
+The Server loads a single module from the `plugins_vectorizer` directory next to its executable;
+the modules of a distribution are installed inactive into `plugins_vectorizer_optional`.
+
+To start, read [src/nx/sdk/vectorizer/contract.md](@ref md_src_nx_sdk_vectorizer_contract): it
+describes how the Server uses a module, shows a minimal module, the data it gets and returns, how
+the vectors of a Track are aggregated, and the rules a module has to follow.
 
 ## Compatibility and Breaking Changes
 

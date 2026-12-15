@@ -25,6 +25,11 @@ void AbstractSqlQuery::bindValue(std::string_view placeholder, const QByteArray&
     bindValue(placeholder, QVariant(value));
 }
 
+void AbstractSqlQuery::bindValue(int pos, const QByteArray& value) noexcept
+{
+    bindValue(pos, QVariant(value));
+}
+
 //-------------------------------------------------------------------------------------------------
 
 SqlQuery::SqlQuery(QSqlDatabase connection):
