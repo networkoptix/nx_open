@@ -256,6 +256,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>User %1 is not an Administrator.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Creation of a non-local (%1) User Group is forbidden for VMS.</source>
         <translation type="unfinished"></translation>
     </message>
