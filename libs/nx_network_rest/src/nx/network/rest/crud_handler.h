@@ -138,8 +138,9 @@ protected:
 
     virtual bool isConcreteIdProvidedInPath(PathRouter::Result* result) const override
     {
+        // `*` means "all" only mid-path, e.g. `/servers/*/info`; at the end it is the id itself.
         auto it = result->pathParams.findValue(m_idParamName);
-        return it && *it != NX_FMT("*");
+        return it && (*it != "*" || result->validationPath.endsWith("/{" + m_idParamName + '}'));
     }
 
     virtual Response executeGet(const Request& request) override;
