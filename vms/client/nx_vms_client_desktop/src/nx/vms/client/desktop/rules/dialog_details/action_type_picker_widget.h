@@ -32,6 +32,10 @@ signals:
 
 private:
     QScopedPointer<Ui::ActionTypePickerWidget> ui;
+
+    // The state to restore after the list is rebuilt. The displayed action may not be listed.
+    QString m_actionType;
+    bool m_prolongedActionsEnabled = true;
 };
 
 } // namespace nx::vms::client::desktop::rules

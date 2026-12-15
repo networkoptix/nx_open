@@ -21,7 +21,6 @@
 #include <nx/vms/api/rules/event_log.h>
 #include <nx/vms/client/core/access/access_controller.h>
 #include <nx/vms/client/core/analytics/analytics_entities_tree.h>
-#include <nx/vms/client/core/cloud_features/cloud_feature_watcher.h>
 #include <nx/vms/client/core/resource_views/data/resource_tree_globals.h>
 #include <nx/vms/client/core/skin/color_theme.h>
 #include <nx/vms/client/core/skin/resource_icon_cache.h>
@@ -260,14 +259,6 @@ EventLogDialog::EventLogDialog(QWidget* parent):
     connect(ui->eventComboBox, QnComboboxCurrentIndexChanged, this, &EventLogDialog::updateData);
     connect(ui->actionComboBox, QnComboboxCurrentIndexChanged, this, &EventLogDialog::updateData);
     connect(ui->refreshButton, &QAbstractButton::clicked, this, &EventLogDialog::updateData);
-    connect(appContext()->cloudFeatureWatcher(),
-        &core::CloudFeatureWatcher::featuresChanged,
-        this,
-        [this](core::CloudFeatures changedFeatures)
-        {
-            if (changedFeatures.testFlag(core::CloudFeature::vmsClientPushNotifications))
-                updateData();
-        });
     connect(ui->eventRulesButton, &QAbstractButton::clicked,
         action(menu::OpenVmsRulesDialogAction), &QAction::trigger);
 
@@ -493,8 +484,8 @@ void EventLogDialog::initActionsModel()
 
     for (const auto& actionDesc: systemContext()->vmsRulesEngine()->actions())
     {
-        QStandardItem* item = new QStandardItem(
-            Strings::actionName(systemContext(), actionDesc.id));
+        QStandardItem* item =
+            new QStandardItem(Strings::actionName(systemContext(), actionDesc.id));
         item->setData(actionDesc.id, ActionTypeRole);
         item->setData(isProlongedOnly(actionDesc), ProlongedOnlyActionRole);
 

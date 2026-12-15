@@ -73,9 +73,11 @@ ActionTypePickerWidget::ActionTypePickerWidget(SystemContext* context, QWidget* 
             if (changedFeatures.testFlag(
                     nx::vms::client::core::CloudFeature::vmsClientPushNotifications))
             {
-                const auto currentText = ui->actionTypeComboBox->currentText();
+                // The items are created anew, so apply the state set from outside again. The
+                // action which is not offered anymore stays displayed as the placeholder.
                 updateActionTypeComboBox();
-                ui->actionTypeComboBox->setCurrentText(currentText);
+                setActionType(m_actionType);
+                setProlongedActionsEnabled(m_prolongedActionsEnabled);
             }
         });
 
@@ -97,6 +99,8 @@ QString ActionTypePickerWidget::actionType() const
 
 void ActionTypePickerWidget::setActionType(const QString& actionType)
 {
+    m_actionType = actionType;
+
     if (auto index = ui->actionTypeComboBox->findData(actionType); index != -1)
     {
         ui->actionTypeComboBox->setCurrentIndex(index);
@@ -110,6 +114,8 @@ void ActionTypePickerWidget::setActionType(const QString& actionType)
 
 void ActionTypePickerWidget::setProlongedActionsEnabled(bool enabled)
 {
+    m_prolongedActionsEnabled = enabled;
+
     const auto model = qobject_cast<QStandardItemModel*>(ui->actionTypeComboBox->model());
     if (!NX_ASSERT(model, "Unexpected model type is used by the QComboBox"))
         return;
