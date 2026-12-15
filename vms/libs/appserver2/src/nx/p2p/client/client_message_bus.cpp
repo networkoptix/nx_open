@@ -140,6 +140,12 @@ void ClientMessageBus::stop()
     }
 }
 
+QMap<PersistentIdData, RuntimeData> ClientMessageBus::runtimeInfo() const
+{
+    NX_MUTEX_LOCKER lock(&m_mutex);
+    return m_lastRuntimeInfo;
+}
+
 QSet<nx::Uuid> ClientMessageBus::directlyConnectedClientPeers() const
 {
     return {};
@@ -322,6 +328,7 @@ void ClientMessageBus::connectToRemote()
         request.url = m_remote->url;
         request.credentials = m_remote->credentials;
         adapterFunc = m_remote->adapterFunc;
+        m_lastRuntimeInfo.clear();
     }
     m_serverCredentials = request.credentials;
 
@@ -345,7 +352,6 @@ void ClientMessageBus::connectToRemote()
     request.keepAliveTimeout = globalSettings()->aliveUpdateInterval();
 
     m_sinceLastAttempt.restart();
-    m_lastRuntimeInfo.clear();
 
     const auto& factory = transportFactory();
     m_transport = factory
@@ -479,6 +485,7 @@ void ClientMessageBus::gotTransaction(const Transaction& transaction)
             const PersistentIdData peerId(transaction.params.peer);
             if (peerId.id == localPeer().id)
                 return; //< This client's own, as the Server last saw it.
+            NX_MUTEX_LOCKER lock(&m_mutex);
             if (m_lastRuntimeInfo.value(peerId) == transaction.params)
                 return; //< Already known.
             m_lastRuntimeInfo[peerId] = transaction.params;
@@ -490,6 +497,7 @@ void ClientMessageBus::gotTransaction(const Transaction& transaction)
             if (transaction.command == ec2::ApiCommand::runtimeInfoRemoved)
             {
                 const auto& id = transaction.params.id;
+                NX_MUTEX_LOCKER lock(&m_mutex);
                 erase_if(m_lastRuntimeInfo,
                     [&id](const auto& it)
                     { return it.key().id == id || it.value().parentServerId == id; });

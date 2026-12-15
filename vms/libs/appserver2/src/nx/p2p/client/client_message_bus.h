@@ -52,6 +52,9 @@ public:
     virtual void start() override;
     virtual void stop() override;
 
+    /** The runtime info of other peers received over the current connection. */
+    QMap<nx::vms::api::PersistentIdData, nx::vms::api::RuntimeData> runtimeInfo() const;
+
     virtual QSet<nx::Uuid> directlyConnectedClientPeers() const override;
     virtual QSet<nx::Uuid> directlyConnectedServerPeers() const override;
 
@@ -128,12 +131,12 @@ private:
     bool m_started = false;
     std::optional<Remote> m_remote;
     std::optional<nx::vms::api::PeerDataEx> m_connectedPeer;
+    QMap<nx::vms::api::PersistentIdData, nx::vms::api::RuntimeData> m_lastRuntimeInfo;
 
     // Owned by the bus thread.
     std::unique_ptr<ClientBusTransport> m_transport;
     std::optional<nx::network::http::Credentials> m_serverCredentials;
     nx::utils::ElapsedTimer m_sinceLastAttempt;
-    QMap<nx::vms::api::PersistentIdData, nx::vms::api::RuntimeData> m_lastRuntimeInfo;
 };
 
 } // namespace nx::p2p::client
