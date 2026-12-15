@@ -465,12 +465,49 @@ Handle ServerConnection::setBackupPositionsAsyncV4(const nx::Uuid& serverId,
 }
 
 Handle ServerConnection::getServerLocalTime(
-    const nx::Uuid& serverId,
-    JsonResultCallback callback,
-    nx::utils::AsyncHandlerExecutor executor)
+    nx::Uuid serverId, JsonResultCallback callback, nx::utils::AsyncHandlerExecutor executor)
 {
     nx::network::rest::Params params{{"local", QnLexical::serialized(true)}};
     return executeGet("/api/gettime", params, std::move(callback), executor, serverId);
+}
+
+Handle ServerConnection::getSiteTime(std::chrono::milliseconds timeout,
+    Callback<nx::vms::common::SyncTimeReading> callback,
+    nx::utils::AsyncHandlerExecutor executor)
+{
+    using Result = ErrorOrData<nx::vms::api::ServerRuntimeInformation>;
+    struct Context: ResultContext<Result>
+    {
+        nx::vms::common::SyncTimeReading reading;
+
+        void setExchangeTimes(nx::network::http::ClientPool::TimePoint sentAt,
+            nx::network::http::ClientPool::TimePoint receivedAt) override
+        {
+            reading.sentAt = sentAt;
+            reading.receivedAt = receivedAt;
+        }
+    };
+
+    auto onReply =
+        [callback = std::move(callback)](
+            std::unique_ptr<BaseResultContext> baseContext, Handle handle) mutable
+    {
+        auto& context = static_cast<Context&>(*baseContext);
+        const auto reply = std::move(context).getResult();
+        const bool success = context.isSuccess() && reply && reply->has_value();
+        if (success)
+            context.reading.siteTime = (*reply)->synchronizedTimeMs;
+        callback(success, handle, std::move(context.reading));
+    };
+
+    return d->executeRequest(
+        /*helper*/ nullptr,
+        prepareRequest(nx::network::http::Method::get,
+            prepareUrl("/rest/v2/servers/this/runtimeInfo", {{"_with", "synchronizedTimeMs"}})),
+        std::make_unique<Context>(),
+        std::move(onReply),
+        executor,
+        Timeouts{.responseReadTimeout = timeout});
 }
 
 rest::Handle ServerConnection::cameraThumbnailAsync(const nx::api::CameraImageRequest& request,
@@ -2801,6 +2838,7 @@ ServerConnection::Private::executeRequestAsync(
         }
     }
 
+    requestContext->setExchangeTimes(context->stampSent, context->stampReceived);
     co_return {std::move(requestContext), originalHandle};
 }
 

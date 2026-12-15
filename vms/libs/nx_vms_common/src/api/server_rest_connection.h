@@ -56,6 +56,7 @@
 #include <nx/vms/api/data/user_model.h>
 #include <nx/vms/api/rules/acknowledge.h>
 #include <nx/vms/api/rules/soft_trigger.h>
+#include <nx/vms/common/network/sync_time_reading.h>
 #include <nx/vms/utils/abstract_session_token_helper.h>
 #include <recording/time_period_list.h>
 #include <utils/camera/camera_diagnostics.h>
@@ -223,9 +224,16 @@ public: // Specific request methods.
         Callback<nx::vms::api::BackupPositionV4> callback,
         nx::utils::AsyncHandlerExecutor executor = {});
 
-    Handle getServerLocalTime(
-        const nx::Uuid& serverId,
+    Handle getServerLocalTime(nx::Uuid serverId,
         JsonResultCallback callback,
+        nx::utils::AsyncHandlerExecutor executor = {});
+
+    /**
+     * Reads the Site time from the Server's runtimeInfo.
+     * @param timeout How long to wait for the reply once the request is sent.
+     */
+    Handle getSiteTime(std::chrono::milliseconds timeout,
+        Callback<nx::vms::common::SyncTimeReading> callback,
         nx::utils::AsyncHandlerExecutor executor = {});
 
     /**

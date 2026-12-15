@@ -304,6 +304,12 @@ public:
     bool isUserCancelled() const { return m_userCancelled; }
     void setUserCancelled() { m_userCancelled = true; }
 
+    /** Receives the times the request was sent and its reply received. */
+    virtual void setExchangeTimes([[maybe_unused]] nx::network::http::ClientPool::TimePoint sentAt,
+        [[maybe_unused]] nx::network::http::ClientPool::TimePoint receivedAt)
+    {
+    }
+
 private:
     std::optional<nx::network::http::AuthToken> m_token; //< Token which was used for this request.
     bool m_userCancelled = false; //< User dismissed the client-side re-auth dialog.

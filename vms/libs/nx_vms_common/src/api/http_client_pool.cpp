@@ -6,6 +6,7 @@
 
 #include <nx/network/http/buffer_source.h>
 #include <nx/utils/thread/mutex.h>
+#include <nx/utils/time.h>
 
 using namespace std::chrono;
 
@@ -86,7 +87,7 @@ void ClientPool::Context::sendRequest(AsyncClient* httpClient)
 
         httpClient->setTimeouts(timeouts);
 
-        stampSent = Clock::now();
+        stampSent = nx::utils::monotonicTime();
         state = Context::State::waitingResponse;
     }
 
@@ -133,7 +134,7 @@ void ClientPool::Context::readHttpResponse(AsyncClient* httpClient)
 {
     NX_MUTEX_LOCKER lock(&mutex);
 
-    stampReceived = Clock::now();
+    stampReceived = nx::utils::monotonicTime();
     systemError = httpClient->lastSysErrorCode();
 
     if (httpClient->failed())
