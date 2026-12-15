@@ -256,6 +256,10 @@
       <translation>User &apos;%1(%2)&apos; tidak diizinkan mengubah pengaturan Server&apos;.</translation>
     </message>
     <message>
+      <source>User %1 is not an Administrator.</source>
+      <translation type="unfinished">User %1 is not an Administrator.</translation>
+    </message>
+    <message>
       <source>Creation of a non-local (%1) User Group is forbidden for VMS.</source>
       <translation>Pembuatan Grup User non-lokal (%1) dilarang untuk VMS.</translation>
     </message>

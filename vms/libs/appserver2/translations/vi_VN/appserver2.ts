@@ -256,6 +256,10 @@
       <translation>Người dùng &apos;%1(%2)&apos; không được phép sửa đổi cài đặt của Máy chủ&apos;.</translation>
     </message>
     <message>
+      <source>User %1 is not an Administrator.</source>
+      <translation type="unfinished">User %1 is not an Administrator.</translation>
+    </message>
+    <message>
       <source>Creation of a non-local (%1) User Group is forbidden for VMS.</source>
       <translation>Việc tạo Nhóm người dùng không cục bộ (%1) bị cấm đối với VMS.</translation>
     </message>
