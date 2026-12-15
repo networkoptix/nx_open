@@ -26,8 +26,8 @@ milliseconds roundTrip(const SyncTimeReading& reading)
 
 milliseconds siteTimeAt(const SyncTimeReading& reading, steady_clock::time_point time)
 {
-    const auto siteTimeAtReply = reading.siteTime - roundTrip(reading) / 2;
-    return siteTimeAtReply + duration_cast<milliseconds>(time - reading.receivedAt);
+    const auto stampedAt = reading.sentAt + (reading.receivedAt - reading.sentAt) / 2;
+    return reading.siteTime + duration_cast<milliseconds>(time - stampedAt);
 }
 
 } // namespace

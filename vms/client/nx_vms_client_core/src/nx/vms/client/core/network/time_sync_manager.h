@@ -18,8 +18,10 @@ namespace nx::vms::client::core {
 
 /**
  * The time of the Site the client is connected to, read from the connected Server's runtimeInfo.
- * Between readings it advances with the local steady clock, which changes of the local clock do
- * not move.
+ *
+ * Taking the request and the reply to travel equally long, the Server stamped its time halfway
+ * between the moments the request was sent and the reply received. The Site time is that stamp
+ * plus the local steady clock time since then, so changes of the local clock do not move it.
  *
  * getSyncTime() is thread-safe; the rest must be called from the thread that owns the object.
  */
