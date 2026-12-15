@@ -41,6 +41,9 @@ WebpageResourceSource::WebpageResourceSource(
             if (!m_subtype)
                 return;
 
+            if (!m_includeProxied && !webPage->getParentId().isNull())
+                return;
+
             if (isSubtypeMatched(webPage))
                 emit resourceAdded(webPage);
             else
