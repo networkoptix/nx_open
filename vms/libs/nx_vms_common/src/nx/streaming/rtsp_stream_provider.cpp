@@ -874,7 +874,10 @@ CameraDiagnostics::Result RtspStreamProvider::openStream()
         });
 
     if (auto result = m_RtpSession.open(m_url, playbackRange.startTimeUsec); !result)
+    {
+        closeStream();
         return result;
+    }
 
     if (!m_customParserFactories.empty())
     {
