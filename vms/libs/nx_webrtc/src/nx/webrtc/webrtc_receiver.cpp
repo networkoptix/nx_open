@@ -24,6 +24,9 @@ Receiver::~Receiver()
 bool Receiver::start(Ice* ice, Dtls* dtls)
 {
     NX_ASSERT(ice);
+    if (!NX_ASSERT(m_session->reader(), "A receiving session must have a Reader"))
+        return false;
+
     m_ice = ice;
 
     m_session->demuxer()->setSrtpEncryptionData(dtls->encryptionData());
@@ -43,7 +46,8 @@ bool Receiver::start(Ice* ice, Dtls* dtls)
 
 void Receiver::stop()
 {
-    m_session->reader()->stop();
+    if (m_session->reader())
+        m_session->reader()->stop();
 
     // Dangerous, object can be destroyed after this call.
     m_session->sessionPool()->drop(m_session->id());
