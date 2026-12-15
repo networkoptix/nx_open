@@ -256,6 +256,10 @@
       <translation>Użytkownik &apos;%1(%2)&apos; nie ma uprawnień do modyfikowania ustawień Serwera.</translation>
     </message>
     <message>
+      <source>User %1 is not an Administrator.</source>
+      <translation type="unfinished">User %1 is not an Administrator.</translation>
+    </message>
+    <message>
       <source>Creation of a non-local (%1) User Group is forbidden for VMS.</source>
       <translation>Tworzenie nielokalnej (%1) grupy użytkowników jest zabronione dla VMS.</translation>
     </message>

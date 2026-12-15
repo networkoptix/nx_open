@@ -524,15 +524,15 @@
     <name>nx::vms::client::core::jsapi::detail::ResourcesApiBackend</name>
     <message>
       <source>Resource is not available for the usage with JS API</source>
-      <translation>Ο πόρος δεν είναι διαθέσιμος για χρήση με το JS API</translation>
+      <translation type="unfinished">Resource is not available for the usage with JS API</translation>
     </message>
     <message>
       <source>Resource not found</source>
-      <translation>Δεν βρέθηκε πόρος</translation>
+      <translation type="unfinished">Resource not found</translation>
     </message>
     <message>
       <source>Parameter not found</source>
-      <translation>Η παράμετρος δεν βρέθηκε</translation>
+      <translation type="unfinished">Parameter not found</translation>
     </message>
   </context>
 </TS>

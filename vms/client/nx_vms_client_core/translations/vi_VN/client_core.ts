@@ -522,15 +522,15 @@
     <name>nx::vms::client::core::jsapi::detail::ResourcesApiBackend</name>
     <message>
       <source>Resource is not available for the usage with JS API</source>
-      <translation>Tài nguyên không có sẵn để sử dụng với JS API</translation>
+      <translation type="unfinished">Resource is not available for the usage with JS API</translation>
     </message>
     <message>
       <source>Resource not found</source>
-      <translation>Không tìm thấy tài nguyên</translation>
+      <translation type="unfinished">Resource not found</translation>
     </message>
     <message>
       <source>Parameter not found</source>
-      <translation>Không tìm thấy tham số</translation>
+      <translation type="unfinished">Parameter not found</translation>
     </message>
   </context>
 </TS>

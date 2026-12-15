@@ -256,6 +256,10 @@
       <translation>사용자 &apos;%1(%2)&apos; 은 서버&apos;의 설정을 수정할 수 없습니다.</translation>
     </message>
     <message>
+      <source>User %1 is not an Administrator.</source>
+      <translation type="unfinished">User %1 is not an Administrator.</translation>
+    </message>
+    <message>
       <source>Creation of a non-local (%1) User Group is forbidden for VMS.</source>
       <translation>VMS에서는 로컬이 아닌 (%1) 사용자 그룹을 만드는 것이 금지되어 있습니다.</translation>
     </message>

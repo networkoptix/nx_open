@@ -522,15 +522,15 @@
     <name>nx::vms::client::core::jsapi::detail::ResourcesApiBackend</name>
     <message>
       <source>Resource is not available for the usage with JS API</source>
-      <translation>JS APIで使用する場合、リソースは利用できません</translation>
+      <translation type="unfinished">Resource is not available for the usage with JS API</translation>
     </message>
     <message>
       <source>Resource not found</source>
-      <translation>リソースが見つかりません。</translation>
+      <translation type="unfinished">Resource not found</translation>
     </message>
     <message>
       <source>Parameter not found</source>
-      <translation>パラメーターが見つかりません</translation>
+      <translation type="unfinished">Parameter not found</translation>
     </message>
   </context>
 </TS>

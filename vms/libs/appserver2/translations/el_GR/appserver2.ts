@@ -256,6 +256,10 @@
       <translation>Ο χρήστης &apos;%1(%2)&apos; δεν επιτρέπεται να τροποποιήσει τις ρυθμίσεις του διακομιστή.</translation>
     </message>
     <message>
+      <source>User %1 is not an Administrator.</source>
+      <translation type="unfinished">User %1 is not an Administrator.</translation>
+    </message>
+    <message>
       <source>Creation of a non-local (%1) User Group is forbidden for VMS.</source>
       <translation>Η δημιουργία μιας μη τοπικής ομάδας χρηστών (%1) απαγορεύεται για το VMS.</translation>
     </message>
