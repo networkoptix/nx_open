@@ -128,6 +128,8 @@ Handler* PathRouter::findHandlerOrThrow(Request* request,
                 {
                     if (isOne)
                         throw Exception::invalidParameter(idName, *originId);
+                    if (isAll)
+                        request->setConcreteIdProvided(false);
                 }
                 else if (isAll)
                 {
