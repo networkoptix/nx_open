@@ -34,4 +34,12 @@ bool isUrlSchemeOf(const StreamingProtocol& protocol, std::string_view scheme)
         { return entry.first == protocol && nx::utils::stricmp(entry.second, scheme) == 0; });
 }
 
+bool isSecureUrl(const nx::Url& url)
+{
+    const auto scheme = url.scheme().toStdString();
+    return std::ranges::any_of(urlSchemes(),
+        [&](const auto& entry)
+        { return isSecure(entry.first) && nx::utils::stricmp(entry.second, scheme) == 0; });
+}
+
 } // namespace nx::vms::api::streaming_protocol

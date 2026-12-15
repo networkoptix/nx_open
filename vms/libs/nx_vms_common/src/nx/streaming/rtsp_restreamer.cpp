@@ -10,6 +10,7 @@
 #include <nx/network/url/url_parse_helper.h>
 #include <nx/utils/log/log.h>
 #include <nx/vms/api/data/login.h>
+#include <nx/vms/api/types/streaming_protocol.h>
 
 using namespace nx;
 
@@ -39,8 +40,7 @@ CameraDiagnostics::Result probeStreamWithTcpConnect(
     bool useCloud)
 {
     using namespace nx::network;
-    bool isSslRequired =
-        (url.scheme().toLower().toUtf8() == nx::network::rtsp::kSecureUrlSchemeName);
+    const bool isSslRequired = nx::vms::api::streaming_protocol::isSecureUrl(url);
 
     auto tcpSocket = SocketFactory::createStreamSocket(
         nx::network::ssl::kAcceptAnyCertificate,

@@ -33,6 +33,7 @@ extern "C" {
 #include <nx/utils/std/algorithm.h>
 #include <nx/utils/std_string_utils.h>
 #include <nx/utils/uuid.h>
+#include <nx/vms/api/types/streaming_protocol.h>
 #include <nx/vms/auth/time_based_nonce_provider.h>
 #include <rtsp/srtp_encryptor.h>
 #include <utils/common/sleep.h>
@@ -494,8 +495,8 @@ bool QnRtspClient::parseSDP(const QByteArray& response)
     if (!isTunnel() && m_sdp.media.size() > 0 && m_sdp.media[0].connectionAddress.isMulticast())
         m_transport = nx::vms::api::RtpTransportType::multicast;
 
-    for (auto& stream:
-        selectStreamMedia(m_sdp, isSecureUrl(), m_isDirectTlsConnection, m_transport))
+    const bool isSecureUrl = nx::vms::api::streaming_protocol::isSecureUrl(m_url);
+    for (auto& stream: selectStreamMedia(m_sdp, isSecureUrl, m_isDirectTlsConnection, m_transport))
     {
         auto& track =
             m_sdpTracks.emplace_back(stream.media, this, m_transport, stream.media.serverPort);
@@ -589,13 +590,6 @@ void QnRtspClient::parseRangeHeader(const QString& rangeStr)
     }
 }
 
-bool QnRtspClient::isSecureUrl() const
-{
-    const auto scheme = m_url.scheme().toLower();
-    return scheme == nx::network::rtsp::kSecureUrlSchemeName
-        || scheme == nx::network::http::kSecureUrlSchemeName;
-}
-
 bool QnRtspClient::isTunnel() const
 {
     return nx::network::http::isUrlScheme(m_url.scheme());
@@ -686,7 +680,7 @@ CameraDiagnostics::Result QnRtspClient::open(const nx::Url& url, qint64 startTim
     {
         return CameraDiagnostics::UnsupportedProtocolResult(m_url, m_url.scheme());
     }
-    const bool isSslRequired = isSecureUrl();
+    const bool isSslRequired = nx::vms::api::streaming_protocol::isSecureUrl(m_url);
 
     if (!NX_ASSERT(!m_credentials.authToken.isBearerToken() || isSslRequired, "Url: %1", m_url))
     {
@@ -1301,7 +1295,8 @@ CameraDiagnostics::Result QnRtspClient::sendSetup()
         track.srtpEncryptor = std::move(setupResult->srtpEncryptor);
         track.ioDevice->setSrtpSessions(track.srtpDecryptor, track.srtpEncryptor);
 
-        if (isSecureUrl() && !isEncrypted(track, setupTransport, m_isDirectTlsConnection))
+        if (nx::vms::api::streaming_protocol::isSecureUrl(m_url)
+            && !isEncrypted(track, setupTransport, m_isDirectTlsConnection))
         {
             NX_WARNING(this,
                 "%1 SDP media %2 of %3 is received over %4 without SRTP",

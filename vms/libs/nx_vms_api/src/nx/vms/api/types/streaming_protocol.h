@@ -5,6 +5,8 @@
 #include <string>
 #include <string_view>
 
+#include <nx/utils/url.h>
+
 namespace nx::vms::api {
 
 using StreamingProtocol = std::string;
@@ -31,6 +33,9 @@ inline bool isSecure(const StreamingProtocol& protocol)
 
 /** Whether a stream URL with the scheme (case-insensitive) can be opened with the protocol. */
 NX_VMS_API bool isUrlSchemeOf(const StreamingProtocol& protocol, std::string_view scheme);
+
+/** Whether the stream URL is opened with a secure protocol. */
+NX_VMS_API bool isSecureUrl(const nx::Url& url);
 
 } // namespace streaming_protocol
 
