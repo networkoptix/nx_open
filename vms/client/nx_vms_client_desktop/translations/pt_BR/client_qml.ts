@@ -1933,7 +1933,7 @@ Select an Integration to begin configuring its parameters.</translation>
     </message>
     <message>
       <source>Confirm password</source>
-      <translation type="unfinished">Confirm password</translation>
+      <translation>Confirmar senha</translation>
     </message>
     <message>
       <source>Passwords do not match</source>
