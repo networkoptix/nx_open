@@ -1,10 +1,10 @@
 // Copyright 2018-present Network Optix, Inc. Licensed under MPL 2.0: www.mozilla.org/MPL/2.0/
 
 import QtQuick
-import Qt5Compat.GraphicalEffects
 
 import Nx.Core
 import Nx.Core.Controls
+import Nx.Core.Effects
 import Nx.Controls
 
 import nx.vms.client.core
