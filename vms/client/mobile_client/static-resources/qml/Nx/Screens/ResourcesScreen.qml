@@ -195,13 +195,39 @@ AdaptiveScreen
     }
 
     // The embedded video screen keeps its own tool bar hidden, so its kebab is the one of this
-    // screen.
+    // screen. Over the cameras grid the kebab opens the grid menu.
     menuButton
     {
-        visible: resourcesScreen.contentItem === videoScreenLoader.item
+        visible: true
+        enabled: resourcesScreen.contentItem === videoScreenLoader.item || camerasGrid.enabled
 
         onClicked:
-            videoScreenLoader.item.menu.open()
+        {
+            if (resourcesScreen.contentItem === videoScreenLoader.item)
+                videoScreenLoader.item.menu.open()
+            else
+                camerasGridMenu.open()
+        }
+    }
+
+    Menu
+    {
+        id: camerasGridMenu
+
+        parent: resourcesScreen.menuButton
+
+        x: parent.width - width
+        y: parent.height + 8
+
+        MenuItem
+        {
+            text: appContext.settings.showCameraNames
+                ? qsTr("Hide Camera Names")
+                : qsTr("Show Camera Names")
+
+            onTriggered:
+                appContext.settings.showCameraNames = !appContext.settings.showCameraNames
+        }
     }
 
     splashTitle: qsTr("Resources")
