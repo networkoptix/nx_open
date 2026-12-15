@@ -12,7 +12,6 @@ import Nx.Items
 import Nx.Mobile
 import Nx.Screens
 import Nx.Settings
-import Nx.Ui
 
 import nx.vms.api
 import nx.vms.client.mobile
@@ -46,6 +45,12 @@ Control
 
         readonly property bool showThumbnailDummy:
             dummyState !== "" || status === API.ResourceStatus.undefined
+
+        // When shown, the camera name label overlaps the top of the placeholders, so their
+        // content is laid out below it.
+        readonly property real placeholderTopPadding: appContext.settings.showCameraNames
+            ? cameraInfo.y + cameraInfo.height
+            : 0
     }
 
     MediaResourceHelper
@@ -140,7 +145,8 @@ Control
 
             x: margin
             y: margin
-            height: LayoutController.isExpanded ? 32 : 22
+            height: 22
+            visible: appContext.settings.showCameraNames
 
             width:
             {
@@ -179,7 +185,7 @@ Control
 
                 text: (!!mediaResourceHelper.crossSystemName ? "../" : "") + cameraItem.resourceName
                 anchors.verticalCenter: parent.verticalCenter
-                font.pixelSize: LayoutController.isExpanded ? 16 : 12
+                font.pixelSize: 12
                 font.weight: Font.Medium
                 elide: Text.ElideRight
                 color: ColorTheme.colors.light4
@@ -210,9 +216,7 @@ Control
             width: thumbnailContent.width
             height: thumbnailContent.height
 
-            // The camera name label overlaps the top of the placeholder, so the content is laid
-            // out below it.
-            topPadding: cameraInfo.y + cameraInfo.height
+            topPadding: d.placeholderTopPadding
 
             state: d.dummyState
             interactive: false
@@ -319,7 +323,7 @@ Control
             VideoDummy
             {
                 anchors.fill: parent
-                topPadding: cameraInfo.y + cameraInfo.height
+                topPadding: d.placeholderTopPadding
                 state: "audioOnlyMode"
                 visible: !video.visible && mediaPlayer.audioOnlyMode
             }

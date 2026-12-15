@@ -24,6 +24,7 @@ public:
         LastUsedQuality,
         MaxFfmpegResolution,
         ShowCameraInfo,
+        ShowCameraNames,
         LiveVideoPreviews,
 
         StartupParameters,
@@ -102,6 +103,7 @@ private:
             bool,
             showCameraInfo, setShowCameraInfo,
             ShowCameraInfo, false)
+        QN_DECLARE_RW_PROPERTY(bool, showCameraNames, setShowCameraNames, ShowCameraNames, true)
         QN_DECLARE_RW_PROPERTY(bool,
             showHowShareWorksNotification,
             setShowHowShareWorksNotification,
