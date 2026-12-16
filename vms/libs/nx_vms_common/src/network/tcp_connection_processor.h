@@ -30,6 +30,13 @@ public:
     static constexpr qint64 kLargeTcpRequestSize = 4 * 1024 * 1024 * 1024ll;
 
     /**
+     * A request path with more UTF-8 bytes is not given to QnTcpListener::applyModToRequest(), and
+     * QnUniversalRequestProcessor::run() answers such a request with 414. The query is not
+     * limited.
+     */
+    static constexpr int kMaxRequestPathLength = 8 * 1024;
+
+    /**
      * Called from templates. In derived classes, redefine to return true if the last path
      * component carries camera id.
      */

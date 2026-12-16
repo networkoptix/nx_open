@@ -2,6 +2,8 @@
 
 #include <gtest/gtest.h>
 
+#include <QtCore/QThread>
+
 #include <nx/network/http/auth_restriction_list.h>
 
 namespace nx::network::http::test {
@@ -84,6 +86,22 @@ TEST_F(AuthMethodRestrictionList, matching_multiple_rules_simultaneously)
 {
     assertMatchedTo({"HTTP", Method::options, "/customer/address"}, 4 | 1);
     assertMatchedTo({"RTMP", Method::get, "/customer/address"}, 8 | 1);
+}
+
+TEST_F(AuthMethodRestrictionList, PathOf100000CharactersIsMatchedInThreadWith128KibStack)
+{
+    int matched = 0;
+    const std::unique_ptr<QThread> thread(QThread::create(
+        [this, &matched]
+        {
+            matched =
+                match({"HTTP", Method::get, "/customer/address/" + std::string(100'000, 'a')});
+        }));
+    thread->setStackSize(128 * 1024);
+    thread->start();
+    thread->wait();
+
+    EXPECT_EQ(2, matched);
 }
 
 } // namespace nx::network::http::test

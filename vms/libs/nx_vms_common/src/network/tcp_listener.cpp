@@ -484,9 +484,12 @@ const QString& QnTcpListener::pathIgnorePrefix() const
 bool QnTcpListener::isLargeRequestAllowed(const QString& path)
 {
     const auto toMatch = path.toStdString();
+    if (toMatch.size() > QnTCPConnectionProcessor::kMaxRequestPathLength)
+        return false;
+
     for (const auto& [pattern, regex]: m_allowedLargeRequestPatterns)
     {
-        if (std::regex_match(toMatch, regex))
+        if (boost::regex_match(toMatch, regex))
             return true;
     }
 
@@ -495,5 +498,7 @@ bool QnTcpListener::isLargeRequestAllowed(const QString& path)
 
 void QnTcpListener::allowLargeRequest(const QString& pattern)
 {
-    m_allowedLargeRequestPatterns.emplace(pattern.toStdString(), pattern.toStdString());
+    // The dot does not match a line end, as in std::regex.
+    m_allowedLargeRequestPatterns.emplace(pattern.toStdString(),
+        boost::regex(pattern.toStdString(), boost::regex::perl | boost::regex::no_mod_s));
 }

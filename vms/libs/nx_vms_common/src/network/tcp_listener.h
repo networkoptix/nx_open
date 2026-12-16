@@ -4,6 +4,8 @@
 
 #include <unordered_map>
 
+#include <boost/regex.hpp>
+
 #include <QtCore/QObject>
 #include <QtNetwork/QNetworkInterface>
 
@@ -114,5 +116,8 @@ protected:
 
 private:
     int m_maxTcpRequestSize;
-    std::unordered_map<std::string, std::regex> m_allowedLargeRequestPatterns;
+
+    // Not std::regex: in libstdc++ it recurses once per matched character, which overflows the
+    // stack of a thread on a long path.
+    std::unordered_map<std::string, boost::regex> m_allowedLargeRequestPatterns;
 };

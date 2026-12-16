@@ -5,6 +5,8 @@
 #include <string>
 #include <vector>
 
+#include <boost/regex.hpp>
+
 #include <nx/network/http/http_types.h>
 #include <nx/reflect/enum_instrument.h>
 #include <nx/utils/thread/rw_lock.h>
@@ -114,7 +116,11 @@ private:
     struct Rule
     {
         Filter filter;
-        std::regex pathRegexp;
+
+        // Not std::regex: in libstdc++ it recurses once per matched character, which overflows the
+        // stack of a thread on a long path.
+        boost::regex pathRegexp;
+
         AuthMethods methods;
 
         Rule(const Filter& filter, AuthMethods methods);

@@ -2,8 +2,8 @@
 
 #include "auth_restriction_list.h"
 
-#include <nx/utils/string.h>
 #include <nx/network/http/custom_headers.h>
+#include <nx/utils/string.h>
 
 namespace nx::network::http {
 
@@ -88,8 +88,9 @@ void AuthMethodRestrictionList::restoreDeniedRulesForTests()
 AuthMethodRestrictionList::Rule::Rule(const Filter& filter, AuthMethods methods):
     filter(filter), methods(methods)
 {
+    // The dot does not match a line end, as in std::regex.
     if (filter.path)
-        pathRegexp = std::regex(filter.path->c_str());
+        pathRegexp = boost::regex(*filter.path, boost::regex::perl | boost::regex::no_mod_s);
 }
 
 bool AuthMethodRestrictionList::Rule::matches(const Request& request) const
@@ -106,8 +107,11 @@ bool AuthMethodRestrictionList::Rule::matches(const Request& request) const
     using namespace std;
     try
     {
-        if (filter.path && !regex_match(request.requestLine.url.path().toUtf8().data(), pathRegexp))
+        if (filter.path
+            && !boost::regex_match(request.requestLine.url.path().toUtf8().data(), pathRegexp))
+        {
             return false;
+        }
     }
     catch (const std::exception&)
     {
