@@ -66,7 +66,6 @@ public:
     LogicalState logicalState() const;
     SessionId sessionId() const;
 
-    void reconnectToCloudIfNeeded();
     void autoTerminateSessionIfNeeded();
 
     bool updateSessionPassword(const QString& password);

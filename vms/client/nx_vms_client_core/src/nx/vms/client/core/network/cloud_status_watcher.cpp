@@ -175,6 +175,11 @@ nx::network::http::Credentials CloudStatusWatcher::remoteConnectionCredentials()
     return result;
 }
 
+std::chrono::seconds CloudStatusWatcher::sessionExpirationTime() const
+{
+    return expirationTimeFromToken(d->authData().refreshToken);
+}
+
 QString CloudStatusWatcher::cloudLogin() const
 {
     return QString::fromStdString(credentials().username);

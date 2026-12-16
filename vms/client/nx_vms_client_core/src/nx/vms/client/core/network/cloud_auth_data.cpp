@@ -15,10 +15,8 @@ static constexpr std::string_view kTokenPrefix = "nxcdb-";
 
 namespace {
 
-std::optional<nx::network::jwt::ClaimSet> decodeClaims(const std::string& value)
+std::optional<nx::network::jwt::ClaimSet> decodeClaims(std::string_view token)
 {
-    std::string_view token = value;
-
     if (token.starts_with(kTokenPrefix))
         token.remove_prefix(kTokenPrefix.size());
 
@@ -30,7 +28,7 @@ std::optional<nx::network::jwt::ClaimSet> decodeClaims(const std::string& value)
 
 } // namespace
 
-std::string usernameFromToken(const std::string& value)
+std::string usernameFromToken(std::string_view value)
 {
     if (const auto claims = decodeClaims(value))
         return nx::utils::toLower(claims->sub().value_or(""));
@@ -38,7 +36,7 @@ std::string usernameFromToken(const std::string& value)
     return {};
 }
 
-bool isSsoSession(const std::string& refreshToken)
+bool isSsoSession(std::string_view refreshToken)
 {
     const auto claims = decodeClaims(refreshToken);
     if (!claims)
@@ -47,6 +45,14 @@ bool isSsoSession(const std::string& refreshToken)
     const auto scope = nx::cloud::db::api::AccessScope::buildAccessScope(claims->aud().value_or(""));
     return scope
         && scope->attributes().count(nx::cloud::db::api::AccessScope::kSsoOrganizationId) > 0;
+}
+
+std::chrono::seconds expirationTimeFromToken(std::string_view value)
+{
+    if (const auto claims = decodeClaims(value))
+        return claims->exp().value_or(std::chrono::seconds::zero());
+
+    return std::chrono::seconds::zero();
 }
 
 //-------------------------------------------------------------------------------------------------

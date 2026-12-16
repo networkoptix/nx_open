@@ -6,6 +6,7 @@
 
 #include <QtCore/QTimer>
 
+#include <client/client_runtime_settings.h>
 #include <network/system_helpers.h>
 #include <nx/reflect/json.h>
 #include <nx/utils/log/log.h>
@@ -13,6 +14,7 @@
 #include <nx/vms/client/core/network/network_module.h>
 #include <nx/vms/client/core/network/remote_connection.h>
 #include <nx/vms/client/core/network/remote_connection_error.h>
+#include <nx/vms/client/core/network/remote_session_timeout_watcher.h>
 #include <nx/vms/client/desktop/application_context.h>
 #include <nx/vms/client/desktop/state/shared_memory_manager.h>
 #include <nx/vms/client/desktop/system_context.h>
@@ -35,6 +37,9 @@ RemoteSession::RemoteSession(
     :
     base_type(connection, systemContext, parent)
 {
+    if (qnRuntime->isDesktopMode())
+        sessionTimeoutWatcher()->watchCloudSessionExpiration(true);
+
     const auto username = QString::fromStdString(connection->credentials().username);
     const nx::Uuid localSystemId = connection->moduleInformation().localSystemId;
     const QString systemId = ::helpers::getTargetSystemId(connection->moduleInformation());

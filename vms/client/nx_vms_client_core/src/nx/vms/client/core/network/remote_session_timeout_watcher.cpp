@@ -6,11 +6,13 @@
 
 #include <core/resource/user_resource.h>
 #include <nx/utils/log/log.h>
+#include <nx/vms/client/core/application_context.h>
 #include <nx/vms/client/core/system_context.h>
 #include <nx/vms/client/core/watchers/user_watcher.h>
 #include <nx/vms/common/system_settings.h>
 #include <utils/common/synctime.h>
 
+#include "cloud_status_watcher.h"
 #include "private/remote_connection_factory_cache.h"
 #include "remote_connection.h"
 #include "remote_session.h"
@@ -48,6 +50,7 @@ struct RemoteSessionTimeoutWatcher::Private
     std::optional<std::chrono::seconds> timeLeftWhenCancelled;
     bool notificationVisible = false;
     bool useSessionTimeoutLimitForCloud = false;
+    bool cloudSessionExpirationEnabled = false;
 
     QTimer timer;
 
@@ -83,14 +86,34 @@ struct RemoteSessionTimeoutWatcher::Private
         return remainingTime && remainingTime <= seconds::zero();
     }
 
+    std::optional<seconds> calculateCloudSessionRemainingTime() const
+    {
+        if (!cloudSessionExpirationEnabled)
+            return std::nullopt;
+
+        const auto expirationTime = qnCloudStatusWatcher->sessionExpirationTime();
+        if (expirationTime == seconds::zero())
+            return std::nullopt;
+
+        return duration_cast<seconds>(expirationTime - qnSyncTime->currentTimePoint());
+    }
+
     std::optional<seconds> calculateSessionRemainingTime(RemoteConnectionPtr connection) const
     {
         if (connection->connectionInfo().isCloud())
         {
-            if (useSessionTimeoutLimitForCloud && passwordSessionTimeoutLimit.has_value())
-                return duration_cast<seconds>(*passwordSessionTimeoutLimit - session->age());
+            auto remainingTime = calculateCloudSessionRemainingTime();
 
-            return std::nullopt;
+            if (useSessionTimeoutLimitForCloud && passwordSessionTimeoutLimit.has_value())
+            {
+                const auto siteRemainingTime =
+                    duration_cast<seconds>(*passwordSessionTimeoutLimit - session->age());
+                remainingTime = remainingTime
+                    ? std::min(*remainingTime, siteRemainingTime)
+                    : siteRemainingTime;
+            }
+
+            return remainingTime;
         }
 
         return connection->credentials().authToken.isBearerToken()
@@ -157,17 +180,6 @@ void RemoteSessionTimeoutWatcher::tick()
     if (!NX_ASSERT(connection))
         return;
 
-    if (connection->connectionInfo().isCloud() && !d->useSessionTimeoutLimitForCloud)
-    {
-        if (d->notificationVisible)
-        {
-            d->timeLeftWhenCancelled.reset();
-            d->notificationVisible = false;
-            emit hideNotification();
-        }
-        return;
-    }
-
     const std::optional<seconds> timeLeft = d->calculateSessionRemainingTime(connection);
     if (timeLeft)
         NX_VERBOSE(this, "Left %1", *timeLeft);
@@ -222,6 +234,11 @@ void RemoteSessionTimeoutWatcher::tick()
     // If user cancelled the first notification
     if (d->timeLeftWhenCancelled && (!isTimeToNotify || !timeLeft))
         d->timeLeftWhenCancelled.reset();
+}
+
+void RemoteSessionTimeoutWatcher::watchCloudSessionExpiration(bool value)
+{
+    d->cloudSessionExpirationEnabled = value;
 }
 
 void RemoteSessionTimeoutWatcher::sessionStarted(RemoteSession* session)

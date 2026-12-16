@@ -40,6 +40,9 @@ public:
 
     void tick();
 
+    /** Watch for Cloud session expiration, to handle it the same way as Site session. */
+    void watchCloudSessionExpiration(bool value);
+
     void sessionStarted(RemoteSession* session);
     void sessionStopped();
 

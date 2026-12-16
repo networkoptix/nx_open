@@ -2,6 +2,7 @@
 
 #include "fresh_session_token_helper.h"
 
+#include <QtCore/QScopedValueRollback>
 #include <QtCore/QThread>
 #include <QtWidgets/QApplication>
 
@@ -17,6 +18,8 @@
 
 namespace nx::vms::client::desktop {
 namespace {
+
+bool authDataRequestInProgress = false;
 
 struct ActionTypeInfo
 {
@@ -191,6 +194,9 @@ core::CloudAuthDataOrError
         .closeCondition = closeCondition
     };
 
+    // Covers both the login and the token validation dialogs.
+    QScopedValueRollback<bool> guard(authDataRequestInProgress, true);
+
     const auto cloudAuthData = OauthLoginDialog::login(m_parent, m_title, params);
 
     if (!cloudAuthData)
@@ -205,6 +211,11 @@ core::CloudAuthDataOrError
     }
 
     return cloudAuthData;
+}
+
+bool FreshSessionTokenHelper::isAuthDataRequestInProgress()
+{
+    return authDataRequestInProgress;
 }
 
 QString FreshSessionTokenHelper::password() const

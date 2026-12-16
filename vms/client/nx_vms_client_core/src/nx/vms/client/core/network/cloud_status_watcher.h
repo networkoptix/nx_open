@@ -90,6 +90,8 @@ public:
 
     QString cloudLogin() const;
     bool is2FaEnabledForUser() const;
+    /** The expiration time of the refresh token, zero if logged out or not decoded. */
+    std::chrono::seconds sessionExpirationTime() const;
 
     /** Stops updating the site list for good, dropping answers to requests already sent. */
     void stopUpdatingSystems();

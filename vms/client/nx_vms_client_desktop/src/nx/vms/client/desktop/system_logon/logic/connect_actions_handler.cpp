@@ -105,6 +105,7 @@
 #include "../ui/welcome_screen.h"
 #include "channel_partner_user_notification_manager.h"
 #include "context_current_user_watcher.h"
+#include "last_cloud_system_reconnect.h"
 #include "local_session_token_expiration_watcher.h"
 #include "remote_session.h"
 #include "temporary_user_expiration_watcher.h"
@@ -162,13 +163,7 @@ struct ConnectActionsHandler::Private
     std::unique_ptr<ec2::CrashReporter> crashReporter;
     std::unique_ptr<RemoteSession> session;
     std::unique_ptr<LocalSessionTokenExpirationWatcher> sessionTokenExpirationWatcher;
-    bool needReconnectToLastCloudSystem = false;
-    // The identifier of the cloud system we last attempted to connect to. An attempt to connect
-    // does not imply a successful connection, so we update the variable at the moment we send the
-    // connection request to the system, not after the connection is established. This is necessary
-    // for correct reconnection to the last system in case the connection attempt fails, such as
-    // when a new refresh token needs to be issued.
-    QString lastAttemptedConnectCloudSystemId;
+    LastCloudSystemReconnect lastCloudSystemReconnect;
     ChannelPartnerUserNotificationManager channelPartnerUserNotificationManager;
 
     Private(ConnectActionsHandler* owner):
@@ -201,27 +196,74 @@ struct ConnectActionsHandler::Private
 
     void reconnectToLastCloudSystemIfNeeded()
     {
-        if (!needReconnectToLastCloudSystem)
+        if (!lastCloudSystemReconnect.isPending())
             return;
 
         if (qnCloudStatusWatcher->status() != core::CloudStatusWatcher::Online)
             return;
 
-        NX_DEBUG(this, "Try to reconnect to last cloud system: %1, login: %3",
-            lastAttemptedConnectCloudSystemId, qnCloudStatusWatcher->cloudLogin());
-        NX_ASSERT(this, !lastAttemptedConnectCloudSystemId.isEmpty());
+        const auto systemId = lastCloudSystemReconnect.systemId();
 
-        needReconnectToLastCloudSystem = false;
+        // The id is empty when the cloud login was requested outside of a cloud site connection
+        // (e.g. for a cross-site context), so there is nothing to reconnect to.
+        if (systemId.isEmpty())
+        {
+            NX_DEBUG(this, "No cloud system to reconnect to");
+            lastCloudSystemReconnect.finish();
+            q->updatePreloaderVisibility();
+            return;
+        }
 
-        q->connectToCloudSystem({
-            lastAttemptedConnectCloudSystemId,
+        if (lastCloudSystemReconnect.isWaitingForSystem())
+        {
+            const auto system = appContext()->systemFinder()->getSystem(systemId);
+            if (!system || !system->isCloudSystem() || !system->isReachable())
+            {
+                NX_DEBUG(this, "Waiting for the cloud system %1 to become accessible", systemId);
+                return;
+            }
+        }
+
+        NX_DEBUG(this,
+            "Try to reconnect to cloud system: %1, login: %2",
+            systemId,
+            qnCloudStatusWatcher->cloudLogin());
+
+        lastCloudSystemReconnect.finish();
+
+        q->connectToCloudSystem({systemId,
             /*connectScenario*/ std::nullopt,
             /*useCache*/ false});
     }
 
-    void reconnectToCloudIfNeeded()
+    /** The cloud system of the current session. Empty if the session is not a cloud one. */
+    QString currentCloudSystemId() const
     {
-        needReconnectToLastCloudSystem = true;
+        if (!session || !session->connection())
+            return {};
+
+        const auto connection = session->connection();
+        if (!connection->connectionInfo().isCloud())
+            return {};
+
+        return connection->moduleInformation().cloudSystemId;
+    }
+
+    /**
+     * Asks the user to log in to the cloud again. If the client is not connected after that, it
+     * reconnects to the given cloud system. The empty id means there is nothing to reconnect to.
+     */
+    void reconnectToCloudIfNeeded(const QString& cloudSystemId)
+    {
+        // Our login dialog is open, and this call comes from its event loop (e.g. the session has
+        // expired meanwhile). The outer call reconnects to the system of the same session.
+        if (lastCloudSystemReconnect.isWaitingForLogin())
+        {
+            NX_DEBUG(this, "Cloud login is already in progress");
+            return;
+        }
+
+        lastCloudSystemReconnect.startLogin(cloudSystemId);
 
         auto cloudAuthDataHelper = std::make_unique<FreshSessionTokenHelper>(
             q->mainWindowWidget(),
@@ -230,16 +272,11 @@ struct ConnectActionsHandler::Private
             FreshSessionTokenHelper::ActionType::issueRefreshToken);
 
         const auto newCloudAuthData = cloudAuthDataHelper->requestAuthData(
-            /*closeCondition*/ [this] { return !needReconnectToLastCloudSystem; });
+            /*closeCondition*/ [this] { return !lastCloudSystemReconnect.isPending(); });
 
-        // If dialog was not opened, then another dialog is already open.
-        //  Changing needReconnectToLastCloudSystem to false leads to undesired closure of opened
-        //  dialog.
-        if (newCloudAuthData
-            || newCloudAuthData.error() != OauthDataRequestError::alreadyOpenedDialog)
-        {
-            needReconnectToLastCloudSystem = false;
-        }
+        // The login dialog of another component may be open (alreadyOpenedDialog). It does not
+        // depend on the reconnect, so the reconnect is finished in any case.
+        lastCloudSystemReconnect.finish();
 
         if (!newCloudAuthData)
         {
@@ -259,10 +296,27 @@ struct ConnectActionsHandler::Private
         }
         else
         {
-            needReconnectToLastCloudSystem = true;
+            lastCloudSystemReconnect.startWaitingForSystem();
             q->updatePreloaderVisibility();
             reconnectToLastCloudSystemIfNeeded();
         }
+    }
+
+    void handleCloudAuthRequest(core::CloudAuthRequest* request)
+    {
+        request->start();
+
+        // Both ways below are synchronous. Unsuccessful re-authorization can destroy the request
+        // together with its cross-site context.
+        const QPointer<core::CloudAuthRequest> guard(request);
+
+        if (qnCloudStatusWatcher->cloudLogin().isEmpty())
+            q->menu()->trigger(menu::LoginToCloud, {Qn::ForceRole, true});
+        else
+            reconnectToCloudIfNeeded(currentCloudSystemId());
+
+        if (guard)
+            guard->finish();
     }
 };
 
@@ -295,7 +349,7 @@ ConnectActionsHandler::ConnectActionsHandler(WindowContext* windowContext, QObje
 
             if (isCloud)
             {
-                d->reconnectToCloudIfNeeded();
+                d->reconnectToCloudIfNeeded(d->currentCloudSystemId());
                 return;
             }
 
@@ -490,6 +544,36 @@ ConnectActionsHandler::ConnectActionsHandler(WindowContext* windowContext, QObje
             d->reconnectToLastCloudSystemIfNeeded();
         });
 
+    // The system finder must process the new list of cloud systems first, so the connection is
+    // queued.
+    connect(
+        qnCloudStatusWatcher,
+        &core::CloudStatusWatcher::cloudSystemsChanged,
+        this,
+        [this]
+        {
+            if (d->lastCloudSystemReconnect.isWaitingForSystem())
+                d->reconnectToLastCloudSystemIfNeeded();
+        },
+        Qt::QueuedConnection);
+
+    d->lastCloudSystemReconnect.setTimeoutHandler(this,
+        [this]
+        {
+            NX_WARNING(this,
+                "Cloud system %1 did not become accessible, stop reconnecting",
+                d->lastCloudSystemReconnect.systemId());
+            updatePreloaderVisibility();
+        });
+
+    if (const auto cloudCrossSystemManager = appContext()->cloudCrossSystemManager())
+    {
+        connect(cloudCrossSystemManager,
+            &core::CloudCrossSystemManager::cloudAuthorizationRequested,
+            this,
+            [this](core::CloudAuthRequest* request) { d->handleCloudAuthRequest(request); });
+    }
+
     connect(this, &ConnectActionsHandler::stateChanged, this,
         [this](LogicalState logicalValue)
         {
@@ -501,7 +585,7 @@ ConnectActionsHandler::ConnectActionsHandler(WindowContext* windowContext, QObje
                 case LogicalState::disconnected:
                     d->channelPartnerUserNotificationManager.handleDisconnect();
                     return;
-                default:
+                case LogicalState::connecting:
                     return;
             }
         });
@@ -568,8 +652,6 @@ void ConnectActionsHandler::setupConnectTimeoutTimer(milliseconds timeout)
                 case LogicalState::connecting:
                     if (!connectTimeoutTimer->isActive())
                         connectTimeoutTimer->start();
-                    return;
-                default:
                     return;
             }
         });
@@ -689,7 +771,8 @@ void ConnectActionsHandler::handleConnectionError(RemoteConnectionError error)
             {
                 if (error.code == RemoteConnectionErrorCode::truncatedSessionToken)
                 {
-                    d->reconnectToCloudIfNeeded();
+                    d->reconnectToCloudIfNeeded(
+                        d->currentConnectionProcess->context->moduleInformation.cloudSystemId);
                     return;
                 }
 
@@ -810,19 +893,20 @@ void ConnectActionsHandler::establishConnection(RemoteConnectionPtr connection)
 
             if (cached && !serverModuleInformation.cloudSystemId.isEmpty())
             {
-                NX_DEBUG(this, "Try reconnect to cloud system without cache %1",
-                    d->lastAttemptedConnectCloudSystemId);
-                connectToCloudSystem({
-                    d->lastAttemptedConnectCloudSystemId,
-                    /*connectScenario*/ std::nullopt,
-                    /*useCache*/ false},
+                NX_DEBUG(this,
+                    "Try reconnect to cloud system without cache %1",
+                    serverModuleInformation.cloudSystemId);
+                connectToCloudSystem(
+                    {serverModuleInformation.cloudSystemId,
+                        /*connectScenario*/ std::nullopt,
+                        /*useCache*/ false},
                     /*anyServer*/ true);
                 return;
             }
 
             if (errorCode == RemoteConnectionErrorCode::truncatedSessionToken)
             {
-                d->reconnectToCloudIfNeeded();
+                d->reconnectToCloudIfNeeded(serverModuleInformation.cloudSystemId);
                 return;
             }
 
@@ -868,8 +952,9 @@ void ConnectActionsHandler::establishConnection(RemoteConnectionPtr connection)
             }
 
             const bool isTemporaryUser = connection->connectionInfo().isTemporary();
+            const QString cloudSystemId = connection->moduleInformation().cloudSystemId;
             executeDelayedParented(
-                [this, isTemporaryUser, reason]()
+                [this, isTemporaryUser, reason, cloudSystemId]()
                 {
                     // When temporary token is used for authorization, common session token is
                     // created and used instead. This session token can wear off earlier than
@@ -896,7 +981,7 @@ void ConnectActionsHandler::establishConnection(RemoteConnectionPtr connection)
 
                         if (errorCode == RemoteConnectionErrorCode::truncatedSessionToken)
                         {
-                            d->reconnectToCloudIfNeeded();
+                            d->reconnectToCloudIfNeeded(cloudSystemId);
                             return;
                         }
 
@@ -1139,8 +1224,10 @@ void ConnectActionsHandler::updatePreloaderVisibility()
     if (!welcomeScreen)
         return;
 
-    NX_VERBOSE(this, "Update preloader visibility, state: %1, reconnect: %2",
-        d->logicalState, d->needReconnectToLastCloudSystem);
+    NX_VERBOSE(this,
+        "Update preloader visibility, state: %1, reconnect: %2",
+        d->logicalState,
+        d->lastCloudSystemReconnect.isPending());
 
     const auto resourceModeAction = action(menu::ResourcesModeAction);
 
@@ -1149,7 +1236,7 @@ void ConnectActionsHandler::updatePreloaderVisibility()
         case LogicalState::disconnected:
         {
             // Show welcome screen, hide preloader.
-            welcomeScreen->setGlobalPreloaderVisible(d->needReconnectToLastCloudSystem);
+            welcomeScreen->setGlobalPreloaderVisible(d->lastCloudSystemReconnect.isPending());
             welcomeScreen->setConnectingToSystem(/*systemId*/ {});
             resourceModeAction->setChecked(false);
             break;
@@ -1169,11 +1256,6 @@ void ConnectActionsHandler::updatePreloaderVisibility()
             resourceModeAction->setChecked(true); //< Hides welcome screen
             break;
         }
-        default:
-        {
-            NX_ASSERT(this, "Unexpected logical state: %1", d->logicalState);
-            break;
-        }
     }
 }
 
@@ -1181,8 +1263,6 @@ void ConnectActionsHandler::connectToCloudSystem(
     const CloudSystemConnectData& connectData, bool anyServer)
 {
     auto connectionInfo = core::cloudLogonData(connectData.systemId, connectData.useCache);
-    d->lastAttemptedConnectCloudSystemId = connectData.systemId;
-
     if (!connectionInfo)
         return;
 
@@ -1442,7 +1522,6 @@ void ConnectActionsHandler::at_disconnectAction_triggered()
     if (const auto stateStore = mainWindow()->titleBarStateStore())
         stateStore->removeSession(sessionId);
 
-    d->lastAttemptedConnectCloudSystemId = {};
     emit mainWindow()->welcomeScreen()->dropConnectingState();
 }
 
@@ -1565,8 +1644,6 @@ void ConnectActionsHandler::at_logoutFromCloud()
         case LogicalState::connected:
             forceDisconnect = system()->connection()->connectionInfo().isCloud();
             break;
-        default:
-            NX_ASSERT(false, "Unhandled connection state: %1", d->logicalState);
     }
 
     if (forceDisconnect)
@@ -1693,9 +1770,6 @@ void ConnectActionsHandler::connectToServer(LogonData logonData, ConnectionOptio
     std::string originalUsername = logonData.credentials.username;
     const auto isLink = logonData.connectScenario == ConnectScenario::connectUsingCommand;
 
-    if (logonData.userType == nx::vms::api::UserType::cloud)
-        d->lastAttemptedConnectCloudSystemId = logonData.expectedCloudSystemId.value_or(QString());
-
     auto callback = d->makeSingleConnectionCallback(
         [this, options, connectScenario, originalUsername, isLink, logonData]
             (RemoteConnectionFactory::ConnectionOrError result)
@@ -1733,11 +1807,6 @@ void ConnectActionsHandler::connectToServer(LogonData logonData, ConnectionOptio
 void ConnectActionsHandler::reportServerSelectionFailure()
 {
     QnMessageBox::critical(mainWindowWidget(), tr("Failed to connect to the selected server"));
-}
-
-void ConnectActionsHandler::reconnectToCloudIfNeeded()
-{
-    d->reconnectToCloudIfNeeded();
 }
 
 void ConnectActionsHandler::autoTerminateSessionIfNeeded()

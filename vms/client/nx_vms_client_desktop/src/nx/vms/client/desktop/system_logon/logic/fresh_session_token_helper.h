@@ -49,6 +49,9 @@ public:
     core::CloudAuthDataOrError requestAuthData(
         std::function<bool()> closeCondition = {}) const;
 
+    /** Whether the user is asked to log in to the cloud again by requestAuthData() now. */
+    static bool isAuthDataRequestInProgress();
+
     virtual QString password() const override;
 
 private:
