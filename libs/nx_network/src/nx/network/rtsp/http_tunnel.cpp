@@ -39,6 +39,18 @@ bool isTunnelContentType(std::string_view contentType)
     return nx::utils::trim(http::header::ContentType(contentType).value) == kHttpTunnelContentType;
 }
 
+bool isTunnelResponse(const http::HttpHeaders& headers)
+{
+    if (const auto contentType = headers.find(http::header::kContentType);
+        contentType != headers.end())
+    {
+        return isTunnelContentType(contentType->second);
+    }
+
+    const auto contentLength = headers.find(http::header::kContentLength);
+    return contentLength == headers.end() || nx::utils::trim(contentLength->second) == "0";
+}
+
 http::Request makePostRequest(const http::Request& getRequest, const std::string& sessionCookie)
 {
     http::Request request;
@@ -188,7 +200,7 @@ std::expected<std::unique_ptr<AbstractStreamSocket>, HttpTunnelError> openHttpTu
     if (!NX_ASSERT(response))
         return std::unexpected(HttpTunnelError::connectionLost);
 
-    if (!isTunnelContentType(http::getHeaderValue(response->headers, http::header::kContentType)))
+    if (!isTunnelResponse(response->headers))
     {
         NX_DEBUG(NX_SCOPE_TAG, "%1: GET response is not a tunnel: %2", url, response->headers);
         return std::unexpected(HttpTunnelError::notSupported);

@@ -30,7 +30,8 @@ class TunnelServer
 public:
     std::atomic<bool> requireDigest = false;
     std::optional<http::StatusCode::Value> getStatus; //< Overrides 200 OK.
-    std::string getContentType{kHttpTunnelContentType};
+    std::string getContentType{kHttpTunnelContentType}; //< Not sent if empty.
+    std::optional<std::string> getContentLength;
     std::string dataAfterGetResponse; //< Sent with the GET response.
     bool closeGetWithoutResponse = false;
 
@@ -205,8 +206,12 @@ private:
                 continue; //< The client retries with the authorization.
             }
 
-            http::HttpHeaders headers{{http::header::kContentType, getContentType}};
-            if (getStatus)
+            http::HttpHeaders headers;
+            if (!getContentType.empty())
+                headers.emplace(http::header::kContentType, getContentType);
+            if (getContentLength)
+                headers.emplace(http::header::kContentLength, *getContentLength);
+            else if (getStatus)
                 headers.emplace(http::header::kContentLength, "0");
             sendAll(connection.get(),
                 response(getStatus.value_or(http::StatusCode::ok), std::move(headers))
@@ -361,6 +366,33 @@ TEST_F(HttpTunnel, getOfAnotherContentTypeIsRejected)
 {
     givenServer();
     server->getContentType = "text/html";
+    whenOpenTunnel();
+    thenTunnelFails(HttpTunnelError::notSupported);
+}
+
+TEST_F(HttpTunnel, getWithoutContentTypeIsAccepted)
+{
+    givenServer();
+    server->getContentType.clear();
+    whenOpenTunnel();
+    thenRequestIsEchoed();
+}
+
+TEST_F(HttpTunnel, getWithoutContentTypeAndWithEmptyBodyIsAccepted)
+{
+    givenServer();
+    server->getContentType.clear();
+    server->getContentLength = "0";
+    whenOpenTunnel();
+    thenRequestIsEchoed();
+}
+
+TEST_F(HttpTunnel, getWithoutContentTypeAndWithBodyIsRejected)
+{
+    givenServer();
+    server->getContentType.clear();
+    server->getContentLength = "5";
+    server->dataAfterGetResponse = "page!";
     whenOpenTunnel();
     thenTunnelFails(HttpTunnelError::notSupported);
 }
