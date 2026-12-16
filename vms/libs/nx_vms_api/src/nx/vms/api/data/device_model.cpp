@@ -73,7 +73,7 @@ struct ExtractParameterToField
                 contents);
         }
 
-        from->extract(found);
+        from->erase(found);
     }
 };
 
