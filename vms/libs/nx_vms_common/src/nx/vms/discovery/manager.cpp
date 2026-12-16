@@ -279,11 +279,15 @@ void Manager::start(QnResourcePool* resourcePool)
         [this](const QnMediaServerResourcePtr& server)
         {
             updateEndpoints(server);
-            d->resourcePoolConnections << connect(
-                server.data(),
+
+            d->resourcePoolConnections << connect(server.data(),
                 &QnMediaServerResource::auxUrlsChanged,
                 this,
-                [this, server]() { updateEndpoints(server); });
+                [this](const QnResourcePtr& resource)
+                {
+                    if (const auto server = resource.dynamicCast<QnMediaServerResource>())
+                        updateEndpoints(server);
+                });
         };
 
     d->resourcePoolConnections << connect(

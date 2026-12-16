@@ -38,6 +38,9 @@ struct SystemContext::Private
     const nx::Uuid peerId;
     QnCommonMessageProcessor* messageProcessor = nullptr;
 
+    // Must be destroyed after resources. Server resources may hold ServerConnection.
+    std::unique_ptr<network::http::ClientPool> httpClientPool;
+
     std::unique_ptr<QnLicensePool> licensePool;
     std::unique_ptr<saas::ServiceManager> saasServiceManager;
     std::unique_ptr<QnResourcePool> resourcePool;
@@ -45,7 +48,6 @@ struct SystemContext::Private
     std::unique_ptr<QnResourceStatusDictionary> resourceStatusDictionary;
     std::unique_ptr<QnResourcePropertyDictionary> resourcePropertyDictionary;
     std::unique_ptr<QnCameraHistoryPool> cameraHistoryPool;
-    std::unique_ptr<network::http::ClientPool> httpClientPool;
     std::unique_ptr<QnServerAdditionalAddressesDictionary> serverAdditionalAddressesDictionary;
     std::unique_ptr<QnRuntimeInfoManager> runtimeInfoManager;
     std::unique_ptr<SystemSettings> globalSettings;
