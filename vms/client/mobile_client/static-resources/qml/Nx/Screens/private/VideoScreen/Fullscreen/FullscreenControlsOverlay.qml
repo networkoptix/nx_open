@@ -36,15 +36,20 @@ Item
     // controlled by LayoutItemProxy.
     property bool hasActionButton: false
 
-    // The timeline, shown while `timelineShown`. In landscape it's reparented to the right edge,
-    // shifting the other controls left by its width. In portrait a horizontal view of it is shown
-    // under the bottom controls, while the timeline itself is reparented to a hidden holder as
-    // tall as the view is wide. Its parent is restored when it's no longer shown.
+    // The timeline, shown while `timelineShown`. In landscape it's reparented to the right edge
+    // (to the left one, mirrored, in the left-handed mode), shifting the other controls aside by
+    // its width. In portrait a horizontal view of it is shown under the bottom controls, while the
+    // timeline itself is reparented to a hidden holder as tall as the view is wide. Its parent is
+    // restored when it's no longer shown.
     property DataTimeline timeline: null
     property bool timelineShown: false
 
     readonly property bool hasSideTimeline:
         timelineShown && !!timeline && !LayoutController.isPortrait
+
+    // Whether the side timeline is at the left edge, and the middle side controls at the right
+    // one. The rest of the controls are never mirrored.
+    readonly property bool leftHanded: StyleHints.leftHandedMode
 
     readonly property bool hasBottomTimeline:
         timelineShown && !!timeline && LayoutController.isPortrait
@@ -390,7 +395,8 @@ Item
         id: controlsContainer
 
         anchors.fill: parent
-        anchors.rightMargin: landscapeTimelinePanel.width
+        anchors.leftMargin: control.leftHanded ? landscapeTimelinePanel.width : 0
+        anchors.rightMargin: control.leftHanded ? 0 : landscapeTimelinePanel.width
 
         visible: opacityController.defaultControlsOpacity > 0
         opacity: opacityController.defaultControlsOpacity
@@ -585,16 +591,20 @@ Item
     Item
     {
         anchors.fill: parent
-        anchors.rightMargin: landscapeTimelinePanel.width
+        anchors.leftMargin: control.leftHanded ? landscapeTimelinePanel.width : 0
+        anchors.rightMargin: control.leftHanded ? 0 : landscapeTimelinePanel.width
 
         visible: opacityController.defaultControlsOpacity > 0
             || opacityController.speedControlOpacity > 0
             || opacityController.timelineOpacity > 0
 
-        // Left controls.
+        // Middle side controls, at the edge opposite to the side timeline.
         Column
         {
-            id: leftControls
+            id: sideControls
+
+            // Mirrors the anchors only, to the right edge.
+            LayoutMirroring.enabled: control.leftHanded
 
             anchors.left: parent.left
             anchors.leftMargin: 16
@@ -796,10 +806,14 @@ Item
         }
     }
 
-    // The timeline at the right edge, over the blurred video.
+    // The timeline at the side edge, over the blurred video.
     Item
     {
         id: landscapeTimelinePanel
+
+        // Moves the panel to the left edge and mirrors the timeline in it.
+        LayoutMirroring.enabled: control.leftHanded
+        LayoutMirroring.childrenInherit: true
 
         anchors.top: parent.top
         anchors.bottom: parent.bottom
@@ -955,7 +969,7 @@ Item
         // but is placed under the camera title.
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.horizontalCenterOffset: landscapeTimelinePanel.visible
-            ? (-landscapeTimelinePanel.width / 2)
+            ? (control.leftHanded ? 1 : -1) * landscapeTimelinePanel.width / 2
             : 0
         y: topControls.y + topBar.y + titleLabels.y + titleLabels.height + 8
             + (controlsContainer.visible ? actionVisualizerContainer.implicitHeight : 0)
