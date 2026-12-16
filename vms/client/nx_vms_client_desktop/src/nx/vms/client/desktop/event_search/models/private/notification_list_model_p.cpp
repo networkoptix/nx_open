@@ -431,30 +431,27 @@ void NotificationListModel::Private::onNotificationAction(
 void NotificationListModel::Private::onRepeatSoundAction(
     const QSharedPointer<nx::vms::rules::RepeatSoundAction>& action)
 {
-    if (action->state() == nx::vms::rules::State::started)
+    // A stopped action is handled by removeNotification().
+    if (!NX_ASSERT(action->state() == nx::vms::rules::State::started,
+            "Unexpected action state: %1",
+            action->state()))
     {
-        EventData eventData;
-        eventData.level = nx::vms::event::Level::common;
-        eventData.iconPath = eventIconPath(nx::vms::rules::Icon::inputSignal);
-        eventData.sourceName = action->sourceName();
-
-        fillEventData(system(), action.get(), eventData);
-
-        if (!this->q->addEvent(eventData))
-            return;
-
-        m_soundController.addLoopedPlay(action->sound(), eventData.id);
-
-        m_uuidHashes[action->ruleId()][actionSourceId(action)].insert(eventData.id);
+        return;
     }
-    else if (action->state() == nx::vms::rules::State::stopped)
-    {
-        removeAllItems(action->ruleId());
-    }
-    else
-    {
-        NX_ASSERT(this, "Unexpected action state: %1", action->state());
-    }
+
+    EventData eventData;
+    eventData.level = nx::vms::event::Level::common;
+    eventData.iconPath = eventIconPath(nx::vms::rules::Icon::inputSignal);
+    eventData.sourceName = action->sourceName();
+
+    fillEventData(system(), action.get(), eventData);
+
+    if (!this->q->addEvent(eventData))
+        return;
+
+    m_soundController.addLoopedPlay(action->sound(), eventData.id);
+
+    m_uuidHashes[action->ruleId()][actionSourceId(action)].insert(eventData.id);
 }
 
 void NotificationListModel::Private::onAlarmLayoutAction(
@@ -546,10 +543,6 @@ void NotificationListModel::Private::setupClientAction(
         case ClientAction::browseUrl:
             eventData.actionId = menu::BrowseUrlAction;
             eventData.actionParameters = {Qn::UrlRole, action->url()};
-            break;
-
-        default:
-            NX_ASSERT(false, "Unsupported client action");
             break;
     }
 

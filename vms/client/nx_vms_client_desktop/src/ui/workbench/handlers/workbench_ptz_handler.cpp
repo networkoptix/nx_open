@@ -275,10 +275,6 @@ public:
                     widget->setPtzActivationReason(QnMediaResourceWidget::PtzEnabledBy::nothing);
                 break;
             }
-            default:
-            {
-                NX_ASSERT(this, "Unexpected ptz activation reason.");
-            }
         }
     }
 
@@ -561,11 +557,7 @@ void QnWorkbenchPtzHandler::at_ptzContinuousMoveAction_triggered()
     if (!item || !controller)
         return;
 
-    const auto mediaResource = widget->resource();
-    if (!mediaResource)
-        return;
-
-    const auto resource = mediaResource;
+    const auto resource = widget->resource();
     if (!resource)
         return;
 
@@ -576,8 +568,7 @@ void QnWorkbenchPtzHandler::at_ptzContinuousMoveAction_triggered()
         return;
     }
 
-    if (const auto resource = widget->resource(); resource)
-        NX_DEBUG(this, "Resource: %1, controller: %2", resource->getName(), controller.get());
+    NX_DEBUG(this, "Resource: %1, controller: %2", resource->getName(), controller.get());
 
     auto speed = parameters.argument<QVector3D>(Qn::ItemDataRole::PtzSpeedRole);
 
@@ -591,11 +582,13 @@ void QnWorkbenchPtzHandler::at_ptzContinuousMoveAction_triggered()
     const bool attemptToChangeZoomWhileItIsDisabled =
         !qFuzzyIsNull(speed.z()) && !d->checkPtzZoomEnabled();
 
-    NX_DEBUG(this, "Attempt to change speed while it is disabled: "
-        "attemptToChangeSpeedWhileItIsDisabled=%1", attemptToChangeSpeedWhileItIsDisabled);
+    NX_DEBUG(this,
+        "Attempt to change speed while it is disabled: %1",
+        attemptToChangeSpeedWhileItIsDisabled);
 
-    NX_DEBUG(this, "Attempt to change zoom while it is disabled: "
-        "attemptToChangeZoomWhileItIsDisabled=%1", attemptToChangeZoomWhileItIsDisabled);
+    NX_DEBUG(this,
+        "Attempt to change zoom while it is disabled: %1",
+        attemptToChangeZoomWhileItIsDisabled);
 
     if (attemptToChangeSpeedWhileItIsDisabled || attemptToChangeZoomWhileItIsDisabled)
         return;

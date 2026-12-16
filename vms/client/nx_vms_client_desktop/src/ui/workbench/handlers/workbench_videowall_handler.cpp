@@ -1099,7 +1099,8 @@ void QnWorkbenchVideoWallHandler::handleMessage(
                 }
 
                 default:
-                    NX_ASSERT(this, "Unexpected item data change, role: %1",
+                    NX_WARNING(this,
+                        "RECEIVER: Unexpected item data change, role: %1",
                         QnLexical::serialized(role));
                     break;
             }
@@ -1480,7 +1481,7 @@ void QnWorkbenchVideoWallHandler::launchItems(const QnVideoWallResourcePtr& vide
         }
     }
 
-    NX_DEBUG(this, "Launching child videowall items, version: %2", targetVersion);
+    NX_DEBUG(this, "Launching child videowall items, version: %1", targetVersion);
 
     const auto pcUuid = appContext()->localSettings()->pcUuid();
     for (const auto& item: videoWall->items()->getItems())
@@ -3142,7 +3143,7 @@ void QnWorkbenchVideoWallHandler::at_workbenchLayoutItem_dataChanged(int role)
 
         default:
             NX_VERBOSE(this, "SENDER: Skipping role %1", QnLexical::serialized(role));
-            break;
+            return;
         }
 
     QnVideoWallControlMessage message(QnVideoWallControlMessage::LayoutItemDataChanged);

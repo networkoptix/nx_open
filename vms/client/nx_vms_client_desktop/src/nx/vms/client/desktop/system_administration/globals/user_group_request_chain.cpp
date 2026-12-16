@@ -276,12 +276,7 @@ const T* UserGroupRequestChain::Private::getRequestData() const
         return nullptr;
 
     const auto data = std::get_if<T>(&(*q)[replyId]);
-    if (!data)
-    {
-        NX_ASSERT(this, "Expected request type %1", typeid(T));
-        return nullptr;
-    }
-
+    NX_ASSERT(data, "Expected request type %1", typeid(T));
     return data;
 }
 

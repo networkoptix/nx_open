@@ -288,7 +288,7 @@ struct RemoteConnectionFactory::Private
             if (context->expectedCloudSystemId())
                 NX_DEBUG(this, "Expect Cloud connect to %1.", *context->expectedCloudSystemId());
             else
-                NX_ASSERT(this, "Expect Cloud connect but the System ID is not known yet.");
+                NX_DEBUG(this, "Expect Cloud connect but the System ID is not known yet.");
         }
     }
 
@@ -946,9 +946,10 @@ struct RemoteConnectionFactory::Private
         if (nx::network::ssl::verifyBySystemCertificates(
                 handshakeCertificateChain, hostName, &errorMessage))
         {
-            NX_VERBOSE(this, "Certificate passed OS check. Hostname: %2, serverId: %3",
-            hostName,
-            serverInfo.id);
+            NX_VERBOSE(this,
+                "Certificate passed OS check. Hostname: %1, serverId: %2",
+                hostName,
+                serverInfo.id);
             return {.success = true};
         }
 
@@ -970,10 +971,7 @@ struct RemoteConnectionFactory::Private
 
         if (const auto& pem = serverInfo.userProvidedCertificatePem; !pem.empty())
         {
-            NX_VERBOSE(this,
-                "User provided certificate key: %1\nServer's certificate: %2",
-                publicKey(pem),
-                pem);
+            NX_VERBOSE(this, "User provided certificate key: %1\nBody: %2", publicKey(pem), pem);
         }
 
         // Handshake certificate doesn't match target server certificates.
