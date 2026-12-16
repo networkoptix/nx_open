@@ -4,8 +4,8 @@
 
 #include <QtCore/QCoreApplication>
 #include <QtCore/QDir>
-#include <QtGui/QGuiApplication>
 #include <QtGui/QFontMetrics>
+#include <QtGui/QGuiApplication>
 #include <QtGui/QImage>
 #include <QtGui/QPainter>
 
@@ -14,9 +14,8 @@
 
 #if !defined(Q_OS_ANDROID) && !defined(Q_OS_IOS)
 
-#include <ft2build.h>
-#include FT_FREETYPE_H
-#include FT_GLYPH_H
+    #include <ft2build.h>
+    #include FT_FREETYPE_H
 
 namespace nx::utils {
 
@@ -36,87 +35,93 @@ public:
             FT_Done_FreeType(m_ft);
     }
 
+    // The top of the tallest glyph is at rect.top(), all glyphs share one baseline.
     virtual void drawText(QImage& image, const QRect& rect, const QString& text) override
     {
-        FT_Face face;
-        if (FT_New_Face(m_ft, fontPath().toUtf8().data(), 0, &face))
-        {
-            NX_WARNING(NX_SCOPE_TAG, "Could not load font face.");
+        const FacePtr face = loadFace();
+        if (!face)
             return;
-        }
-        FT_Set_Pixel_Sizes(face, 0, fontPixelSize);
 
         unsigned char* rgbaBuffer = image.bits();
-        int penX = rect.left() * 64;
-        int penY = rect.top() * 64;
+        int penX = rect.left() * 64; //< Fixed point format, low 6 bits are subpixels.
+        const int baseline = rect.top() + measure(face.get(), text).ascent / 64;
 
         for (const auto& ch: text)
         {
-            const FT_ULong code = (FT_ULong) ch.unicode();
-            // Load glyph into the face's glyph slot and render it to a bitmap
-            if (FT_Load_Char(face, code, FT_LOAD_RENDER))
+            if (FT_Load_Char(face.get(), ch.unicode(), FT_LOAD_RENDER))
             {
                 NX_WARNING(NX_SCOPE_TAG, "Failed to load Glyph for character: %1", ch);
                 continue;
             }
 
-            const int maxWidth = rect.right() - penX / 64;
-            const int maxHeight = rect.bottom() - penY / 64;
-
-            FT_GlyphSlot glyph = face->glyph;
-            blendGlyphToBuffer(
-                rgbaBuffer,
-                image.width(), image.height(),
+            const FT_GlyphSlot glyph = face->glyph;
+            const int x = penX / 64 + glyph->bitmap_left;
+            const int y = baseline - glyph->bitmap_top;
+            blendGlyphToBuffer(rgbaBuffer,
+                image.width(),
+                image.height(),
                 &glyph->bitmap,
-                penX / 64, penY / 64,
-                maxWidth, maxHeight,
-                color.red(), color.green(), color.blue());
-            penX += glyph->advance.x; //< Fixed point format, low 6 bits are subpixels.
-            penY += glyph->advance.y;
+                x,
+                y,
+                rect.left() + rect.width() - x,
+                rect.top() + rect.height() - y,
+                color.red(),
+                color.green(),
+                color.blue());
+            penX += glyph->advance.x;
         }
     }
 
     virtual QSize textSize(const QString& text) override
     {
-        FT_Face face;
-        if (FT_New_Face(m_ft, fontPath().toUtf8().data(), 0, &face))
-        {
-            NX_WARNING(NX_SCOPE_TAG, "Could not load font face.");
+        const FacePtr face = loadFace();
+        if (!face)
             return QSize();
-        }
-        FT_Set_Pixel_Sizes(face, 0, fontPixelSize);
 
-        int width = 0;
-        int height = 0;
-
-        for (const auto& ch: text)
-        {
-            const FT_ULong code = (FT_ULong) ch.unicode();
-            if (FT_Load_Char(face, code, FT_LOAD_RENDER))
-            {
-                NX_WARNING(NX_SCOPE_TAG, "Failed to load Glyph for character: %1", ch);
-                continue;
-            }
-
-            FT_Glyph glyph;
-            if (FT_Get_Glyph(face->glyph, &glyph) == 0)
-            {
-                FT_BBox bbox;
-                FT_Glyph_Get_CBox(glyph, FT_GLYPH_BBOX_TRUNCATE, &bbox);
-
-                width += face->glyph->advance.x;
-                height += face->glyph->advance.y;
-                width = std::max(width, int(bbox.xMax - bbox.xMin) * 64);
-                height = std::max(height, int(bbox.yMax - bbox.yMin) * 64);
-
-                FT_Done_Glyph(glyph);
-            }
-        }
-
-        return QSize(width / 64, height / 64);
+        const Extents extents = measure(face.get(), text);
+        return QSize(extents.width / 64, (extents.ascent + extents.descent) / 64);
     }
 
 private:
+    using FacePtr = std::unique_ptr<FT_FaceRec, decltype(&FT_Done_Face)>;
+
+    // In 26.6 fixed point, hinted to whole pixels.
+    struct Extents
+    {
+        int width = 0;
+        int ascent = 0;
+        int descent = 0;
+    };
+
+    FacePtr loadFace() const
+    {
+        FT_Face face = nullptr;
+        if (!m_initialized || FT_New_Face(m_ft, fontPath().toUtf8().data(), 0, &face))
+        {
+            NX_WARNING(NX_SCOPE_TAG, "Could not load font face.");
+            return FacePtr(nullptr, &FT_Done_Face);
+        }
+        FT_Set_Pixel_Sizes(face, 0, fontPixelSize);
+        return FacePtr(face, &FT_Done_Face);
+    }
+
+    static Extents measure(FT_Face face, const QString& text)
+    {
+        Extents result;
+        for (const auto& ch: text)
+        {
+            if (FT_Load_Char(face, ch.unicode(), FT_LOAD_DEFAULT))
+                continue;
+
+            const FT_Glyph_Metrics& metrics = face->glyph->metrics;
+            result.width += face->glyph->advance.x;
+            result.ascent = std::max(result.ascent, (int) metrics.horiBearingY);
+            result.descent =
+                std::max(result.descent, (int) (metrics.height - metrics.horiBearingY));
+        }
+        return result;
+    }
+
     QString fontPath() const
     {
         const QDir appDir(QCoreApplication::applicationDirPath());

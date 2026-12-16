@@ -22,7 +22,7 @@ public:
     QString fontFamily;
 };
 
-class TextRendererFactory
+class NX_VMS_COMMON_API TextRendererFactory
 {
 public:
     static std::unique_ptr<AbstractTextRenderer> create();
