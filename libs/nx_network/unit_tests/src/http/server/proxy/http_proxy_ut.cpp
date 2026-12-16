@@ -1,5 +1,9 @@
 // Copyright 2018-present Network Optix, Inc. Licensed under MPL 2.0: www.mozilla.org/MPL/2.0/
 
+#include <algorithm>
+#include <array>
+#include <atomic>
+#include <cctype>
 #include <chrono>
 #include <functional>
 #include <set>
@@ -15,9 +19,10 @@
 #include <nx/network/http/server/proxy/proxy_handler.h>
 #include <nx/network/http/server/proxy/proxy_worker.h>
 #include <nx/network/http/test_http_server.h>
+#include <nx/network/test_support/http_resource_storage.h>
+#include <nx/network/test_support/synchronous_tcp_server.h>
 #include <nx/network/url/url_builder.h>
 #include <nx/network/url/url_parse_helper.h>
-#include <nx/network/test_support/http_resource_storage.h>
 #include <nx/utils/thread/mutex.h>
 #include <nx/utils/thread/sync_queue.h>
 #include <nx/utils/time.h>
@@ -672,6 +677,396 @@ TEST_F(HttpProxyConnectionCache, connection_to_the_proxy_target_is_not_reused_af
     whenRequestResource();
     thenTheResourceIsDownloaded();
     thenConnectionIsNotReused();
+}
+
+//-------------------------------------------------------------------------------------------------
+// Retrying a request after a reused (keep-alive) target connection is closed by the target.
+//
+// A real target, for example a mediaserver behind the traffic relay, closes an idle keep-alive
+// connection when its own idle timer fires. If the proxy takes that connection from
+// ConnectionCache and sends a request on it at the same moment, the request hits a closed
+// connection and the target never answers it. These tests reproduce that race on purpose with a
+// scripted target that closes a connection when a chosen request arrives on it.
+
+/**
+ * What the scripted target does when a complete request arrives on a connection.
+ */
+enum class TargetAction
+{
+    /** Sends a complete 200 response and keeps the connection open (keep-alive). */
+    respond,
+    /** Closes the connection without sending anything. */
+    closeWithoutResponse,
+    /** Sends the first bytes of a status line, then closes the connection. */
+    closeAfterPartialResponse,
+};
+
+/** How the scripted target's TargetAction::respond response looks. */
+struct TargetResponseOptions
+{
+    /**
+     * When set, the response carries "Keep-Alive: timeout=N", the way the VMS mediaserver
+     * announces how long it keeps an idle connection open.
+     */
+    std::optional<int> keepAliveTimeoutSeconds;
+
+    /** Size of the response body in bytes. */
+    std::size_t bodySize = 2;
+};
+
+/**
+ * A raw TCP server that speaks just enough HTTP/1.1 to serve the proxy. The test decides, per
+ * request, how it is handled. Connections are served one at a time on a single thread, which is
+ * enough here: the proxy only opens a new connection after the previous one has been closed.
+ */
+class ScriptedHttpTarget: public nx::network::test::SynchronousStreamSocketServer
+{
+public:
+    /**
+     * @param script Called for every complete request, with the 1-based number of the
+     *     connection (in accept order) and the 1-based number of the request on that connection.
+     */
+    using Script = std::function<TargetAction(int connectionNumber, int requestNumber)>;
+
+    explicit ScriptedHttpTarget(Script script, TargetResponseOptions responseOptions = {}):
+        m_script(std::move(script)),
+        m_response(buildResponse(responseOptions))
+    {
+    }
+
+    ~ScriptedHttpTarget() override { stop(); }
+
+    int connectionsAccepted() const { return m_connectionsAccepted; }
+
+protected:
+    virtual void processConnection(AbstractStreamSocket* connection) override
+    {
+        const auto connectionNumber = ++m_connectionsAccepted;
+        int requestNumber = 0;
+
+        // A short receive timeout lets the loop notice isStopped() while the connection is idle.
+        if (!connection->setRecvTimeout(std::chrono::milliseconds(10)))
+            return;
+
+        std::string received;
+        std::array<char, 16 * 1024> readBuffer;
+        while (!isStopped())
+        {
+            const auto bytesRead =
+                connection->recv(readBuffer.data(), (unsigned int) readBuffer.size(), 0);
+            if (bytesRead == 0)
+                return; //< The proxy closed the connection.
+            if (bytesRead < 0)
+            {
+                if (socketCannotRecoverFromError(SystemError::getLastOSErrorCode()))
+                    return;
+                continue; //< Receive timeout.
+            }
+            received.append(readBuffer.data(), bytesRead);
+
+            while (auto requestSize = completeRequestSize(received))
+            {
+                received.erase(0, *requestSize);
+                switch (m_script(connectionNumber, ++requestNumber))
+                {
+                    case TargetAction::respond:
+                        if (!sendAll(connection, m_response))
+                            return;
+                        break;
+                    case TargetAction::closeWithoutResponse:
+                        return; //< The caller destroys the socket, which closes it.
+                    case TargetAction::closeAfterPartialResponse:
+                        sendAll(connection, "HTTP/1.1 200");
+                        return;
+                }
+            }
+        }
+    }
+
+private:
+    Script m_script;
+    const std::string m_response;
+    std::atomic<int> m_connectionsAccepted{0};
+
+    /**
+     * @return Size of the first complete request (headers plus Content-Length body) in data, or
+     *     nullopt if it has not been fully received yet.
+     */
+    static std::optional<std::size_t> completeRequestSize(const std::string& data)
+    {
+        const auto headersEnd = data.find("\r\n\r\n");
+        if (headersEnd == std::string::npos)
+            return std::nullopt;
+
+        auto headers = data.substr(0, headersEnd);
+        std::transform(headers.begin(),
+            headers.end(),
+            headers.begin(),
+            [](unsigned char c) { return (char) std::tolower(c); });
+
+        std::size_t bodySize = 0;
+        static constexpr std::string_view kContentLength = "\r\ncontent-length:";
+        if (const auto pos = headers.find(kContentLength); pos != std::string::npos)
+            bodySize = std::stoul(headers.substr(pos + kContentLength.size()));
+
+        const std::size_t requestSize = headersEnd + 4 + bodySize;
+        if (data.size() < requestSize)
+            return std::nullopt;
+        return requestSize;
+    }
+
+    static std::string buildResponse(const TargetResponseOptions& options)
+    {
+        std::string response =
+            "HTTP/1.1 200 OK\r\n"
+            "Content-Type: text/plain\r\n"
+            "Content-Length: "
+            + std::to_string(options.bodySize) + "\r\n";
+        if (options.keepAliveTimeoutSeconds)
+        {
+            response += "Connection: Keep-Alive\r\n";
+            response +=
+                "Keep-Alive: timeout=" + std::to_string(*options.keepAliveTimeoutSeconds) + "\r\n";
+        }
+        response += "\r\n";
+        response += std::string(options.bodySize, 'x');
+        return response;
+    }
+
+    static bool sendAll(AbstractStreamSocket* connection, std::string_view data)
+    {
+        return connection->send(data.data(), (unsigned int) data.size()) == (int) data.size();
+    }
+};
+
+class HttpProxyReusedConnectionRetry: public ::testing::Test
+{
+protected:
+    virtual void SetUp() override
+    {
+        SocketGlobals::httpGlobalContext().connectionCache = nx::network::ConnectionCache();
+
+        m_proxyServer = std::make_unique<TestHttpServer>();
+        m_proxyServer->registerRequestProcessor<ProxyHandler>(kAnyPath);
+        ASSERT_TRUE(m_proxyServer->bindAndListen());
+    }
+
+    virtual void TearDown() override
+    {
+        m_proxyServer.reset();
+        if (m_target)
+            m_target->stop();
+        m_target.reset();
+        SocketGlobals::httpGlobalContext().connectionCache = nx::network::ConnectionCache();
+    }
+
+    void givenTarget(ScriptedHttpTarget::Script script, TargetResponseOptions responseOptions = {})
+    {
+        m_target =
+            std::make_unique<ScriptedHttpTarget>(std::move(script), std::move(responseOptions));
+        ASSERT_TRUE(m_target->bindAndListen(SocketAddress::anyPrivateAddressV4));
+        m_target->start();
+    }
+
+    /**
+     * Sends a request through the proxy and waits until the proxy has put its connection to the
+     * target into ConnectionCache. Putting it there is asynchronous, so without the wait the
+     * next request could miss the cache and open a new connection.
+     */
+    void givenTargetConnectionCachedAfter(const std::string& method)
+    {
+        ASSERT_EQ(StatusCode::ok, sendThroughProxy(method));
+        while (SocketGlobals::httpGlobalContext().connectionCache.size() != 1)
+            std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    }
+
+    StatusCode::Value sendThroughProxy(const std::string& method)
+    {
+        HttpClient client(ssl::kAcceptAnyCertificate);
+        client.setProxyVia(m_proxyServer->serverAddress(),
+            /*isSecure*/ false,
+            ssl::kAcceptAnyCertificate);
+
+        const nx::Url url =
+            url::Builder()
+                .setScheme(kUrlSchemeName)
+                .setEndpoint(m_target->endpoint())
+                .setPath("/resource");
+
+        bool requestCompleted = false;
+        if (method == Method::post)
+            requestCompleted = client.doPost(url, "text/plain", "request body");
+        else if (method == Method::delete_)
+            requestCompleted = client.doDelete(url);
+        else
+            requestCompleted = client.doGet(url);
+
+        if (!requestCompleted || !client.response())
+            return StatusCode::undefined;
+
+        // Reading the whole body lets the proxy finish the response. With a streamed body the
+        // proxy returns its target connection to ConnectionCache only after that.
+        client.fetchEntireMessageBody();
+        return (StatusCode::Value) client.response()->statusLine.statusCode;
+    }
+
+    int targetConnectionsAccepted() const { return m_target->connectionsAccepted(); }
+
+private:
+    std::unique_ptr<TestHttpServer> m_proxyServer;
+    std::unique_ptr<ScriptedHttpTarget> m_target;
+};
+
+TEST_F(HttpProxyReusedConnectionRetry,
+    get_on_reused_connection_closed_before_response_is_retried_on_new_connection)
+{
+    // Connection 1 serves the first request, then closes when the second one arrives on it.
+    givenTarget(
+        [](int connectionNumber, int requestNumber)
+        {
+            return connectionNumber == 1 && requestNumber == 2
+                ? TargetAction::closeWithoutResponse
+                : TargetAction::respond;
+        });
+    givenTargetConnectionCachedAfter(std::string(Method::get));
+
+    ASSERT_EQ(StatusCode::ok, sendThroughProxy(std::string(Method::get)));
+    ASSERT_EQ(2, targetConnectionsAccepted());
+}
+
+TEST_F(HttpProxyReusedConnectionRetry,
+    delete_on_reused_connection_closed_before_response_is_retried_on_new_connection)
+{
+    // DELETE is idempotent (RFC 9110, section 9.2.2) and has no body, so it is retried too.
+    givenTarget(
+        [](int connectionNumber, int requestNumber)
+        {
+            return connectionNumber == 1 && requestNumber == 2
+                ? TargetAction::closeWithoutResponse
+                : TargetAction::respond;
+        });
+    givenTargetConnectionCachedAfter(std::string(Method::delete_));
+
+    ASSERT_EQ(StatusCode::ok, sendThroughProxy(std::string(Method::delete_)));
+    ASSERT_EQ(2, targetConnectionsAccepted());
+}
+
+TEST_F(HttpProxyReusedConnectionRetry,
+    post_on_reused_connection_closed_before_response_is_not_retried)
+{
+    givenTarget(
+        [](int connectionNumber, int requestNumber)
+        {
+            return connectionNumber == 1 && requestNumber == 2
+                ? TargetAction::closeWithoutResponse
+                : TargetAction::respond;
+        });
+    givenTargetConnectionCachedAfter(std::string(Method::post));
+
+    ASSERT_EQ(StatusCode::serviceUnavailable, sendThroughProxy(std::string(Method::post)));
+    ASSERT_EQ(1, targetConnectionsAccepted());
+}
+
+TEST_F(HttpProxyReusedConnectionRetry,
+    get_on_reused_connection_closed_after_partial_response_is_not_retried)
+{
+    givenTarget(
+        [](int connectionNumber, int requestNumber)
+        {
+            return connectionNumber == 1 && requestNumber == 2
+                ? TargetAction::closeAfterPartialResponse
+                : TargetAction::respond;
+        });
+    givenTargetConnectionCachedAfter(std::string(Method::get));
+
+    ASSERT_EQ(StatusCode::serviceUnavailable, sendThroughProxy(std::string(Method::get)));
+    ASSERT_EQ(1, targetConnectionsAccepted());
+}
+
+TEST_F(HttpProxyReusedConnectionRetry, get_is_retried_at_most_once)
+{
+    // Connection 1 serves only the first request. Every later connection is closed as soon as
+    // a request arrives, so the retry fails too and must not be followed by another one.
+    givenTarget(
+        [](int connectionNumber, int requestNumber)
+        {
+            return connectionNumber == 1 && requestNumber == 1
+                ? TargetAction::respond
+                : TargetAction::closeWithoutResponse;
+        });
+    givenTargetConnectionCachedAfter(std::string(Method::get));
+
+    ASSERT_EQ(StatusCode::serviceUnavailable, sendThroughProxy(std::string(Method::get)));
+    ASSERT_EQ(2, targetConnectionsAccepted());
+}
+
+//-------------------------------------------------------------------------------------------------
+// Idle deadline from the target's "Keep-Alive: timeout=N" header.
+//
+// The proxy stops reusing a cached connection a margin before the timeout the target advertised,
+// so its request never races with the target closing the connection. Time is synthetic in most
+// of these tests: with time frozen, the measured round trip is 0 and the margin is the fixed
+// 0.5 s safety value, so "timeout=5" gives a deadline 4.5 s after the response.
+
+static TargetAction alwaysRespond(int /*connectionNumber*/, int /*requestNumber*/)
+{
+    return TargetAction::respond;
+}
+
+TEST_F(HttpProxyReusedConnectionRetry, connection_is_reused_before_target_keep_alive_deadline)
+{
+    nx::utils::test::ScopedSyntheticMonotonicTime syntheticTime;
+    givenTarget(&alwaysRespond, {.keepAliveTimeoutSeconds = 5});
+    givenTargetConnectionCachedAfter(std::string(Method::get));
+
+    syntheticTime.applyRelativeShift(std::chrono::seconds(3));
+
+    ASSERT_EQ(StatusCode::ok, sendThroughProxy(std::string(Method::get)));
+    ASSERT_EQ(1, targetConnectionsAccepted());
+}
+
+TEST_F(HttpProxyReusedConnectionRetry, connection_is_not_reused_after_target_keep_alive_deadline)
+{
+    nx::utils::test::ScopedSyntheticMonotonicTime syntheticTime;
+    givenTarget(&alwaysRespond, {.keepAliveTimeoutSeconds = 5});
+    givenTargetConnectionCachedAfter(std::string(Method::get));
+
+    // Past the 4.5 s deadline, but before the target's own 5 s timeout: the target would still
+    // accept a request here, yet the proxy must already treat the connection as unusable.
+    syntheticTime.applyRelativeShift(std::chrono::milliseconds(4600));
+
+    ASSERT_EQ(StatusCode::ok, sendThroughProxy(std::string(Method::get)));
+    ASSERT_EQ(2, targetConnectionsAccepted());
+}
+
+TEST_F(
+    HttpProxyReusedConnectionRetry, connection_without_keep_alive_timeout_keeps_default_expiration)
+{
+    nx::utils::test::ScopedSyntheticMonotonicTime syntheticTime;
+    givenTarget(&alwaysRespond);
+    givenTargetConnectionCachedAfter(std::string(Method::get));
+
+    syntheticTime.applyRelativeShift(std::chrono::milliseconds(4600));
+
+    ASSERT_EQ(StatusCode::ok, sendThroughProxy(std::string(Method::get)));
+    ASSERT_EQ(1, targetConnectionsAccepted());
+}
+
+TEST_F(HttpProxyReusedConnectionRetry,
+    connection_after_large_body_with_keep_alive_timeout_is_not_cached)
+{
+    // With a body larger than the socket buffers, the target's idle timer starts while much of
+    // the body is still on its way, so the proxy cannot tell how much of the timeout is left.
+    givenTarget(&alwaysRespond, {.keepAliveTimeoutSeconds = 5, .bodySize = 256 * 1024});
+
+    ASSERT_EQ(StatusCode::ok, sendThroughProxy(std::string(Method::get)));
+    // Putting a connection into the cache is asynchronous. Give it time to happen, if it
+    // wrongly were to.
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    ASSERT_EQ(0U, SocketGlobals::httpGlobalContext().connectionCache.size());
+
+    ASSERT_EQ(StatusCode::ok, sendThroughProxy(std::string(Method::get)));
+    ASSERT_EQ(2, targetConnectionsAccepted());
 }
 
 } // namespace nx::network::http::server::proxy::test

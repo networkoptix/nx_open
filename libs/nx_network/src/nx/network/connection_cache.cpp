@@ -10,6 +10,7 @@
 #include <nx/utils/data_structures/time_out_cache.h>
 #include <nx/utils/log/log.h>
 #include <nx/utils/thread/mutex.h>
+#include <nx/utils/time.h>
 
 using namespace nx::network;
 
@@ -23,6 +24,19 @@ public:
 };
 
 } // namespace std
+
+namespace {
+
+/**
+ * A cache entry: the idle connection and the moment after which it must not be reused.
+ */
+struct CachedConnection
+{
+    std::unique_ptr<AbstractStreamSocket> socket;
+    std::optional<std::chrono::steady_clock::time_point> idleDeadline;
+};
+
+} // namespace
 
 class ConnectionCache::Private
 {
@@ -40,10 +54,8 @@ public:
     class PollableContext: public nx::network::aio::BasicPollable
     {
     public:
-        PollableContext(
-            nx::utils::TimeOutCache<ConnectionInfo, std::unique_ptr<AbstractStreamSocket>>& cache,
-            std::atomic<size_t>& size)
-            :
+        PollableContext(nx::utils::TimeOutCache<ConnectionInfo, CachedConnection>& cache,
+            std::atomic<size_t>& size):
             m_cache(cache),
             m_size(size)
         {
@@ -58,11 +70,11 @@ public:
         }
 
     private:
-        nx::utils::TimeOutCache<ConnectionInfo, std::unique_ptr<AbstractStreamSocket>>& m_cache;
+        nx::utils::TimeOutCache<ConnectionInfo, CachedConnection>& m_cache;
         std::atomic<size_t>& m_size;
     };
 
-    nx::utils::TimeOutCache<ConnectionInfo, std::unique_ptr<AbstractStreamSocket>> cache;
+    nx::utils::TimeOutCache<ConnectionInfo, CachedConnection> cache;
     std::atomic<size_t> size;
     PollableContext pollableContext;
 };
@@ -102,14 +114,17 @@ ConnectionCache& ConnectionCache::operator=(ConnectionCache&& rhs) noexcept
     return *this;
 }
 
-void ConnectionCache::put(ConnectionInfo addr, std::unique_ptr<AbstractStreamSocket> socket)
+void ConnectionCache::put(ConnectionInfo addr,
+    std::unique_ptr<AbstractStreamSocket> socket,
+    std::optional<std::chrono::steady_clock::time_point> idleDeadline)
 {
     d->pollableContext.dispatch(
-        [this, addr, socket = std::move(socket)]() mutable
+        [this, addr, socket = std::move(socket), idleDeadline]() mutable
         {
             socket->bindToAioThread(d->pollableContext.getAioThread());
             startMonitoringConnection(addr, socket.get());
-            d->cache.put(std::move(addr), std::move(socket));
+            d->cache.put(std::move(addr),
+                CachedConnection{.socket = std::move(socket), .idleDeadline = idleDeadline});
             ++d->size;
         });
 }
@@ -124,11 +139,28 @@ void ConnectionCache::take(
             auto result = d->cache.getValue(info);
             if (result.has_value())
             {
-                auto conn = std::move(result.value().get());
+                auto entry = std::move(result.value().get());
                 d->cache.erase(info);
                 --d->size;
-                conn->cancelRead();
-                handler(std::move(conn));
+                entry.socket->cancelRead();
+
+                // The deadline is checked here, at the moment of reuse, rather than with a timer
+                // or a socket timeout: only reuse can be harmed by an expired connection, and the
+                // socket's own settings stay untouched for the caller. An expired connection
+                // that is never looked up is closed soon anyway, when the peer closes it and the
+                // monitoring read reports that.
+                if (entry.idleDeadline && nx::utils::monotonicTime() >= *entry.idleDeadline)
+                {
+                    NX_VERBOSE(this,
+                        "Dropping cached connection to %1: its idle deadline has "
+                        "passed, the peer is about to close it",
+                        info.addr);
+                    entry.socket.reset();
+                    handler(nullptr);
+                    return;
+                }
+
+                handler(std::move(entry.socket));
             }
             else
             {

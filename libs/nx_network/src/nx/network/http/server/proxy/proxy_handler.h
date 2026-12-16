@@ -7,8 +7,8 @@
 #include <nx/network/aio/abstract_async_connector.h>
 #include <nx/network/aio/basic_pollable.h>
 #include <nx/network/ssl/helpers.h>
-#include <nx/reflect/instrument.h>
 #include <nx/reflect/enum_instrument.h>
+#include <nx/reflect/instrument.h>
 
 #include "../abstract_http_request_handler.h"
 #include "proxy_worker.h"
@@ -115,7 +115,29 @@ private:
     std::unique_ptr<AbstractEncryptedStreamSocket> m_encryptedConnection;
     ssl::VerifyCertificateAsyncFunc m_certificateChainVerificationCallback;
 
+    /**
+     * True when the current target connection was taken from ConnectionCache, the process-wide
+     * pool of idle keep-alive connections to proxy targets, instead of being newly established.
+     */
+    bool m_targetConnectionReused = false;
+
+    /**
+     * A copy of the request kept so it can be sent once more on a new connection. It is set
+     * only for a request that is safe to repeat (see isRetryableOnNewConnection) and that is
+     * going over a reused connection. A reused connection may have been closed by the target
+     * just before the request was sent; that race is the only failure that is retried.
+     */
+    std::optional<Request> m_requestToRetry;
+
     void fixRequestHeaders();
+
+    static bool isRetryableOnNewConnection(const Request& request);
+
+    /**
+     * @return true if the request has been restarted on a new connection. In that case the
+     * result must not be reported to the client.
+     */
+    bool retryOnNewConnectionIfAppropriate(const RequestResult& requestResult);
 
     void startProxying(
         StatusCode::Value resultCode,

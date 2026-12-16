@@ -136,6 +136,8 @@ void AbstractProxyHandler::startProxying(
 
 void AbstractProxyHandler::onCacheLookupFinished(std::unique_ptr<AbstractStreamSocket> socket)
 {
+    m_targetConnectionReused = socket != nullptr;
+
     if (socket)
     {
         NX_VERBOSE(this, "Using cached connection");
@@ -205,6 +207,14 @@ void AbstractProxyHandler::onConnected(
 void AbstractProxyHandler::proxyRequestToTarget(
     std::unique_ptr<AbstractStreamSocket> connection)
 {
+    // The request is moved into the worker below, so a copy is taken now in case it has to be
+    // repeated. Only one retry is ever made: the retry runs over a new connection, so
+    // m_targetConnectionReused is false then and no further copy is taken.
+    if (m_targetConnectionReused && isRetryableOnNewConnection(m_request))
+        m_requestToRetry = m_request;
+    else
+        m_requestToRetry.reset();
+
     m_requestProxyWorker = std::make_unique<server::proxy::ProxyWorker>(
         m_targetHost.target.toString(),
         m_isIncomingConnectionEncrypted ? http::kSecureUrlSchemeName : http::kUrlSchemeName,
@@ -222,8 +232,73 @@ void AbstractProxyHandler::proxyRequestToTarget(
     });
 }
 
+bool AbstractProxyHandler::isRetryableOnNewConnection(const Request& request)
+{
+    // Only idempotent methods are repeated: those RFC 9110 (section 9.2.2) defines so that
+    // sending a request twice has the same effect on the target as sending it once. That rules
+    // out POST and PATCH, which could create or change something twice. The Go HTTP client and
+    // nginx (proxy_next_upstream) also never repeat a POST or PATCH that has been sent.
+    //
+    // A retry only happens when the target closed the connection before sending any response
+    // byte. Usually that means the target closed an idle keep-alive connection and never saw
+    // the request. It can also mean the target processed the request and then failed before
+    // answering. For an idempotent method that second case is still harmless: at worst the
+    // client gets the result of a repeated request, for example 404 from a repeated DELETE.
+    static constexpr std::string_view kTrace = "TRACE";
+    const Method& method = request.requestLine.method;
+    const bool isIdempotent = method == Method::get || method == Method::head
+        || method == Method::options || method == kTrace || method == Method::put
+        || method == Method::delete_;
+    if (!isIdempotent)
+        return false;
+
+    // The request body is streamed to the target and cannot be read a second time, so only a
+    // request without a body is retried. GET, HEAD, OPTIONS, TRACE and DELETE almost never have
+    // one. Most PUT requests do, so most PUT requests are not retried.
+    if (request.headers.contains("Transfer-Encoding"))
+        return false;
+    if (auto it = request.headers.find("Content-Length");
+        it != request.headers.end() && nx::utils::stoull(it->second) != 0)
+    {
+        return false;
+    }
+
+    return true;
+}
+
+bool AbstractProxyHandler::retryOnNewConnectionIfAppropriate(const RequestResult& requestResult)
+{
+    auto request = std::exchange(m_requestToRetry, std::nullopt);
+    if (!request || requestResult.statusCode != StatusCode::serviceUnavailable
+        || !m_requestProxyWorker->failedBeforeAnyResponseBytes())
+    {
+        return false;
+    }
+
+    NX_DEBUG(this,
+        "Reused connection to %1 was closed before any response to %2 arrived. "
+        "Retrying the request on a new connection",
+        m_targetHost.target,
+        request->requestLine.url);
+
+    m_request = std::move(*request);
+    // The request has no body (see isRetryableOnNewConnection), so nothing has to be resent.
+    m_requestBody = nullptr;
+
+    // Passing no socket skips ConnectionCache and makes createTargetConnector() provide a new
+    // connection. For a regular proxy that is a new TCP connection. For a reverse proxy, such as
+    // the traffic relay, it is an idle connection that the target opened to the proxy in advance.
+    // m_requestProxyWorker is not destroyed here: this function runs inside the worker's own
+    // completion handler. proxyRequestToTarget() replaces it later, from the connector callback.
+    onCacheLookupFinished(nullptr);
+    return true;
+}
+
 void AbstractProxyHandler::sendTargetServerResponse(RequestResult requestResult)
 {
+    if (retryOnNewConnectionIfAppropriate(requestResult))
+        return;
+
     NX_VERBOSE(this, "Proxying response from the target server %1",
         m_targetHost.target.toString());
 

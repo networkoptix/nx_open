@@ -4,6 +4,7 @@
 
 #include <chrono>
 #include <memory>
+#include <optional>
 
 #include <stddef.h>
 
@@ -43,11 +44,23 @@ public:
      * Puts opened connection into the cache.
      * @param addr Address of connected peer and its TLS status.
      * @param socket Socket associated with an opened connection.
+     * @param idleDeadline Moment (on the nx::utils::monotonicTime() clock) after which the
+     *     connection must not be reused. It is meant for peers that close idle keep-alive
+     *     connections on their own after a known timeout, for example a server that sends
+     *     "Keep-Alive: timeout=5". Handing out such a connection close to that timeout is a race:
+     *     the request may reach the peer after it has closed the connection, and the request then
+     *     fails without a response. The caller computes the deadline with a safety margin
+     *     before the peer's timeout. Without a deadline, only the cache-wide expiration period
+     *     applies.
      */
-    void put(ConnectionInfo addr, std::unique_ptr<AbstractStreamSocket> socket);
+    void put(ConnectionInfo addr,
+        std::unique_ptr<AbstractStreamSocket> socket,
+        std::optional<std::chrono::steady_clock::time_point> idleDeadline = std::nullopt);
 
     /**
      * Gets an opened connection from the cache if exists.
+     * A connection whose idle deadline (see put()) has passed is closed and not returned, so
+     * the lookup reports a miss and the caller opens a new connection.
      * @param info Address of a peer and its TLS status.
      * @param handler Callback function that is called when the cache lookup completes.
      */

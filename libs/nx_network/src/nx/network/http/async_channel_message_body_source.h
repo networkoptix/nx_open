@@ -2,12 +2,14 @@
 
 #pragma once
 
+#include <chrono>
 #include <memory>
 #include <optional>
 
 #include <stdint.h>
 
 #include <nx/utils/log/log.h>
+#include <nx/utils/time.h>
 
 #include "abstract_msg_body_source.h"
 
@@ -76,6 +78,19 @@ public:
     }
 
     /**
+     * The moment (on the nx::utils::monotonicTime() clock) at which the last byte of the message
+     * body was read from the channel. Known only when a message body limit is set (that is, the
+     * size came from Content-Length) and the whole body has been read.
+     *
+     * A proxy uses it to estimate how long the sender has already been idle on this connection
+     * when it reuses the connection later.
+     */
+    std::optional<std::chrono::steady_clock::time_point> endOfBodyReceivedTime() const
+    {
+        return m_endOfBodyReceivedTime;
+    }
+
+    /**
      * Extracts source channel.
      */
     std::unique_ptr<AsyncChannel> takeChannel()
@@ -91,6 +106,7 @@ private:
         void(SystemError::ErrorCode, nx::Buffer)> m_completionHandler;
     std::optional<std::uint64_t> m_messageBodyLimit;
     std::uint64_t m_totalBytesSent = 0;
+    std::optional<std::chrono::steady_clock::time_point> m_endOfBodyReceivedTime;
 
     virtual void stopWhileInAioThread() override
     {
@@ -126,6 +142,8 @@ private:
             readBuffer.erase(*m_messageBodyLimit - m_totalBytesSent);
 
         m_totalBytesSent += readBuffer.size();
+        if (!m_endOfBodyReceivedTime && messageBodyTransferLimitHasBeenReached())
+            m_endOfBodyReceivedTime = nx::utils::monotonicTime();
 
         NX_VERBOSE(this, "Read another %1 bytes (errorCode %2). Total bytes read %3. "
             "Message body limit %4",
