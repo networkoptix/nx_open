@@ -238,7 +238,7 @@ void QnTCPConnectionProcessor::parseRequest()
     }
     d->protocol = d->request.requestLine.version.protocol;
     d->requestBody = d->request.messageBody.toByteArray();
-    if (d->owner)
+    if (d->owner && d->request.requestLine.url.path().toUtf8().size() <= kMaxRequestPathLength)
         d->owner->applyModToRequest(&d->request);
 
     if (!d->requestLogged)
@@ -696,8 +696,11 @@ bool QnTCPConnectionProcessor::readSingleRequest()
             d->protocol = d->request.requestLine.version.protocol;
             d->requestBody = d->httpStreamReader.fetchMessageBody().takeByteArray();
 
-            if (d->owner)
+            if (d->owner
+                && d->request.requestLine.url.path().toUtf8().size() <= kMaxRequestPathLength)
+            {
                 d->owner->applyModToRequest(&d->request);
+            }
 
             return true;
         }
