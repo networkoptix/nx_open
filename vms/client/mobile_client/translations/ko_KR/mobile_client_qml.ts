@@ -1067,6 +1067,14 @@
       <translation>리소스</translation>
     </message>
     <message>
+      <source>Hide Camera Names</source>
+      <translation type="unfinished">Hide Camera Names</translation>
+    </message>
+    <message>
+      <source>Show Camera Names</source>
+      <translation type="unfinished">Show Camera Names</translation>
+    </message>
+    <message>
       <source>Timeline</source>
       <translation type="unfinished">Timeline</translation>
     </message>
