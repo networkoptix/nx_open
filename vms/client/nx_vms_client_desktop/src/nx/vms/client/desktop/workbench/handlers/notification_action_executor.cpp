@@ -223,10 +223,12 @@ void NotificationActionExecutor::reinitializeCrossSystemNotificationsListener()
     if (systemContext()->featureAccess()->canUseCrossSiteNotifications())
     {
         m_listener = std::make_unique<CrossSystemNotificationsListener>();
+        // Calls still queued when the listener is removed are dropped together with it.
         connect(m_listener.get(),
             &CrossSystemNotificationsListener::notificationActionReceived,
-            this,
-            &NotificationActionExecutor::onNotificationActionReceived);
+            m_listener.get(),
+            [this](const auto& notificationAction, const QString& cloudSystemId)
+            { onNotificationActionReceived(notificationAction, cloudSystemId); });
     }
     else
     {
@@ -238,13 +240,6 @@ void NotificationActionExecutor::onNotificationActionReceived(
     const QSharedPointer<nx::vms::rules::NotificationActionBase>& notificationAction,
     const QString& cloudSystemId)
 {
-    // Notifications of the current site come from the rules engine through execute() with an
-    // empty cloudSystemId and must pass whether or not the listener exists. Notifications from
-    // the listener are queued from its network thread and may arrive after it has been removed:
-    // drop them.
-    if (!cloudSystemId.isEmpty() && !m_listener)
-        return;
-
     emit notificationActionReceived(notificationAction, cloudSystemId);
 
     if (notificationAction->state() == State::stopped)
