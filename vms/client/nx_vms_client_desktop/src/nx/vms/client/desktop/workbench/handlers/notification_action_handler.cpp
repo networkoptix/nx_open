@@ -92,10 +92,13 @@ bool hasAccessToSource(const SiteHealthMessage& message, const QnUserResourcePtr
     const auto context = user->systemContext();
     const auto resources = context->resourcePool()->getResourcesByIds(message.resourceIds);
 
+    Qn::Permissions requiredPermissions = Qn::ViewContentPermission;
+    if (isMessageIntercom(message.type))
+        requiredPermissions |= Qn::DeviceInputPermission; //< Needed to open the door.
+
     for (const auto& resource: resources)
     {
-        if (context->resourceAccessManager()->hasPermission(
-            user, resource, Qn::ViewContentPermission))
+        if (context->resourceAccessManager()->hasPermission(user, resource, requiredPermissions))
         {
             NX_VERBOSE(NX_SCOPE_TAG, "%1 has permission for the event from %2", user, resource);
             return true;
@@ -229,7 +232,8 @@ void NotificationActionHandler::onSystemHealthMessage(const SiteHealthMessage& m
         return;
     }
 
-    if (!hasAccessToSource(message, user))
+    // Removal messages close already shown events, so they must always be delivered.
+    if (message.active && !hasAccessToSource(message, user))
     {
         NX_VERBOSE(
             this, "User %1 has no access to the message source", user->getName());
