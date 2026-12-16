@@ -58,6 +58,10 @@ public:
         Handler<> handler,
         nx::utils::AsyncHandlerExecutor handlerExecutor = {}) override;
 
+    virtual int remove(const nx::vms::api::ResourceParamWithRefDataList& dataList,
+        Handler<> handler,
+        nx::utils::AsyncHandlerExecutor handlerExecutor = {}) override;
+
     // TODO: #vbreus Temporary implementation, remove as REST API request will be implemented.
     virtual int removeHardwareIdMapping(
         const nx::Uuid& resourceId,
@@ -205,6 +209,19 @@ int QnResourceManager<T>::remove(
         {
             handler(requestId, std::move(args)...);
         });
+    return requestId;
+}
+
+template<class T>
+int QnResourceManager<T>::remove(const nx::vms::api::ResourceParamWithRefDataList& dataList,
+    Handler<> handler,
+    nx::utils::AsyncHandlerExecutor handlerExecutor)
+{
+    const int requestId = generateRequestID();
+    processor().processUpdateAsync(ApiCommand::removeResourceParams,
+        dataList,
+        [requestId, handler = handlerExecutor.bind(std::move(handler))](auto&&... args) mutable
+        { handler(requestId, std::move(args)...); });
     return requestId;
 }
 

@@ -108,6 +108,10 @@ public:
         Handler<> handler,
         nx::utils::AsyncHandlerExecutor handlerExecutor = {}) = 0;
 
+    virtual int remove(const nx::vms::api::ResourceParamWithRefDataList& dataList,
+        Handler<> handler,
+        nx::utils::AsyncHandlerExecutor handlerExecutor = {}) = 0;
+
     virtual int removeHardwareIdMapping(
         const nx::Uuid& resourceId,
         Handler<> handler,
