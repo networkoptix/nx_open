@@ -15,7 +15,8 @@ public:
     QString getBaseDir() const;
     QString dataDir() const;
     QList<QDate> recordedMonth(const QString& cameraUniqueId) const;
-    void deleteUnusedFiles(const QList<QDate>& monthList, const QString& cameraUniqueId) const;
+    void deleteUnusedFiles(
+        const QList<QDate>& monthListToExclude, const QString& cameraUniqueId) const;
     static QList<QRegion> regionsFromFilter(const QString& filter, int channelCount);
 
 protected:

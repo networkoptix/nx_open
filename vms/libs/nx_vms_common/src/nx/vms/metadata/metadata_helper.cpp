@@ -83,11 +83,11 @@ void cleanupMetadataDir(const QString& _dirName)
 }
 
 void MetadataHelper::deleteUnusedFiles(
-    const QList<QDate>& monthList, const QString& cameraUniqueId) const
+    const QList<QDate>& monthListToExclude, const QString& cameraUniqueId) const
 {
     QList<QDate> existsData = recordedMonth(cameraUniqueId);
     for (const QDate& date : existsData) {
-        if (!monthList.contains(date))
+        if (!monthListToExclude.contains(date))
             cleanupMetadataDir(getDirByDateTime(date, cameraUniqueId));
     }
 }
