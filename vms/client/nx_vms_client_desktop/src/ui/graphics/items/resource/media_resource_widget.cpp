@@ -624,6 +624,11 @@ QnMediaResourceWidget::QnMediaResourceWidget(
             &QnVirtualCameraResource::audioEnabledChanged,
             this,
             updateButtonsAndAudioPlaybackState);
+
+        connect(d->camera.get(),
+            &QnVirtualCameraResource::mediaCapabilitiesChanged,
+            this,
+            updateButtonsAndAudioPlaybackState);
     }
     updateAudioPlaybackState();
 }
