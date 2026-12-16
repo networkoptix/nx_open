@@ -88,7 +88,7 @@ public:
     void removeTypeFromProcessed()
     {
         auto type = std::type_index(typeid(T));
-        m_typeRecursions.extract(type);
+        m_typeRecursions.erase(type);
     }
 
     void setOptionalDefaultSerialization(bool value)
