@@ -12,7 +12,7 @@ namespace nx::cloud::ceylondb::client {
 static constexpr auto kDefaultRequestTimeout = std::chrono::seconds(10);
 
 CeylonDBClient::CeylonDBClient(const nx::Url& url, int idleConnectionsLimit):
-    base_type(url, nx::network::ssl::kAcceptAnyCertificate, idleConnectionsLimit)
+    base_type(url, nx::network::ssl::kDefaultCertificateCheck, idleConnectionsLimit)
 {
     setRequestTimeout(kDefaultRequestTimeout);
 }
@@ -26,6 +26,11 @@ void CeylonDBClient::systemDeleted(
         nx::network::http::rest::substituteParameters(api::kSystemDeletedPath, {systemId}),
         {}, // query
         std::move(handler));
+}
+
+void CeylonDBClient::setCredentials(nx::network::http::Credentials credentials)
+{
+    httpClientOptions().setCredentials(credentials);
 }
 
 nx::network::http::ClientOptions& CeylonDBClient::httpClientOptions()

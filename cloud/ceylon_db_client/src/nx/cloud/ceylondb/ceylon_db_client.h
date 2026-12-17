@@ -21,6 +21,8 @@ public:
     virtual void systemDeleted(
         const std::string& systemId,
         nx::MoveOnlyFunc<void(db::api::ResultCode)> handler) = 0;
+
+    virtual void setCredentials(nx::network::http::Credentials credentials) = 0;
 };
 
 class NX_CEYLONDB_CLIENT_API CeylonDBClient:
@@ -35,6 +37,8 @@ public:
     void systemDeleted(
         const std::string& systemId,
         nx::MoveOnlyFunc<void(db::api::ResultCode)> handler) override;
+
+    void setCredentials(nx::network::http::Credentials credentials) override;
 
     nx::network::http::ClientOptions& httpClientOptions();
 };
