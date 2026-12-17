@@ -463,7 +463,7 @@
     <name>nx::vms::client::core::SingleSystemDescription</name>
     <message>
       <source>Unnamed Site</source>
-      <translation type="unfinished">Unnamed Site</translation>
+      <translation>Portal sem nome</translation>
     </message>
   </context>
   <context>

@@ -105,7 +105,7 @@
     <message numerus="yes">
       <source>Bytes</source>
       <comment>Numerus: Full suffix for displaying bytes</comment>
-      <translation type="unfinished">
+      <translation>
         <numerusform>Byte</numerusform>
         <numerusform>Bytes</numerusform>
       </translation>
@@ -113,7 +113,7 @@
     <message numerus="yes">
       <source>Kilobytes</source>
       <comment>Numerus: Full suffix for displaying kilobytes</comment>
-      <translation type="unfinished">
+      <translation>
         <numerusform>Kilobyte</numerusform>
         <numerusform>Kilobytes</numerusform>
       </translation>
@@ -121,7 +121,7 @@
     <message numerus="yes">
       <source>Megabytes</source>
       <comment>Numerus: Full suffix for displaying megabytes</comment>
-      <translation type="unfinished">
+      <translation>
         <numerusform>Megabyte</numerusform>
         <numerusform>Megabytes</numerusform>
       </translation>
@@ -129,7 +129,7 @@
     <message numerus="yes">
       <source>Gigabytes</source>
       <comment>Numerus: Full suffix for displaying gigabytes</comment>
-      <translation type="unfinished">
+      <translation>
         <numerusform>Gigabyte</numerusform>
         <numerusform>Gigabytes</numerusform>
       </translation>
@@ -137,7 +137,7 @@
     <message numerus="yes">
       <source>Terabytes</source>
       <comment>Numerus: Full suffix for displaying terabytes</comment>
-      <translation type="unfinished">
+      <translation>
         <numerusform>Terabyte</numerusform>
         <numerusform>Terabytes</numerusform>
       </translation>
@@ -145,7 +145,7 @@
     <message numerus="yes">
       <source>Petabytes</source>
       <comment>Numerus: Full suffix for displaying petabytes</comment>
-      <translation type="unfinished">
+      <translation>
         <numerusform>Petabyte</numerusform>
         <numerusform>Petabytes</numerusform>
       </translation>
@@ -223,22 +223,22 @@
     </message>
     <message numerus="yes">
       <source>%n of %1 devices</source>
-      <translation type="unfinished">
+      <translation>
         <numerusform>%n von %1 Gerät</numerusform>
-        <numerusform>%n of %1 devices</numerusform>
+        <numerusform>%n von %1 Geräten</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>%n of %1 cameras</source>
-      <translation type="unfinished">
-        <numerusform>%n of %1 cameras</numerusform>
+      <translation>
+        <numerusform>%n von %1 Kamera</numerusform>
         <numerusform>%n von %1 Kameras</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>%n of %1 I/O modules</source>
-      <translation type="unfinished">
-        <numerusform>%n of %1 I/O modules</numerusform>
+      <translation>
+        <numerusform>%n von %1 I/O-Modul</numerusform>
         <numerusform>%n von %1 I/O-Modulen</numerusform>
       </translation>
     </message>
@@ -277,9 +277,9 @@
     <message numerus="yes">
       <source>%1 does not support two-way audio</source>
       <comment>Numerus: %1 will be replaced by either camera name or string like &apos;1 of 2 devices&apos;</comment>
-      <translation type="unfinished">
-        <numerusform>%1 does not support two-way audio</numerusform>
-        <numerusform>%1 unterstützen kein Zweiwege-Audio</numerusform>
+      <translation>
+        <numerusform>%1 unterstützt keine Zwei-Wege-Audio-Funktion</numerusform>
+        <numerusform>%1 unterstützt keine Zwei-Wege-Audio-Funktion</numerusform>
       </translation>
     </message>
   </context>
@@ -515,8 +515,8 @@
     <message numerus="yes">
       <source>%1 have no input ports</source>
       <comment>Numerus: %1 will be replaced by either camera name or string like &apos;1 of 2 devices&apos;</comment>
-      <translation type="unfinished">
-        <numerusform>%1 have no input ports</numerusform>
+      <translation>
+        <numerusform>%1 hat keinen Input-Port</numerusform>
         <numerusform>%1 haben keinen Input-Port</numerusform>
       </translation>
     </message>
@@ -540,8 +540,8 @@
     <message numerus="yes">
       <source>%1 have no output relays</source>
       <comment>Numerus: %1 will be replaced by either camera name or string like &apos;1 of 2 devices&apos;</comment>
-      <translation type="unfinished">
-        <numerusform>%1 have no output relays</numerusform>
+      <translation>
+        <numerusform>%1 hat kein Ausgangsrelais</numerusform>
         <numerusform>%1 haben kein Ausgangsrelais</numerusform>
       </translation>
     </message>
@@ -944,9 +944,9 @@
     <name>QnRequiredAccessRightPolicy</name>
     <message numerus="yes">
       <source>%n groups</source>
-      <translation type="unfinished">
+      <translation>
+        <numerusform>%n Gruppe</numerusform>
         <numerusform>%n Gruppen</numerusform>
-        <numerusform>%n groups</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -964,9 +964,9 @@
     <message numerus="yes">
       <source>%n groups do not have %1 permission for some of selected cameras</source>
       <comment>%1 is the permission name</comment>
-      <translation type="unfinished">
+      <translation>
+        <numerusform>%n Gruppe hat keine %1 Berechtigung für einige der ausgewählten Kameras</numerusform>
         <numerusform>%n Gruppen haben keine %1 Berechtigung für einige der ausgewählten Kameras</numerusform>
-        <numerusform>%n groups do not have %1 permission for some of selected cameras</numerusform>
       </translation>
     </message>
     <message>
