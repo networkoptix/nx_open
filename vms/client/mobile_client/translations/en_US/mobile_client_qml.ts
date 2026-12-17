@@ -1130,6 +1130,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Hide Camera Names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show Camera Names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Timeline</source>
         <translation type="unfinished"></translation>
     </message>
