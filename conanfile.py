@@ -297,7 +297,9 @@ class NxOpenConan(ConanFile):
         if self.isWindows or self.isLinux:
             self.requires("vulkan-headers/1.3.290.0" "#6a0d12455e50dca266c79b88fda818b3")
             if self.settings.arch == "x86_64":
-                self.requires("cuda-toolkit/12.8.1" "#c7ad29ebf7dee647788882f1c2391116")
+                # Only the Analytics Server and the libtorch Vectorizer plugin use CUDA.
+                if self.haveAnalyticsServer or self.torchVectorizerPlugin:
+                    self.requires("cuda-toolkit/12.8.1" "#c7ad29ebf7dee647788882f1c2391116")
                 self.requires("libpq/15.5" "#21f4f264e8a3e8627735414ba856999b")
 
         if self.isLinux:
