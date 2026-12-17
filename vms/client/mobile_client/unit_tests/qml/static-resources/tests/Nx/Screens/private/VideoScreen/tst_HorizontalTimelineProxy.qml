@@ -148,6 +148,68 @@ TestCase
         thenPositionEarlierByPixels(50)
     }
 
+    // Scrubber mode.
+
+    function test_scrubberDragLeftSeeksLater()
+    {
+        givenProxy()
+        givenPositionSet(initialEndTimeMs - 6 * kHourMs)
+        givenScrubberMode()
+        whenDragged(-100)
+        thenPositionLater()
+        thenPositionAtScrubber()
+    }
+
+    function test_scrubberPositioningWhileScrolling()
+    {
+        givenProxy()
+        givenPositionSet(initialEndTimeMs - 6 * kHourMs)
+        givenScrubberMode()
+        whenDragStarted(-50)
+        thenPositioning(true)
+        whenDragFinished()
+        thenPositioning(false)
+    }
+
+    function test_scrubberScrollStopsAtLive()
+    {
+        givenProxy()
+        givenPositionSet(initialEndTimeMs - 6 * kHourMs)
+        givenScrubberMode()
+        whenDragged(-5000)
+        thenPositionAtLive()
+        thenPositionAtScrubberEventually()
+    }
+
+    function test_scrubberFlingStopsAtLimit()
+    {
+        givenProxy()
+        givenPositionSet(initialEndTimeMs - kHourMs)
+        givenScrubberMode()
+        whenFlung(-3000)
+        thenPositionAtLive()
+        thenPositioning(false, 500)
+    }
+
+    function test_scrubberPinchDoesNotSeek()
+    {
+        givenProxy()
+        givenPositionSet(initialEndTimeMs - 6 * kHourMs)
+        givenScrubberMode()
+        whenPinched(2)
+        thenPosition(initialPositionMs)
+        thenPositionAtScrubber()
+    }
+
+    function test_scrubberTapDoesNothing()
+    {
+        givenProxy()
+        givenPositionSet(initialEndTimeMs - 6 * kHourMs)
+        givenScrubberMode()
+        whenTappedAt(initialStartTimeMs + kHourMs)
+        thenPosition(initialPositionMs)
+    }
+
     // Given.
 
     // The proxy shows the timeline, which is hidden and as tall as the proxy is wide, as in the
@@ -198,6 +260,12 @@ TestCase
     function givenPositionSet(timeMs)
     {
         timeline.setPosition(timeMs)
+        recordInitialState()
+    }
+
+    function givenScrubberMode()
+    {
+        timeline.scrubberMode = true
         recordInitialState()
     }
 
@@ -265,6 +333,12 @@ TestCase
             .commit()
     }
 
+    function whenFlung(dx)
+    {
+        startDrag(Qt.point(150, proxy.height / 2), dx, /*stepDelayMs*/ 10)
+        mouseRelease(proxy, dragPoint.x, dragPoint.y)
+    }
+
     // Then.
 
     function thenProxyShowsTimelineWindow()
@@ -326,14 +400,35 @@ TestCase
         tryVerify(() => Math.abs(timeline.positionMs - expectedMs) <= 2 * pixelMs())
     }
 
-    function thenPositioning(expected)
+    function thenPositioning(expected, timeoutMs = 5000)
     {
-        tryCompare(timeline, "positioning", expected)
+        tryCompare(timeline, "positioning", expected, timeoutMs)
     }
 
     function thenGestureActive(expected)
     {
         tryCompare(proxy, "gestureActive", expected)
+    }
+
+    function thenPositionLater()
+    {
+        tryVerify(() => timeline.positionMs > initialPositionMs)
+    }
+
+    function thenPositionAtLive()
+    {
+        tryCompare(timeline, "positionAtLive", true)
+    }
+
+    // At `scrubberLocation` of the window from its latest end.
+    function thenPositionAtScrubber()
+    {
+        verify(Math.abs(scrubberOffset() - timeline.scrubberLocation) <= 0.001)
+    }
+
+    function thenPositionAtScrubberEventually()
+    {
+        tryVerify(() => Math.abs(scrubberOffset() - timeline.scrubberLocation) <= 0.001)
     }
 
     // Helpers.
@@ -364,6 +459,12 @@ TestCase
     {
         const timeScale = timeScaleItem()
         return timeScale.mapToItem(proxy, timeScale.timeToPosition(timeMs), timeScale.height / 2)
+    }
+
+    // From the window end to the position, as a fraction of the window.
+    function scrubberOffset()
+    {
+        return (timeline.endTimeMs - timeline.positionMs) / timeline.durationMs
     }
 
     function startDrag(point, dx, stepDelayMs)

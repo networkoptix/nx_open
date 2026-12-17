@@ -104,7 +104,7 @@ Item
         parent: layer.timeScale.parent
 
         color: ColorTheme.colors.mobileTimeline.timeMarker.background
-        visible: !layer.isOutside
+        visible: layer.visible && !layer.isOutside //< Reparented, so hidden along explicitly.
 
         y: layer.timeScale.y + controller.linePosition
         width: parent.width

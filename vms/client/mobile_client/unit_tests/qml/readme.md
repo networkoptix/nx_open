@@ -25,6 +25,10 @@ sets `windowContext.sessionManager` or `windowContext.mainSystemContext` to null
 `prepareMocks()`, which `ControlTestCase` calls before it creates the component, see
 `tst_Preview.qml`. What the C++ object does with the real one stays untested.
 
+Note: a C++ mock derived from the real type is taken where the real type is expected. Such mocks
+are registered in `Nx.Test` from `src/`: `ChunkProviderMock` is a `ChunkProvider` with the archive
+set by a test, `archiveStartMs`, instead of loaded for a camera, see `tst_DataTimeline.qml`.
+
 Note: `mainWindow` is a mock too, `MainWindowMock` from `Nx.Test`: main.qml is not loaded in the
 unit tests mode. `ControlTestCase` resets it before every test function and sets its `contentItem`
 to itself and its `width` and `height` to its own size. A test of a component which shows banners

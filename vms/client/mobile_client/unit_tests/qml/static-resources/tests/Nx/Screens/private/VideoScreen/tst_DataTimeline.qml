@@ -20,7 +20,8 @@ TestCase
     width: 400
     height: 400
 
-    readonly property real kMinuteMs: 60 * 1000
+    readonly property real kSecondMs: 1000
+    readonly property real kMinuteMs: 60 * kSecondMs
     readonly property real kHourMs: 60 * kMinuteMs
 
     // The directory of DataTimeline has no qmldir, so the component is loaded by URL, relative to
@@ -38,7 +39,7 @@ TestCase
 
     property point dragPoint
 
-    ChunkProvider
+    ChunkProviderMock
     {
         id: chunkProvider
     }
@@ -46,6 +47,7 @@ TestCase
     function init()
     {
         failOnWarning(/.?/)
+        chunkProvider.archiveStartMs = -1
     }
 
     // Window and position.
@@ -82,6 +84,14 @@ TestCase
         whenPositionSet(NxGlobals.syncNowMs() + kHourMs)
         thenPositionAtLive()
         thenPositionNearNow()
+    }
+
+    // As the player plays it.
+    function test_positionIsInWholeMilliseconds()
+    {
+        givenTimeline()
+        whenPositionSet(initialEndTimeMs - 30 * kMinuteMs + 0.6)
+        thenPosition(initialEndTimeMs - 30 * kMinuteMs + 1)
     }
 
     function test_positionMinusOneIsLive()
@@ -443,6 +453,218 @@ TestCase
         thenPositioning(true)
     }
 
+    // Scrubber mode.
+
+    function test_scrubberModePutsPositionAtScrubber()
+    {
+        givenTimeline()
+        givenPositionBeforeEnd(6 * kHourMs)
+        whenScrubberModeSet(true)
+        thenPosition(initialPositionMs)
+        thenPositionAtScrubber()
+    }
+
+    function test_scrubberLocationIsFractionFromTop()
+    {
+        givenTimeline()
+        givenPositionBeforeEnd(6 * kHourMs)
+        givenScrubberLocation(0.25)
+        whenScrubberModeSet(true)
+        thenPositionAtScrubber()
+    }
+
+    function test_scrubberWindowFollowsPosition()
+    {
+        givenTimeline()
+        givenPositionBeforeEnd(6 * kHourMs)
+        givenScrubberMode()
+        whenPositionChanged(10 * kMinuteMs)
+        thenPositionAtScrubber()
+    }
+
+    function test_scrubberWindowFollowsJumpInstantly()
+    {
+        givenTimeline()
+        givenPositionBeforeEnd(6 * kHourMs)
+        givenScrubberMode()
+        whenPositionSet(initialPositionMs - 3 * kHourMs)
+        thenPosition(initialPositionMs - 3 * kHourMs)
+        thenPositionAtScrubber()
+    }
+
+    function test_scrubberWindowFollowsLive()
+    {
+        givenTimeline()
+        givenPositionBeforeEnd(6 * kHourMs)
+        givenScrubberMode()
+        whenPositionMovedToLive()
+        thenPositionAtLive()
+        thenPositionAtScrubberEventually()
+    }
+
+    function test_scrubberDragDownSeeksLater()
+    {
+        givenTimeline()
+        givenPositionBeforeEnd(6 * kHourMs)
+        givenScrubberMode()
+        whenDragged(100)
+        thenPositionLater()
+        thenPositionAtScrubber()
+    }
+
+    // A drag computes the time from pixels.
+    function test_scrubberPositionIsInWholeMilliseconds()
+    {
+        givenTimeline()
+        givenPositionBeforeEnd(6 * kHourMs)
+        givenScrubberMode()
+        whenDragged(100)
+        thenPositionInWholeMilliseconds()
+    }
+
+    function test_scrubberPositioningWhileScrolling()
+    {
+        givenTimeline()
+        givenPositionBeforeEnd(6 * kHourMs)
+        givenScrubberMode()
+        whenDragStarted(50)
+        thenPositioning(true)
+        whenDragFinished()
+        thenPositioning(false)
+    }
+
+    function test_scrubberScrollStopsAtLive()
+    {
+        givenTimeline()
+        givenPositionBeforeEnd(6 * kHourMs)
+        givenScrubberMode()
+        whenDragged(5000)
+        thenPositionAtLive()
+        thenPositionAtScrubberEventually()
+    }
+
+    // The archive is shorter than the default window, so it starts later than the bottom bound.
+    function test_scrubberScrollStopsAtArchiveStart()
+    {
+        givenTimeline()
+        const archiveStartMs = initialEndTimeMs - 12 * kHourMs
+        givenArchiveStart(archiveStartMs)
+        givenPositionBeforeEnd(6 * kHourMs)
+        givenScrubberMode()
+        whenDragged(-5000)
+        thenPosition(archiveStartMs)
+        thenPositionAtScrubber()
+    }
+
+    function test_scrubberScrollStopsAtBottomBoundWithoutArchive()
+    {
+        givenTimeline()
+        givenPositionBeforeEnd(6 * kHourMs)
+        givenScrubberMode()
+        whenDragged(-5000)
+        thenPositionAtBottomBound()
+        thenPositionAtScrubber()
+    }
+
+    function test_scrubberFlingStopsAtLimit()
+    {
+        givenTimeline()
+        givenPositionBeforeEnd(kHourMs)
+        givenScrubberMode()
+        whenFlung(3000)
+        thenPositionAtLive()
+        thenPositioning(false, 500)
+    }
+
+    function test_scrubberZoomDoesNotSeek()
+    {
+        givenTimeline()
+        givenPositionBeforeEnd(6 * kHourMs)
+        givenScrubberMode()
+        whenZoomed(0.5)
+        thenPosition(initialPositionMs)
+        thenPositionAtScrubber()
+    }
+
+    // With an odd duration a position in whole milliseconds, as played, is half a millisecond off
+    // a whole window start.
+    function test_scrubberZoomWithOddDurationDoesNotSeek()
+    {
+        givenTimeline()
+        givenScrubberMode()
+        givenWindowDuration(kHourMs + 1) //< Odd duration.
+        givenPositionMovedTo(initialEndTimeMs - 6 * kHourMs)
+        whenZoomed(0.5)
+        thenPosition(initialPositionMs)
+        thenPositionAtScrubber()
+    }
+
+    // With an odd duration a position in whole milliseconds, as played, is half a millisecond off
+    // a whole window start.
+    function test_scrubberZeroScrollDoesNotSeek()
+    {
+        givenTimeline()
+        givenScrubberMode()
+        givenWindowDuration(kHourMs + 1) //< Odd duration.
+        givenPositionMovedTo(initialEndTimeMs - 6 * kHourMs)
+        whenWindowStartSet(timeline.startTimeMs)
+        thenPosition(initialPositionMs)
+    }
+
+    function test_scrubberPinchAtLiveStaysAtLive()
+    {
+        givenTimeline()
+        givenPositionBeforeEnd(6 * kHourMs)
+        givenScrubberMode()
+        givenZoomedTo(10 * kSecondMs)
+        givenScrubberAtLive()
+        whenPinched(2, /*stepDelayMs*/ 50)
+        thenPositionAtLive()
+    }
+
+    function test_scrubberTapDoesNothing()
+    {
+        givenTimeline()
+        givenPositionBeforeEnd(6 * kHourMs)
+        givenScrubberMode()
+        whenTappedAt(initialStartTimeMs + kHourMs)
+        thenPosition(initialPositionMs)
+        thenPositionAtScrubber()
+    }
+
+    function test_scrubberResizeKeepsPositionAtScrubber()
+    {
+        givenTimeline()
+        givenPositionBeforeEnd(6 * kHourMs)
+        givenScrubberMode()
+        givenZoomedTo(12 * kHourMs)
+        whenResized(300)
+        thenPosition(initialPositionMs)
+        thenPositionAtScrubber()
+    }
+
+    function test_scrubberCalendarSeeksToTimeAtScrubber()
+    {
+        givenTimeline()
+        givenPositionBeforeEnd(6 * kHourMs)
+        givenScrubberMode()
+        whenWindowSet(initialStartTimeMs + 2 * kHourMs, 6 * kHourMs)
+        thenDuration(6 * kHourMs)
+        thenPosition(initialStartTimeMs + 2 * kHourMs + 6 * kHourMs * 0.5)
+        thenPositionAtScrubber()
+    }
+
+    function test_leavingScrubberModeReturnsWindowBelowLive()
+    {
+        givenTimeline()
+        givenPositionBeforeEnd(6 * kHourMs)
+        givenScrubberMode()
+        givenScrubberAtLive()
+        whenScrubberModeSet(false)
+        thenWindowNotBeyondLive()
+        thenWindowAtLive()
+    }
+
     // Given.
 
     function givenTimeline()
@@ -502,6 +724,37 @@ TestCase
     function givenHeaderTapped()
     {
         whenHeaderTapped()
+    }
+
+    function givenScrubberLocation(location)
+    {
+        timeline.scrubberLocation = location
+    }
+
+    // Being recorded since then.
+    function givenArchiveStart(timeMs)
+    {
+        chunkProvider.archiveStartMs = timeMs
+    }
+
+    function givenScrubberMode()
+    {
+        timeline.scrubberMode = true
+        recordInitialState()
+    }
+
+    // In the scrubber mode the window also seeks to the time at the scrubber.
+    function givenWindowDuration(durationMs)
+    {
+        timeline.setWindow(timeline.startTimeMs, durationMs)
+        recordInitialState()
+    }
+
+    // As the timeline controller switches to live; waits until the window follows it, above live.
+    function givenScrubberAtLive()
+    {
+        whenPositionMovedToLive()
+        tryVerify(() => timeline.endTimeMs > NxGlobals.syncNowMs())
     }
 
     // When.
@@ -565,7 +818,7 @@ TestCase
     }
 
     // Vertically, centered at (50, 250).
-    function whenPinched(scale)
+    function whenPinched(scale, stepDelayMs = 0)
     {
         const centerX = 50
         const centerY = 250
@@ -579,6 +832,8 @@ TestCase
 
         for (let i = 1; i <= steps; ++i)
         {
+            wait(stepDelayMs)
+
             const distance = initialDistance * (1 + (scale - 1) * i / steps)
             sequence.move(0, timeline, centerX, centerY - distance)
                 .move(1, timeline, centerX, centerY + distance)
@@ -694,6 +949,30 @@ TestCase
             .commit()
     }
 
+    function whenScrubberModeSet(value)
+    {
+        timeline.scrubberMode = value
+    }
+
+    // As the timeline controller follows the playback.
+    function whenPositionChanged(deltaMs)
+    {
+        timeline.positionAtLive = false
+        timeline.positionMs += deltaMs
+    }
+
+    // As the timeline controller switches to live.
+    function whenPositionMovedToLive()
+    {
+        timeline.positionAtLive = true
+    }
+
+    function whenFlung(dy)
+    {
+        startDrag(Qt.point(50, 200), dy, /*stepDelayMs*/ 10)
+        mouseRelease(timeline, dragPoint.x, dragPoint.y)
+    }
+
     // Then.
 
     function thenDuration(durationMs)
@@ -774,6 +1053,11 @@ TestCase
         compare(timeline.contains(timeMs), expected)
     }
 
+    function thenPositionInWholeMilliseconds()
+    {
+        verify(Number.isInteger(timeline.positionMs))
+    }
+
     function thenPosition(timeMs)
     {
         tryCompare(timeline, "positionMs", timeMs)
@@ -821,14 +1105,40 @@ TestCase
         verify(Math.abs(newFraction - fraction) <= 0.001)
     }
 
-    function thenPositioning(expected)
+    function thenPositioning(expected, timeoutMs = 5000)
     {
-        tryCompare(timeline, "positioning", expected)
+        tryCompare(timeline, "positioning", expected, timeoutMs)
     }
 
     function thenGestureActive(expected)
     {
         tryCompare(timeline, "gestureActive", expected)
+    }
+
+    function thenPositionLater()
+    {
+        tryVerify(() => timeline.positionMs > initialPositionMs)
+    }
+
+    function thenPositionAtBottomBound()
+    {
+        tryCompare(timeline, "positionMs", timeline.bottomBoundMs)
+    }
+
+    // At `scrubberLocation` of the window from its end, which is at the top.
+    function thenPositionAtScrubber()
+    {
+        verify(Math.abs(scrubberOffset() - timeline.scrubberLocation) <= 0.001)
+    }
+
+    function thenPositionAtScrubberEventually()
+    {
+        tryVerify(() => Math.abs(scrubberOffset() - timeline.scrubberLocation) <= 0.001)
+    }
+
+    function thenWindowNotBeyondLive()
+    {
+        tryVerify(() => timeline.endTimeMs <= NxGlobals.syncNowMs())
     }
 
     // Helpers.
@@ -865,6 +1175,12 @@ TestCase
     function headerMiddleY()
     {
         return timeScaleItem().mapToItem(timeline, 0, 0).y / 2
+    }
+
+    // From the window end to the position, as a fraction of the window.
+    function scrubberOffset()
+    {
+        return (timeline.endTimeMs - timeline.positionMs) / timeline.durationMs
     }
 
     function startDrag(point, dy, stepDelayMs)

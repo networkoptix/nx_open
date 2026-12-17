@@ -249,7 +249,7 @@ Item
     Timer
     {
         id: userInactivityTimer
-        interval: 1500
+        interval: 4000
         repeat: false
 
         onTriggered: opacityController.setOverlayVisible(false)
@@ -660,9 +660,15 @@ Item
                 Layout.fillWidth: true
             }
 
+            // Takes the space left by the other controls, so they don't extend under the timeline.
             LayoutItemProxy
             {
-                Layout.preferredWidth: speedControl.implicitWidth
+                id: landscapeSpeedControlProxy
+
+                Layout.fillWidth: true
+                Layout.minimumWidth: 200
+                Layout.preferredWidth: 400
+                Layout.maximumWidth: 400
 
                 target: speedControl
                 // Keeps its place while hidden by a timeline press, so the timeline doesn't move.
@@ -937,7 +943,11 @@ Item
         margins: 2
         radius: 6
         expanded: true
-        expandedWidth: LayoutController.isPortrait ? portraitBottomControlsLayout.width : 400
+
+        expandedWidth: LayoutController.isPortrait
+            ? portraitBottomControlsLayout.width
+            : landscapeSpeedControlProxy.width
+
         displayCollapseButton: false
 
         forced1x: controller.playingLive

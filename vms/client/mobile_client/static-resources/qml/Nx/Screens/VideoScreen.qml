@@ -1277,6 +1277,8 @@ Page
 
             // Also in portrait, where only a view of it is shown: no object delegates needed.
             mode: LayoutController.fullscreen ? DataTimeline.Fullscreen : DataTimeline.Normal
+            scrubberMode: mode === DataTimeline.Fullscreen
+                || appContext.settings.forcedTimelineScrubber
 
             chunkProvider: cameraChunkProvider
             objectsType: modernVideoScreen.selectedObjectsType

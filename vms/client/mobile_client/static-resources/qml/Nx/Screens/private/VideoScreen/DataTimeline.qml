@@ -28,9 +28,16 @@ Rectangle
     property real positionMs: NxGlobals.syncNowMs()
     property bool positionAtLive: true //< Position marker is at live.
     readonly property bool positioning: timeMarkers.positioning || externalPositioning
+        || content.scrubbing
 
     // Whether the position is being dragged in another view of the timeline.
     property bool externalPositioning: false
+
+    // Whether the position is kept at `scrubberLocation` fraction of the time scale from its top:
+    // the window follows the position, and scrolling the window seeks. A scrubber marker is shown
+    // there instead of the time markers.
+    property bool scrubberMode: false
+    property real scrubberLocation: 0.5
 
     readonly property alias startTimeMs: timeScale.startTimeMs
     readonly property alias durationMs: timeScale.durationMs
@@ -82,6 +89,21 @@ Rectangle
         ? ColorTheme.colors.mobileTimeline.fullscreen.background
         : ColorTheme.colors.mobileTimeline.background
 
+    onScrubberModeChanged:
+    {
+        content.cancelAnimations()
+
+        if (scrubberMode)
+        {
+            windowAtLive = false
+            timeScale.startTimeMs = scrubber.windowStartMs
+        }
+        else
+        {
+            setWindowStart(timeScale.startTimeMs) //< Back into the normal bounds.
+        }
+    }
+
     // Whether the current window contains the specified time.
     function contains(timeMs)
     {
@@ -112,6 +134,8 @@ Rectangle
 
     // Change current position and, if it's outside of the window, perform animated scroll to align
     // the center of the window with the new position. -1 means live, as does any time from now on.
+    // Doesn't scroll in the scrubber mode: there the window follows any position change by
+    // itself. The position is in whole milliseconds, as the player plays it.
     function setPosition(timeMs)
     {
         const nowMs = NxGlobals.syncNowMs()
@@ -123,10 +147,10 @@ Rectangle
         else
         {
             positionAtLive = false
-            positionMs = timeMs
+            positionMs = Math.round(timeMs)
         }
 
-        if (!contains(positionMs))
+        if (!scrubberMode && !contains(positionMs))
             scrollTo(positionAtLive ? -1 : positionMs)
     }
 
@@ -135,6 +159,14 @@ Rectangle
     {
         const nowMs = NxGlobals.syncNowMs()
         content.cancelAnimations()
+
+        if (scrubberMode)
+        {
+            timeScale.durationMs = MathUtils.bound(
+                timeline.minimumDurationMs, newDurationMs, nowMs - timeline.bottomBoundMs)
+            content.scrubTo(newStartTimeMs + scrubber.offsetMs) //< The time at the scrubber.
+            return
+        }
 
         newStartTimeMs = Math.max(newStartTimeMs, timeline.bottomBoundMs)
         newDurationMs = Math.max(newDurationMs, timeline.minimumDurationMs)
@@ -160,6 +192,9 @@ Rectangle
     // the closest edge of the window with the current position.
     function followPosition()
     {
+        if (scrubberMode)
+            return //< The window follows the position by itself.
+
         if (positionAtLive)
         {
             windowAtLive = true
@@ -176,31 +211,39 @@ Rectangle
     }
 
     // Perform instant scroll to start the window at the specified time, bounded by the bottom
-    // bound and live. Stops the animated scroll and zoom.
-    function setWindowStart(timeMs)
+    // bound and live. Stops the animated scroll and zoom. Returns true if the window starts at the
+    // specified time, false if the start was bounded.
+    function setWindowStart(newStartTimeMs)
     {
         content.cancelWindowAnimations()
-        content.setWindowStart(timeMs)
+        return content.setWindowStart(newStartTimeMs)
     }
 
     // Perform instant zoom by the specified factor around the pivot time, which keeps its place in
     // the window. The default pivot is the current position if it is within the window. Otherwise
-    // the zoom is performed at live if the window is at live, or around its center. The animated
-    // scroll and zoom go on, e.g. through a resize.
+    // the zoom is performed at live if the window is at live, or around its center. In the
+    // scrubber mode the zoom is around the position, which is kept. The animated scroll and zoom
+    // go on, e.g. through a resize.
     function zoom(factor, pivotMs)
     {
         if (factor <= 0.001)
             return
+
+        const nowMs = NxGlobals.syncNowMs()
+        const newDurationMs = Math.max(timeline.minimumDurationMs,
+            Math.min(nowMs - timeline.bottomBoundMs, timeScale.durationMs * factor))
+
+        if (timeline.scrubberMode)
+        {
+            timeScale.durationMs = newDurationMs //< The window follows, without a seek.
+            return
+        }
 
         if (pivotMs === undefined && !timeline.positionAtLive
             && timeline.contains(timeline.positionMs))
         {
             pivotMs = timeline.positionMs
         }
-
-        const nowMs = NxGlobals.syncNowMs()
-        const newDurationMs = Math.max(timeline.minimumDurationMs,
-            Math.min(nowMs - timeline.bottomBoundMs, timeScale.durationMs * factor))
 
         if (pivotMs === undefined && timeline.windowAtLive)
         {
@@ -276,6 +319,12 @@ Rectangle
         anchors.topMargin: timeline.mode === DataTimeline.Fullscreen ? 0 : header.height
         anchors.fill: timeline
 
+        // Whether the window is scrolled in the scrubber mode, so the position follows it.
+        // Measuring while dragged, so it doesn't drop for a moment when a drag turns into a fling.
+        readonly property bool scrubbing: timeline.scrubberMode
+            && (dragHandler.active || pinchHandler.active
+                || kineticScroll.state !== KineticAnimation.Stopped)
+
         function cancelAnimations()
         {
             kineticScroll.stop()
@@ -290,13 +339,37 @@ Rectangle
             animatedZoom.stop()
         }
 
-        // As `timeline.setWindowStart()`, but the animated scroll and zoom go on.
-        function setWindowStart(timeMs)
+        // As `timeline.setWindowStart()`, but the animated scroll and zoom go on. In the scrubber
+        // mode seeks by the shift of the window start instead, and stops the fling at the limits.
+        function setWindowStart(newStartTimeMs)
         {
-            timeline.windowAtLive = timeMs + timeScale.durationMs >= NxGlobals.syncNowMs()
+            if (timeline.scrubberMode)
+            {
+                // Not stopped from inside of its own position change.
+                const unbounded = scrubTo(
+                    timeline.positionMs + newStartTimeMs - timeScale.startTimeMs)
+                if (!unbounded && kineticScroll.state === KineticAnimation.Running)
+                    Qt.callLater(() => kineticScroll.stop())
+
+                return unbounded
+            }
+
+            timeline.windowAtLive = newStartTimeMs + timeScale.durationMs >= NxGlobals.syncNowMs()
 
             timeScale.startTimeMs = MathUtils.bound(timeline.bottomBoundMs,
-                timeMs, objects.topBoundMs - timeScale.durationMs)
+                newStartTimeMs, objects.topBoundMs - timeScale.durationMs)
+
+            return timeScale.startTimeMs === Math.round(newStartTimeMs)
+        }
+
+        // In the scrubber mode, seeks to the specified time, as bounded by the scrubber; the
+        // window follows. Returns true if the position is the specified time, false if it was
+        // bounded.
+        function scrubTo(timeMs)
+        {
+            const target = scrubber.seekTarget(timeMs)
+            timeline.setPosition(target.atLive ? -1 : target.timeMs)
+            return target.unbounded
         }
 
         // Scale with ticks and labels.
@@ -669,6 +742,41 @@ Rectangle
             enabled: timeline.objectsType === Timeline.ObjectsLoader.ObjectsType.analytics
         }
 
+        Timeline.ScrubberController
+        {
+            id: scrubber
+
+            positionMs: timeline.positionMs
+            positionAtLive: timeline.positionAtLive
+            durationMs: timeScale.durationMs
+            millisecondsPerPixel: timeScale.millisecondsPerPixel
+            location: timeline.scrubberLocation
+            archiveStartMs: timeline.chunkProvider?.bottomBound ?? -1
+            bottomBoundMs: timeline.bottomBoundMs
+        }
+
+        // In the scrubber mode the window follows the position.
+        Connections
+        {
+            target: scrubber
+            enabled: timeline.scrubberMode
+
+            function onWindowStartMsChanged()
+            {
+                timeScale.startTimeMs = scrubber.windowStartMs
+            }
+        }
+
+        Timeline.ScrubberMarker
+        {
+            y: timeScale.y + timeline.scrubberLocation * timeScale.height
+            z: 1
+            width: content.width
+            height: 1
+
+            visible: timeline.scrubberMode
+        }
+
         // Scrolls the timeline when a time marker is dragged close to the edges.
         Timeline.EdgeScroller
         {
@@ -692,8 +800,8 @@ Rectangle
             acceptedButtons: Qt.LeftButton
 
             // Time markers are delivered the press first, so this handler doesn't take presses on
-            // them.
-            enabled: timeline.interactive && !timeMarkers.pressed
+            // them. Taps do nothing in the scrubber mode.
+            enabled: timeline.interactive && !timeMarkers.pressed && !timeline.scrubberMode
 
             onTapped: (point) =>
             {
@@ -854,6 +962,7 @@ Rectangle
         anchors.fill: timeline
 
         timeScale: timeScale
+        visible: !timeline.scrubberMode
 
         positionMs: timeline.positionMs
         positionAtLive: timeline.positionAtLive
@@ -861,7 +970,7 @@ Rectangle
 
         // Not while a gesture is already in progress on the timeline.
         interactive: timeline.interactive && !tapHandler.pressed && !dragHandler.active
-            && !pinchHandler.active
+            && !pinchHandler.active && !timeline.scrubberMode
 
         pullInEnabled: timeline.pullInEnabled
         pullInThreshold: timeline.pullInThreshold
@@ -919,8 +1028,8 @@ Rectangle
 
             if (initialZoomApplied)
             {
-                if (timeScale.startTimeMs >= d.bottomBoundMs)
-                    return
+                if (timeline.scrubberMode || timeScale.startTimeMs >= d.bottomBoundMs)
+                    return //< In the scrubber mode the window follows the position.
 
                 timeScale.startTimeMs = d.bottomBoundMs
                 timeScale.durationMs = Math.min(timeScale.durationMs, nowMs - d.bottomBoundMs)
@@ -941,6 +1050,9 @@ Rectangle
             if (archiveDurationMs > timeline.defaultDurationMs)
             {
                 timeScale.durationMs = archiveDurationMs
+                if (timeline.scrubberMode)
+                    return //< The window follows the position.
+
                 timeScale.startTimeMs = archiveStartMs
                 timeline.windowAtLive = true
             }
