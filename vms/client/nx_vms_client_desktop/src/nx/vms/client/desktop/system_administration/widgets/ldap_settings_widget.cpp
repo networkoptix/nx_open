@@ -14,14 +14,12 @@
 
 #include <api/server_rest_connection.h>
 #include <core/resource/user_resource.h>
-#include <core/resource_access/resource_access_manager.h>
 #include <core/resource_management/resource_pool.h>
 #include <nx/utils/guarded_callback.h>
 #include <nx/vms/api/data/ldap.h>
 #include <nx/vms/client/core/network/remote_connection.h>
 #include <nx/vms/client/core/utils/log_strings_format.h>
 #include <nx/vms/client/core/watchers/server_time_watcher.h>
-#include <nx/vms/client/core/watchers/user_watcher.h>
 #include <nx/vms/client/desktop/application_context.h>
 #include <nx/vms/client/desktop/common/dialogs/qml_dialog_with_state.h>
 #include <nx/vms/client/desktop/help/help_topic.h>
@@ -340,15 +338,6 @@ struct LdapSettingsWidget::Private
                 return group.type == nx::vms::api::UserType::ldap
                     && group.id != nx::vms::api::kDefaultLdapGroupId;
             });
-    }
-
-    bool isAdmin() const
-    {
-        const auto systemContext = q->systemContext();
-
-        return systemContext
-            && systemContext->resourceAccessManager()->hasPowerUserPermissions(
-                systemContext->userWatcher()->user());
     }
 };
 
