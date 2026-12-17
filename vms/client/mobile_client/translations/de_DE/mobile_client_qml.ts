@@ -1130,6 +1130,14 @@
       <translation>Ressourcen</translation>
     </message>
     <message>
+      <source>Hide Camera Names</source>
+      <translation>Kameranamen ausblenden</translation>
+    </message>
+    <message>
+      <source>Show Camera Names</source>
+      <translation>Kameranamen anzeigen</translation>
+    </message>
+    <message>
       <source>Timeline</source>
       <translation>Timeline</translation>
     </message>

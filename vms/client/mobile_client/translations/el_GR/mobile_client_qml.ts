@@ -1130,6 +1130,14 @@
       <translation>Πόροι</translation>
     </message>
     <message>
+      <source>Hide Camera Names</source>
+      <translation>Απόκρυψη ονομάτων κάμερας</translation>
+    </message>
+    <message>
+      <source>Show Camera Names</source>
+      <translation>Εμφάνιση ονομάτων κάμερας</translation>
+    </message>
+    <message>
       <source>Timeline</source>
       <translation>Χρονολόγιο</translation>
     </message>

@@ -1129,6 +1129,14 @@
       <translation>リソース</translation>
     </message>
     <message>
+      <source>Hide Camera Names</source>
+      <translation>カメラ名を非表示</translation>
+    </message>
+    <message>
+      <source>Show Camera Names</source>
+      <translation>カメラ名を表示</translation>
+    </message>
+    <message>
       <source>Timeline</source>
       <translation>タイムライン</translation>
     </message>

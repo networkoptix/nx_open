@@ -1130,6 +1130,14 @@
       <translation>Resurser</translation>
     </message>
     <message>
+      <source>Hide Camera Names</source>
+      <translation>Dölj kameranamn</translation>
+    </message>
+    <message>
+      <source>Show Camera Names</source>
+      <translation>Visa kameranamn</translation>
+    </message>
+    <message>
       <source>Timeline</source>
       <translation>Tidslinje</translation>
     </message>
