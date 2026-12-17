@@ -1068,11 +1068,11 @@
     </message>
     <message>
       <source>Hide Camera Names</source>
-      <translation type="unfinished">Hide Camera Names</translation>
+      <translation>カメラ名を非表示</translation>
     </message>
     <message>
       <source>Show Camera Names</source>
-      <translation type="unfinished">Show Camera Names</translation>
+      <translation>カメラ名を表示</translation>
     </message>
     <message>
       <source>Timeline</source>

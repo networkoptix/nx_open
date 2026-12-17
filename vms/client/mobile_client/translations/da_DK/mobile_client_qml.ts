@@ -1069,11 +1069,11 @@
     </message>
     <message>
       <source>Hide Camera Names</source>
-      <translation type="unfinished">Hide Camera Names</translation>
+      <translation>Skjul kameranavne</translation>
     </message>
     <message>
       <source>Show Camera Names</source>
-      <translation type="unfinished">Show Camera Names</translation>
+      <translation>Vis kameranavne</translation>
     </message>
     <message>
       <source>Timeline</source>
