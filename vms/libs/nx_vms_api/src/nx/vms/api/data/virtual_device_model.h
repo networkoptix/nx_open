@@ -173,9 +173,9 @@ struct NX_VMS_API VirtualDeviceArchiveUploadItem
      */
     double sizeB{};
 
-    /**%apidoc:base64
-     * MD5 checksum of the full file content, base64-encoded.
-     * %example 0
+    /**%apidoc
+     * MD5 checksum of the full file content, encoded in base64url or base64.
+     * %example z80ghJXVZe9m59_5-Ydk2g
      */
     std::string md5{};
 
