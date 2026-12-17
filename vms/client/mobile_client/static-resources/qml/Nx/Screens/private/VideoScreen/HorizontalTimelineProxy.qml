@@ -92,6 +92,7 @@ Rectangle
         anchors.fill: proxy
 
         timeScale: timeScale
+        visible: !proxy.timeline.scrubberMode
 
         positionMs: proxy.timeline.positionMs
         positionAtLive: proxy.timeline.positionAtLive
@@ -99,7 +100,7 @@ Rectangle
 
         // Not while a gesture is already in progress on the proxy.
         interactive: proxy.interactive && !tapHandler.pressed && !dragHandler.active
-            && !pinchHandler.active
+            && !pinchHandler.active && !proxy.timeline.scrubberMode
 
         pullInEnabled: proxy.timeline.pullInEnabled
         pullInThreshold: proxy.timeline.pullInThreshold
@@ -119,14 +120,27 @@ Rectangle
             proxy.timeline.scrollTo(timeMs)
     }
 
-    // The timeline must know it's being positioned, e.g. to show the preview meanwhile.
+    // The timeline must know it's being positioned, e.g. to show the preview meanwhile: by the
+    // time marker, or by scrolling in the scrubber mode. The fling is measuring while dragged, so
+    // it doesn't drop for a moment when a drag turns into a fling.
     Binding
     {
         target: proxy.timeline
         property: "externalPositioning"
         value: true
-        when: timeMarkers.positioning
+        when: timeMarkers.positioning || (proxy.timeline.scrubberMode
+            && (dragHandler.active || pinchHandler.active
+                || kineticScroll.state !== KineticAnimation.Stopped))
         restoreMode: Binding.RestoreValue
+    }
+
+    Timeline.ScrubberMarker
+    {
+        x: timeScale.x + (1 - proxy.timeline.scrubberLocation) * timeScale.width
+        width: 1
+        height: proxy.height
+
+        visible: proxy.timeline.scrubberMode
     }
 
     // Scrolls the timeline when the time marker is dragged close to the proxy edges.
@@ -152,8 +166,8 @@ Rectangle
         acceptedButtons: Qt.LeftButton
 
         // Time markers are delivered the press first, so this handler doesn't take presses on
-        // them.
-        enabled: proxy.interactive && !timeMarkers.pressed
+        // them. Taps do nothing in the scrubber mode.
+        enabled: proxy.interactive && !timeMarkers.pressed && !proxy.timeline.scrubberMode
 
         onTapped: (point) =>
         {
@@ -180,8 +194,16 @@ Rectangle
 
         function updatePosition(x)
         {
-            proxy.timeline.setWindowStart(dragStartTimeMs - proxy.millisecondsPerPixel
-                * (x - kineticScroll.startPosition.x))
+            const unbounded = proxy.timeline.setWindowStart(dragStartTimeMs
+                - proxy.millisecondsPerPixel * (x - kineticScroll.startPosition.x))
+
+            // In the scrubber mode the fling stops at the limits of the position. Not stopped
+            // from inside of its own position change.
+            if (!unbounded && proxy.timeline.scrubberMode
+                && kineticScroll.state === KineticAnimation.Running)
+            {
+                Qt.callLater(() => kineticScroll.stop())
+            }
         }
 
         onActiveChanged:

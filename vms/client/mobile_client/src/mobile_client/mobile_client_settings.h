@@ -70,6 +70,7 @@ public:
         ResourcesPanelVisible,
 
         LeftHandedMode,
+        ForcedTimelineScrubber,
 
         SidePanelWidth,
         ContentAreaMinWidth,
@@ -187,6 +188,9 @@ private:
             bool,
             leftHandedMode, setLeftHandedMode,
             LeftHandedMode, false)
+
+        QN_DECLARE_RW_PROPERTY(
+            bool, forcedTimelineScrubber, setForcedTimelineScrubber, ForcedTimelineScrubber, false)
 
         QN_DECLARE_RW_PROPERTY(
             QString,

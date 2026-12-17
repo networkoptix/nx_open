@@ -43,6 +43,22 @@ BaseSettingsPage
 
     LabeledSwitch
     {
+        id: fixedPlaybackMarkerSwitch
+
+        width: parent.width
+        text: qsTr("Fixed Playback Marker")
+        extraText: qsTr("Keep the marker in the center and scroll the timeline")
+
+        checkState: appContext.settings.forcedTimelineScrubber
+            ? Qt.Checked
+            : Qt.Unchecked
+
+        onCheckStateChanged:
+            appContext.settings.forcedTimelineScrubber = checkState != Qt.Unchecked
+    }
+
+    LabeledSwitch
+    {
         width: parent.width
 
         visible: appContext.settings.iniConfigValue("enableTutorials")
