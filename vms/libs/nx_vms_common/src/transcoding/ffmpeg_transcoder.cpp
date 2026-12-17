@@ -68,7 +68,8 @@ bool QnFfmpegTranscoder::setVideoCodec(AVCodecID codec,
             break;
         case TM_FfmpegTranscode:
             m_mediaTranscoder.setVideoCodec(codec, quality, sourceResolition, resolution, params);
-            break;
+            // Checked here, as at the first frame the response is already sent.
+            return m_mediaTranscoder.videoTranscoder()->prepare();
         default:
             NX_ERROR(this, "Unknown transcoding method.");
             return false;

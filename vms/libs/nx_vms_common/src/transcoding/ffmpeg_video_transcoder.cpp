@@ -32,6 +32,10 @@ namespace {
 const static qint64 OPTIMIZATION_BEGIN_FRAME = 10;
 const static qint64 OPTIMIZATION_MOVING_AVERAGE_RATE = 90;
 static const int kMaxDroppedFrames = 5;
+// The smallest frame size supported by SVT-AV1 is 64x64, OpenH264 - 16x16, VAAPI - 32x32.
+// Also, hardware decoders are only required to take 144x144 and up, smaller resolutions are
+// risky: https://source.android.com/docs/compatibility/17/android-17-cdd (5.1.7 / [C-5-1])
+constexpr int kMinFrameSize = 64;
 constexpr AVRational kMicroseconds{1, 1'000'000};
 
 }
@@ -152,7 +156,25 @@ bool QnFfmpegVideoTranscoder::prepareFilters(
     m_targetResolution = m_filters->apply(m_sourceResolution);
     NX_DEBUG(this, "Prepare transcoding, output resolution: %1, source resolution: %2",
         m_targetResolution, m_sourceResolution);
+    if (isOutputTooSmall())
+    {
+        NX_WARNING(
+            this, "Output resolution %1 is below %2 pixels", m_targetResolution, kMinFrameSize);
+        m_filters->reset();
+        return false;
+    }
     return true;
+}
+
+bool QnFfmpegVideoTranscoder::isOutputTooSmall() const
+{
+    const QSize& size = m_targetResolution;
+    return size.isValid() && (size.width() < kMinFrameSize || size.height() < kMinFrameSize);
+}
+
+bool QnFfmpegVideoTranscoder::prepare()
+{
+    return !m_config.sourceResolution.isValid() || prepareFilters(m_config.targetCodecId, nullptr);
 }
 
 bool QnFfmpegVideoTranscoder::open(const QnConstCompressedVideoDataPtr& video)

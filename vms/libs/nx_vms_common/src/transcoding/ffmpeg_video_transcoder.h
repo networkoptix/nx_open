@@ -64,6 +64,9 @@ public:
     void setFilterChain(nx::core::transcoding::FilterChainPtr filters);
 
     virtual int transcodePacket(const QnConstAbstractMediaDataPtr& media, QnAbstractMediaDataPtr* const result) override;
+    // Fails if the output resolution, when known before the first frame, cannot be encoded.
+    bool prepare();
+    bool isOutputTooSmall() const;
     virtual bool open(const QnConstCompressedVideoDataPtr& video);
     void close();
     AVCodecContext* getCodecContext();

@@ -38,6 +38,7 @@ public:
     ~QnFfmpegTranscoder();
 
     FfmpegMuxer& muxer() { return m_muxer; };
+    QnFfmpegVideoTranscoder* videoTranscoder() { return m_mediaTranscoder.videoTranscoder(); }
     const FfmpegMuxer& muxer() const { return m_muxer; };
     /*
     * Prepare to transcode. If 'direct stream copy' is used, function got not empty video and audio data

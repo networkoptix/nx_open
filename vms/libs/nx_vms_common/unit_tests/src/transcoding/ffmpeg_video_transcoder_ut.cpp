@@ -152,6 +152,28 @@ TEST(FfmpegVideoTranscoder, ResolutionTest)
     }
 }
 
+TEST(FfmpegVideoTranscoder, MinResolution)
+{
+    const auto zoomed = [](double size)
+    {
+        QnFfmpegVideoTranscoder::Config config;
+        config.targetCodecId = AV_CODEC_ID_H264;
+        config.sourceResolution = QSize(1920, 1080);
+        auto result = std::make_unique<QnFfmpegVideoTranscoder>(config, nullptr);
+        nx::core::transcoding::Settings settings;
+        settings.zoomWindow = QRectF(0.5, 0.5, size, size);
+        result->setFilterChain(std::make_unique<nx::core::transcoding::FilterChain>(settings));
+        return result;
+    };
+
+    EXPECT_TRUE(zoomed(0.1)->prepare());
+
+    const auto tooSmall = zoomed(0.05);
+    EXPECT_FALSE(tooSmall->prepare());
+    EXPECT_TRUE(tooSmall->isOutputTooSmall());
+    EXPECT_FALSE(tooSmall->open(getVideoData()));
+}
+
 std::unique_ptr<QnFfmpegVideoTranscoder> createTranscoder(
     const QnConstCompressedVideoDataPtr& videoData)
 {
