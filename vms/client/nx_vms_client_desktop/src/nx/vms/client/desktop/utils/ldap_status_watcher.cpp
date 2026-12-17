@@ -5,6 +5,7 @@
 #include <api/server_rest_connection.h>
 #include <nx/utils/guarded_callback.h>
 #include <nx/utils/log/log.h>
+#include <nx/vms/client/core/access/access_controller.h>
 #include <nx/vms/client/core/utils/log_strings_format.h>
 #include <nx/vms/client/desktop/system_context.h>
 #include <nx/vms/common/system_settings.h>
@@ -21,26 +22,33 @@ LdapStatusWatcher::LdapStatusWatcher(SystemContext* systemContext, QObject* pare
     QObject(parent),
     SystemContextAware(systemContext)
 {
-    const auto enableTimerWhenLdapIsConfigured =
-        [this]()
-        {
-            const auto ldap = this->systemContext()->globalSettings()->ldap();
-            const bool hasConfig = !ldap.uri.isEmpty() || !ldap.adminDn.isEmpty()
-                || !ldap.filters.empty();
+    const auto updateRefreshTimer = [this]()
+    {
+        const auto ldap = this->systemContext()->globalSettings()->ldap();
+        const bool hasConfig =
+            !ldap.uri.isEmpty() || !ldap.adminDn.isEmpty() || !ldap.filters.empty();
 
-            if (hasConfig)
-                m_refreshTimer.start();
-            else
-                m_refreshTimer.stop();
-        };
+        // LDAP status API requires Power User permissions.
+        if (hasConfig && accessController()->hasPowerUserPermissions())
+            m_refreshTimer.start();
+        else
+            m_refreshTimer.stop();
+    };
 
     m_refreshTimer.setInterval(kLdapStatusRefreshInterval);
     connect(&m_refreshTimer, &QTimer::timeout, this, &LdapStatusWatcher::refresh);
 
-    connect(systemContext->globalSettings(), &common::SystemSettings::ldapSettingsChanged, this,
-        enableTimerWhenLdapIsConfigured);
+    connect(systemContext->globalSettings(),
+        &common::SystemSettings::ldapSettingsChanged,
+        this,
+        updateRefreshTimer);
 
-    enableTimerWhenLdapIsConfigured();
+    connect(accessController(),
+        &core::AccessController::administrativePermissionsChanged,
+        this,
+        updateRefreshTimer);
+
+    updateRefreshTimer();
 }
 
 LdapStatusWatcher::~LdapStatusWatcher()
@@ -75,6 +83,13 @@ void LdapStatusWatcher::refresh()
     {
         NX_VERBOSE(this, "Client is not connected to any system.");
         setStatus({});
+        emit refreshFinished();
+        return;
+    }
+
+    if (!accessController()->hasPowerUserPermissions())
+    {
+        NX_VERBOSE(this, "Power User permissions are required. Skipping the request.");
         emit refreshFinished();
         return;
     }
