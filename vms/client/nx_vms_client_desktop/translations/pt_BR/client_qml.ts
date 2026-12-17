@@ -1465,7 +1465,7 @@ Select an Integration to begin configuring its parameters.</translation>
     </message>
     <message>
       <source>Advanced Settings</source>
-      <translation type="unfinished">Advanced Settings</translation>
+      <translation>Configurações avançadas</translation>
     </message>
     <message>
       <source>Disconnect</source>
@@ -2919,7 +2919,7 @@ Press Alt + Click to follow object</translation>
     </message>
     <message>
       <source>Access</source>
-      <translation type="unfinished">Access</translation>
+      <translation>Acesso</translation>
     </message>
     <message>
       <source>Regular user with credentials</source>
@@ -3098,7 +3098,7 @@ Press Alt + Click to follow object</translation>
     </message>
     <message>
       <source>All Sites</source>
-      <translation type="unfinished">All Sites</translation>
+      <translation>Todos os portais</translation>
     </message>
   </context>
   <context>

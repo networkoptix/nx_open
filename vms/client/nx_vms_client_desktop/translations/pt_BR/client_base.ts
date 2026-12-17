@@ -987,7 +987,7 @@
     </message>
     <message>
       <source>Integration...</source>
-      <translation type="unfinished">Integration...</translation>
+      <translation>Integração...</translation>
     </message>
     <message>
       <source>New Integration...</source>
@@ -6496,7 +6496,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>Edit Settings.</source>
-      <translation type="unfinished">Edit Settings.</translation>
+      <translation>Editar Configurações.</translation>
     </message>
     <message>
       <source>Play Audio</source>
@@ -7161,7 +7161,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>Color</source>
-      <translation type="unfinished">Color</translation>
+      <translation>Cor</translation>
     </message>
     <message>
       <source>Pointed</source>
@@ -10316,7 +10316,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Edit Integration</source>
-      <translation type="unfinished">Edit Integration</translation>
+      <translation>Editar integração</translation>
     </message>
     <message>
       <source>New Proxied Integration</source>
@@ -10524,7 +10524,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Shut down</source>
-      <translation type="unfinished">Shut down</translation>
+      <translation>Desligar</translation>
     </message>
   </context>
   <context>
@@ -12048,7 +12048,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>Integration</source>
-      <translation type="unfinished">Integration</translation>
+      <translation>Integração</translation>
     </message>
     <message>
       <source>Web Page</source>
