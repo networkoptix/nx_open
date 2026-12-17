@@ -21,6 +21,75 @@ namespace {
 
 static constexpr int kParameterLabelWidth = 120;
 
+/**
+ * Contents page of the group. Only groups with their own parameters have a page and can be
+ * selected; groups with only subgroups have none.
+ */
+QWidget* groupPage(const QTreeWidgetItem* item)
+{
+    return item->data(0, Qt::UserRole).value<QWidget*>();
+}
+
+/** Group names from the top level down to the item. Groups have no ids, only names. */
+QStringList itemPath(const QTreeWidgetItem* item)
+{
+    QStringList path;
+    for (; item; item = item->parent()) //< Top-level items have no parent.
+        path.prepend(item->text(0));
+    return path;
+}
+
+/** Sibling groups are expected to have distinct names: the first match is taken. */
+QTreeWidgetItem* findItem(const QTreeWidget* tree, const QStringList& path)
+{
+    if (path.isEmpty())
+        return nullptr;
+
+    QTreeWidgetItem* item = tree->invisibleRootItem();
+    for (const QString& name: path)
+    {
+        QTreeWidgetItem* next = nullptr;
+        for (int i = 0; i < item->childCount(); ++i)
+        {
+            if (item->child(i)->text(0) == name)
+            {
+                next = item->child(i);
+                break;
+            }
+        }
+        if (!next)
+            return nullptr;
+        item = next;
+    }
+    return item;
+}
+
+bool isItemVisible(const QTreeWidgetItem* item)
+{
+    for (; item; item = item->parent())
+    {
+        if (item->isHidden())
+            return false;
+    }
+    return true;
+}
+
+/** First visible item under the parent that has a contents page, in the tree order. */
+QTreeWidgetItem* firstVisiblePageItem(const QTreeWidgetItem* parent)
+{
+    for (int i = 0; i < parent->childCount(); ++i)
+    {
+        const auto item = parent->child(i);
+        if (item->isHidden())
+            continue;
+        if (groupPage(item))
+            return item;
+        if (const auto pageItem = firstVisiblePageItem(item))
+            return pageItem;
+    }
+    return nullptr;
+}
+
 } // namespace
 
 using ConditionType = QnCameraAdvancedParameterCondition::ConditionType;
@@ -68,19 +137,49 @@ void CameraAdvancedParamWidgetsManager::resetManifest(const QnCameraAdvancedPara
 
     runAllHandlerChains();
 
-    const auto currentItemChanged =
+    connect(m_groupWidget,
+        &QTreeWidget::currentItemChanged,
+        this,
         [this](QTreeWidgetItem* current)
         {
-            if (!current)
-                return;
+            showGroupPage(current);
+            if (current && groupPage(current))
+                m_selectedGroupPath = itemPath(current);
+        });
 
-            const auto target = current->data(0, Qt::UserRole).value<QWidget*>();
-            if (target && m_contentsWidget->children().contains(target))
-                m_contentsWidget->setCurrentWidget(target);
-        };
+    updateSelectedGroup();
 
-    connect(m_groupWidget, &QTreeWidget::currentItemChanged, this, currentItemChanged);
-    currentItemChanged(m_groupWidget->currentItem());
+    // `setCurrentItem()` emits nothing if the item is current already, so show its page here.
+    showGroupPage(m_groupWidget->currentItem());
+}
+
+void CameraAdvancedParamWidgetsManager::showGroupPage(const QTreeWidgetItem* item)
+{
+    if (!item)
+        return;
+
+    const auto page = groupPage(item);
+    if (page && m_contentsWidget->indexOf(page) >= 0)
+        m_contentsWidget->setCurrentWidget(page);
+}
+
+void CameraAdvancedParamWidgetsManager::updateSelectedGroup()
+{
+    const auto current = m_groupWidget->currentItem();
+
+    auto target = findItem(m_groupWidget, m_selectedGroupPath);
+    if (!target || !groupPage(target) || !isItemVisible(target))
+    {
+        target = (current && groupPage(current) && isItemVisible(current))
+            ? current
+            : firstVisiblePageItem(m_groupWidget->invisibleRootItem());
+    }
+
+    if (!target || target == current)
+        return;
+
+    NX_VERBOSE(this, "Select group %1", itemPath(target));
+    m_groupWidget->setCurrentItem(target);
 }
 
 void CameraAdvancedParamWidgetsManager::loadValues(
@@ -213,6 +312,8 @@ void CameraAdvancedParamWidgetsManager::updateParametersVisibility(ParameterVisi
 
     for (int i = m_groupWidget->topLevelItemCount() - 1; i >= 0; --i)
         updateItemVisibility(m_groupWidget->topLevelItem(i), updateItemVisibility);
+
+    updateSelectedGroup();
 }
 
 bool CameraAdvancedParamWidgetsManager::hasValidValues(

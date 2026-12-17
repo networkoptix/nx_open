@@ -64,6 +64,14 @@ signals:
     void paramValueChanged(const QString &id, const QString &value);
 
 private:
+    void showGroupPage(const QTreeWidgetItem* item);
+
+    /**
+     * Selects the group that was selected before the manifest reset if it is still there and
+     * visible. Otherwise (most groups are hidden while the camera is offline) keeps the current
+     * group if it is visible, or selects the first visible one, which becomes the selected group.
+     */
+    void updateSelectedGroup();
 
     /** Check if group has at least one valid value. */
     bool hasValidValues(const QnCameraAdvancedParamGroup &group) const;
@@ -106,6 +114,9 @@ private:
     QHash<QString, QnCameraAdvancedParameter> m_parametersById;
     QSet<QTreeWidgetItem*> m_itemsAvailableInOffline;
     nx::utils::ScopedConnections m_handlerChainConnections;
+
+    /** Group names from the top level down to the last selected group, kept across resets. */
+    QStringList m_selectedGroupPath;
 };
 
 } // namespace nx::vms::client::desktop
