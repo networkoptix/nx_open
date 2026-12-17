@@ -1262,9 +1262,9 @@ Wählen Sie eine Integration aus, um mit der Konfiguration ihrer Parameter zu be
     <message numerus="yes">
       <source>%n suitable integration services are required to turn on the integration</source>
       <comment>Required integration count</comment>
-      <translation type="unfinished">
+      <translation>
+        <numerusform>%n geeigneter Integrationsdienst wird benötigt, um die Integration zu aktivieren</numerusform>
         <numerusform>%n geeignete Integrationsdienste werden benötigt, um die Integration zu aktivieren</numerusform>
-        <numerusform>%n suitable integration services are required to turn on the integration</numerusform>
       </translation>
     </message>
     <message>
@@ -2633,8 +2633,8 @@ drücken Sie Alt + Klicken Sie, um dem Objekt zu folgen.</translation>
     </message>
     <message numerus="yes">
       <source>Set for all %n Cameras</source>
-      <translation type="unfinished">
-        <numerusform>Set for all %n Cameras</numerusform>
+      <translation>
+        <numerusform>Für %n Kamera festlegen</numerusform>
         <numerusform>Für %n Kameras festlegen</numerusform>
       </translation>
     </message>
