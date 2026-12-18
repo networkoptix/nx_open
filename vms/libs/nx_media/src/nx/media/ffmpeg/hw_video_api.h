@@ -5,8 +5,9 @@
 #include <QtCore/QHash>
 #include <QtGui/rhi/qrhi.h>
 
-#include <nx/media/media_fwd.h>
 #include <nx/media/ffmpeg/hw_video_decoder.h>
+#include <nx/media/media_fwd.h>
+#include <nx/media/rhi_reference.h>
 
 extern "C" {
 #include <libavutil/hwcontext.h>
@@ -24,9 +25,31 @@ public:
 
     QRhi* rhi() const { return m_rhi; }
 
+    /** The reference to rhi(), when the decoder uses the QRhi of another thread. */
+    void setRhiReference(std::shared_ptr<RhiReference> reference)
+    {
+        m_rhiReference = std::move(reference);
+    }
+
+    std::shared_ptr<RhiReference> rhiReference() const { return m_rhiReference; }
+
 private:
     QRhi* const m_rhi;
+    std::shared_ptr<RhiReference> m_rhiReference;
 };
+
+/**
+ * Whether the frames decoded for decoderRhi can be mapped to textures of rhi. After a graphics
+ * device loss the QRhi of the decoder is destroyed, and a new one may get its address, which only
+ * the reference detects. Without the reference (FfmpegHwVideoDecoder uses a raw QRhi) only the
+ * addresses are compared.
+ */
+inline bool isSameRhi(const QRhi& rhi,
+    const QRhi* decoderRhi,
+    const std::shared_ptr<RhiReference>& decoderRhiReference)
+{
+    return &rhi == decoderRhi && (!decoderRhiReference || decoderRhiReference->refersTo(&rhi));
+}
 
 class NX_MEDIA_API VideoApiRegistry
 {
@@ -47,6 +70,8 @@ public:
         {
             return {};
         }
+        /** Whether the decoder decodes on the graphics device of the QRhi, not on its own one. */
+        virtual bool usesRhiDevice() const { return false; }
         virtual std::unique_ptr<nx::media::ffmpeg::AvOptions> options(QRhi*) const { return {}; }
         virtual std::string device(QRhi*) const { return {}; }
         virtual std::shared_ptr<VideoApiDecoderData> createDecoderData(QRhi*, const QSize&) const

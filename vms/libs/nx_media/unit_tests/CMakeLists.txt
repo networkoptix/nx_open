@@ -8,3 +8,8 @@ nx_add_test(nx_media_ut
     COMPONENT Client
     FOLDER client/tests
 )
+
+target_include_directories(nx_media_ut
+    PRIVATE
+        ${Qt6Gui_PRIVATE_INCLUDE_DIRS}
+)

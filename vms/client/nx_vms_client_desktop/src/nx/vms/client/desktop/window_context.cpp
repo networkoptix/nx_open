@@ -7,11 +7,15 @@
 #include <QtCore/QPointer>
 #include <QtGui/QBackingStore>
 #include <QtGui/qpa/qplatformbackingstore.h>
+#include <QtGui/rhi/qrhi.h>
 #include <QtQml/QQmlContext>
 #include <QtQml/QQmlEngine>
 
 #include <client/client_startup_parameters.h>
 #include <core/resource/user_resource.h>
+#include <nx/media/rhi_reference.h>
+#include <nx/utils/log/log.h>
+#include <nx/utils/thread/mutex.h>
 #include <nx/vms/client/desktop/application_context.h>
 #include <nx/vms/client/desktop/debug_utils/menu/debug_actions_handler.h>
 #include <nx/vms/client/desktop/joystick/joystick_settings_action_handler.h>
@@ -72,6 +76,9 @@ struct WindowContext::Private
     std::unique_ptr<VirtualCameraActionHandler> virtualCameraActionHandler;
     std::unique_ptr<LayoutActionHandler> layoutActionHandler;
     std::unique_ptr<NotificationActionHandler> notificationActionHandler;
+
+    mutable nx::Mutex sceneRhiMutex;
+    std::shared_ptr<nx::media::RhiReference> sceneRhiReference;
 
     void setupUnityLauncherWorkaround()
     {
@@ -286,6 +293,27 @@ QRhi* WindowContext::rhi() const
             return backingStore->handle()->rhi(windowWidget->windowHandle());
     }
     return nullptr;
+}
+
+std::shared_ptr<nx::media::RhiReference> WindowContext::sceneRhiReference() const
+{
+    NX_MUTEX_LOCKER lock(&d->sceneRhiMutex);
+    return d->sceneRhiReference && d->sceneRhiReference->isValid()
+        ? d->sceneRhiReference
+        : nullptr;
+}
+
+void WindowContext::setSceneRhi(QRhi* rhi)
+{
+    // The same reference is returned until the QRhi is destroyed.
+    auto reference = nx::media::RhiReference::get(rhi);
+
+    NX_MUTEX_LOCKER lock(&d->sceneRhiMutex);
+    if (reference == d->sceneRhiReference)
+        return;
+
+    NX_DEBUG(this, "Scene QRhi is changed, backend: %1", rhi ? rhi->backendName() : "none");
+    d->sceneRhiReference = std::move(reference);
 }
 
 } // namespace nx::vms::client::desktop

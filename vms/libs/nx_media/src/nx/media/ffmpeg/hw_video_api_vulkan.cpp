@@ -4,19 +4,19 @@
 
 #if QT_CONFIG(vulkan) && !defined(Q_OS_ANDROID)
 
-#include <QtMultimedia/private/qhwvideobuffer_p.h>
-#include <QtMultimedia/private/qvideotexturehelper_p.h>
+    #include <QtMultimedia/private/qhwvideobuffer_p.h>
+    #include <QtMultimedia/private/qvideotexturehelper_p.h>
 
-#include <nx/media/video_frame.h>
-#include <nx/utils/log/log.h>
+    #include <nx/media/video_frame.h>
+    #include <nx/utils/log/log.h>
 
-#include "texture_helper.h"
-#include "hw_video_api.h"
+    #include "hw_video_api.h"
+    #include "texture_helper.h"
 
 extern "C" {
-#include <libavutil/frame.h>
-#include <libavutil/hwcontext.h>
-#include <libavutil/hwcontext_vulkan.h>
+    #include <libavutil/frame.h>
+    #include <libavutil/hwcontext.h>
+    #include <libavutil/hwcontext_vulkan.h>
 } // extern "C"
 
 namespace nx::media {
@@ -51,9 +51,12 @@ class VulkanMemoryBuffer: public QHwVideoBuffer
     using base_type = QHwVideoBuffer;
 
 public:
-    VulkanMemoryBuffer(const AVFrame* frame):
+    VulkanMemoryBuffer(
+        const AVFrame* frame, const std::shared_ptr<VideoApiDecoderData>& decoderData):
         base_type(QVideoFrame::NoHandle),
-        m_frame(av_frame_clone(frame))
+        m_frame(av_frame_clone(frame)),
+        m_rhi(decoderData ? decoderData->rhi() : nullptr),
+        m_rhiReference(decoderData ? decoderData->rhiReference() : nullptr)
     {
     }
 
@@ -75,6 +78,11 @@ public:
         QRhi& rhi, QVideoFrameTexturesUPtr& /*oldTextures*/) override
     {
         if (!m_frame->hw_frames_ctx)
+            return {};
+
+        // The images belong to the device of the QRhi the frame was decoded for. Using them with
+        // the device of another QRhi (e.g. the one created after a device loss) is undefined.
+        if (!isSameRhi(rhi, m_rhi, m_rhiReference))
             return {};
 
         AVHWFramesContext* hwfc = (AVHWFramesContext*) m_frame->hw_frames_ctx->data;
@@ -142,6 +150,8 @@ public:
 
 private:
     AVFrame* m_frame = nullptr;
+    const QRhi* const m_rhi;
+    const std::shared_ptr<RhiReference> m_rhiReference;
 };
 
 int selectQueueFamily(
@@ -171,9 +181,10 @@ public:
         return AV_HWDEVICE_TYPE_VULKAN;
     }
 
+    virtual bool usesRhiDevice() const override { return true; }
+
     virtual nx::media::VideoFramePtr makeFrame(
-        const AVFrame* frame,
-        std::shared_ptr<VideoApiDecoderData>) const override
+        const AVFrame* frame, std::shared_ptr<VideoApiDecoderData> decoderData) const override
     {
         if (!frame)
             return {};
@@ -181,7 +192,8 @@ public:
         if (!NX_ASSERT(frame->format == AV_PIX_FMT_VULKAN))
             return {};
 
-        auto result = std::make_shared<VideoFrame>(std::make_unique<VulkanMemoryBuffer>(frame));
+        auto result =
+            std::make_shared<VideoFrame>(std::make_unique<VulkanMemoryBuffer>(frame, decoderData));
         result->setStartTime(frame->pts / 1000);
 
         return result;
@@ -194,6 +206,9 @@ public:
         if (!NX_ASSERT(rhi->backend() == QRhi::Vulkan))
             return {};
 
+        // FFmpeg uses the device of the QRhi, which is destroyed with the QRhi, e.g. after a
+        // graphics device loss. The decoder and its frames are not released before that, so they
+        // may still use the destroyed device and QRhi (see the queue lock functions below).
         return
             [rhi](AVHWDeviceContext* deviceContext) -> bool
             {
@@ -252,6 +267,12 @@ public:
 
                 return true;
             };
+    }
+
+    virtual std::shared_ptr<VideoApiDecoderData> createDecoderData(
+        QRhi* rhi, const QSize& /*frameSize*/) const override
+    {
+        return std::make_shared<VideoApiDecoderData>(rhi);
     }
 };
 

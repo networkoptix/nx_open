@@ -1073,6 +1073,12 @@ std::vector<RhiPaintDeviceRenderer::Batch> RhiPaintDeviceRenderer::processEntrie
         }
         else if (auto paintTexture = std::get_if<PaintTexture>(&entry))
         {
+            // After a graphics device loss the renderer is recreated with a new QRhi, but the
+            // entries painted before may still refer to the textures of the destroyed QRhi (which
+            // returns null as their rhi()). Binding them to the new device is undefined behavior.
+            if (!paintTexture->texture || paintTexture->texture->rhi() != m_rhi)
+                continue;
+
             // The destination is in general neither integer nor integer sized in device pixels,
             // so it is aligned here instead of being mapped by the painter transform.
             const std::optional<QRectF> alignedDst = paintTexture->pixelPerfect

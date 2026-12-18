@@ -885,14 +885,13 @@ struct BlurBuffer::Private
 
     Private(QRhi* rhi, const QSize& size);
 
-    QRhi* rhi;
     QSize size;
     std::unique_ptr<MaskRenderingProcess> mask;
     QList<QRectF> maskRectangles;
     std::unique_ptr<BlurProcess> blurProcess;
 };
 
-BlurBuffer::Private::Private(QRhi* rhi, const QSize& size): rhi(rhi), size(size)
+BlurBuffer::Private::Private(QRhi* rhi, const QSize& size): size(size)
 {
     const auto maskSize = size / kMaskSizeFactor;
     mask = std::make_unique<MaskRenderingProcess>(rhi);
@@ -950,7 +949,10 @@ std::shared_ptr<QRhiTexture> BlurBuffer::texture() const
 
 QRhi* BlurBuffer::rhi() const
 {
-    return d->rhi;
+    // When the QRhi is destroyed (e.g. after a graphics device loss), its resources are detached
+    // from it and return null, even if a new QRhi gets the address of the destroyed one.
+    const auto texture = this->texture();
+    return texture ? texture->rhi() : nullptr;
 }
 
 } // namespace nx::vms::common::pixelation

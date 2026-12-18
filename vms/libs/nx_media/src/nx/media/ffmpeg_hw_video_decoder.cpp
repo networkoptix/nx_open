@@ -152,6 +152,9 @@ public:
 
         auto api = VideoApiRegistry::instance()->get(hwType);
 
+        // Unlike HwVideoDecoderOldPlayer, this decoder uses the raw QRhi on its thread without
+        // RhiReference, so the destruction of the QRhi after a graphics device loss is not
+        // handled, and the frames are checked only by the QRhi address (see isSameRhi()).
         std::shared_ptr<VideoApiDecoderData> data;
         if (api)
             data = api->createDecoderData(rhi, frameSize);

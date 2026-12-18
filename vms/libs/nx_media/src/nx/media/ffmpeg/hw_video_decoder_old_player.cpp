@@ -196,8 +196,8 @@ int HwVideoDecoderOldPlayer::instanceCount()
     return m_instanceCount;
 }
 
-HwVideoDecoderOldPlayer::HwVideoDecoderOldPlayer(QRhi* rhi):
-    m_rhi(rhi)
+HwVideoDecoderOldPlayer::HwVideoDecoderOldPlayer(std::shared_ptr<RhiReference> rhiReference):
+    m_rhiReference(std::move(rhiReference))
 {
     ++m_instanceCount;
 }
@@ -216,76 +216,16 @@ bool HwVideoDecoderOldPlayer::decode(
         return false;
     }
 
-    if (!m_rhi || m_rhi->isDeviceLost())
-    {
-        NX_WARNING(this, m_rhi ? "RHI device lost" : "No RHI device");
-        m_rhi = nullptr;
-        return false;
-    }
+    // The frames decoded for a destroyed QRhi can not be rendered with a new one.
+    if (!m_rhiReference || !m_rhiReference->isValid())
+        return handleDestroyedRhi();
 
     if (data)
     {
         m_lastFlags = data->flags;
-        if (!m_impl)
+        if (!m_impl && !m_rhiReference->access([&](QRhi* rhi) { createDecoder(rhi, data); }))
         {
-            m_resolution = nx::media::getFrameSize(data.get());
-
-            NX_DEBUG(this, "Create FFmpeg HW video decoder: %1", m_resolution);
-
-            AVHWDeviceType hwType = deviceTypeFromRhi(m_rhi);
-            auto api = VideoApiRegistry::instance()->get(hwType);
-
-            std::shared_ptr<VideoApiDecoderData> decoderData;
-            if (api)
-                decoderData = api->createDecoderData(m_rhi, m_resolution);
-
-            std::unique_ptr<nx::media::ffmpeg::AvOptions> options;
-            nx::media::ffmpeg::HwVideoDecoder::InitFunc initFunc;
-            std::string device;
-
-            if (m_lastStatus != 0 || !m_isHW || !api)
-            {
-                NX_DEBUG(this, "Switching to FFmpeg SW video decoder, status: %1", m_lastStatus);
-                hwType = AV_HWDEVICE_TYPE_NONE;
-                initFunc = {};
-            }
-            else
-            {
-                initFunc = api->initFunc(m_rhi, decoderData);
-                options = api->options(m_rhi);
-                device = api->device(m_rhi);
-
-                // Devices with custom initialization are created by the client itself.
-                if (!initFunc)
-                {
-                    const auto key =
-                        hwDeviceKey(hwType, device, options.get(), data->compressionType);
-                    if (hwDeviceBackOff().isActive(key))
-                    {
-                        NX_DEBUG(this,
-                            "Switching to FFmpeg SW video decoder, HW device %1 has recently "
-                            "failed",
-                            key);
-                        hwType = AV_HWDEVICE_TYPE_NONE;
-                        options.reset();
-                        device.clear();
-                    }
-                    else
-                    {
-                        m_pendingHwDeviceKey = key;
-                    }
-                }
-            }
-
-            m_impl = std::make_shared<nx::media::ffmpeg::HwVideoDecoder>(
-                hwType,
-                /* metrics */ nullptr,
-                device,
-                std::move(options),
-                initFunc);
-
-            m_impl->setMultiThreadDecodePolicy(m_mtDecodingPolicy);
-            m_decoderData = decoderData;
+            return handleDestroyedRhi();
         }
     }
 
@@ -295,7 +235,24 @@ bool HwVideoDecoderOldPlayer::decode(
         return false;
     }
 
-    if (!m_impl->decode(data, outFramePtr))
+    bool decoded = false;
+    if (m_decoderUsesRhiDevice)
+    {
+        // The graphics device of the QRhi is destroyed with the QRhi, which waits for decoding.
+        if (!m_rhiReference->access(
+                [&](QRhi* /*rhi*/) { decoded = m_impl->decode(data, outFramePtr); }))
+        {
+            return handleDestroyedRhi();
+        }
+    }
+    else
+    {
+        // The decoder has its own graphics device, and the decoder data keeps references to the
+        // one of the QRhi, so decoding does not delay the QRhi destruction.
+        decoded = m_impl->decode(data, outFramePtr);
+    }
+
+    if (!decoded)
     {
         m_lastStatus = m_impl->getLastDecodeResult();
         if (m_lastStatus < 0)
@@ -346,6 +303,82 @@ bool HwVideoDecoderOldPlayer::decode(
         (*outFramePtr)->attachVideoSurface(std::move(suraceFrame));
     }
     return true;
+}
+
+void HwVideoDecoderOldPlayer::createDecoder(QRhi* rhi, const QnConstCompressedVideoDataPtr& data)
+{
+    m_resolution = nx::media::getFrameSize(data.get());
+
+    NX_DEBUG(this, "Create FFmpeg HW video decoder: %1", m_resolution);
+
+    AVHWDeviceType hwType = deviceTypeFromRhi(rhi);
+    auto api = VideoApiRegistry::instance()->get(hwType);
+
+    std::shared_ptr<VideoApiDecoderData> decoderData;
+    if (api)
+        decoderData = api->createDecoderData(rhi, m_resolution);
+    if (decoderData)
+        decoderData->setRhiReference(m_rhiReference);
+
+    std::unique_ptr<nx::media::ffmpeg::AvOptions> options;
+    nx::media::ffmpeg::HwVideoDecoder::InitFunc initFunc;
+    std::string device;
+
+    if (m_lastStatus != 0 || !m_isHW || !api)
+    {
+        NX_DEBUG(this, "Switching to FFmpeg SW video decoder, status: %1", m_lastStatus);
+        hwType = AV_HWDEVICE_TYPE_NONE;
+        initFunc = {};
+    }
+    else
+    {
+        initFunc = api->initFunc(rhi, decoderData);
+        options = api->options(rhi);
+        device = api->device(rhi);
+
+        // Devices with custom initialization are created by the client itself.
+        if (!initFunc)
+        {
+            const auto key = hwDeviceKey(hwType, device, options.get(), data->compressionType);
+            if (hwDeviceBackOff().isActive(key))
+            {
+                NX_DEBUG(this,
+                    "Switching to FFmpeg SW video decoder, HW device %1 has recently failed",
+                    key);
+                hwType = AV_HWDEVICE_TYPE_NONE;
+                options.reset();
+                device.clear();
+            }
+            else
+            {
+                m_pendingHwDeviceKey = key;
+            }
+        }
+    }
+
+    m_decoderUsesRhiDevice = api && hwType != AV_HWDEVICE_TYPE_NONE && api->usesRhiDevice();
+
+    m_impl = std::make_shared<nx::media::ffmpeg::HwVideoDecoder>(hwType,
+        /* metrics */ nullptr,
+        device,
+        std::move(options),
+        initFunc);
+
+    m_impl->setMultiThreadDecodePolicy(m_mtDecodingPolicy);
+    m_decoderData = decoderData;
+}
+
+bool HwVideoDecoderOldPlayer::handleDestroyedRhi()
+{
+    NX_WARNING(this,
+        "QRhi is destroyed (e.g. after a graphics device loss), the decoder must be recreated");
+
+    // The frames decoded so far keep the decoder data, so they remain valid. A negative status
+    // makes the owner recreate the decoder with the current QRhi.
+    m_decoderData.reset();
+    m_impl.reset();
+    m_lastStatus = AVERROR(ENODEV);
+    return false;
 }
 
 void HwVideoDecoderOldPlayer::notePendingHwDeviceResult(bool success)

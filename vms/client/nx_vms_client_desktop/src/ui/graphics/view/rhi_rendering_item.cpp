@@ -70,6 +70,8 @@ void RhiRenderingItem::sync()
 {
     // This function is invoked on the render thread, if there is one.
 
+    emit synchronizing(window()->rhi());
+
     if (!m_renderer)
     {
         m_renderer = new RhiRenderingItemRenderer;

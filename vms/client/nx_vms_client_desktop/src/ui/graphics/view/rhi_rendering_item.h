@@ -49,6 +49,13 @@ public slots:
     void sync();
     void cleanup();
 
+signals:
+    /**
+     * Emitted before each synchronization, on the thread owning the QRhi, with the QRhi of the
+     * window the item currently belongs to.
+     */
+    void synchronizing(QRhi* rhi);
+
 private slots:
     void handleWindowChanged(QQuickWindow* win);
 

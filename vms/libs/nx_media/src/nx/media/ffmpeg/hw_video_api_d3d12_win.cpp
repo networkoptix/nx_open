@@ -1,8 +1,8 @@
 // Copyright 2018-present Network Optix, Inc. Licensed under MPL 2.0: www.mozilla.org/MPL/2.0/
 
 #include <d3d12.h>
-#include <dxgiformat.h>
 #include <dxgi1_3.h>
+#include <dxgiformat.h>
 
 #include <QtGui/rhi/qrhi.h>
 #include <QtMultimedia/QVideoFrame>
@@ -372,6 +372,7 @@ public:
         {
             m_sharedTexture = decoderData->copyFrameTexture(avDeviceCtx, f);
             m_rhi = decoderData->rhi();
+            m_rhiReference = decoderData->rhiReference();
 
             D3D12_RESOURCE_DESC desc =
                 reinterpret_cast<AVD3D12VAFrame*>(frame->data[0])->texture->GetDesc();
@@ -408,7 +409,9 @@ public:
         if (!m_sharedTexture)
             return {};
 
-        if (&rhi != m_rhi)
+        // The shared texture belongs to the device of the QRhi the frame was decoded for. Using it
+        // with the device of another QRhi (e.g. the one created after a device loss) is undefined.
+        if (!isSameRhi(rhi, m_rhi, m_rhiReference))
             return {};
 
         std::unique_ptr<VideoFrameTextures> textures(new VideoFrameTextures(m_sharedTexture));
@@ -439,6 +442,7 @@ public:
 private:
     QVideoFrameFormat m_videoFormat;
     QRhi* m_rhi = nullptr;
+    std::shared_ptr<RhiReference> m_rhiReference;
     std::shared_ptr<SharedTexture> m_sharedTexture;
 };
 

@@ -13,12 +13,17 @@ namespace nx::media::ffmpeg { class HwVideoDecoder; }
 
 namespace nx::media {
 
+class RhiReference;
 class VideoApiDecoderData;
 
 class NX_MEDIA_API HwVideoDecoderOldPlayer: public QnAbstractVideoDecoder
 {
 public:
-    HwVideoDecoderOldPlayer(QRhi* rhi);
+    /**
+     * The QRhi belongs to the GUI thread, which destroys it when the graphics device is lost. Then
+     * decode() fails with a negative status, and the decoder must be recreated with the new QRhi.
+     */
+    HwVideoDecoderOldPlayer(std::shared_ptr<RhiReference> rhiReference);
     virtual ~HwVideoDecoderOldPlayer();
 
     virtual bool decode(const QnConstCompressedVideoDataPtr& data, CLVideoDecoderOutputPtr* const outFrame) override;
@@ -39,13 +44,20 @@ public:
     static int instanceCount();
 
 private:
+    /** Called with the QRhi locked by the reference. */
+    void createDecoder(QRhi* rhi, const QnConstCompressedVideoDataPtr& data);
+
+    /** Resets the decoder, so that it is recreated by the owner. Returns false. */
+    bool handleDestroyedRhi();
+
     /** Updates the HW device back-off if the HW device of the current decoder is not checked. */
     void notePendingHwDeviceResult(bool success);
 
 private:
-    QRhi* m_rhi = nullptr;
+    const std::shared_ptr<RhiReference> m_rhiReference;
     std::shared_ptr<nx::media::ffmpeg::HwVideoDecoder> m_impl;
     std::shared_ptr<VideoApiDecoderData> m_decoderData;
+    bool m_decoderUsesRhiDevice = false;
     QSize m_resolution;
     int m_lastStatus = 0;
     QnAbstractMediaData::MediaFlags m_lastFlags {};

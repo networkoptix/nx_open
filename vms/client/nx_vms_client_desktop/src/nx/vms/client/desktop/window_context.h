@@ -2,6 +2,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include <QtCore/QObject>
 
 #include <nx/utils/impl_ptr.h>
@@ -12,6 +14,8 @@
 class QWidget;
 class QQuickWindow;
 class QRhi;
+
+namespace nx::media { class RhiReference; }
 
 struct QnStartupParameters;
 class QnWorkbenchDisplay;
@@ -136,6 +140,19 @@ public:
      * Returns the RHI instance used by this window.
      */
     QRhi* rhi() const;
+
+    /**
+     * Reference to the QRhi which renders the scene, for other threads (e.g. video decoders).
+     * Thread-safe. Null until the scene is rendered with a QRhi, and after the QRhi is destroyed
+     * (e.g. after a graphics device loss) until the scene is rendered with a new one.
+     */
+    std::shared_ptr<nx::media::RhiReference> sceneRhiReference() const;
+
+    /**
+     * Provides the QRhi which renders the scene to other threads, see sceneRhiReference(). Must be
+     * called on the thread owning the QRhi before each frame of the scene is rendered.
+     */
+    void setSceneRhi(QRhi* rhi);
 
 signals:
     /**

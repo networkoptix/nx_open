@@ -25,8 +25,8 @@
 #include <ui/widgets/main_window.h>
 #include <ui/workbench/workbench_context.h>
 
-#include "rhi_rendering_item.h"
 #include "quick_widget_container.h"
+#include "rhi_rendering_item.h"
 
 using namespace nx::vms::client::desktop;
 using namespace nx::pathkit;
@@ -127,6 +127,19 @@ QnGraphicsView::QnGraphicsView(QGraphicsScene* scene, nx::vms::client::desktop::
             TRACE_EVENT_END("rendering");
         },
         Qt::DirectConnection);
+
+    // Video decoders use the QRhi of the scene on their threads. It is taken from the rendering
+    // item, which follows the window that QQuickWidget replaces after a graphics device loss.
+    if (d->renderingItem)
+    {
+        connect(
+            d->renderingItem,
+            &RhiRenderingItem::synchronizing,
+            this,
+            [windowContext = parent->windowContext()](QRhi* rhi)
+            { windowContext->setSceneRhi(rhi); },
+            Qt::DirectConnection);
+    }
 }
 
 QnGraphicsView::~QnGraphicsView()

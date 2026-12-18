@@ -16,6 +16,7 @@ extern "C" {
 #include <decoders/video/ffmpeg_video_decoder.h>
 #include <nx/media/ffmpeg/abstract_video_decoder.h>
 #include <nx/media/ffmpeg/hw_video_decoder_old_player.h>
+#include <nx/media/rhi_reference.h>
 #include <nx/media/utils.h>
 #include <nx/utils/log/log.h>
 #include <nx/utils/math/math.h>
@@ -365,14 +366,39 @@ MultiThreadDecodePolicy QnVideoStreamDisplay::toEncoderPolicy(bool useMtDecoding
     return MultiThreadDecodePolicy::autoDetect;
 }
 
+/**
+ * The QRhi of the main window belongs to the GUI thread, which recreates it after a graphics
+ * device loss. The window context provides the reference to it for this thread.
+ */
+static std::shared_ptr<nx::media::RhiReference> mainWindowRhiReference()
+{
+    const auto windowContext = appContext()->mainWindowContext();
+    return windowContext ? windowContext->sceneRhiReference() : nullptr;
+}
+
 bool canAddFFmpegHW(const QnConstCompressedVideoDataPtr& data, bool reverseMode)
 {
-    return appContext()->localSettings()->hardwareDecodingEnabled()
-        && appContext()->runtimeSettings()->graphicsApi() != GraphicsApi::legacyopengl
-        && !reverseMode
-        && nx::media::HwVideoDecoderOldPlayer::instanceCount()
-            < appContext()->localSettings()->maxHardwareDecodingStreams()
-        && nx::media::HwVideoDecoderOldPlayer::isSupported(data);
+    const auto graphicsApi = appContext()->runtimeSettings()->graphicsApi();
+    if (!appContext()->localSettings()->hardwareDecodingEnabled()
+        || graphicsApi == GraphicsApi::legacyopengl
+        || graphicsApi == GraphicsApi::software //< The scene is never rendered with a QRhi.
+        || reverseMode
+        || nx::media::HwVideoDecoderOldPlayer::instanceCount()
+            >= appContext()->localSettings()->maxHardwareDecodingStreams()
+        || !nx::media::HwVideoDecoderOldPlayer::isSupported(data))
+    {
+        return false;
+    }
+
+    // Without a QRhi (e.g. while it is recreated after a graphics device loss) the SW decoder is
+    // used, and it is replaced with a HW one on a key frame when the QRhi is available again.
+    if (!mainWindowRhiReference())
+    {
+        NX_VERBOSE(NX_SCOPE_TAG, "HW decoding waits for the scene to be rendered with a QRhi");
+        return false;
+    }
+
+    return true;
 }
 
 bool QnVideoStreamDisplay::shouldUpdateDecoder(
@@ -407,12 +433,13 @@ QnAbstractVideoDecoder* QnVideoStreamDisplay::createVideoDecoder(
     QnAbstractVideoDecoder* decoder = nullptr;
     if (canAddFFmpegHW(data, m_reverseMode))
     {
-        if (auto rhi = appContext()->mainWindowContext()->rhi())
+        // Decoding runs on this thread, while the QRhi belongs to the GUI thread.
+        if (auto rhiReference = mainWindowRhiReference())
         {
             NX_DEBUG(this, "Create HW video decoder: %1", data->compressionType);
-            decoder = new nx::media::HwVideoDecoderOldPlayer(rhi);
+            decoder = new nx::media::HwVideoDecoderOldPlayer(std::move(rhiReference));
+            decoder->setMultiThreadDecodePolicy(toEncoderPolicy(mtDecoding));
         }
-        decoder->setMultiThreadDecodePolicy(toEncoderPolicy(mtDecoding));
     }
 
     if (!decoder)
@@ -422,9 +449,8 @@ QnAbstractVideoDecoder* QnVideoStreamDisplay::createVideoDecoder(
         config.forceGrayscaleDecoding = ini().grayscaleDecoding;
 
         config.forceRgbaFormat =
-            !appContext()->mainWindowContext()->rhi()
-                || appContext()->runtimeSettings()->graphicsApi() == GraphicsApi::software
-                || appContext()->runtimeSettings()->isSoftwareYuv();
+            appContext()->runtimeSettings()->graphicsApi() == GraphicsApi::software
+            || appContext()->runtimeSettings()->isSoftwareYuv();
         NX_DEBUG(this, "Create video decoder: %1", data->compressionType);
         decoder = new QnFfmpegVideoDecoder(config, /*metrics*/ nullptr, data);
     }
