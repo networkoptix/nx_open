@@ -327,7 +327,7 @@
     </message>
     <message>
       <source>Any Period</source>
-      <translation type="unfinished">Any Period</translation>
+      <translation>Toute période</translation>
     </message>
     <message>
       <source>Any</source>

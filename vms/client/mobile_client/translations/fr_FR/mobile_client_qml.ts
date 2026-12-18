@@ -154,7 +154,7 @@
     </message>
     <message>
       <source>Switch between cameras on a layout</source>
-      <translation type="unfinished">Switch between cameras on a layout</translation>
+      <translation>Basculer entre les caméras sur une mise en page</translation>
     </message>
     <message>
       <source>Swipe right to switch to next Camera</source>
@@ -190,7 +190,7 @@
     </message>
     <message>
       <source>How to Connect?</source>
-      <translation type="unfinished">How to Connect?</translation>
+      <translation>Comment se connecter ?</translation>
     </message>
     <message>
       <source>Click &quot;Connect Site to %1&quot; in the %1 tab in Site Administration</source>
@@ -619,12 +619,20 @@
       <translation>Permet d'afficher l'heure du serveur pour la caméra</translation>
     </message>
     <message>
+      <source>Fixed Playback Marker</source>
+      <translation type="unfinished">Fixed Playback Marker</translation>
+    </message>
+    <message>
+      <source>Keep the marker in the center and scroll the timeline</source>
+      <translation type="unfinished">Keep the marker in the center and scroll the timeline</translation>
+    </message>
+    <message>
       <source>Tutorials</source>
-      <translation type="unfinished">Tutorials</translation>
+      <translation>Tutoriels</translation>
     </message>
     <message>
       <source>See the interface walkthrough</source>
-      <translation type="unfinished">See the interface walkthrough</translation>
+      <translation>Consultez la présentation de l'interface</translation>
     </message>
   </context>
   <context>
@@ -782,7 +790,7 @@
     </message>
     <message>
       <source>Switch the Timeline between Motion, Objects, and Bookmarks</source>
-      <translation type="unfinished">Switch the Timeline between Motion, Objects, and Bookmarks</translation>
+      <translation>Basculez entre les modes Mouvement, Objets et Signets dans la chronologie</translation>
     </message>
     <message>
       <source>Tap to choose desired data type</source>
@@ -827,11 +835,11 @@
     </message>
     <message>
       <source>Reopen a collapsed panel</source>
-      <translation type="unfinished">Reopen a collapsed panel</translation>
+      <translation>Rouvrir un panneau réduit</translation>
     </message>
     <message>
       <source>Tap the floating button to open the panel</source>
-      <translation type="unfinished">Tap the floating button to open the panel</translation>
+      <translation>Appuyez sur le bouton flottant pour ouvrir le panneau</translation>
     </message>
   </context>
   <context>
@@ -1069,11 +1077,11 @@
     </message>
     <message>
       <source>Hide Camera Names</source>
-      <translation type="unfinished">Hide Camera Names</translation>
+      <translation>Masquer les noms des caméras</translation>
     </message>
     <message>
       <source>Show Camera Names</source>
-      <translation type="unfinished">Show Camera Names</translation>
+      <translation>Afficher les noms des caméras</translation>
     </message>
     <message>
       <source>Timeline</source>
@@ -1491,7 +1499,7 @@
     </message>
     <message>
       <source>Open Soft Trigger camera actions</source>
-      <translation type="unfinished">Open Soft Trigger camera actions</translation>
+      <translation>Ouvrir les actions de déclencheur logiciel de la caméra</translation>
     </message>
     <message>
       <source>Tap to invoke soft triggers panel</source>
@@ -1556,7 +1564,7 @@
     </message>
     <message>
       <source>View event details with a long tap</source>
-      <translation type="unfinished">View event details with a long tap</translation>
+      <translation>Voir les détails de l'événement avec un appui long</translation>
     </message>
     <message>
       <source>Long tap to invoke preview with more details</source>
@@ -1571,7 +1579,7 @@
     </message>
     <message>
       <source>Pinch or spread to zoom the Timeline</source>
-      <translation type="unfinished">Pinch or spread to zoom the Timeline</translation>
+      <translation>Pincez ou écartez les doigts pour zoomer sur la chronologie</translation>
     </message>
     <message>
       <source>Pinch to Zoom Out and Spread to Zoom In</source>
@@ -1593,7 +1601,7 @@
     <name>TutorialsSettingsPage</name>
     <message>
       <source>Tutorials</source>
-      <translation type="unfinished">Tutorials</translation>
+      <translation>Tutoriels</translation>
     </message>
   </context>
   <context>
@@ -1611,11 +1619,11 @@
     <name>UiContainer</name>
     <message>
       <source>Screen size is too small</source>
-      <translation type="unfinished">Screen size is too small</translation>
+      <translation>La taille de l'écran est trop petite</translation>
     </message>
     <message>
       <source>There isn&apos;t enough screen space. Resize the window or use a larger screen.</source>
-      <translation type="unfinished">There isn&apos;t enough screen space. Resize the window or use a larger screen.</translation>
+      <translation>L'espace à l'écran est insuffisant. Redimensionnez la fenêtre ou utilisez un écran plus grand.</translation>
     </message>
   </context>
   <context>

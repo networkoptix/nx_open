@@ -5,7 +5,7 @@
     <name>ActionSheet</name>
     <message>
       <source>Actions</source>
-      <translation type="unfinished">Actions</translation>
+      <translation>Ações</translation>
     </message>
     <message>
       <source>Disabled by schedule</source>
@@ -46,7 +46,7 @@
     <name>ArchivePlaceholder</name>
     <message>
       <source>Not Available</source>
-      <translation type="unfinished">Not Available</translation>
+      <translation>Não disponível</translation>
     </message>
     <message>
       <source>No Archive</source>
@@ -619,6 +619,14 @@
       <translation type="unfinished">Allows to show server time for the camera</translation>
     </message>
     <message>
+      <source>Fixed Playback Marker</source>
+      <translation type="unfinished">Fixed Playback Marker</translation>
+    </message>
+    <message>
+      <source>Keep the marker in the center and scroll the timeline</source>
+      <translation type="unfinished">Keep the marker in the center and scroll the timeline</translation>
+    </message>
+    <message>
       <source>Tutorials</source>
       <translation type="unfinished">Tutorials</translation>
     </message>
@@ -962,7 +970,7 @@
     </message>
     <message>
       <source>All Sites</source>
-      <translation type="unfinished">All Sites</translation>
+      <translation>Todos os portais</translation>
     </message>
     <message>
       <source>Selected Sites</source>
@@ -1077,7 +1085,7 @@
     </message>
     <message>
       <source>Timeline</source>
-      <translation type="unfinished">Timeline</translation>
+      <translation>Linha do tempo</translation>
     </message>
     <message>
       <source>No Devices</source>
@@ -1376,7 +1384,7 @@
     </message>
     <message>
       <source>Expiration</source>
-      <translation type="unfinished">Expiration</translation>
+      <translation>Expiração</translation>
     </message>
   </context>
   <context>
@@ -1763,7 +1771,7 @@
     </message>
     <message>
       <source>Actions</source>
-      <translation type="unfinished">Actions</translation>
+      <translation>Ações</translation>
     </message>
   </context>
   <context>
