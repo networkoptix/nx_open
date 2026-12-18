@@ -627,6 +627,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Fixed Playback Marker</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keep the marker in the center and scroll the timeline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Tutorials</source>
         <translation type="unfinished"></translation>
     </message>
