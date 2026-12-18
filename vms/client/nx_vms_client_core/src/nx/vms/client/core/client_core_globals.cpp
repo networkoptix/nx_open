@@ -29,6 +29,7 @@ constexpr auto nxReflectVisitAllEnumItems(CoreItemDataRole*, Visitor&& visitor)
 
         IDR_CORE_ITEM(CameraBookmarkRole),
         IDR_CORE_ITEM(BookmarkTagRole),
+        IDR_CORE_ITEM(IsSharedBookmark),
         IDR_CORE_ITEM(UuidRole),
 
         IDR_CORE_ITEM(TimestampRole),
@@ -44,6 +45,7 @@ constexpr auto nxReflectVisitAllEnumItems(CoreItemDataRole*, Visitor&& visitor)
         IDR_CORE_ITEM(HasExternalBestShotRole),
         IDR_CORE_ITEM(DecorationPathRole),
         IDR_CORE_ITEM(AnalyticsAttributesRole),
+        IDR_CORE_ITEM(ObjectTrackRole),
         IDR_CORE_ITEM(ObjectTrackIdRole),
         IDR_CORE_ITEM(PreviewStreamSelectionRole),
         IDR_CORE_ITEM(ThumbnailRole),
@@ -62,6 +64,7 @@ constexpr auto nxReflectVisitAllEnumItems(CoreItemDataRole*, Visitor&& visitor)
 
         IDR_CORE_ITEM(ObjectTitleRole),
         IDR_CORE_ITEM(HasTitleImageRole),
+        IDR_CORE_ITEM(ObjectTypeIdRole),
 
         IDR_CORE_ITEM(CameraGroupIdRole),
         IDR_CORE_ITEM(ResourceTreeCustomGroupIdRole),
@@ -78,8 +81,19 @@ constexpr auto nxReflectVisitAllEnumItems(CoreItemDataRole*, Visitor&& visitor)
         IDR_CORE_ITEM(CoreItemDataRoleCount)
 
 #undef IDR_CORE_ITEM
-        );
+    );
 }
+
+static_assert(
+    nx::reflect::enumeration::visitAllItems<CoreItemDataRole>(
+        [](auto... items)
+        {
+            // Roles after FirstCoreItemDataRole are numbered consecutively: each must be listed.
+            const int listed = (0 + ...
+                + int(items.value > FirstCoreItemDataRole && items.value < CoreItemDataRoleCount));
+            return listed == CoreItemDataRoleCount - FirstCoreItemDataRole - 1;
+        }),
+    "Every CoreItemDataRole after FirstCoreItemDataRole must be listed above");
 
 QHash<int, QByteArray> clientCoreRoleNames()
 {

@@ -81,16 +81,6 @@ Director::Director(WindowContext* windowContext, QObject* parent):
     QObject(parent),
     WindowContextAware(windowContext)
 {
-    NX_ASSERT_HEAVY_CONDITION(
-        []
-        {
-            for (int i = Qn::FirstItemDataRole; i < Qn::ItemDataRoleCount; ++i)
-            {
-                if (toString(static_cast<Qn::ItemDataRole>(i)).empty())
-                    return false;
-            }
-            return true;
-        }(), "Missing lexical serialization for Qn::ItemDataRole");
 }
 
 Director::~Director()

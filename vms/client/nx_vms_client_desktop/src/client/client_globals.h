@@ -43,29 +43,13 @@ namespace Qn
     Q_DECLARE_FLAGS(ItemFlags, ItemFlag)
     Q_DECLARE_OPERATORS_FOR_FLAGS(ItemFlags)
 
-    /**
-    * Generic enumeration holding different data roles used in Qn classes.
-    */
+    /** Generic enumeration holding different data roles used in Qn classes. */
+    // clang-format off
     enum ItemDataRole
     {
-        FirstItemDataRole = nx::vms::client::core::CoreItemDataRoleCount,
 
-        /* Resource-based. */
-        UserResourceRole,                           /**< Role for QnUserResourcePtr. */
-        VideoWallResourceRole,                      /**< Role for QnVideoWallResourcePtr */
-
-        VideoWallGuidRole,                          /**< Role for videowall resource unique id. Value of type nx::Uuid. */
-        VideoWallItemGuidRole,                      /**< Role for videowall item unique id. Value of type nx::Uuid. */
-        VideoWallItemIndicesRole,                   /**< Role for videowall item indices list. Value of type QnVideoWallItemIndexList. */
-
-        /** Id role for Showreel review layout. */
-        ShowreelUuidRole,
-        /** Item delay role for Showreel review layout. */
-        ShowreelItemDelayMsRole,
-        /** Item order role for Showreel review layout. */
-        ShowreelItemOrderRole,
-        /** Whether item switching is manual role for Showreel review layout. */
-        ShowreelIsManualRole,
+        // The first section is for roles with fixed values. Do not fix the value without the clear
+        // requirement and understanding.
 
         //-------------------------------------------------------------------------------------------------
         // Layout-based roles. Their numeric values must be kept intact to maintain external video
@@ -78,7 +62,7 @@ namespace Qn
         /** Cell aspect ratio. Value of type qreal. */
         LayoutCellAspectRatioRole = 277,
 
-           // Role 278 is deleted.
+        // Role 278 is deleted.
 
         /**< Minimal bounding rect. Value of type QRect. */
         LayoutMinimalBoundingRectRole = 279,
@@ -124,6 +108,8 @@ namespace Qn
         /** Floating point position. Value of type QPointF. */
         ItemPositionRole = 291,
 
+        // Role 292 is moved to core enum.
+
         /**
          * Flag which controls whether zoom window rectangle should be visible for the
          * corresponding zoom window. Value of type bool.
@@ -147,6 +133,60 @@ namespace Qn
 
         /** Flip state. Value of type bool. */
         ItemFlipRole = 299,
+
+        // Roles 300-307 are not fixed.
+
+        /** Paused state. Value of type bool. */
+        ItemPausedRole = 308,
+
+        /** Playback speed. Value of type qreal. */
+        ItemSpeedRole = 309,
+
+        /** Slider window that is displayed when the item is active. Value of type QnTimePeriod. */
+        ItemSliderWindowRole = 310,
+
+        /**
+         * Slider selection that is displayed when the items is active. Value of type QnTimePeriod.
+         */
+        ItemSliderSelectionRole = 311,
+
+        /** Buttons that are checked in item's titlebar. Value of type int (Qn::WidgetButtons). */
+        ItemCheckedButtonsRole = 312,
+
+        // Role 313 is not fixed.
+
+        /**
+         * Buttons that are checked on each line of Health Monitoring widget. Value of type
+         * QnServerResourceWidget::HealthMonitoringButtons.
+         */
+        ItemHealthMonitoringButtonsRole = 314,
+
+        // The section above is for roles with fixed values.
+        //-----------------------------------------------------------------------------------------
+        // Roles below continue the core numbering, so they never intersect with core roles.
+        // Add new roles here without an explicit value and list them in the client_globals.cpp.
+
+        FirstItemDataRole = nx::vms::client::core::CoreItemDataRoleCount,
+
+        /* Resource-based. */
+        UserResourceRole,                           /**< Role for QnUserResourcePtr. */
+        VideoWallResourceRole,                      /**< Role for QnVideoWallResourcePtr */
+
+        VideoWallGuidRole,                          /**< Role for videowall resource unique id. Value of type nx::Uuid. */
+        VideoWallItemGuidRole,                      /**< Role for videowall item unique id. Value of type nx::Uuid. */
+        VideoWallItemIndicesRole,                   /**< Role for videowall item indices list. Value of type QnVideoWallItemIndexList. */
+
+        /** Id role for Showreel review layout. */
+        ShowreelUuidRole,
+        /** Item delay role for Showreel review layout. */
+        ShowreelItemDelayMsRole,
+        /** Item order role for Showreel review layout. */
+        ShowreelItemOrderRole,
+        /** Whether item switching is manual role for Showreel review layout. */
+        ShowreelIsManualRole,
+
+        //-----------------------------------------------------------------------------------------
+        // Item based roles.
 
         /** Aspect ratio. Value of type qreal. */
         ItemAspectRatioRole,
@@ -172,34 +212,11 @@ namespace Qn
         /** Playback position, in milliseconds. Value of type qint64. Default value is -1. */
         ItemTimeRole,
 
-        /** Paused state. Value of type bool. */
-        ItemPausedRole,
-
-        /** Playback speed. Value of type qreal. */
-        ItemSpeedRole,
-
-        /** Slider window that is displayed when the item is active. Value of type QnTimePeriod. */
-        ItemSliderWindowRole,
-
-        /**
-         * Slider selection that is displayed when the items is active. Value of type QnTimePeriod.
-         */
-        ItemSliderSelectionRole,
-
-        /** Buttons that are checked in item's titlebar. Value of type int (Qn::WidgetButtons). */
-        ItemCheckedButtonsRole,
-
         /**
          * Buttons that are not to be displayed in item's titlebar. Value of type
          * int (Qn::WidgetButtons).
          */
         ItemDisabledButtonsRole,
-
-        /**
-         * Buttons that are checked on each line of Health Monitoring widget. Value of type
-         * QnServerResourceWidget::HealthMonitoringButtons.
-         */
-        ItemHealthMonitoringButtonsRole,
 
         /** Motion region selection. Value of type MotionSelection. */
         ItemMotionSelectionRole,
@@ -221,14 +238,12 @@ namespace Qn
         PtzPresetRole,                              /**< Role for PTZ preset. Value of type QnPtzPreset. */
         PtzTourRole,                                /**< Role for PTZ tour. Value of type QnPtzTour. */
         PtzObjectIdRole,                            /**< Role for PTZ tour/preset id. Value of type QString. */
-        PtzObjectNameRole,                          /**< Role for PTZ tour/preset name. Value of type QString. */
         PtzTourSpotRole,                            /**< Role for PTZ tour spot. Value of type QnPtzTourSpot. */
         PtzSpeedRole,                               /**< Role for PTZ speed. Value of type QVector3D. */
         PtzPresetIndexRole,                         /**< Role for PTZ preset index. Value of type int. */
 
         /* Context-based. */
         CurrentLayoutResourceRole,
-        CurrentLayoutMediaItemsRole,
 
         /**
           * Special layout roles
@@ -247,7 +262,6 @@ namespace Qn
         /** Role for command-line startup parameters. */
         StartupParametersRole,
 
-        ConnectionInfoRole,
         FocusElementRole,
         FocusTabRole,                               /**< Role for selecting tab in the tabbed dialogs. Value of type int. */
         TimePeriodRole,
@@ -255,7 +269,6 @@ namespace Qn
         MergedTimePeriodsRole,
         FileNameRole,                               /**< Role for target filename. Used in TakeScreenshotAction. */
         TextRole,                                   /**< Role for generic text. Used in several places. */
-        IntRole,                                    /**< Role for generic integer. Used in several places. */
 
         /** Role for target url. Used in BrowseUrlAction. */
         UrlRole,
@@ -268,11 +281,6 @@ namespace Qn
          * as the ConnectToCloudAction parameter.
          */
         CloudSystemIdRole,
-
-        /**
-         * Role for local system id (QString). Used in system tabbar.
-         */
-        LocalSystemIdRole,
 
         /** Remote session ID. Used in OpenSessionInNewWindowAction. */
         SessionIdRole,
@@ -291,9 +299,7 @@ namespace Qn
 
         ItemMouseCursorRole,                        /**< Role for item's mouse cursor. */
         DisplayHtmlRole,                            /**< Same as Display role, but use HTML format. */
-        DisplayHtmlHoveredRole,                     /**< Same as DisplayHtmlRole role, but used if mouse over a element */
 
-        ModifiedRole,                               /**< Role for modified state. Value of type bool. */
         DisabledRole,                               /**< Role for disabled state. Value of type bool. */
         ValidRole,                                  /**< Role for valid state. Value of type bool. */
 
@@ -311,8 +317,6 @@ namespace Qn
 
         LookupListEntryRole,                        /**< Role for value of Lookup List Entry object (nx::vms::api::LookupListEntry) */
 
-        StorageUrlRole,                             /**< Role for storing real storage Url in storage_url_dialog. */
-
         IOPortDataRole,                             /**< Return QnIOPortData object. Used in IOPortDataModel */
 
         AuditRecordDataRole,                        /**< Return QnLegacyAuditRecord object */
@@ -322,11 +326,6 @@ namespace Qn
         AuditLogChartDataRole,                      /**< Return qreal in range [0..1] for chart. Used in QnAuditLogModel */
 
         StorageInfoDataRole,                        /**< return QnStorageModelInfo object at QnStorageConfigWidget */
-        BackupSettingsDataRole,                     /**< return BackupSettingsData, used in BackupSettings model */
-        TextWidthDataRole,                          /**< used in BackupSettings model */
-
-        ActionEmitterType,                          /** */
-        ActionEmittedBy,                            /** */
 
         GlobalPermissionsRole,                      /**< Global permissions role. Value of type GlobalPermissions. */
 
@@ -368,7 +367,6 @@ namespace Qn
         SelectedGroupIdsRole,                       /**< Role containing all currently selected group IDs (QStringList). */
         SelectedGroupFullyMatchesFilter,            /**< Role indicating whether selected group fully matches current search filter, always true for empty search string. (bool). */
 
-        AnalyticsEngineNameRole,                    /**< Role for related analytics engine name. (QString) */
         AnalyticsObjectTypeIdRole,                  /**< Role for type Id of Analytics Object. (QString) */
 
         /**
@@ -377,12 +375,9 @@ namespace Qn
          */
         RemoteConnectionRole,
         MaximumTooltipSizeRole, /**< Role for passing maximum size of the tooltip (QSize) */
-        SystemDescriptionRole, /**< Role for system description (SystemDescriptionPtr) */
 
         SortKeyRole, /**< Role for text sort key (QString). */
         FilterKeyRole, /**< Role for text filter key (QString). */
-
-        WorkbenchStateRole,
 
         TileVisualStyleRole, /**< Role for event tile visual style (RightPanel::TileVisualStyle). */
 
@@ -393,6 +388,7 @@ namespace Qn
 
         ItemDataRoleCount,
     };
+    // clang-format on
 
     std::string toString(ItemDataRole value);
     bool fromString(std::string_view str, ItemDataRole* value);

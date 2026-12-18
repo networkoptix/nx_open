@@ -13,8 +13,6 @@ constexpr auto nxReflectVisitAllEnumItems(ItemDataRole*, Visitor&& visitor)
     return visitor(
         #define IDR_ITEM(I) Item{ItemDataRole::I, #I}
 
-        IDR_ITEM(FirstItemDataRole),
-
         // Resource-based.
         IDR_ITEM(UserResourceRole),
         IDR_ITEM(VideoWallResourceRole),
@@ -73,19 +71,18 @@ constexpr auto nxReflectVisitAllEnumItems(ItemDataRole*, Visitor&& visitor)
         IDR_ITEM(ItemAnalyticsSelectionRole),
         IDR_ITEM(ItemWebPageSavedStateDataRole),
         IDR_ITEM(ItemSkipFocusOnAdditionRole),
+        IDR_ITEM(ItemAddInZoomedStateRole),
 
         /* Ptz-based. */
         IDR_ITEM(PtzPresetRole),
         IDR_ITEM(PtzTourRole),
         IDR_ITEM(PtzObjectIdRole),
-        IDR_ITEM(PtzObjectNameRole),
         IDR_ITEM(PtzTourSpotRole),
         IDR_ITEM(PtzSpeedRole),
         IDR_ITEM(PtzPresetIndexRole),
 
         /* Context-based. */
         IDR_ITEM(CurrentLayoutResourceRole),
-        IDR_ITEM(CurrentLayoutMediaItemsRole),
 
         /**
          * Special layout roles
@@ -104,7 +101,6 @@ constexpr auto nxReflectVisitAllEnumItems(ItemDataRole*, Visitor&& visitor)
         /** Role for command-line startup parameters. */
         IDR_ITEM(StartupParametersRole),
 
-        IDR_ITEM(ConnectionInfoRole),
         IDR_ITEM(FocusElementRole),
         IDR_ITEM(FocusTabRole),
         IDR_ITEM(TimePeriodRole),
@@ -112,7 +108,6 @@ constexpr auto nxReflectVisitAllEnumItems(ItemDataRole*, Visitor&& visitor)
         IDR_ITEM(MergedTimePeriodsRole),
         IDR_ITEM(FileNameRole),
         IDR_ITEM(TextRole),
-        IDR_ITEM(IntRole),
 
         /** Role for target url. Used in BrowseUrlAction. */
         IDR_ITEM(UrlRole),
@@ -125,6 +120,8 @@ constexpr auto nxReflectVisitAllEnumItems(ItemDataRole*, Visitor&& visitor)
          * as the ConnectToCloudAction parameter.
          */
         IDR_ITEM(CloudSystemIdRole),
+        IDR_ITEM(SessionIdRole),
+        IDR_ITEM(CloudSystemConnectDataRole),
 
         /** Role for 'forced' flag. Used in DisconnectAction. */
         IDR_ITEM(ForceRole),
@@ -137,9 +134,7 @@ constexpr auto nxReflectVisitAllEnumItems(ItemDataRole*, Visitor&& visitor)
 
         IDR_ITEM(ItemMouseCursorRole),
         IDR_ITEM(DisplayHtmlRole),
-        IDR_ITEM(DisplayHtmlHoveredRole),
 
-        IDR_ITEM(ModifiedRole),
         IDR_ITEM(DisabledRole),
         IDR_ITEM(ValidRole),
 
@@ -150,8 +145,6 @@ constexpr auto nxReflectVisitAllEnumItems(ItemDataRole*, Visitor&& visitor)
         IDR_ITEM(ActionTypeRole),
         IDR_ITEM(ActionDataRole),
 
-        IDR_ITEM(StorageUrlRole),
-
         IDR_ITEM(IOPortDataRole),
 
         IDR_ITEM(AuditRecordDataRole),
@@ -161,11 +154,6 @@ constexpr auto nxReflectVisitAllEnumItems(ItemDataRole*, Visitor&& visitor)
         IDR_ITEM(AuditLogChartDataRole),
 
         IDR_ITEM(StorageInfoDataRole),
-        IDR_ITEM(BackupSettingsDataRole),
-        IDR_ITEM(TextWidthDataRole),
-
-        IDR_ITEM(ActionEmitterType),
-        IDR_ITEM(ActionEmittedBy),
 
         IDR_ITEM(GlobalPermissionsRole),
 
@@ -178,6 +166,7 @@ constexpr auto nxReflectVisitAllEnumItems(ItemDataRole*, Visitor&& visitor)
         IDR_ITEM(AdditionalTextRole),
         IDR_ITEM(RemovableRole),
         IDR_ITEM(CommandActionRole),
+        IDR_ITEM(AdditionalActionRole),
         IDR_ITEM(OnCloseActionRole),
         IDR_ITEM(TimeoutRole),
         IDR_ITEM(BusyIndicatorVisibleRole),
@@ -185,6 +174,8 @@ constexpr auto nxReflectVisitAllEnumItems(ItemDataRole*, Visitor&& visitor)
         IDR_ITEM(ProgressFormatRole),
         IDR_ITEM(NotificationLevelRole),
         IDR_ITEM(CreateContextMenuRole),
+        IDR_ITEM(ForcePreviewLoaderRole),
+        IDR_ITEM(ShowVideoPreviewRole),
 
         IDR_ITEM(SelectOnOpeningRole),
 
@@ -205,19 +196,33 @@ constexpr auto nxReflectVisitAllEnumItems(ItemDataRole*, Visitor&& visitor)
         IDR_ITEM(TopLevelParentNodeTypeRole),
         IDR_ITEM(TargetResourceTreeCustomGroupIdRole),
         IDR_ITEM(OnlyResourceTreeSiblingsRole),
+        IDR_ITEM(SelectedGroupIdsRole),
+        IDR_ITEM(SelectedGroupFullyMatchesFilter),
 
         IDR_ITEM(RemoteConnectionRole),
+        IDR_ITEM(MaximumTooltipSizeRole),
+        IDR_ITEM(SortKeyRole),
+        IDR_ITEM(FilterKeyRole),
 
         IDR_ITEM(TileVisualStyleRole),
 
         IDR_ITEM(PreviewCountRole),
-        IDR_ITEM(PreviewResourceListRole),
-
-        IDR_ITEM(ItemDataRoleCount)
+        IDR_ITEM(PreviewResourceListRole)
 
         #undef IDR_ITEM
     );
 }
+
+static_assert(
+    nx::reflect::enumeration::visitAllItems<ItemDataRole>(
+        [](auto... items)
+        {
+            // Roles after FirstItemDataRole are numbered consecutively: each must be listed.
+            const int listed = (0 + ...
+                + int(items.value > FirstItemDataRole && items.value < ItemDataRoleCount));
+            return listed == ItemDataRoleCount - FirstItemDataRole - 1;
+        }),
+    "Every Qn::ItemDataRole after FirstItemDataRole must be listed above");
 
 std::string toString(ItemDataRole value)
 {
