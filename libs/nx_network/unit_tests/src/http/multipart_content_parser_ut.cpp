@@ -374,10 +374,9 @@ TEST_F(HttpMultipartContentParser, unSizedData)
         {
             testFrame.resize(nx::utils::random::number<size_t>(FRAME_SIZE_MIN, FRAME_SIZE_MAX));
 
-            std::generate(
-                testFrame.data(),
-                testFrame.data() + testFrame.size(),
-                [] { return nx::utils::random::number<int>(0, std::numeric_limits<char>::max()); });
+            std::ranges::generate(testFrame,
+                []
+                { return nx::utils::random::number<int>(0, std::numeric_limits<char>::max()); });
             ASSERT_EQ(testFrame.npos, testFrame.find("--fbdr"));
         }
 

@@ -81,9 +81,7 @@ StringType generate(int count)
     //     Found on iOS by profiler.
 
     StringType data(count, 0);
-    std::generate(
-        data.begin(), data.end(),
-        [&device]() { return (char) device(); });
+    std::ranges::generate(data, [&device]() { return (char) device(); });
 
     return data;
 }

@@ -26,8 +26,7 @@ protected:
     std::vector<long long> generateRandomIntegerSequence()
     {
         std::vector<long long> sequence(101, 0);
-        std::generate(sequence.begin(), sequence.end(),
-            [this]() { return generateRandomInteger(); });
+        std::ranges::generate(sequence, [this]() { return generateRandomInteger(); });
 
         if (nx::utils::random::number<int>(0, 1))
             sequence.insert(sequence.begin(), 0);

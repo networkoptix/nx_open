@@ -101,7 +101,7 @@ private:
     void prepareTestData()
     {
         m_testData.resize(nx::utils::random::number<int>(1024, 4096));
-        std::generate(m_testData.data(), m_testData.data() + m_testData.size(), &rand);
+        std::ranges::generate(m_testData, &rand);
     }
 
     void onReflectorDone(SystemError::ErrorCode sysErrorCode)

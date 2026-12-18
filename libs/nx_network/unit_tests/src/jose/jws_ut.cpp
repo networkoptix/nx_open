@@ -124,8 +124,7 @@ TEST_F(JoseJws, decoding_trash_does_not_crash)
     const auto kp = givenKeyPair();
 
     std::string trash(nx::utils::random::number<int>(1, 1000), '\0');
-    std::generate(trash.begin(), trash.end(),
-        []() { return rand() % std::numeric_limits<char>::max(); });
+    std::ranges::generate(trash, []() { return rand() % std::numeric_limits<char>::max(); });
 
     auto decodedToken = decodeToken<Payload>(trash);
     // If decoding still completes somehow, the verification MUST never pass.

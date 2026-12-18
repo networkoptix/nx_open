@@ -26,10 +26,7 @@ public:
     AioAsyncChannelBridge()
     {
         m_originalData.resize(nx::utils::random::number<int>(1, 1024*1024));
-        std::generate(
-            m_originalData.data(),
-            m_originalData.data() + m_originalData.size(),
-            rand);
+        std::ranges::generate(m_originalData, rand);
     }
 
     ~AioAsyncChannelBridge()

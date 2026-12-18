@@ -91,10 +91,7 @@ protected:
     void whenSendData()
     {
         m_data.resize(32);
-        std::generate(
-            m_data.begin(), m_data.end(),
-            []() { return (char)(rand() % ('z' - 'A') + 'A'); });
-
+        std::ranges::generate(m_data, []() { return (char)(rand() % ('z' - 'A') + 'A'); });
         whenClientSends(m_data);
     }
 

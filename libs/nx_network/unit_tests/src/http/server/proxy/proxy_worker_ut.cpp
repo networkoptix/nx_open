@@ -90,7 +90,7 @@ private:
     virtual void SetUp() override
     {
         m_staticResource.resize(16*1024);
-        std::generate(m_staticResource.begin(), m_staticResource.end(), &rand);
+        std::ranges::generate(m_staticResource, &rand);
 
         m_httpServer.registerStaticProcessor(
             kStaticResourcePath,

@@ -31,7 +31,7 @@ void RandomDataSource::readAsync(
         {
             nx::Buffer randomData;
             randomData.resize(1024);
-            std::generate(randomData.data(), randomData.data() + randomData.size(), rand);
+            std::ranges::generate(randomData, rand);
             completionHandler(SystemError::noError, std::move(randomData));
         });
 }

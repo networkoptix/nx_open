@@ -30,7 +30,7 @@ public:
     Streaming()
     {
         m_fixedResource.resize(16*1024);
-        std::generate(m_fixedResource.begin(), m_fixedResource.end(), &rand);
+        std::ranges::generate(m_fixedResource, &rand);
     }
 
 protected:

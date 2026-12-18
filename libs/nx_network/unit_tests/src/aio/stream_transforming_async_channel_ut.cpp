@@ -363,7 +363,7 @@ private:
     void prepareRandomInputData()
     {
         m_inputData.resize(1024);
-        std::generate(m_inputData.begin(), m_inputData.end(), rand);
+        std::ranges::generate(m_inputData, rand);
         m_expectedOutputData = m_inputData;
     }
 };

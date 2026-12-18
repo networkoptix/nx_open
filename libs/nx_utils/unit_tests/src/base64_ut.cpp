@@ -11,7 +11,7 @@ TEST(Base64, decoded_length_estimate)
     for (int len = 1; len < 16; ++len)
     {
         std::string s(len, 'x');
-        std::generate(s.begin(), s.end(), &rand);
+        std::ranges::generate(s, &rand);
         const auto encoded = toBase64(s);
         ASSERT_EQ((int) s.size(), fromBase64(encoded.data(), encoded.size(), nullptr, 0));
     }

@@ -155,12 +155,9 @@ protected:
             [this](QueryContext* queryContext)
             {
                 std::vector<std::unique_ptr<SqlQuery>> queries(m_issuedRequestCount);
-                std::generate(
-                    queries.begin(), queries.end(),
+                std::ranges::generate(queries,
                     [queryContext]()
-                    {
-                        return std::make_unique<SqlQuery>(queryContext->connection());
-                    });
+                    { return std::make_unique<SqlQuery>(queryContext->connection()); });
 
                 std::for_each(
                     queries.begin(), queries.end(),
