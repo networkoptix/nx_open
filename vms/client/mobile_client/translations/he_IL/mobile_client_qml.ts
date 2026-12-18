@@ -628,6 +628,14 @@
       <translation type="unfinished">Allows to show server time for the camera</translation>
     </message>
     <message>
+      <source>Fixed Playback Marker</source>
+      <translation type="unfinished">Fixed Playback Marker</translation>
+    </message>
+    <message>
+      <source>Keep the marker in the center and scroll the timeline</source>
+      <translation type="unfinished">Keep the marker in the center and scroll the timeline</translation>
+    </message>
+    <message>
       <source>Tutorials</source>
       <translation type="unfinished">Tutorials</translation>
     </message>

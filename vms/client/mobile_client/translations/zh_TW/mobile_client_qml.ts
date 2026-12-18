@@ -626,6 +626,14 @@
       <translation>允許攝影機顯示伺服器時間</translation>
     </message>
     <message>
+      <source>Fixed Playback Marker</source>
+      <translation type="unfinished">Fixed Playback Marker</translation>
+    </message>
+    <message>
+      <source>Keep the marker in the center and scroll the timeline</source>
+      <translation type="unfinished">Keep the marker in the center and scroll the timeline</translation>
+    </message>
+    <message>
       <source>Tutorials</source>
       <translation>教學</translation>
     </message>
