@@ -106,14 +106,6 @@
       <source>Use multiple decoders to improve performance</source>
       <translation>複数のデコーダーを使用してパフォーマンスを向上させます。</translation>
     </message>
-    <message>
-      <source>Mirror Timeline</source>
-      <translation>タイムラインを反転する</translation>
-    </message>
-    <message>
-      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only.</source>
-      <translation>左利き用にタイムラインを反転表示します。スマートフォンサイズの画面でのみ適用されます。</translation>
-    </message>
   </context>
   <context>
     <name>BooleanSelector</name>
@@ -618,12 +610,20 @@
       <translation>カメラにサーバー時刻を表示できます</translation>
     </message>
     <message>
+      <source>Mirror Timeline</source>
+      <translation>タイムラインを反転する</translation>
+    </message>
+    <message>
+      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only</source>
+      <translation type="unfinished">Flip the timeline for left-handed use. Applies to phone-sized screens only</translation>
+    </message>
+    <message>
       <source>Fixed Playback Marker</source>
-      <translation type="unfinished">Fixed Playback Marker</translation>
+      <translation>再生マーカーを固定</translation>
     </message>
     <message>
       <source>Keep the marker in the center and scroll the timeline</source>
-      <translation type="unfinished">Keep the marker in the center and scroll the timeline</translation>
+      <translation>マーカーを中央に保ち、タイムラインをスクロールする</translation>
     </message>
     <message>
       <source>Tutorials</source>

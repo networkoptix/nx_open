@@ -106,14 +106,6 @@
       <source>Use multiple decoders to improve performance</source>
       <translation>Sử dụng nhiều bộ giải mã để cải thiện hiệu suất</translation>
     </message>
-    <message>
-      <source>Mirror Timeline</source>
-      <translation>Phản chiếu dòng thời gian</translation>
-    </message>
-    <message>
-      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only.</source>
-      <translation>Lật ngược dòng thời gian để sử dụng cho người thuận tay trái. Chỉ áp dụng cho màn hình có kích thước tương đương điện thoại.</translation>
-    </message>
   </context>
   <context>
     <name>BooleanSelector</name>
@@ -616,6 +608,14 @@
     <message>
       <source>Allows to show server time for the camera</source>
       <translation>Cho phép hiển thị thời gian máy chủ cho camera</translation>
+    </message>
+    <message>
+      <source>Mirror Timeline</source>
+      <translation>Phản chiếu dòng thời gian</translation>
+    </message>
+    <message>
+      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only</source>
+      <translation>Lật ngược dòng thời gian để sử dụng cho người thuận tay trái. Chỉ áp dụng cho màn hình có kích thước tương đương điện thoại</translation>
     </message>
     <message>
       <source>Fixed Playback Marker</source>

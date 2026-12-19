@@ -106,14 +106,6 @@
       <source>Use multiple decoders to improve performance</source>
       <translation>Gunakan beberapa dekoder untuk meningkatkan kinerja</translation>
     </message>
-    <message>
-      <source>Mirror Timeline</source>
-      <translation>Mirror Timeline</translation>
-    </message>
-    <message>
-      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only.</source>
-      <translation>Balikkan timeline untuk penggunaan tangan kiri. Hanya berlaku untuk layar seukuran ponsel.</translation>
-    </message>
   </context>
   <context>
     <name>BooleanSelector</name>
@@ -616,6 +608,14 @@
     <message>
       <source>Allows to show server time for the camera</source>
       <translation>Mengijinkan untuk menampilkan waktu server pada kamera</translation>
+    </message>
+    <message>
+      <source>Mirror Timeline</source>
+      <translation>Mirror Timeline</translation>
+    </message>
+    <message>
+      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only</source>
+      <translation>Balikkan timeline untuk penggunaan tangan kiri. Hanya berlaku untuk layar seukuran ponsel</translation>
     </message>
     <message>
       <source>Fixed Playback Marker</source>

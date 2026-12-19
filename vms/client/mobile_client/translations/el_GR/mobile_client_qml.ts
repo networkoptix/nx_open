@@ -106,14 +106,6 @@
       <source>Use multiple decoders to improve performance</source>
       <translation>Χρησιμοποιήστε πολλαπλούς αποκωδικοποιητές για τη βελτίωση της απόδοσης</translation>
     </message>
-    <message>
-      <source>Mirror Timeline</source>
-      <translation>Κατοπτρισμός χρονολογίου</translation>
-    </message>
-    <message>
-      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only.</source>
-      <translation>Αναστροφή της χρονογραμμής για χρήση από αριστερόχειρες. Ισχύει μόνο για οθόνες μεγέθους τηλεφώνου.</translation>
-    </message>
   </context>
   <context>
     <name>BooleanSelector</name>
@@ -619,12 +611,20 @@
       <translation>Επιτρέπει την εμφάνιση της ώρας διακομιστή στην κάμερα</translation>
     </message>
     <message>
+      <source>Mirror Timeline</source>
+      <translation>Κατοπτρισμός χρονολογίου</translation>
+    </message>
+    <message>
+      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only</source>
+      <translation>Αναστροφή της χρονογραμμής για χρήση από αριστερόχειρες. Ισχύει μόνο για οθόνες μεγέθους τηλεφώνου</translation>
+    </message>
+    <message>
       <source>Fixed Playback Marker</source>
-      <translation type="unfinished">Fixed Playback Marker</translation>
+      <translation>Σταθερός δείκτης αναπαραγωγής</translation>
     </message>
     <message>
       <source>Keep the marker in the center and scroll the timeline</source>
-      <translation type="unfinished">Keep the marker in the center and scroll the timeline</translation>
+      <translation>Διατήρηση του δείκτη στο κέντρο και κύλιση στη γραμμή χρόνου</translation>
     </message>
     <message>
       <source>Tutorials</source>

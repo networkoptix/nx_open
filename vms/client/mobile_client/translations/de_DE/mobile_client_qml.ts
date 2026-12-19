@@ -106,14 +106,6 @@
       <source>Use multiple decoders to improve performance</source>
       <translation>Verwenden Sie mehrere Decoder, um die Leistung zu verbessern</translation>
     </message>
-    <message>
-      <source>Mirror Timeline</source>
-      <translation>Zeitleiste spiegeln</translation>
-    </message>
-    <message>
-      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only.</source>
-      <translation>Zeitleiste für Linkshänder spiegeln. Gilt nur für Smartphone-Bildschirme.</translation>
-    </message>
   </context>
   <context>
     <name>BooleanSelector</name>
@@ -619,12 +611,20 @@
       <translation>Ermöglicht die Anzeige der Serverzeit für die Kamera</translation>
     </message>
     <message>
+      <source>Mirror Timeline</source>
+      <translation>Zeitleiste spiegeln</translation>
+    </message>
+    <message>
+      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only</source>
+      <translation>Zeitleiste für Linkshänder spiegeln. Gilt nur für Smartphone-Bildschirme</translation>
+    </message>
+    <message>
       <source>Fixed Playback Marker</source>
-      <translation type="unfinished">Fixed Playback Marker</translation>
+      <translation>Fester Wiedergabemarker</translation>
     </message>
     <message>
       <source>Keep the marker in the center and scroll the timeline</source>
-      <translation type="unfinished">Keep the marker in the center and scroll the timeline</translation>
+      <translation>Halten Sie die Markierung in der Mitte und scrollen Sie durch die Zeitleiste.</translation>
     </message>
     <message>
       <source>Tutorials</source>

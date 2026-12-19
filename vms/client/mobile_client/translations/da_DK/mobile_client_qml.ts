@@ -106,14 +106,6 @@
       <source>Use multiple decoders to improve performance</source>
       <translation>Brug flere dekodere til at forbedre ydeevnen</translation>
     </message>
-    <message>
-      <source>Mirror Timeline</source>
-      <translation>Spejl Tidslinje</translation>
-    </message>
-    <message>
-      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only.</source>
-      <translation>Vend tidslinjen til venstrehåndet brug. Gælder kun for telefonstørrelse skærme.</translation>
-    </message>
   </context>
   <context>
     <name>BooleanSelector</name>
@@ -619,12 +611,20 @@
       <translation>Tillader visning af servertid for kameraet</translation>
     </message>
     <message>
+      <source>Mirror Timeline</source>
+      <translation>Spejl Tidslinje</translation>
+    </message>
+    <message>
+      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only</source>
+      <translation>Vend tidslinjen til venstrehåndet brug. Gælder kun for telefonstørrelse skærme</translation>
+    </message>
+    <message>
       <source>Fixed Playback Marker</source>
-      <translation type="unfinished">Fixed Playback Marker</translation>
+      <translation>Fast Afspilningsmarkør</translation>
     </message>
     <message>
       <source>Keep the marker in the center and scroll the timeline</source>
-      <translation type="unfinished">Keep the marker in the center and scroll the timeline</translation>
+      <translation>Hold markøren i midten og rul ned på tidslinjen</translation>
     </message>
     <message>
       <source>Tutorials</source>

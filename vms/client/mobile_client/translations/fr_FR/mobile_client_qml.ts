@@ -106,14 +106,6 @@
       <source>Use multiple decoders to improve performance</source>
       <translation>Utiliser plusieurs décodeurs pour améliorer les performances</translation>
     </message>
-    <message>
-      <source>Mirror Timeline</source>
-      <translation>Chronologie miroir</translation>
-    </message>
-    <message>
-      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only.</source>
-      <translation>Inverser la chronologie pour une utilisation par les gauchers. Applicable uniquement aux écrans de type téléphone.</translation>
-    </message>
   </context>
   <context>
     <name>BooleanSelector</name>
@@ -617,6 +609,14 @@
     <message>
       <source>Allows to show server time for the camera</source>
       <translation>Permet d'afficher l'heure du serveur pour la caméra</translation>
+    </message>
+    <message>
+      <source>Mirror Timeline</source>
+      <translation>Chronologie miroir</translation>
+    </message>
+    <message>
+      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only</source>
+      <translation>Inverser la chronologie pour une utilisation par les gauchers. Applicable uniquement aux écrans de type téléphone</translation>
     </message>
     <message>
       <source>Fixed Playback Marker</source>

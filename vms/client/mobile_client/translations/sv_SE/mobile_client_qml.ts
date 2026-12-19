@@ -106,14 +106,6 @@
       <source>Use multiple decoders to improve performance</source>
       <translation>Använd flera avkodare för att förbättra prestandan</translation>
     </message>
-    <message>
-      <source>Mirror Timeline</source>
-      <translation>Spegla tidslinje</translation>
-    </message>
-    <message>
-      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only.</source>
-      <translation>Vänd tidslinjen för vänsterhänt bruk. Gäller endast skärmar i telefonstorlek.</translation>
-    </message>
   </context>
   <context>
     <name>BooleanSelector</name>
@@ -617,6 +609,14 @@
     <message>
       <source>Allows to show server time for the camera</source>
       <translation>Tillåter att visa servertid för kameran</translation>
+    </message>
+    <message>
+      <source>Mirror Timeline</source>
+      <translation>Spegla tidslinje</translation>
+    </message>
+    <message>
+      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only</source>
+      <translation>Vänd tidslinjen för vänsterhänt bruk. Gäller endast skärmar i telefonstorlek</translation>
     </message>
     <message>
       <source>Fixed Playback Marker</source>
