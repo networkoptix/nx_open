@@ -1019,7 +1019,7 @@ Select an Integration to begin configuring its parameters.</source>
     <name>FixLookupListImportPage</name>
     <message>
       <source>Some values could not be automatically matched. Please map them manually.</source>
-      <translation type="unfinished">Some values could not be automatically matched. Please map them manually.</translation>
+      <translation>تعذّرت مطابقة بعض القيم تلقائيًا. يُرجى تعيينها يدويًا.</translation>
     </message>
     <message>
       <source>Back</source>
@@ -1045,7 +1045,7 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>At the site level, the user has permissions to:</source>
-      <translation type="unfinished">At the site level, the user has permissions to:</translation>
+      <translation>على مستوى الموقع، يمتلك المستخدم الأذونات التالية:</translation>
     </message>
   </context>
   <context>
@@ -1068,15 +1068,15 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Global Permissions</source>
-      <translation type="unfinished">Global Permissions</translation>
+      <translation>الأذونات العامة</translation>
     </message>
     <message>
       <source>Members</source>
-      <translation type="unfinished">Members</translation>
+      <translation>الأعضاء</translation>
     </message>
     <message>
       <source>Add Group</source>
-      <translation type="unfinished">Add Group</translation>
+      <translation>إضافة مجموعة</translation>
     </message>
   </context>
   <context>
@@ -1102,7 +1102,7 @@ Select an Integration to begin configuring its parameters.</source>
     <name>GroupEditDialog</name>
     <message>
       <source>Group - %1</source>
-      <translation type="unfinished">Group - %1</translation>
+      <translation>المجموعة - %1</translation>
     </message>
     <message>
       <source>General</source>
@@ -1118,11 +1118,11 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Global Permissions</source>
-      <translation type="unfinished">Global Permissions</translation>
+      <translation>الأذونات العامة</translation>
     </message>
     <message>
       <source>Members</source>
-      <translation type="unfinished">Members</translation>
+      <translation>الأعضاء</translation>
     </message>
   </context>
   <context>
@@ -1145,7 +1145,7 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Members</source>
-      <translation type="unfinished">Members</translation>
+      <translation>الأعضاء</translation>
     </message>
     <message>
       <source>Users</source>
@@ -1157,19 +1157,19 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>The group has another group as both its parent, and as a child member, or is a part of such a circular reference chain. Resolve this chain to prevent incorrect calculation of permissions.</source>
-      <translation type="unfinished">The group has another group as both its parent, and as a child member, or is a part of such a circular reference chain. Resolve this chain to prevent incorrect calculation of permissions.</translation>
+      <translation>تكون مجموعة أخرى هي المجموعة الأصل لهذه المجموعة وعضوًا تابعًا لها في الوقت نفسه، أو تكون هذه المجموعة جزءًا من سلسلة مراجع دائرية من هذا النوع. عالج هذه السلسلة لتجنب الحساب غير الصحيح للأذونات.</translation>
     </message>
     <message>
       <source>When continuous sync with LDAP server is disabled, groups do not synchronize automatically. To update this group, initiate a manual sync.</source>
-      <translation type="unfinished">When continuous sync with LDAP server is disabled, groups do not synchronize automatically. To update this group, initiate a manual sync.</translation>
+      <translation>عند تعطيل المزامنة المستمرة مع خادم LDAP، لا تتم مزامنة المجموعات تلقائيًا. لتحديث هذه المجموعة، ابدأ مزامنة يدوية.</translation>
     </message>
     <message>
       <source>This group is not found in the LDAP database.</source>
-      <translation type="unfinished">This group is not found in the LDAP database.</translation>
+      <translation>لم يتم العثور على هذه المجموعة في قاعدة بيانات LDAP.</translation>
     </message>
     <message>
       <source>Another group with the same name exists. It is recommended to assign unique names to the groups.</source>
-      <translation type="unfinished">Another group with the same name exists. It is recommended to assign unique names to the groups.</translation>
+      <translation>توجد مجموعة أخرى بالاسم نفسه. يُوصى بتعيين أسماء فريدة للمجموعات.</translation>
     </message>
   </context>
   <context>
@@ -1184,19 +1184,19 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>No members</source>
-      <translation type="unfinished">No members</translation>
+      <translation>لا يوجد أعضاء</translation>
     </message>
     <message>
       <source>Use controls on the left to add members</source>
-      <translation type="unfinished">Use controls on the left to add members</translation>
+      <translation>استخدم عناصر التحكم على اليسار لإضافة أعضاء</translation>
     </message>
     <message>
       <source>Members summary</source>
-      <translation type="unfinished">Members summary</translation>
+      <translation>ملخص الأعضاء</translation>
     </message>
     <message>
       <source>Inherits membership in current group</source>
-      <translation type="unfinished">Inherits membership in current group</translation>
+      <translation>يرث العضوية في المجموعة الحالية</translation>
     </message>
   </context>
   <context>
@@ -1207,7 +1207,7 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>No groups</source>
-      <translation type="unfinished">No groups</translation>
+      <translation>لا توجد مجموعات</translation>
     </message>
     <message>
       <source>LDAP</source>
@@ -1217,12 +1217,12 @@ Select an Integration to begin configuring its parameters.</source>
     <message>
       <source>BUILT-IN</source>
       <comment>Section name in a list of items: &apos;Built-in groups&apos;</comment>
-      <translation type="unfinished">BUILT-IN</translation>
+      <translation>مدمجة</translation>
     </message>
     <message>
       <source>CUSTOM</source>
       <comment>Section name in a list of items: &apos;Custom groups&apos;</comment>
-      <translation type="unfinished">CUSTOM</translation>
+      <translation>مخصص</translation>
     </message>
   </context>
   <context>
@@ -1230,7 +1230,7 @@ Select an Integration to begin configuring its parameters.</source>
     <message>
       <source>Hold %1 to activate actions</source>
       <comment>Leave %1 as is. It will be replaced to button name.</comment>
-      <translation type="unfinished">Hold %1 to activate actions</translation>
+      <translation>اضغط على %1 لتفعيل الإجراءات</translation>
     </message>
   </context>
   <context>
@@ -1244,52 +1244,52 @@ Select an Integration to begin configuring its parameters.</source>
     <name>InformationBubble</name>
     <message>
       <source>Detected by</source>
-      <translation type="unfinished">Detected by</translation>
+      <translation>تم الكشف عنه بواسطة</translation>
     </message>
   </context>
   <context>
     <name>Initial</name>
     <message>
       <source>Select the joystick.</source>
-      <translation type="unfinished">Select the joystick.</translation>
+      <translation>حدّد عصا التحكم.</translation>
     </message>
     <message>
       <source>No devices connected.</source>
-      <translation type="unfinished">No devices connected.</translation>
+      <translation>لا توجد أجهزة متصلة.</translation>
     </message>
   </context>
   <context>
     <name>InsecureBanner</name>
     <message>
       <source>Digest authentication is deprecated and will be disabled in the next release, and should only be used when default Bearer Authentication cannot be used.</source>
-      <translation type="unfinished">Digest authentication is deprecated and will be disabled in the next release, and should only be used when default Bearer Authentication cannot be used.</translation>
+      <translation>تم إيقاف استخدام مصادقة Digest وسيتم تعطيلها في الإصدار التالي، ويجب استخدامها فقط عندما يتعذر استخدام مصادقة Bearer الافتراضية.</translation>
     </message>
     <message>
       <source>Digest authentication is deprecated and will be disabled in the next release, and should only be used when default Bearer Authentication cannot be used. User logins must consist only of lowercase letters.</source>
-      <translation type="unfinished">Digest authentication is deprecated and will be disabled in the next release, and should only be used when default Bearer Authentication cannot be used. User logins must consist only of lowercase letters.</translation>
+      <translation>مصادقة Digest مهملة وسيتم تعطيلها في الإصدار التالي، ويجب استخدامها فقط عندما يتعذر استخدام مصادقة Bearer الافتراضية. يجب أن تتألف أسماء تسجيل دخول المستخدمين من أحرف صغيرة فقط.</translation>
     </message>
   </context>
   <context>
     <name>IntegrationHeader</name>
     <message>
       <source>Insufficient services</source>
-      <translation type="unfinished">Insufficient services</translation>
+      <translation>خدمات غير كافية</translation>
     </message>
     <message numerus="yes">
       <source>%n suitable integration services are required to turn on the integration</source>
       <comment>Required integration count</comment>
-      <translation type="unfinished">
-        <numerusform>%n suitable integration services are required to turn on the integration</numerusform>
-        <numerusform>%n suitable integration services are required to turn on the integration</numerusform>
-        <numerusform>%n suitable integration services are required to turn on the integration</numerusform>
-        <numerusform>%n suitable integration services are required to turn on the integration</numerusform>
-        <numerusform>%n suitable integration services are required to turn on the integration</numerusform>
-        <numerusform>%n suitable integration services are required to turn on the integration</numerusform>
+      <translation>
+        <numerusform>%n يلزم وجود خدمات تكامل مناسبة لتفعيل التكامل</numerusform>
+        <numerusform>%n يلزم وجود خدمات تكامل مناسبة لتفعيل التكامل</numerusform>
+        <numerusform>%n يلزم وجود خدمات تكامل مناسبة لتفعيل التكامل</numerusform>
+        <numerusform>%n يلزم وجود خدمات تكامل مناسبة لتفعيل التكامل</numerusform>
+        <numerusform>%n يلزم وجود خدمات تكامل مناسبة لتفعيل التكامل</numerusform>
+        <numerusform>%n يلزم وجود خدمات تكامل مناسبة لتفعيل التكامل</numerusform>
       </translation>
     </message>
     <message>
       <source>0 suitable services available</source>
-      <translation type="unfinished">0 suitable services available</translation>
+      <translation>0 خدمة مناسبة متاحة</translation>
     </message>
     <message>
       <source>OFFLINE</source>
@@ -1301,7 +1301,7 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Services Required</source>
-      <translation type="unfinished">Services Required</translation>
+      <translation>الخدمات المطلوبة</translation>
     </message>
     <message>
       <source>Refreshing...</source>
@@ -1310,7 +1310,7 @@ Select an Integration to begin configuring its parameters.</source>
     <message>
       <source>There are more cameras using this integration than available services. Please disable integration for some cameras or add more suitable services. Otherwise, it will be done automatically on %1</source>
       <comment>%1 will be substituted by a date</comment>
-      <translation type="unfinished">There are more cameras using this integration than available services. Please disable integration for some cameras or add more suitable services. Otherwise, it will be done automatically on %1</translation>
+      <translation>هناك كاميرات تستخدم هذا التكامل أكثر من الخدمات المتاحة. يرجى تعطيل التكامل لبعض الكاميرات أو إضافة خدمات أكثر ملاءمة. وإلا سيتم ذلك تلقائياً على %1</translation>
     </message>
     <message>
       <source>Remove</source>
@@ -1329,11 +1329,11 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Camera stream</source>
-      <translation type="unfinished">Camera stream</translation>
+      <translation>بث الكاميرا</translation>
     </message>
     <message>
       <source>Select video stream from the camera for analysis</source>
-      <translation type="unfinished">Select video stream from the camera for analysis</translation>
+      <translation>اختر بث الفيديو من الكاميرا لتحليله</translation>
     </message>
     <message>
       <source>Usage</source>
@@ -1344,7 +1344,7 @@ Select an Integration to begin configuring its parameters.</source>
     <name>IntegrationsDialog</name>
     <message>
       <source>Manage Integrations</source>
-      <translation type="unfinished">Manage Integrations</translation>
+      <translation>إدارة التكاملات</translation>
     </message>
     <message>
       <source>Integrations</source>
@@ -1374,7 +1374,7 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Previous Object</source>
-      <translation type="unfinished">Previous Object</translation>
+      <translation>الكائن السابق</translation>
     </message>
     <message>
       <source>Pause</source>
@@ -1386,11 +1386,11 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Next Object</source>
-      <translation type="unfinished">Next Object</translation>
+      <translation>الكائن التالي</translation>
     </message>
     <message>
       <source>Toggle Repeat</source>
-      <translation type="unfinished">Toggle Repeat</translation>
+      <translation>تبديل التكرار</translation>
     </message>
   </context>
   <context>
@@ -1409,7 +1409,7 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Joystick Investigation</source>
-      <translation type="unfinished">Joystick Investigation</translation>
+      <translation>بحث عصا التحكم</translation>
     </message>
   </context>
   <context>
@@ -1420,19 +1420,19 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>joystick</source>
-      <translation type="unfinished">joystick</translation>
+      <translation>عصا التحكم</translation>
     </message>
     <message>
       <source>Basic Actions</source>
-      <translation type="unfinished">Basic Actions</translation>
+      <translation>الإجراءات الأساسية</translation>
     </message>
     <message>
       <source>With Modifier</source>
-      <translation type="unfinished">With Modifier</translation>
+      <translation>مع المعدِّل</translation>
     </message>
     <message>
       <source>This model is not supported</source>
-      <translation type="unfinished">This model is not supported</translation>
+      <translation>هذا الطراز غير مدعوم</translation>
     </message>
     <message>
       <source>Reset to Default</source>
@@ -1443,33 +1443,33 @@ Select an Integration to begin configuring its parameters.</source>
     <name>JoystickSettingsTab</name>
     <message>
       <source>Pan and Tilt</source>
-      <translation type="unfinished">Pan and Tilt</translation>
+      <translation>التحريك والإمالة</translation>
     </message>
     <message>
       <source>Zoom In / Zoom Out</source>
-      <translation type="unfinished">Zoom In / Zoom Out</translation>
+      <translation>تكبير / تصغير</translation>
     </message>
     <message>
       <source>Select Camera on Layout</source>
-      <translation type="unfinished">Select Camera on Layout</translation>
+      <translation>تحديد كاميرا في التخطيط</translation>
     </message>
     <message>
       <source>Log in to the site to configure how to open layouts</source>
-      <translation type="unfinished">Log in to the site to configure how to open layouts</translation>
+      <translation>قم بتسجيل الدخول إلى الموقع لضبط كيفية فتح التخطيطات</translation>
     </message>
   </context>
   <context>
     <name>LabeledItem</name>
     <message>
       <source>Default value:</source>
-      <translation type="unfinished">Default value:</translation>
+      <translation>القيمة الافتراضية:</translation>
     </message>
   </context>
   <context>
     <name>LdapSettings</name>
     <message>
       <source>ONLINE</source>
-      <translation type="unfinished">ONLINE</translation>
+      <translation>متصل</translation>
     </message>
     <message>
       <source>OFFLINE</source>
@@ -1485,7 +1485,7 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Last Sync</source>
-      <translation type="unfinished">Last Sync</translation>
+      <translation>آخر مزامنة</translation>
     </message>
     <message>
       <source>Edit</source>
@@ -1493,7 +1493,7 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Advanced Settings</source>
-      <translation type="unfinished">Advanced Settings</translation>
+      <translation>الإعدادات المتقدمة</translation>
     </message>
     <message>
       <source>Disconnect</source>
@@ -1505,39 +1505,39 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Not configured yet</source>
-      <translation type="unfinished">Not configured yet</translation>
+      <translation>لم يتم الإعداد بعد</translation>
     </message>
     <message>
       <source>Configure</source>
-      <translation type="unfinished">Configure</translation>
+      <translation>إعداد</translation>
     </message>
     <message>
       <source>Search Bases</source>
-      <translation type="unfinished">Search Bases</translation>
+      <translation>قواعد البحث</translation>
     </message>
     <message>
       <source>Add Search Base</source>
-      <translation type="unfinished">Add Search Base</translation>
+      <translation>إضافة قاعدة بحث</translation>
     </message>
     <message>
       <source>Specify at least one search base to synchronize users and groups</source>
-      <translation type="unfinished">Specify at least one search base to synchronize users and groups</translation>
+      <translation>حدّد قاعدة بحث واحدة على الأقل لمزامنة المستخدمين والمجموعات</translation>
     </message>
     <message>
       <source>Connect your Site to an LDAP server for easier user management</source>
-      <translation type="unfinished">Connect your Site to an LDAP server for easier user management</translation>
+      <translation>اربط موقعك بخادم LDAP لتسهيل إدارة المستخدمين</translation>
     </message>
     <message>
       <source>Continuous import from LDAP server is disabled for this site. Updates to groups and user and groups membership will occur solely through manual synchronization.</source>
-      <translation type="unfinished">Continuous import from LDAP server is disabled for this site. Updates to groups and user and groups membership will occur solely through manual synchronization.</translation>
+      <translation>تم تعطيل الاستيراد المستمر من خادم LDAP لهذا الموقع. وستتم تحديثات المجموعات وعضوية المستخدمين والمجموعات عبر المزامنة اليدوية فقط.</translation>
     </message>
     <message>
       <source>No users or groups match synchronization settings and are added to the site DB. Make sure LDAP server parameters and filters are configured correctly.</source>
-      <translation type="unfinished">No users or groups match synchronization settings and are added to the site DB. Make sure LDAP server parameters and filters are configured correctly.</translation>
+      <translation>لا يوجد مستخدمون أو مجموعات تطابق إعدادات المزامنة وتُضاف إلى قاعدة بيانات الموقع. تأكد من ضبط معلمات خادم LDAP وعوامل التصفية بشكل صحيح.</translation>
     </message>
     <message>
       <source>Please use care when altering LDAP settings. Incorrect configuration could disrupt site availability for a large number of users simultaneously.</source>
-      <translation type="unfinished">Please use care when altering LDAP settings. Incorrect configuration could disrupt site availability for a large number of users simultaneously.</translation>
+      <translation>يرجى توخي الحذر عند تغيير إعدادات LDAP. قد يؤدي التكوين غير الصحيح إلى تعطيل توفر الموقع لعدد كبير من المستخدمين في وقت واحد.</translation>
     </message>
   </context>
   <context>
@@ -1548,40 +1548,40 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message numerus="yes">
       <source>This line requires at least %n points.</source>
-      <translation type="unfinished">
-        <numerusform>This line requires at least %n points.</numerusform>
-        <numerusform>This line requires at least %n points.</numerusform>
-        <numerusform>This line requires at least %n points.</numerusform>
-        <numerusform>This line requires at least %n points.</numerusform>
-        <numerusform>This line requires at least %n points.</numerusform>
-        <numerusform>This line requires at least %n points.</numerusform>
+      <translation>
+        <numerusform>يتطلب هذا السطر على الأقل %n نقطة.</numerusform>
+        <numerusform>يتطلب هذا السطر على الأقل %n نقطة.</numerusform>
+        <numerusform>يتطلب هذا السطر على الأقل %n نقطة.</numerusform>
+        <numerusform>يتطلب هذا السطر على الأقل %n نقطة.</numerusform>
+        <numerusform>يتطلب هذا السطر على الأقل %n نقطة.</numerusform>
+        <numerusform>يتطلب هذا السطر على الأقل %n نقطة.</numerusform>
       </translation>
     </message>
     <message>
       <source>Click on the last point to finish drawing the line.</source>
-      <translation type="unfinished">Click on the last point to finish drawing the line.</translation>
+      <translation>انقر على النقطة الأخيرة لإنهاء رسم الخط.</translation>
     </message>
     <message numerus="yes">
       <source>The maximum number of points has been reached (%n points).</source>
-      <translation type="unfinished">
-        <numerusform>The maximum number of points has been reached (%n points).</numerusform>
-        <numerusform>The maximum number of points has been reached (%n points).</numerusform>
-        <numerusform>The maximum number of points has been reached (%n points).</numerusform>
-        <numerusform>The maximum number of points has been reached (%n points).</numerusform>
-        <numerusform>The maximum number of points has been reached (%n points).</numerusform>
-        <numerusform>The maximum number of points has been reached (%n points).</numerusform>
+      <translation>
+        <numerusform>تم الوصول إلى الحد الأقصى لعدد النقاط (%n نقطة).</numerusform>
+        <numerusform>تم الوصول إلى الحد الأقصى لعدد النقاط (%n نقطة).</numerusform>
+        <numerusform>تم الوصول إلى الحد الأقصى لعدد النقاط (%n نقطة).</numerusform>
+        <numerusform>تم الوصول إلى الحد الأقصى لعدد النقاط (%n نقطة).</numerusform>
+        <numerusform>تم الوصول إلى الحد الأقصى لعدد النقاط (%n نقطة).</numerusform>
+        <numerusform>تم الوصول إلى الحد الأقصى لعدد النقاط (%n نقطة).</numerusform>
       </translation>
     </message>
     <message>
       <source>Click on each arrow to toggle the desired direction.</source>
-      <translation type="unfinished">Click on each arrow to toggle the desired direction.</translation>
+      <translation>انقر على كل سهم لتبديل الاتجاه المطلوب.</translation>
     </message>
   </context>
   <context>
     <name>LookupListElementEditor</name>
     <message>
       <source>Any %1</source>
-      <translation type="unfinished">Any %1</translation>
+      <translation>أي %1</translation>
     </message>
     <message>
       <source>Yes</source>
@@ -1593,11 +1593,11 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Present</source>
-      <translation type="unfinished">Present</translation>
+      <translation>موجود</translation>
     </message>
     <message>
       <source>Absent</source>
-      <translation type="unfinished">Absent</translation>
+      <translation>غائب</translation>
     </message>
     <message>
       <source>value</source>
@@ -1608,11 +1608,11 @@ Select an Integration to begin configuring its parameters.</source>
     <name>LookupListImportDialog</name>
     <message>
       <source>Import List</source>
-      <translation type="unfinished">Import List</translation>
+      <translation>استيراد قائمة</translation>
     </message>
     <message>
       <source>Import Options</source>
-      <translation type="unfinished">Import Options</translation>
+      <translation>خيارات الاستيراد</translation>
     </message>
     <message>
       <source>File:</source>
@@ -1624,11 +1624,11 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Separator:</source>
-      <translation type="unfinished">Separator:</translation>
+      <translation>الفاصل:</translation>
     </message>
     <message>
       <source>Data contains header</source>
-      <translation type="unfinished">Data contains header</translation>
+      <translation>تتضمن البيانات صف عناوين</translation>
     </message>
     <message>
       <source>Preview</source>
@@ -1636,7 +1636,7 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Import</source>
-      <translation type="unfinished">Import</translation>
+      <translation>استيراد</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -1644,38 +1644,38 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Importing</source>
-      <translation type="unfinished">Importing</translation>
+      <translation>جارٍ الاستيراد</translation>
     </message>
     <message>
       <source>Could not open file</source>
-      <translation type="unfinished">Could not open file</translation>
+      <translation>تعذّر فتح الملف</translation>
     </message>
     <message>
       <source>Please ensure that file exists and you have access to selected file</source>
-      <translation type="unfinished">Please ensure that file exists and you have access to selected file</translation>
+      <translation>يرجى التأكد من وجود الملف وأن لديك صلاحية الوصول إلى الملف المحدد</translation>
     </message>
     <message>
       <source>Fixing imported entries</source>
-      <translation type="unfinished">Fixing imported entries</translation>
+      <translation>جارٍ إصلاح الإدخالات المستوردة</translation>
     </message>
     <message>
       <source>Could not import selected file</source>
-      <translation type="unfinished">Could not import selected file</translation>
+      <translation>تعذّر استيراد الملف المحدد</translation>
     </message>
     <message>
       <source>The file appears to be empty.</source>
-      <translation type="unfinished">The file appears to be empty.</translation>
+      <translation>يبدو أن الملف فارغ.</translation>
     </message>
     <message>
       <source>Please ensure the selected file exists and you have access.</source>
-      <translation type="unfinished">Please ensure the selected file exists and you have access.</translation>
+      <translation>يرجى التأكد من وجود الملف المحدد ومن أن لديك صلاحية الوصول إليه.</translation>
     </message>
   </context>
   <context>
     <name>LookupListsDialog</name>
     <message>
       <source>Lookup Lists</source>
-      <translation type="unfinished">Lookup Lists</translation>
+      <translation>قوائم البحث</translation>
     </message>
     <message>
       <source>Add</source>
@@ -1683,7 +1683,7 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Import</source>
-      <translation type="unfinished">Import</translation>
+      <translation>استيراد</translation>
     </message>
     <message>
       <source>Export</source>
@@ -1695,7 +1695,7 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>%1 selected:</source>
-      <translation type="unfinished">%1 selected:</translation>
+      <translation>تم تحديد %1:</translation>
     </message>
     <message>
       <source>Delete</source>
@@ -1703,7 +1703,7 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>No Entries</source>
-      <translation type="unfinished">No Entries</translation>
+      <translation>لا توجد إدخالات</translation>
     </message>
     <message>
       <source>New List...</source>
@@ -1711,19 +1711,19 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Could not save file</source>
-      <translation type="unfinished">Could not save file</translation>
+      <translation>تعذر حفظ الملف</translation>
     </message>
     <message>
       <source>Please ensure that you have access to selected folder and enough disk space</source>
-      <translation type="unfinished">Please ensure that you have access to selected folder and enough disk space</translation>
+      <translation>يُرجى التأكد من أن لديك صلاحية الوصول إلى المجلد المحدد ومساحة كافية على القرص</translation>
     </message>
     <message>
       <source>Export failed</source>
-      <translation type="unfinished">Export failed</translation>
+      <translation>فشل التصدير</translation>
     </message>
     <message>
       <source>Export Selected</source>
-      <translation type="unfinished">Export Selected</translation>
+      <translation>تصدير العناصر المحددة</translation>
     </message>
   </context>
   <context>
@@ -1734,26 +1734,26 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Select an area on the video to filter results</source>
-      <translation type="unfinished">Select an area on the video to filter results</translation>
+      <translation>حدد منطقة في الفيديو لتصفية النتائج</translation>
     </message>
   </context>
   <context>
     <name>MotionPanel</name>
     <message>
       <source>Select a camera to see its motion events</source>
-      <translation type="unfinished">Select a camera to see its motion events</translation>
+      <translation>اختر كاميرا للاطّلاع على أحداث الحركة الخاصة بها</translation>
     </message>
     <message>
       <source>No motion detected</source>
-      <translation type="unfinished">No motion detected</translation>
+      <translation>لم يتم اكتشاف أي حركة</translation>
     </message>
     <message>
       <source>Try changing the filters or enable motion recording</source>
-      <translation type="unfinished">Try changing the filters or enable motion recording</translation>
+      <translation>حاول تغيير عوامل التصفية أو تفعيل تسجيل الحركة</translation>
     </message>
     <message>
       <source>Select Camera...</source>
-      <translation type="unfinished">Select Camera...</translation>
+      <translation>اختر كاميرا...</translation>
     </message>
   </context>
   <context>
@@ -1783,11 +1783,11 @@ Select an Integration to begin configuring its parameters.</source>
     <name>NewLinkDialog</name>
     <message>
       <source>New Link - %1</source>
-      <translation type="unfinished">New Link - %1</translation>
+      <translation>رابط جديد - %1</translation>
     </message>
     <message>
       <source>The previous link will be invalidated once a new one has been issued</source>
-      <translation type="unfinished">The previous link will be invalidated once a new one has been issued</translation>
+      <translation>سيُبطَل الرابط السابق بمجرد إصدار رابط جديد.</translation>
     </message>
     <message>
       <source>Create</source>
@@ -1798,57 +1798,57 @@ Select an Integration to begin configuring its parameters.</source>
     <name>NoListsPage</name>
     <message>
       <source>No Lists</source>
-      <translation type="unfinished">No Lists</translation>
+      <translation>لا توجد قوائم</translation>
     </message>
     <message>
       <source>You have not created any Lists yet. With lists you can store multiple values to use them in Event Rules. Create a new List to start adding entries.</source>
-      <translation type="unfinished">You have not created any Lists yet. With lists you can store multiple values to use them in Event Rules. Create a new List to start adding entries.</translation>
+      <translation>لم تنشئ أي قوائم بعد. تتيح لك القوائم تخزين قيم متعددة لاستخدامها في قواعد الأحداث. أنشئ قائمة جديدة لبدء إضافة إدخالات.</translation>
     </message>
     <message>
       <source>Create New...</source>
-      <translation type="unfinished">Create New...</translation>
+      <translation>إنشاء جديد...</translation>
     </message>
   </context>
   <context>
     <name>NotificationsPanel</name>
     <message>
       <source>No new notifications</source>
-      <translation type="unfinished">No new notifications</translation>
+      <translation>لا توجد إشعارات جديدة</translation>
     </message>
     <message>
       <source>Notifications Settings</source>
-      <translation type="unfinished">Notifications Settings</translation>
+      <translation>إعدادات الإشعارات</translation>
     </message>
   </context>
   <context>
     <name>ObjectEditor</name>
     <message>
       <source>Present</source>
-      <translation type="unfinished">Present</translation>
+      <translation>موجود</translation>
     </message>
     <message>
       <source>Absent</source>
-      <translation type="unfinished">Absent</translation>
+      <translation>غائب</translation>
     </message>
   </context>
   <context>
     <name>ObjectSizeConstraints</name>
     <message>
       <source>Size Constraints</source>
-      <translation type="unfinished">Size Constraints</translation>
+      <translation>قيود حجم الكائن</translation>
     </message>
   </context>
   <context>
     <name>ObjectTypeSelector</name>
     <message numerus="yes">
       <source>with %n attributes</source>
-      <translation type="unfinished">
-        <numerusform>with %n attributes</numerusform>
-        <numerusform>with %n attributes</numerusform>
-        <numerusform>with %n attributes</numerusform>
-        <numerusform>with %n attributes</numerusform>
-        <numerusform>with %n attributes</numerusform>
-        <numerusform>with %n attributes</numerusform>
+      <translation>
+        <numerusform>مع %n سمات</numerusform>
+        <numerusform>مع %n سمات</numerusform>
+        <numerusform>مع %n سمات</numerusform>
+        <numerusform>مع %n سمات</numerusform>
+        <numerusform>مع %n سمات</numerusform>
+        <numerusform>مع %n سمات</numerusform>
       </translation>
     </message>
     <message>
@@ -1864,7 +1864,7 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>URL or Host:Port</source>
-      <translation type="unfinished">URL or Host:Port</translation>
+      <translation>عنوان URL أو المضيف:المنفذ</translation>
     </message>
     <message>
       <source>Login</source>
@@ -1880,14 +1880,14 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Remember me</source>
-      <translation type="unfinished">Remember me</translation>
+      <translation>تذكّرني</translation>
     </message>
   </context>
   <context>
     <name>PanelBase</name>
     <message>
       <source>Approve</source>
-      <translation type="unfinished">Approve</translation>
+      <translation>قبول</translation>
     </message>
     <message>
       <source>Reject</source>
@@ -1895,14 +1895,14 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Integration pairing code</source>
-      <translation type="unfinished">Integration pairing code</translation>
+      <translation>رمز إقران التكامل</translation>
     </message>
   </context>
   <context>
     <name>ParentGroupsTab</name>
     <message>
       <source>Add Group</source>
-      <translation type="unfinished">Add Group</translation>
+      <translation>إضافة مجموعة</translation>
     </message>
     <message>
       <source>Custom</source>
@@ -1910,28 +1910,28 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>No custom groups yet</source>
-      <translation type="unfinished">No custom groups yet</translation>
+      <translation>لا توجد مجموعات مخصصة حتى الآن</translation>
     </message>
     <message>
       <source>No groups found</source>
-      <translation type="unfinished">No groups found</translation>
+      <translation>لم يتم العثور على مجموعات</translation>
     </message>
     <message>
       <source>Change search criteria or create a new group</source>
-      <translation type="unfinished">Change search criteria or create a new group</translation>
+      <translation>غيّر معايير البحث أو أنشئ مجموعة جديدة</translation>
     </message>
     <message>
       <source>No groups</source>
-      <translation type="unfinished">No groups</translation>
+      <translation>لا توجد مجموعات</translation>
     </message>
     <message>
       <source>Use controls on the left to add to a group</source>
-      <translation type="unfinished">Use controls on the left to add to a group</translation>
+      <translation>استخدم عناصر التحكم على اليسار لإضافة عناصر إلى مجموعة</translation>
     </message>
     <message>
       <source>Member of</source>
       <extracomment>&apos;Member of&apos; as in sentence: &apos;Current user/group is a member of: group1, group2, group3&apos;.</extracomment>
-      <translation type="unfinished">Member of</translation>
+      <translation>عضو في</translation>
     </message>
     <message>
       <source>LDAP</source>
@@ -1941,7 +1941,7 @@ Select an Integration to begin configuring its parameters.</source>
     <message>
       <source>Built-in</source>
       <comment>Section name in a list of items: &apos;Built-in groups&apos;</comment>
-      <translation type="unfinished">Built-in</translation>
+      <translation>مُدمج</translation>
     </message>
     <message>
       <source>Custom</source>
@@ -1953,7 +1953,7 @@ Select an Integration to begin configuring its parameters.</source>
     <name>PasswordChangeDialog</name>
     <message>
       <source>Change password - %1</source>
-      <translation type="unfinished">Change password - %1</translation>
+      <translation>تغيير كلمة المرور - %1</translation>
     </message>
     <message>
       <source>Login</source>
@@ -1961,7 +1961,7 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Current password</source>
-      <translation type="unfinished">Current password</translation>
+      <translation>كلمة المرور الحالية</translation>
     </message>
     <message>
       <source>New password</source>
@@ -1969,7 +1969,7 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Confirm password</source>
-      <translation type="unfinished">Confirm password</translation>
+      <translation>تأكيد كلمة المرور</translation>
     </message>
     <message>
       <source>Passwords do not match</source>
@@ -1980,46 +1980,46 @@ Select an Integration to begin configuring its parameters.</source>
     <name>PermissionSummary</name>
     <message>
       <source>No custom permissions</source>
-      <translation type="unfinished">No custom permissions</translation>
+      <translation>لا توجد أذونات مخصصة</translation>
     </message>
   </context>
   <context>
     <name>Permissions</name>
     <message>
       <source>Required permission group</source>
-      <translation type="unfinished">Required permission group</translation>
+      <translation>مجموعة الأذونات المطلوبة</translation>
     </message>
     <message>
       <source>View Permissions</source>
-      <translation type="unfinished">View Permissions</translation>
+      <translation>عرض الصلاحيات</translation>
     </message>
     <message>
       <source>Hide Permissions</source>
-      <translation type="unfinished">Hide Permissions</translation>
+      <translation>إخفاء الأذونات</translation>
     </message>
   </context>
   <context>
     <name>PermissionsTab</name>
     <message>
       <source>No resources found</source>
-      <translation type="unfinished">No resources found</translation>
+      <translation>لم يتم العثور على أي موارد</translation>
     </message>
     <message>
       <source>Automatically add dependent permissions</source>
-      <translation type="unfinished">Automatically add dependent permissions</translation>
+      <translation>إضافة الأذونات التابعة تلقائيًا</translation>
     </message>
     <message>
       <source>Use %1 or %2 to select multiple resources, or %3 to clear the selection</source>
       <comment>%1, %2 and %3 will be replaced with keyboard key names</comment>
-      <translation type="unfinished">Use %1 or %2 to select multiple resources, or %3 to clear the selection</translation>
+      <translation>استخدم %1 أو %2 لتحديد موارد متعددة، أو %3 لإلغاء التحديد</translation>
     </message>
     <message>
       <source>Resources table gives you an overview of user or group permissions and allows you to assign permissions for specific resources.</source>
-      <translation type="unfinished">Resources table gives you an overview of user or group permissions and allows you to assign permissions for specific resources.</translation>
+      <translation>يوفّر جدول الموارد نظرة عامة على أذونات المستخدم أو المجموعة، ويتيح لك تعيين أذونات لموارد محددة.</translation>
     </message>
     <message>
       <source>If you select a permission that depends on another permission both permissions will be granted automatically.</source>
-      <translation type="unfinished">If you select a permission that depends on another permission both permissions will be granted automatically.</translation>
+      <translation>إذا اخترت إذنًا يعتمد على إذن آخر، فسيُمنح الإذنان تلقائيًا.</translation>
     </message>
   </context>
   <context>
@@ -2060,14 +2060,14 @@ Select an Integration to begin configuring its parameters.</source>
     <message>
       <source>Plugins are programs that run on the %1 Server to enable seamless video analytics integrations.</source>
       <comment>%1 is like Nx Witness</comment>
-      <translation type="unfinished">Plugins are programs that run on the %1 Server to enable seamless video analytics integrations.</translation>
+      <translation>الإضافات هي برامج تعمل على خادم %1 لتمكين تكامل سلس لتحليلات الفيديو.</translation>
     </message>
   </context>
   <context>
     <name>PluginsInformation</name>
     <message>
       <source>No plugins installed</source>
-      <translation type="unfinished">No plugins installed</translation>
+      <translation>لم يتم تثبيت أي إضافات</translation>
     </message>
     <message>
       <source>Server is offline</source>
@@ -2089,28 +2089,28 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message numerus="yes">
       <source>This polygon requires at least %n points.</source>
-      <translation type="unfinished">
-        <numerusform>This polygon requires at least %n points.</numerusform>
-        <numerusform>This polygon requires at least %n points.</numerusform>
-        <numerusform>This polygon requires at least %n points.</numerusform>
-        <numerusform>This polygon requires at least %n points.</numerusform>
-        <numerusform>This polygon requires at least %n points.</numerusform>
-        <numerusform>This polygon requires at least %n points.</numerusform>
+      <translation>
+        <numerusform>يتطلب هذا المضلع على الأقل %n نقطة.</numerusform>
+        <numerusform>يتطلب هذا المضلع على الأقل %n نقطة.</numerusform>
+        <numerusform>يتطلب هذا المضلع على الأقل %n نقطة.</numerusform>
+        <numerusform>يتطلب هذا المضلع على الأقل %n نقطة.</numerusform>
+        <numerusform>يتطلب هذا المضلع على الأقل %n نقطة.</numerusform>
+        <numerusform>يتطلب هذا المضلع على الأقل %n نقطة.</numerusform>
       </translation>
     </message>
     <message>
       <source>Click on the last point to finish drawing the polygon.</source>
-      <translation type="unfinished">Click on the last point to finish drawing the polygon.</translation>
+      <translation>انقر على النقطة الأخيرة لإنهاء رسم المضلع.</translation>
     </message>
     <message numerus="yes">
       <source>The maximum number of points has been reached (%n points).</source>
-      <translation type="unfinished">
-        <numerusform>The maximum number of points has been reached (%n points).</numerusform>
-        <numerusform>The maximum number of points has been reached (%n points).</numerusform>
-        <numerusform>The maximum number of points has been reached (%n points).</numerusform>
-        <numerusform>The maximum number of points has been reached (%n points).</numerusform>
-        <numerusform>The maximum number of points has been reached (%n points).</numerusform>
-        <numerusform>The maximum number of points has been reached (%n points).</numerusform>
+      <translation>
+        <numerusform>تم الوصول إلى الحد الأقصى لعدد النقاط (%n نقطة).</numerusform>
+        <numerusform>تم الوصول إلى الحد الأقصى لعدد النقاط (%n نقطة).</numerusform>
+        <numerusform>تم الوصول إلى الحد الأقصى لعدد النقاط (%n نقطة).</numerusform>
+        <numerusform>تم الوصول إلى الحد الأقصى لعدد النقاط (%n نقطة).</numerusform>
+        <numerusform>تم الوصول إلى الحد الأقصى لعدد النقاط (%n نقطة).</numerusform>
+        <numerusform>تم الوصول إلى الحد الأقصى لعدد النقاط (%n نقطة).</numerusform>
       </translation>
     </message>
   </context>
@@ -2118,11 +2118,11 @@ Select an Integration to begin configuring its parameters.</source>
     <name>PreviewPanel</name>
     <message>
       <source>No Preview</source>
-      <translation type="unfinished">No Preview</translation>
+      <translation>لا توجد معاينة</translation>
     </message>
     <message>
       <source>Select the object to display the preview</source>
-      <translation type="unfinished">Select the object to display the preview</translation>
+      <translation>حدد الكائن لعرض المعاينة</translation>
     </message>
     <message>
       <source>Show on Layout</source>
@@ -2130,7 +2130,7 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Preview is not available for the selected object</source>
-      <translation type="unfinished">Preview is not available for the selected object</translation>
+      <translation>المعاينة غير متاحة للكائن المحدد</translation>
     </message>
     <message>
       <source>Copy</source>
@@ -2138,14 +2138,14 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Filter by</source>
-      <translation type="unfinished">Filter by</translation>
+      <translation>تصفية حسب</translation>
     </message>
   </context>
   <context>
     <name>PreviewTableView</name>
     <message>
       <source>Select attribute</source>
-      <translation type="unfinished">Select attribute</translation>
+      <translation>حدد السمة</translation>
     </message>
   </context>
   <context>
@@ -2160,7 +2160,7 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Finished</source>
-      <translation type="unfinished">Finished</translation>
+      <translation>اكتمل</translation>
     </message>
   </context>
   <context>
@@ -2179,73 +2179,73 @@ Select an Integration to begin configuring its parameters.</source>
     <message>
       <source>Drag over any part of the video
 to activate PTZ</source>
-      <translation type="unfinished">Drag over any part of the video
-to activate PTZ</translation>
+      <translation>اسحب فوق أي جزء من الفيديو
+لتفعيل PTZ</translation>
     </message>
     <message>
       <source>Go to Local Settings to enable a drag marker over the center of the video</source>
-      <translation type="unfinished">Go to Local Settings to enable a drag marker over the center of the video</translation>
+      <translation>انتقل إلى الإعدادات المحلية لتمكين مؤشر السحب فوق مركز الفيديو</translation>
     </message>
     <message>
       <source>Press arrow keys to move around. Use plus and minus keys to zoom.</source>
-      <translation type="unfinished">Press arrow keys to move around. Use plus and minus keys to zoom.</translation>
+      <translation>اضغط على مفاتيح الأسهم للتنقل. استخدم مفتاحي الجمع والطرح للتكبير.</translation>
     </message>
     <message>
       <source>Use mouse wheel to zoom</source>
-      <translation type="unfinished">Use mouse wheel to zoom</translation>
+      <translation>استخدم عجلة الماوس للتكبير/التصغير</translation>
     </message>
     <message>
       <source>You can enable this guide again by going to Local Settings &gt; Advanced &gt; Reset All Warnings</source>
-      <translation type="unfinished">You can enable this guide again by going to Local Settings &gt; Advanced &gt; Reset All Warnings</translation>
+      <translation>يمكنك تفعيل هذا الدليل مرة أخرى بالانتقال إلى الإعدادات المحلية &gt; متقدم &gt; إعادة تعيين جميع التحذيرات</translation>
     </message>
     <message>
       <source>Introducing
 New PTZ controls</source>
-      <translation type="unfinished">Introducing
-New PTZ controls</translation>
+      <translation>نقدم لكم
+عناصر تحكم PTZ الجديدة</translation>
     </message>
     <message>
       <source>Click, double-click, or drag
 mouse pointer while pressing
 Shift key to use Advanced PTZ</source>
-      <translation type="unfinished">Click, double-click, or drag
-mouse pointer while pressing
-Shift key to use Advanced PTZ</translation>
+      <translation>انقر أو انقر نقرًا مزدوجًا أو اسحب
+مؤشر الفأرة أثناء الضغط على مفتاح
+Shift لاستخدام عناصر تحكم PTZ المتقدمة</translation>
     </message>
     <message>
       <source>Here is a quick guide
 on what has changed.</source>
-      <translation type="unfinished">Here is a quick guide
-on what has changed.</translation>
+      <translation>إليك دليلًا سريعًا
+عمّا تغيّر.</translation>
     </message>
     <message>
       <source>To use Target Lock Tracking,
 Press Alt + Click to follow object</source>
-      <translation type="unfinished">To use Target Lock Tracking,
-Press Alt + Click to follow object</translation>
+      <translation>لاستخدام تتبّع قفل الهدف،
+اضغط على Alt وانقر لمتابعة الكائن</translation>
     </message>
   </context>
   <context>
     <name>QuickIntervalPanel</name>
     <message>
       <source>today</source>
-      <translation type="unfinished">today</translation>
+      <translation>اليوم</translation>
     </message>
     <message>
       <source>-1 hour</source>
-      <translation type="unfinished">-1 hour</translation>
+      <translation>-1 ساعة</translation>
     </message>
     <message>
       <source>-24 hours</source>
-      <translation type="unfinished">-24 hours</translation>
+      <translation>-24 ساعة</translation>
     </message>
     <message>
       <source>-7 days</source>
-      <translation type="unfinished">-7 days</translation>
+      <translation>-7 أيام</translation>
     </message>
     <message>
       <source>-30 days</source>
-      <translation type="unfinished">-30 days</translation>
+      <translation>-30 يومًا</translation>
     </message>
   </context>
   <context>
@@ -2267,7 +2267,7 @@ Press Alt + Click to follow object</translation>
     </message>
     <message>
       <source>Subtype</source>
-      <translation type="unfinished">Subtype</translation>
+      <translation>النوع الفرعي</translation>
     </message>
   </context>
   <context>
@@ -2278,11 +2278,11 @@ Press Alt + Click to follow object</translation>
     </message>
     <message>
       <source>Server is not configured for remote access feature</source>
-      <translation type="unfinished">Server is not configured for remote access feature</translation>
+      <translation>لم يتم تكوين الخادم لميزة الوصول عن بُعد</translation>
     </message>
     <message>
       <source>Remote access tool is currently disabled. Please enable it or contact your administrator to turn it on.</source>
-      <translation type="unfinished">Remote access tool is currently disabled. Please enable it or contact your administrator to turn it on.</translation>
+      <translation>أداة الوصول عن بُعد معطّلة حاليًا. يُرجى تمكينها أو التواصل مع المسؤول لتفعيلها.</translation>
     </message>
     <message>
       <source>Learn more</source>
@@ -2294,15 +2294,15 @@ Press Alt + Click to follow object</translation>
     </message>
     <message>
       <source>Connect %1 client application to localhost:%2</source>
-      <translation type="unfinished">Connect %1 client application to localhost:%2</translation>
+      <translation>قم بتوصيل تطبيق العميل %1 بالمضيف المحلي:%2</translation>
     </message>
     <message>
       <source>Local port</source>
-      <translation type="unfinished">Local port</translation>
+      <translation>المنفذ المحلي</translation>
     </message>
     <message>
       <source>An error occurred</source>
-      <translation type="unfinished">An error occurred</translation>
+      <translation>حدث خطأ ما</translation>
     </message>
     <message>
       <source>Username</source>
@@ -2314,7 +2314,7 @@ Press Alt + Click to follow object</translation>
     </message>
     <message>
       <source>Remote access is unavailable</source>
-      <translation type="unfinished">Remote access is unavailable</translation>
+      <translation>الوصول عن بُعد غير متاح</translation>
     </message>
   </context>
   <context>
@@ -2333,7 +2333,7 @@ Press Alt + Click to follow object</translation>
     <message>
       <source>Has %1 permission</source>
       <comment>%1 will be substituted with a permission name</comment>
-      <translation type="unfinished">Has %1 permission</translation>
+      <translation>لديه صلاحية %1</translation>
     </message>
     <message>
       <source>Add %1 and dependent permissions</source>
