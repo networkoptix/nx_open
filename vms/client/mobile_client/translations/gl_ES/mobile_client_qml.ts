@@ -114,14 +114,6 @@
       <source>Allow user to log in to organization</source>
       <translation>Permitir que a/o usuaria/o inicie sesión na organización</translation>
     </message>
-    <message>
-      <source>Mirror Timeline</source>
-      <translation>Liña de tempo espellada</translation>
-    </message>
-    <message>
-      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only.</source>
-      <translation>Inverter a liña de tempo para o seu uso por persoas zurdas. Só se aplica a pantallas de tamaño dun teléfono.</translation>
-    </message>
   </context>
   <context>
     <name>BooleanSelector</name>
@@ -625,6 +617,14 @@
     <message>
       <source>Allows to show server time for the camera</source>
       <translation>Permite mostrar a hora do servidor para a cámara</translation>
+    </message>
+    <message>
+      <source>Mirror Timeline</source>
+      <translation>Liña de tempo espellada</translation>
+    </message>
+    <message>
+      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only</source>
+      <translation>Inverter a liña de tempo para o seu uso por persoas zurdas. Só se aplica a pantallas de tamaño dun teléfono</translation>
     </message>
     <message>
       <source>Fixed Playback Marker</source>

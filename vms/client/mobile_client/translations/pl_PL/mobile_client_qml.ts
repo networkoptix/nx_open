@@ -114,14 +114,6 @@
       <source>Allow user to log in to organization</source>
       <translation>Zezwól użytkownikowi na logowanie się do organizacji</translation>
     </message>
-    <message>
-      <source>Mirror Timeline</source>
-      <translation>Lustrzana oś czasu</translation>
-    </message>
-    <message>
-      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only.</source>
-      <translation type="unfinished">Flip the timeline for left-handed use. Applies to phone-sized screens only.</translation>
-    </message>
   </context>
   <context>
     <name>BooleanSelector</name>
@@ -629,12 +621,20 @@
       <translation>Pozwala wyświetlić czas serwera dla kamery</translation>
     </message>
     <message>
+      <source>Mirror Timeline</source>
+      <translation>Lustrzana oś czasu</translation>
+    </message>
+    <message>
+      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only</source>
+      <translation type="unfinished">Flip the timeline for left-handed use. Applies to phone-sized screens only</translation>
+    </message>
+    <message>
       <source>Fixed Playback Marker</source>
-      <translation type="unfinished">Fixed Playback Marker</translation>
+      <translation>Stały znacznik odtwarzania</translation>
     </message>
     <message>
       <source>Keep the marker in the center and scroll the timeline</source>
-      <translation type="unfinished">Keep the marker in the center and scroll the timeline</translation>
+      <translation>Utrzymuj znacznik na środku i przewijaj oś czasu</translation>
     </message>
     <message>
       <source>Tutorials</source>
@@ -1141,11 +1141,11 @@
     </message>
     <message>
       <source>Hide Camera Names</source>
-      <translation type="unfinished">Hide Camera Names</translation>
+      <translation>Ukryj nazwy kamer</translation>
     </message>
     <message>
       <source>Show Camera Names</source>
-      <translation type="unfinished">Show Camera Names</translation>
+      <translation>Pokaż nazwy kamer</translation>
     </message>
     <message>
       <source>Timeline</source>

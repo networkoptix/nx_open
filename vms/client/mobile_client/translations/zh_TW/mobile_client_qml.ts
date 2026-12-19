@@ -114,14 +114,6 @@
       <source>Allow user to log in to organization</source>
       <translation>允許使用者登入組織用戶</translation>
     </message>
-    <message>
-      <source>Mirror Timeline</source>
-      <translation>鏡像時間軸</translation>
-    </message>
-    <message>
-      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only.</source>
-      <translation>翻轉時間軸以方便左手使用，僅適用於手機尺寸的螢幕。</translation>
-    </message>
   </context>
   <context>
     <name>BooleanSelector</name>
@@ -624,6 +616,14 @@
     <message>
       <source>Allows to show server time for the camera</source>
       <translation>允許攝影機顯示伺服器時間</translation>
+    </message>
+    <message>
+      <source>Mirror Timeline</source>
+      <translation>鏡像時間軸</translation>
+    </message>
+    <message>
+      <source>Flip the timeline for left-handed use. Applies to phone-sized screens only</source>
+      <translation type="unfinished">Flip the timeline for left-handed use. Applies to phone-sized screens only</translation>
     </message>
     <message>
       <source>Fixed Playback Marker</source>
