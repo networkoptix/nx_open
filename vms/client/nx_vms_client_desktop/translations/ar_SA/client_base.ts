@@ -4730,7 +4730,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Insufficient services</source>
-      <translation type="unfinished">Insufficient services</translation>
+      <translation>خدمات غير كافية</translation>
     </message>
     <message>
       <source>All non-cloud backup storages will be disabled when cloud backup is enabled. Devices configured with &quot;All archive&quot; setting will be changed to &quot;Motion, Object, and Bookmarks&quot;</source>
@@ -6506,11 +6506,11 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>No groups found</source>
-      <translation type="unfinished">No groups found</translation>
+      <translation>لم يتم العثور على مجموعات</translation>
     </message>
     <message>
       <source>Change search criteria or create a new group</source>
-      <translation type="unfinished">Change search criteria or create a new group</translation>
+      <translation>غيّر معايير البحث أو أنشئ مجموعة جديدة</translation>
     </message>
     <message>
       <source>Multiple groups share the same name, which can lead to confusion. To maintain a clear and organized structure, we suggest providing unique names for each group.</source>
@@ -7146,7 +7146,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Insufficient services</source>
-      <translation type="unfinished">Insufficient services</translation>
+      <translation>خدمات غير كافية</translation>
     </message>
     <message numerus="yes">
       <source>%n suitable cloud storage services are required</source>
@@ -7871,7 +7871,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Select Camera</source>
-      <translation type="unfinished">Select Camera</translation>
+      <translation>اختر كاميرا</translation>
     </message>
     <message>
       <source>No cameras available</source>
@@ -8549,7 +8549,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Finished</source>
-      <translation type="unfinished">Finished</translation>
+      <translation>اكتمل</translation>
     </message>
     <message>
       <source>Aborted</source>
@@ -9765,13 +9765,13 @@ Site performance is degraded.</translation>
     <message numerus="yes">
       <source>%n selected:</source>
       <comment>Numerus: %n is a number of selected rows</comment>
-      <translation type="unfinished">
-        <numerusform>%n selected:</numerusform>
-        <numerusform>%n selected:</numerusform>
-        <numerusform>%n selected:</numerusform>
-        <numerusform>%n selected:</numerusform>
-        <numerusform>%n selected:</numerusform>
-        <numerusform>%n selected:</numerusform>
+      <translation>
+        <numerusform>تم تحديد %n:</numerusform>
+        <numerusform>تم تحديد %n:</numerusform>
+        <numerusform>تم تحديد %n:</numerusform>
+        <numerusform>تم تحديد %n:</numerusform>
+        <numerusform>تم تحديد %n:</numerusform>
+        <numerusform>تم تحديد %n:</numerusform>
       </translation>
     </message>
     <message>
@@ -9818,15 +9818,15 @@ Site performance is degraded.</translation>
     </message>
     <message>
       <source>Present</source>
-      <translation type="unfinished">Present</translation>
+      <translation>موجود</translation>
     </message>
     <message>
       <source>Absent</source>
-      <translation type="unfinished">Absent</translation>
+      <translation>غائب</translation>
     </message>
     <message>
       <source>Any %1</source>
-      <translation type="unfinished">Any %1</translation>
+      <translation>أي %1</translation>
     </message>
   </context>
   <context>
@@ -10472,7 +10472,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Finished</source>
-      <translation type="unfinished">Finished</translation>
+      <translation>اكتمل</translation>
     </message>
     <message>
       <source>Aborted</source>
@@ -10588,7 +10588,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>No new notifications</source>
-      <translation type="unfinished">No new notifications</translation>
+      <translation>لا توجد إشعارات جديدة</translation>
     </message>
     <message>
       <source>Current Site</source>
@@ -11800,7 +11800,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     <name>nx::vms::client::desktop::SimpleMotionSearchWidget</name>
     <message>
       <source>No motion detected</source>
-      <translation type="unfinished">No motion detected</translation>
+      <translation>لم يتم اكتشاف أي حركة</translation>
     </message>
     <message numerus="yes">
       <source>%n motion events</source>
@@ -11815,7 +11815,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>Try changing the filters or enable motion recording</source>
-      <translation type="unfinished">Try changing the filters or enable motion recording</translation>
+      <translation>حاول تغيير عوامل التصفية أو تفعيل تسجيل الحركة</translation>
     </message>
   </context>
   <context>
@@ -12387,7 +12387,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>New Link - %1</source>
-      <translation type="unfinished">New Link - %1</translation>
+      <translation>رابط جديد - %1</translation>
     </message>
     <message>
       <source>Access link has been successfully created!</source>
@@ -12850,7 +12850,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Export failed</source>
-      <translation type="unfinished">Export failed</translation>
+      <translation>فشل التصدير</translation>
     </message>
     <message>
       <source>Selected period cannot be exported for the current camera.</source>
