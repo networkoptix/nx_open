@@ -2932,7 +2932,7 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Global Permissions</source>
-      <translation type="unfinished">Global Permissions</translation>
+      <translation>الأذونات العامة</translation>
     </message>
     <message>
       <source>Add User</source>
@@ -3034,7 +3034,7 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Global Permissions</source>
-      <translation type="unfinished">Global Permissions</translation>
+      <translation>الأذونات العامة</translation>
     </message>
     <message>
       <source>This user has not yet signed up for %1</source>
@@ -3117,7 +3117,7 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>New Link...</source>
-      <translation type="unfinished">New Link...</translation>
+      <translation>رابط جديد...</translation>
     </message>
     <message>
       <source>No valid link for this user</source>
@@ -3189,7 +3189,7 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>No Entries</source>
-      <translation type="unfinished">No Entries</translation>
+      <translation>لا توجد إدخالات</translation>
     </message>
     <message>
       <source>Event Log...</source>
@@ -3209,7 +3209,7 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>%1 selected:</source>
-      <translation type="unfinished">%1 selected:</translation>
+      <translation>تم تحديد %1:</translation>
     </message>
     <message>
       <source>Schedule</source>
