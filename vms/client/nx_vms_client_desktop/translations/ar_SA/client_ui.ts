@@ -2276,7 +2276,7 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Configure...</source>
-      <translation type="unfinished">Configure...</translation>
+      <translation>إعداد...</translation>
     </message>
     <message>
       <source>Blur</source>
@@ -2566,7 +2566,7 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Add Group</source>
-      <translation type="unfinished">Add Group</translation>
+      <translation>إضافة مجموعة</translation>
     </message>
     <message>
       <source>Del</source>

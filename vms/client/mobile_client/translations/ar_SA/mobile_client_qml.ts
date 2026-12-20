@@ -69,11 +69,11 @@
     <name>AttributeSetSelector</name>
     <message>
       <source>Present</source>
-      <translation type="unfinished">Present</translation>
+      <translation>موجود</translation>
     </message>
     <message>
       <source>Absent</source>
-      <translation type="unfinished">Absent</translation>
+      <translation>غائب</translation>
     </message>
   </context>
   <context>
@@ -1113,7 +1113,7 @@
     </message>
     <message>
       <source>Subtype</source>
-      <translation type="unfinished">Subtype</translation>
+      <translation>النوع الفرعي</translation>
     </message>
   </context>
   <context>
