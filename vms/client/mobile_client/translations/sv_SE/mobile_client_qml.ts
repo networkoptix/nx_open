@@ -616,7 +616,7 @@
     </message>
     <message>
       <source>Flip the timeline for left-handed use. Applies to phone-sized screens only</source>
-      <translation>Vänd tidslinjen för vänsterhänt bruk. Gäller endast skärmar i telefonstorlek</translation>
+      <translation>Vänd tidslinjen för vänsterhänt användning. Gäller endast skärmar i telefonstorlek</translation>
     </message>
     <message>
       <source>Fixed Playback Marker</source>
