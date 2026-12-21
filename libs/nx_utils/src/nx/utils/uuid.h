@@ -2,6 +2,7 @@
 
 #pragma once
 
+#include <optional>
 #include <string>
 #include <string_view>
 
@@ -96,6 +97,11 @@ public:
         return fromArbitraryData(std::string_view(data, N));
     }
 
+    /**
+     * @return Whether the string is empty (the null Uuid) or is a UUID in the form
+     *     xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx, optionally enclosed in braces. Unlike QUuid,
+     *     rejects trailing characters and unpaired braces.
+     */
     static bool isUuidString(const QByteArray& data);
     static bool isUuidString(const QString& data);
     static bool isUuidString(const std::string& data);
@@ -108,7 +114,11 @@ public:
 
     static Uuid fromString(std::string_view str);
 
-    static Uuid fromStringWithCheck(std::string_view str, bool* ok);
+    /**
+     * @return Null Uuid if the string is empty, std::nullopt if it does not pass isUuidString().
+     */
+    static std::optional<Uuid> parse(std::string_view str);
+    static std::optional<Uuid> parse(const QString& str);
 
 private:
     QUuid m_uuid;

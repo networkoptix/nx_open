@@ -346,14 +346,15 @@ http::Method Request::calculateMethod() const
 
 static bool isEqualParam(const QString& original, const QString& duplicate)
 {
-    if (!nx::Uuid::isUuidString(original) || !nx::Uuid::isUuidString(duplicate))
+    const auto originalId = nx::Uuid::parse(original);
+    const auto duplicateId = nx::Uuid::parse(duplicate);
+    if (!originalId || !duplicateId)
         return original == duplicate;
 
-    const nx::Uuid duplicateId(duplicate);
-    if (duplicateId.isNull())
+    if (duplicateId->isNull())
         return true;
 
-    return duplicateId == nx::Uuid(original);
+    return duplicateId == originalId;
 }
 
 Params Request::calculateParams() const

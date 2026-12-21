@@ -2,6 +2,8 @@
 
 #include "uuid.h"
 
+#include <array>
+#include <optional>
 #include <regex>
 #include <type_traits>
 
@@ -13,12 +15,97 @@
 
 namespace {
 
-constexpr std::string_view kNullUuid = "00000000-0000-0000-0000-000000000000";
-constexpr std::string_view kNullUuidWithBraces = "{00000000-0000-0000-0000-000000000000}";
+constexpr std::size_t kUuidLength = 36; //< xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+constexpr std::size_t kUuidWithBracesLength = kUuidLength + 2;
 
-bool isValidNullUuidString(std::string_view data)
+/** @return Value of the hex digit, or -1 if the character is not a hex digit. */
+constexpr int hexDigitValue(char c)
 {
-    return data == kNullUuid || data == kNullUuidWithBraces;
+    if (c >= '0' && c <= '9')
+        return c - '0';
+    if (c >= 'a' && c <= 'f')
+        return c - 'a' + 10;
+    if (c >= 'A' && c <= 'F')
+        return c - 'A' + 10;
+    return -1;
+}
+
+using UuidBytes = std::array<uchar, 16>;
+
+/**
+ * Checks that the string is empty or is xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx, optionally enclosed
+ * in braces. Unlike QUuid, rejects trailing characters and unpaired braces.
+ * @param bytes If not null, receives the UUID bytes in big-endian order; all zeros for an empty
+ *     string. Left partially filled if the check fails.
+ */
+bool parseUuidString(std::string_view data, UuidBytes* bytes)
+{
+    if (data.empty())
+        return true;
+
+    if (data.size() == kUuidWithBracesLength)
+    {
+        if (data.front() != '{' || data.back() != '}')
+            return false;
+        data = data.substr(1, kUuidLength);
+    }
+
+    if (data.size() != kUuidLength)
+        return false;
+
+    std::size_t digitCount = 0;
+    for (std::size_t i = 0; i < kUuidLength; ++i)
+    {
+        if (i == 8 || i == 13 || i == 18 || i == 23)
+        {
+            if (data[i] != '-')
+                return false;
+            continue;
+        }
+
+        const int value = hexDigitValue(data[i]);
+        if (value < 0)
+            return false;
+
+        if (bytes)
+        {
+            const int shift = digitCount % 2 == 0 ? 4 : 0;
+            (*bytes)[digitCount / 2] |= static_cast<uchar>(value << shift);
+        }
+        ++digitCount;
+    }
+
+    return true;
+}
+
+bool parseUuidString(QStringView data, UuidBytes* bytes)
+{
+    // QChar::toLatin1() returns 0 for non-Latin-1 characters, which are rejected then.
+    std::array<char, kUuidWithBracesLength> buffer;
+    if (data.size() > static_cast<qsizetype>(buffer.size()))
+        return false;
+
+    for (qsizetype i = 0; i < data.size(); ++i)
+        buffer[i] = data[i].toLatin1();
+
+    return parseUuidString(
+        std::string_view(buffer.data(), static_cast<std::size_t>(data.size())), bytes);
+}
+
+bool parseUuidString(const QByteArray& data, UuidBytes* bytes)
+{
+    return parseUuidString(
+        std::string_view(data.constData(), static_cast<std::size_t>(data.size())), bytes);
+}
+
+/** @return Null QUuid if the string is empty, std::nullopt if it is not a UUID. */
+template<typename String>
+std::optional<QUuid> parseUuid(const String& data)
+{
+    UuidBytes bytes{};
+    if (!parseUuidString(data, &bytes))
+        return std::nullopt;
+    return QUuid::fromBytes(bytes.data(), QSysInfo::BigEndian);
 }
 
 // Qt 6.8.0 broke or changed QUuid sorting order. This function implements the old behavior.
@@ -43,26 +130,32 @@ namespace nx {
 
 Uuid::Uuid(const char* text)
 {
-    const auto& qByteArrayText =
-        text ? QByteArray::fromRawData(text, static_cast<int>(strlen(text))) : QByteArray();
-    NX_ASSERT(isUuidString(qByteArrayText), text);
-    m_uuid = QUuid(qByteArrayText);
+    const auto data =
+        text ? QByteArray::fromRawData(text, static_cast<qsizetype>(strlen(text))) : QByteArray();
+    const auto id = parseUuid(data);
+    NX_ASSERT(id, text);
+    m_uuid = id ? *id : QUuid(data);
 }
 
-Uuid::Uuid(const QString& text): m_uuid(text)
+Uuid::Uuid(const QString& text)
 {
-    NX_ASSERT(isUuidString(text), text);
+    const auto id = parseUuid(QStringView(text));
+    NX_ASSERT(id, text);
+    m_uuid = id ? *id : QUuid(text);
 }
 
-Uuid::Uuid(const QByteArray& text): m_uuid(text)
+Uuid::Uuid(const QByteArray& text)
 {
-    NX_ASSERT(isUuidString(text), text);
+    const auto id = parseUuid(text);
+    NX_ASSERT(id, text);
+    m_uuid = id ? *id : QUuid(text);
 }
 
-Uuid::Uuid(const std::string& text):
-    m_uuid(QByteArray::fromStdString(text))
+Uuid::Uuid(const std::string& text)
 {
-    NX_ASSERT(isUuidString(text), text);
+    const auto id = parseUuid(std::string_view(text));
+    NX_ASSERT(id, text);
+    m_uuid = id ? *id : QUuid(QByteArray::fromStdString(text));
 }
 
 Uuid::Uuid(const QUuid& uuid): m_uuid(uuid)
@@ -71,30 +164,22 @@ Uuid::Uuid(const QUuid& uuid): m_uuid(uuid)
 
 bool Uuid::isUuidString(const QByteArray& data)
 {
-    return data.isEmpty()
-        || data.size() == 36 //< xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-        || data.size() == 38; //< {xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}
+    return parseUuidString(data, /*bytes*/ nullptr);
 }
 
 bool Uuid::isUuidString(const QString& data)
 {
-    return data.isEmpty()
-        || data.size() == 36 //< xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-        || data.size() == 38; //< {xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}
+    return parseUuidString(QStringView(data), /*bytes*/ nullptr);
 }
 
 bool Uuid::isUuidString(const std::string& data)
 {
-    return data.empty()
-        || data.size() == 36 //< xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-        || data.size() == 38; //< {xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}
+    return parseUuidString(std::string_view(data), /*bytes*/ nullptr);
 }
 
 bool Uuid::isUuidString(std::string_view data)
 {
-    return data.empty()
-        || data.size() == 36 //< xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-        || data.size() == 38; //< {xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}
+    return parseUuidString(data, /*bytes*/ nullptr);
 }
 
 inline bool validateUuid(const std::string& s) {
@@ -295,13 +380,18 @@ Uuid Uuid::fromString(std::string_view value)
     return Uuid::fromStringSafe(value);
 }
 
-Uuid Uuid::fromStringWithCheck(std::string_view str, bool* ok)
+std::optional<Uuid> Uuid::parse(std::string_view str)
 {
-    Uuid result = Uuid::fromStringSafe(str);
-    if (ok)
-        *ok = str.empty() || !result.isNull() || isValidNullUuidString(str);
+    if (const auto id = parseUuid(str))
+        return Uuid(*id);
+    return std::nullopt;
+}
 
-    return result;
+std::optional<Uuid> Uuid::parse(const QString& str)
+{
+    if (const auto id = parseUuid(QStringView(str)))
+        return Uuid(*id);
+    return std::nullopt;
 }
 
 QString changedGuidByteOrder(const QString& guid)
@@ -344,15 +434,15 @@ nx::reflect::DeserializationResult deserialize(
             nx::reflect::json_detail::getStringRepresentation(context.value)};
     }
 
-    if (!Uuid::isUuidString(
-            std::string_view{context.value.GetString(), (size_t) context.value.GetStringLength()}))
+    const auto id =
+        Uuid::parse(std::string_view{context.value.GetString(), context.value.GetStringLength()});
+    if (!id)
     {
         return {
             false, "Not a UUID", nx::reflect::json_detail::getStringRepresentation(context.value)};
     }
 
-    *data = Uuid::fromStringSafe(
-        std::string_view{context.value.GetString(), context.value.GetStringLength()});
+    *data = *id;
     return {};
 }
 

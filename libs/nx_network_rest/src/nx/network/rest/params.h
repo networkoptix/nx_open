@@ -119,10 +119,10 @@ private:
 
         if constexpr (std::is_same_v<nx::Uuid, T>)
         {
-            bool ok = false;
-            *data = T::fromStringWithCheck(valueStd, &ok);
-            if (!ok)
+            const auto id = T::parse(value);
+            if (!id)
                 throw Exception::invalidParameter(name, value);
+            *data = *id;
             return {};
         }
 

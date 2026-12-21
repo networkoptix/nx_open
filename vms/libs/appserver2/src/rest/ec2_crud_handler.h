@@ -188,8 +188,8 @@ public:
             return QString("*");
 
         auto d = static_cast<Derived*>(this);
-        if (nx::Uuid::isUuidString(*it))
-            return d->subscriptionIdFromId(nx::Uuid::fromStringSafe(*it));
+        if (const auto id = nx::Uuid::parse(*it))
+            return d->subscriptionIdFromId(*id);
 
         if constexpr (requires { d->flexibleIdToId(*it); })
         {

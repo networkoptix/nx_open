@@ -14,6 +14,68 @@ TEST(Uuid, invalid_uuid_string)
     ASSERT_FALSE(nx::Uuid::isValidUuidString(std::string("fc049201-c4ec-4ea7-81da-2afcc8fbfd3a@nxtest.com")));
 }
 
+namespace {
+
+constexpr std::string_view kUuidStrings[] = {
+    "",
+    "fc049201-c4ec-4ea7-81da-2afcc8fbfd3a",
+    "{fc049201-c4ec-4ea7-81da-2afcc8fbfd3a}",
+    "FC049201-C4EC-4EA7-81DA-2AFCC8FBFD3A",
+    "00000000-0000-0000-0000-000000000000",
+    "0190a5e0-0000-7000-8000-000000000001",
+};
+
+constexpr std::string_view kNonUuidStrings[] = {
+    "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "fc049201-c4ec-4ea7-81da-2afcc8fbfd3a@nxtest.com",
+    "fc049201-c4ec-4ea7-81da-2afcc8fbfd3aXY",
+    "{fc049201-c4ec-4ea7-81da-2afcc8fbfd3aX",
+    "{fc049201-c4ec-4ea7-81da-2afcc8fbfd3a",
+    "fc049201-c4ec-4ea7-81da-2afcc8fbfd3a}",
+    "fc049201c4ec4ea781da2afcc8fbfd3a",
+    "fc049201_c4ec_4ea7_81da_2afcc8fbfd3a",
+    " fc049201-c4ec-4ea7-81da-2afcc8fbfd3a",
+    "fc049201-c4ec-4ea7-81da-2afcc8fbfd3",
+};
+
+} // namespace
+
+TEST(Uuid, isUuidString)
+{
+    for (const auto value: kUuidStrings)
+    {
+        EXPECT_TRUE(nx::Uuid::isUuidString(value)) << value;
+        EXPECT_TRUE(nx::Uuid::isUuidString(QString::fromLatin1(value))) << value;
+    }
+
+    for (const auto value: kNonUuidStrings)
+    {
+        EXPECT_FALSE(nx::Uuid::isUuidString(value)) << value;
+        EXPECT_FALSE(nx::Uuid::isUuidString(QString::fromLatin1(value))) << value;
+    }
+}
+
+TEST(Uuid, parse)
+{
+    for (const auto value: kUuidStrings)
+    {
+        const auto id = nx::Uuid::parse(value);
+        ASSERT_TRUE(id) << value;
+        EXPECT_EQ(*id, nx::Uuid::fromStringSafe(value)) << value;
+        EXPECT_EQ(nx::Uuid::parse(QString::fromLatin1(value)), id) << value;
+    }
+
+    for (const auto value: kNonUuidStrings)
+    {
+        EXPECT_EQ(nx::Uuid::parse(value), std::nullopt) << value;
+        EXPECT_EQ(nx::Uuid::parse(QString::fromLatin1(value)), std::nullopt) << value;
+    }
+
+    const auto empty = nx::Uuid::parse(std::string_view());
+    ASSERT_TRUE(empty);
+    EXPECT_TRUE(empty->isNull());
+}
+
 TEST(Uuid, uuidV7WithCustomTime)
 {
     using namespace std::chrono;

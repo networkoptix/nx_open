@@ -162,9 +162,10 @@ std::shared_ptr<ObjectLookupField::Cache> ObjectLookupField::prepareCache() cons
             cache->matcher.emplace(m_value);
         }
     }
-    else if (NX_ASSERT(nx::Uuid::isUuidString(m_value), "Check type and value aren't compatible"))
+    else if (const auto listId = nx::Uuid::parse(m_value);
+        NX_ASSERT(listId, "Check type and value aren't compatible"))
     {
-        auto lookupList = lookupListManager()->lookupList(nx::Uuid{m_value});
+        auto lookupList = lookupListManager()->lookupList(*listId);
         if (!lookupList.id.isNull())
             cache->list = std::move(lookupList);
     }

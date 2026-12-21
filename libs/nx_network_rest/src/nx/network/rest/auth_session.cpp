@@ -113,7 +113,7 @@ void AuthSession::fromString(const QString& data)
 {
     QStringList params = data.split(kDelimiter);
     if (params.size() > 0)
-        id = nx::Uuid(params[0]);
+        id = nx::Uuid::fromStringSafe(params[0]);
     if (params.size() > 1)
         userName = params[1];
     if (params.size() > 2)
