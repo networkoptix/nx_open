@@ -16,6 +16,11 @@ int main(int argc, char** argv)
     if (qgetenv("QT_QPA_PLATFORM").isEmpty())
         qputenv("QT_QPA_PLATFORM", "offscreen");
 
+    // Qt Quick merges the touch moves received between two frames into a single event, so the
+    // number of moves delivered to a handler depends on the frame timing. Tests need every
+    // simulated touch move to be delivered as is.
+    qputenv("QML_NO_TOUCH_COMPRESSION", "1");
+
     QQuickWindow::setGraphicsApi(QSGRendererInterface::GraphicsApi::Software);
 
     // The organization name is required by the application context.
