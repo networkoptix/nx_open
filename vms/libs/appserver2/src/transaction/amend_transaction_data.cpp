@@ -8,6 +8,7 @@
 #include <core/resource_management/resource_pool.h>
 #include <nx/fusion/serialization/json.h>
 #include <nx/network/app_info.h>
+#include <nx/reflect/json.h>
 #include <nx/utils/crypt/symmetrical.h>
 #include <nx/utils/std/algorithm.h>
 #include <nx/utils/url.h>
@@ -16,6 +17,7 @@
 #include <nx/vms/api/data/camera_history_data.h>
 #include <nx/vms/api/data/credentials.h>
 #include <nx/vms/api/data/discovery_data.h>
+#include <nx/vms/api/data/email_settings.h>
 #include <nx/vms/api/data/event_rule_data.h>
 #include <nx/vms/api/data/full_info_data.h>
 #include <nx/vms/api/data/layout_data.h>
@@ -140,6 +142,28 @@ bool amendOutputDataIfNeeded(
         if (paramData->value.isEmpty() || accessManager->hasPowerUserPermissions(accessData))
             return false;
         paramData->value.clear();
+        return true;
+    }
+
+    if (paramData->name == nx::vms::common::SystemSettingNames::emailSettings)
+    {
+        auto [emailSettings, result] = nx::reflect::json::deserialize<nx::vms::api::EmailSettings>(
+            paramData->value.toStdString());
+        if (result)
+        {
+            // A user who is not a Power User gets no mail settings from
+            // SiteSettingsHandler::read(), and a client of such a user needs only the support
+            // address, for CustomerSupport. The password is write-only for every user.
+            if (!accessManager->hasPowerUserPermissions(accessData))
+                emailSettings = {.supportAddress = emailSettings.supportAddress};
+            emailSettings.password.reset();
+            paramData->value = QString::fromStdString(nx::reflect::json::serialize(emailSettings));
+        }
+        else
+        {
+            NX_DEBUG(NX_SCOPE_TAG, "Failed to deserialize email settings");
+            paramData->value.clear();
+        }
         return true;
     }
 
