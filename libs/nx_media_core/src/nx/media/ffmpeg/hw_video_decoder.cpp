@@ -9,6 +9,7 @@
 #include <nx/metric/metrics_storage.h>
 #include <nx/utils/log/log.h>
 #include <nx/utils/scope_guard.h>
+#include <nx/utils/thread/mutex.h>
 
 extern "C" {
 #include <libavcodec/avcodec.h>
@@ -18,6 +19,9 @@ extern "C" {
 } // extern "C"
 
 namespace nx::media::ffmpeg {
+
+static nx::Mutex s_failedCodecsMutex;
+static std::set<AVCodecID> s_failedCodecs;
 
 static bool isHwPixelFormat(AVPixelFormat format)
 {
@@ -431,6 +435,7 @@ bool HwVideoDecoder::receiveFrame(CLVideoDecoderOutputPtr* const outFrame)
     frame->channel = m_channel;
     frame->flags = m_flags;
     m_lastDecodeResult = 0;
+    m_hasDecodedFrame = true;
     if (m_metrics)
         m_metrics->decodedPixels() += frame->width * frame->height;
 
@@ -441,13 +446,38 @@ bool HwVideoDecoder::receiveFrame(CLVideoDecoderOutputPtr* const outFrame)
 bool HwVideoDecoder::decode(
     const QnConstCompressedVideoDataPtr& data, CLVideoDecoderOutputPtr* const outFrame)
 {
-    if (!sendPacket(data))
-        return false;
+    const auto decodeOnce = [&]()
+    {
+        return sendPacket(data) && receiveFrame(outFrame)
+            && !(outFrame && (*outFrame)->format == -1);
+    };
 
-    if (!receiveFrame(outFrame) || (outFrame && (*outFrame)->format == -1))
-        return false;
+    if (decodeOnce())
+        return true;
 
-    return true;
+    // A driver can advertise a codec and then fail every frame of it.
+    if (!data || !m_decoderContext || !m_hardwareMode || m_hasDecodedFrame
+        || m_lastDecodeResult >= 0)
+    {
+        return false;
+    }
+
+    NX_WARNING(this,
+        "Hardware decoding of %1 failed before the first frame: %2, using software",
+        avcodec_get_name(data->compressionType),
+        avErrorToString(m_lastDecodeResult));
+    {
+        NX_MUTEX_LOCKER lock(&s_failedCodecsMutex);
+        s_failedCodecs.insert(data->compressionType);
+    }
+    resetDecoder(nullptr);
+    return initializeSoftware(data) && decodeOnce();
+}
+
+std::set<AVCodecID> HwVideoDecoder::failedCodecs()
+{
+    NX_MUTEX_LOCKER lock(&s_failedCodecsMutex);
+    return s_failedCodecs;
 }
 
 int HwVideoDecoder::currentFrameNumber() const
@@ -470,6 +500,7 @@ bool HwVideoDecoder::resetDecoder(const QnConstCompressedVideoDataPtr& data)
     m_targetPixelFormat = AV_PIX_FMT_NONE;
     m_lastDecodeResult = 0;
     m_hardwareResourceFailed = false;
+    m_hasDecodedFrame = false;
 
     if (data)
         return initialize(data);

@@ -2,6 +2,8 @@
 
 #pragma once
 
+#include <set>
+
 #include <nx/media/ffmpeg/abstract_video_decoder.h>
 #include <nx/media/ffmpeg/av_options.h>
 #include <nx/media/ffmpeg/frame_info.h>
@@ -63,6 +65,9 @@ public:
     // rather than on every subsequent packet while the decoder runs in SW fallback.
     bool consumeHardwareResourceFailed();
 
+    // Codecs whose hardware decoding failed before producing a frame, since the process start.
+    static std::set<AVCodecID> failedCodecs();
+
     // Decodes on an existing device instead of creating one, so that the decoded surfaces can go
     // to filters and an encoder on the same device. Call before the first decode().
     void setHwDeviceContext(AVBufferRef* context);
@@ -77,6 +82,7 @@ private:
     InitFunc m_initFunc;
     bool m_hardwareMode = true;
     bool m_hardwareResourceFailed = false;
+    bool m_hasDecodedFrame = false;
     AVCodecContext* m_decoderContext = nullptr;
     AVBufferRef* m_hwDeviceContext = nullptr;
     AVBufferRef* m_sharedHwDeviceContext = nullptr;
