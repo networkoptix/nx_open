@@ -1181,7 +1181,7 @@
     <name>SaasPromoBanner</name>
     <message>
       <source>Unlock exclusive features for actionable video intelligence and data-driven operations at scale</source>
-      <translation type="unfinished">Unlock exclusive features for actionable video intelligence and data-driven operations at scale</translation>
+      <translation>افتح الميزات الحصرية للاستفادة من ذكاء الفيديو القابل للتنفيذ والعمليات القائمة على البيانات على نطاق واسع</translation>
     </message>
     <message>
       <source>Learn more</source>
@@ -1757,7 +1757,7 @@
     </message>
     <message>
       <source>Set Up 2FA</source>
-      <translation type="unfinished">Set Up 2FA</translation>
+      <translation>إعداد المصادقة الثنائية</translation>
     </message>
     <message>
       <source>Archive encrypted</source>

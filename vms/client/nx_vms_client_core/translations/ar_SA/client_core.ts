@@ -532,15 +532,15 @@
     <name>nx::vms::client::core::jsapi::detail::ResourcesApiBackend</name>
     <message>
       <source>Resource is not available for the usage with JS API</source>
-      <translation type="unfinished">Resource is not available for the usage with JS API</translation>
+      <translation>المورد غير متاح للاستخدام مع واجهة برمجة تطبيقات جافا سكريبت</translation>
     </message>
     <message>
       <source>Resource not found</source>
-      <translation type="unfinished">Resource not found</translation>
+      <translation>لم يتم العثور على المورد</translation>
     </message>
     <message>
       <source>Parameter not found</source>
-      <translation type="unfinished">Parameter not found</translation>
+      <translation>لم يتم العثور على المعلمة</translation>
     </message>
   </context>
 </TS>

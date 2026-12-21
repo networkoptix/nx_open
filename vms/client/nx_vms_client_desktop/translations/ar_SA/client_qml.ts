@@ -945,11 +945,11 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Invalid input image</source>
-      <translation type="unfinished">Invalid input image</translation>
+      <translation>صورة الإدخال غير صالحة</translation>
     </message>
     <message>
       <source>Show grid</source>
-      <translation type="unfinished">Show grid</translation>
+      <translation>إظهار الشبكة</translation>
     </message>
     <message>
       <source>Auto Calibration</source>
@@ -957,43 +957,43 @@ Select an Integration to begin configuring its parameters.</source>
     </message>
     <message>
       <source>Mount</source>
-      <translation type="unfinished">Mount</translation>
+      <translation>موضع التثبيت</translation>
     </message>
     <message>
       <source>Ceiling</source>
-      <translation type="unfinished">Ceiling</translation>
+      <translation>السقف</translation>
     </message>
     <message>
       <source>Wall</source>
-      <translation type="unfinished">Wall</translation>
+      <translation>حائط</translation>
     </message>
     <message>
       <source>Floor/table</source>
-      <translation type="unfinished">Floor/table</translation>
+      <translation>الأرضية/الطاولة</translation>
     </message>
     <message>
       <source>Angle</source>
-      <translation type="unfinished">Angle</translation>
+      <translation>الزاوية</translation>
     </message>
     <message>
       <source>Camera roll correction</source>
-      <translation type="unfinished">Camera roll correction</translation>
+      <translation>تصحيح ميل الكاميرا</translation>
     </message>
     <message>
       <source>Lens projection</source>
-      <translation type="unfinished">Lens projection</translation>
+      <translation>إسقاط العدسة</translation>
     </message>
     <message>
       <source>Equidistant</source>
-      <translation type="unfinished">Equidistant</translation>
+      <translation>متساوية البعد</translation>
     </message>
     <message>
       <source>Stereographic</source>
-      <translation type="unfinished">Stereographic</translation>
+      <translation>التصوير المجسم</translation>
     </message>
     <message>
       <source>Equisolid</source>
-      <translation type="unfinished">Equisolid</translation>
+      <translation>متساوي المساحة</translation>
     </message>
     <message>
       <source>Size</source>
@@ -1042,7 +1042,7 @@ Select an Integration to begin configuring its parameters.</source>
     <name>GlobalPermissionsTab</name>
     <message>
       <source>At the site level, group members have permissions to:</source>
-      <translation type="unfinished">At the site level, group members have permissions to:</translation>
+      <translation>على مستوى الموقع، يتمتع أعضاء المجموعة بالأذونات التالية:</translation>
     </message>
     <message>
       <source>At the site level, the user has permissions to:</source>
@@ -2343,51 +2343,51 @@ Press Alt + Click to follow object</source>
     <message>
       <source>Add %1 and dependent permissions</source>
       <comment>%1 will be substituted with a permission name</comment>
-      <translation type="unfinished">Add %1 and dependent permissions</translation>
+      <translation>إضافة %1 والأذونات التابعة</translation>
     </message>
     <message>
       <source>Add %1 permission</source>
       <comment>%1 will be substituted with a permission name</comment>
-      <translation type="unfinished">Add %1 permission</translation>
+      <translation>إضافة صلاحية %1</translation>
     </message>
     <message>
       <source>Remove %1 and dependent permissions</source>
       <comment>%1 will be substituted with a permission name</comment>
-      <translation type="unfinished">Remove %1 and dependent permissions</translation>
+      <translation>إزالة %1 والأذونات التابعة</translation>
     </message>
     <message>
       <source>Remove %1 permission</source>
       <comment>%1 will be substituted with a permission name</comment>
-      <translation type="unfinished">Remove %1 permission</translation>
+      <translation>إزالة صلاحية %1</translation>
     </message>
     <message>
       <source>Also inherits it from</source>
       <comment>&apos;it&apos; refers to a permission</comment>
-      <translation type="unfinished">Also inherits it from</translation>
+      <translation>كما يرثها أيضًا من</translation>
     </message>
     <message>
       <source>Inherits %1 permission from</source>
       <comment>%1 will be substituted with a permission name</comment>
-      <translation type="unfinished">Inherits %1 permission from</translation>
+      <translation>يرث إذن %1 من</translation>
     </message>
     <message>
       <source>Already inherited from</source>
-      <translation type="unfinished">Already inherited from</translation>
+      <translation>موروث بالفعل من</translation>
     </message>
     <message>
       <source>Will stay inherited from</source>
-      <translation type="unfinished">Will stay inherited from</translation>
+      <translation>سيبقى موروثًا من</translation>
     </message>
   </context>
   <context>
     <name>ResourceBrowser</name>
     <message>
       <source>No local files</source>
-      <translation type="unfinished">No local files</translation>
+      <translation>لا توجد ملفات محلية</translation>
     </message>
     <message>
       <source>Drag video files or images to the client window, or add local media folder through the Local Settings dialog</source>
-      <translation type="unfinished">Drag video files or images to the client window, or add local media folder through the Local Settings dialog</translation>
+      <translation>اسحب ملفات الفيديو أو الصور إلى نافذة العميل، أو أضف مجلد وسائط محليًا من خلال مربع حوار الإعدادات المحلية</translation>
     </message>
     <message>
       <source>Nothing found</source>
@@ -2402,7 +2402,7 @@ Press Alt + Click to follow object</source>
     <name>ResourceFilterButton</name>
     <message>
       <source>Available by Permissions</source>
-      <translation type="unfinished">Available by Permissions</translation>
+      <translation>متاح حسب الأذونات</translation>
     </message>
     <message>
       <source>Cameras &amp; Devices</source>
@@ -2414,7 +2414,7 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Web Pages &amp; Integrations</source>
-      <translation type="unfinished">Web Pages &amp; Integrations</translation>
+      <translation>صفحات الويب والتكاملات</translation>
     </message>
     <message>
       <source>Web Pages</source>
@@ -2422,11 +2422,11 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Health Monitors</source>
-      <translation type="unfinished">Health Monitors</translation>
+      <translation>مراقبات الحالة الصحية</translation>
     </message>
     <message>
       <source>Video Walls</source>
-      <translation type="unfinished">Video Walls</translation>
+      <translation>جدران الفيديو</translation>
     </message>
   </context>
   <context>
@@ -2452,7 +2452,7 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>OUTDATED</source>
-      <translation type="unfinished">OUTDATED</translation>
+      <translation>قديم</translation>
     </message>
     <message>
       <source>NO ACCESS</source>
@@ -2479,7 +2479,7 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Video Walls</source>
-      <translation type="unfinished">Video Walls</translation>
+      <translation>جدران الفيديو</translation>
     </message>
     <message>
       <source>Web Pages</source>
@@ -2502,7 +2502,7 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Preview is outdated</source>
-      <translation type="unfinished">Preview is outdated</translation>
+      <translation>المعاينة قديمة</translation>
     </message>
   </context>
   <context>
@@ -2532,34 +2532,34 @@ Press Alt + Click to follow object</source>
     <name>SaasBanner</name>
     <message>
       <source>Site has been suspended. To enable/disable the integration usage for current device the Site must be in active state. Contact your channel partner for details</source>
-      <translation type="unfinished">Site has been suspended. To enable/disable the integration usage for current device the Site must be in active state. Contact your channel partner for details</translation>
+      <translation>تم تعليق الموقع. لتمكين استخدام التكامل أو تعطيله على الجهاز الحالي، يجب أن يكون الموقع نشطًا. اتصل بشريك القناة للحصول على التفاصيل.</translation>
     </message>
     <message>
       <source>Site has been suspended. To enable/disable the integration usage for some device the Site must be in active state. Contact your channel partner for details</source>
-      <translation type="unfinished">Site has been suspended. To enable/disable the integration usage for some device the Site must be in active state. Contact your channel partner for details</translation>
+      <translation>تم تعليق الموقع. لتمكين استخدام التكامل أو تعطيله على بعض الأجهزة، يجب أن يكون الموقع نشطًا. يُرجى التواصل مع شريك القناة للحصول على التفاصيل.</translation>
     </message>
     <message>
       <source>Site has been shut down. To enable this integration usage for current device the Site must be in active state. Contact your channel partner for details</source>
-      <translation type="unfinished">Site has been shut down. To enable this integration usage for current device the Site must be in active state. Contact your channel partner for details</translation>
+      <translation>تم إيقاف تشغيل الموقع. لتمكين استخدام هذا التكامل على الجهاز الحالي، يجب أن يكون الموقع نشطًا. يُرجى التواصل مع شريك القناة للحصول على التفاصيل.</translation>
     </message>
     <message>
       <source>Site has been shut down. To activate this integration usage for some device the Site must be in active state. Contact your channel partner for details</source>
-      <translation type="unfinished">Site has been shut down. To activate this integration usage for some device the Site must be in active state. Contact your channel partner for details</translation>
+      <translation>تم إيقاف الموقع. لتفعيل استخدام هذا التكامل على أحد الأجهزة، يجب أن يكون الموقع في حالة نشطة. لمزيد من التفاصيل، يُرجى الاتصال بشريك القناة.</translation>
     </message>
   </context>
   <context>
     <name>SavingResults</name>
     <message>
       <source>Choose file to save</source>
-      <translation type="unfinished">Choose file to save</translation>
+      <translation>اختر ملفًا للحفظ</translation>
     </message>
     <message>
       <source>JSON files (*.json)</source>
-      <translation type="unfinished">JSON files (*.json)</translation>
+      <translation>ملفات JSON (*.json)</translation>
     </message>
     <message>
       <source>File to save the results:</source>
-      <translation type="unfinished">File to save the results:</translation>
+      <translation>الملف المراد حفظ النتائج فيه:</translation>
     </message>
   </context>
   <context>
@@ -2573,7 +2573,7 @@ Press Alt + Click to follow object</source>
     <name>SecurityOverlay</name>
     <message>
       <source>No access</source>
-      <translation type="unfinished">No access</translation>
+      <translation>لا يوجد إذن بالوصول</translation>
     </message>
   </context>
   <context>
@@ -2587,7 +2587,7 @@ Press Alt + Click to follow object</source>
     <name>SelectOverlappedIdDialog</name>
     <message>
       <source>Timeline identifier, which is created when time is changed backward on a remote NVR. The new timeline can overlap the existing one.</source>
-      <translation type="unfinished">Timeline identifier, which is created when time is changed backward on a remote NVR. The new timeline can overlap the existing one.</translation>
+      <translation>معرّف الخط الزمني، الذي يُنشأ عند إرجاع الوقت إلى الوراء على جهاز NVR بعيد. قد يتداخل الخط الزمني الجديد مع الخط الزمني الحالي.</translation>
     </message>
     <message>
       <source>Select</source>
@@ -2613,44 +2613,44 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>This action requires some parameters to be filled.</source>
-      <translation type="unfinished">This action requires some parameters to be filled.</translation>
+      <translation>يتطلب هذا الإجراء إدخال بعض المعلمات.</translation>
     </message>
   </context>
   <context>
     <name>SettingsTab</name>
     <message>
       <source>Accept API Integrations registration requests</source>
-      <translation type="unfinished">Accept API Integrations registration requests</translation>
+      <translation>قبول طلبات تسجيل تكاملات API</translation>
     </message>
     <message>
       <source>Enabling this option lets third parties request approval to register an Integration. Safeguards are in place, but disable it once all necessary Integrations are installed - extended use is not recommended.</source>
-      <translation type="unfinished">Enabling this option lets third parties request approval to register an Integration. Safeguards are in place, but disable it once all necessary Integrations are installed - extended use is not recommended.</translation>
+      <translation>يتيح تمكين هذا الخيار للأطراف الخارجية طلب الموافقة على تسجيل أحد التكاملات. توجد تدابير حماية، لكن عطّله بعد تثبيت جميع التكاملات اللازمة؛ لا يُنصح باستخدامه لفترة طويلة.</translation>
     </message>
   </context>
   <context>
     <name>SizeConstraints</name>
     <message>
       <source>MAX</source>
-      <translation type="unfinished">MAX</translation>
+      <translation>الحد الأقصى</translation>
     </message>
     <message>
       <source>MIN</source>
-      <translation type="unfinished">MIN</translation>
+      <translation>الحد الأدنى</translation>
     </message>
     <message>
       <source>Set minimum and maximum object size.</source>
-      <translation type="unfinished">Set minimum and maximum object size.</translation>
+      <translation>عيّن الحد الأدنى والأقصى لحجم الكائن.</translation>
     </message>
     <message>
       <source>Minimum object size cannot be greater than maximum.</source>
-      <translation type="unfinished">Minimum object size cannot be greater than maximum.</translation>
+      <translation>لا يمكن أن يكون الحد الأدنى لحجم الكائن أكبر من الحد الأقصى.</translation>
     </message>
   </context>
   <context>
     <name>SphereDewarpingSettings</name>
     <message>
       <source>Horizon correction</source>
-      <translation type="unfinished">Horizon correction</translation>
+      <translation>تصحيح الأفق</translation>
     </message>
     <message>
       <source>Reset</source>
@@ -2685,17 +2685,17 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Set for this Camera</source>
-      <translation type="unfinished">Set for this Camera</translation>
+      <translation>تعيين لهذه الكاميرا</translation>
     </message>
     <message numerus="yes">
       <source>Set for all %n Cameras</source>
-      <translation type="unfinished">
-        <numerusform>Set for all %n Cameras</numerusform>
-        <numerusform>Set for all %n Cameras</numerusform>
-        <numerusform>Set for all %n Cameras</numerusform>
-        <numerusform>Set for all %n Cameras</numerusform>
-        <numerusform>Set for all %n Cameras</numerusform>
-        <numerusform>Set for all %n Cameras</numerusform>
+      <translation>
+        <numerusform>تعيين لجميع  %n كاميرات</numerusform>
+        <numerusform>تعيين لجميع  %n كاميرات</numerusform>
+        <numerusform>تعيين لجميع  %n كاميرات</numerusform>
+        <numerusform>تعيين لجميع  %n كاميرات</numerusform>
+        <numerusform>تعيين لجميع  %n كاميرات</numerusform>
+        <numerusform>تعيين لجميع  %n كاميرات</numerusform>
       </translation>
     </message>
     <message>
@@ -2712,7 +2712,7 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>No signal</source>
-      <translation type="unfinished">No signal</translation>
+      <translation>لا توجد إشارة</translation>
     </message>
     <message>
       <source>Not enough licenses</source>
@@ -2720,15 +2720,15 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Server unavailable</source>
-      <translation type="unfinished">Server unavailable</translation>
+      <translation>الخادم غير متاح</translation>
     </message>
     <message>
       <source>No access</source>
-      <translation type="unfinished">No access</translation>
+      <translation>لا يوجد وصول</translation>
     </message>
     <message>
       <source>Device disabled</source>
-      <translation type="unfinished">Device disabled</translation>
+      <translation>الجهاز معطّل</translation>
     </message>
     <message>
       <source>Too many connections</source>
@@ -2736,7 +2736,7 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Cannot decrypt media</source>
-      <translation type="unfinished">Cannot decrypt media</translation>
+      <translation>تعذّر فك تشفير الوسائط</translation>
     </message>
     <message>
       <source>Password required</source>
@@ -2755,7 +2755,7 @@ Press Alt + Click to follow object</source>
     <name>StringEditor</name>
     <message>
       <source>Min 3 characters</source>
-      <translation type="unfinished">Min 3 characters</translation>
+      <translation>3 أحرف على الأقل</translation>
     </message>
   </context>
   <context>
@@ -2773,11 +2773,11 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Always</source>
-      <translation type="unfinished">Always</translation>
+      <translation>دائمًا</translation>
     </message>
     <message>
       <source>On Log In</source>
-      <translation type="unfinished">On Log In</translation>
+      <translation>عند تسجيل الدخول</translation>
     </message>
   </context>
   <context>
@@ -2785,36 +2785,36 @@ Press Alt + Click to follow object</source>
     <message>
       <source>Valid from %1 to %2 (by server time)</source>
       <extracomment>Example: Valid from 14.05.2023 to 24.05.2023, 12:24 (by server time)</extracomment>
-      <translation type="unfinished">Valid from %1 to %2 (by server time)</translation>
+      <translation>صالح من %1 إلى %2 (حسب توقيت الخادم)</translation>
     </message>
     <message>
       <source>Valid from %1 to %2 (by server time) or for %3 after login</source>
       <extracomment>Valid from 14.05.2023 to 24.05.2023 (by server time) or for 12 hours after login</extracomment>
-      <translation type="unfinished">Valid from %1 to %2 (by server time) or for %3 after login</translation>
+      <translation>صالح من %1 إلى %2 (وفقًا لوقت الخادم) أو لمدة %3 بعد تسجيل الدخول</translation>
     </message>
   </context>
   <context>
     <name>TemporaryLinkSettings</name>
     <message>
       <source>Link Valid Until</source>
-      <translation type="unfinished">Link Valid Until</translation>
+      <translation>الرابط صالح حتى</translation>
     </message>
     <message>
       <source>The link will remain accessible until the date specified (including, based on server time)</source>
-      <translation type="unfinished">The link will remain accessible until the date specified (including, based on server time)</translation>
+      <translation>سيظل الرابط متاحًا حتى التاريخ المحدد (شاملًا، وفقًا لوقت الخادم)</translation>
     </message>
     <message>
       <source>Revoke access after login</source>
-      <translation type="unfinished">Revoke access after login</translation>
+      <translation>إلغاء الوصول بعد تسجيل الدخول</translation>
     </message>
     <message>
       <source>Access may be revoked earlier if the link validity period ends</source>
-      <translation type="unfinished">Access may be revoked earlier if the link validity period ends</translation>
+      <translation>قد يُلغى الوصول قبل ذلك إذا انتهت فترة صلاحية الرابط</translation>
     </message>
     <message>
       <source>In</source>
       <extracomment>&apos;In&apos; as in sentence: &apos;Revoke access after login in N hours&apos;.</extracomment>
-      <translation type="unfinished">In</translation>
+      <translation>في</translation>
     </message>
   </context>
   <context>
@@ -2825,19 +2825,19 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>No Favorite Sites</source>
-      <translation type="unfinished">No Favorite Sites</translation>
+      <translation>لا توجد مواقع مفضلة</translation>
     </message>
     <message>
       <source>No Hidden Sites</source>
-      <translation type="unfinished">No Hidden Sites</translation>
+      <translation>لا توجد مواقع مخفية</translation>
     </message>
     <message>
       <source>You can add site to the favorites from the context menu</source>
-      <translation type="unfinished">You can add site to the favorites from the context menu</translation>
+      <translation>يمكنك إضافة موقع إلى المفضلة من قائمة السياق</translation>
     </message>
     <message>
       <source>You can hide sites from the main list from the context menu</source>
-      <translation type="unfinished">You can hide sites from the main list from the context menu</translation>
+      <translation>يمكنك إخفاء المواقع من القائمة الرئيسية عبر قائمة السياق</translation>
     </message>
   </context>
   <context>
@@ -2860,18 +2860,18 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Add to Favorites</source>
-      <translation type="unfinished">Add to Favorites</translation>
+      <translation>إضافة إلى المفضلة</translation>
     </message>
     <message>
       <source>Remove from Favorites</source>
-      <translation type="unfinished">Remove from Favorites</translation>
+      <translation>إزالة من المفضلة</translation>
     </message>
   </context>
   <context>
     <name>TimeSelector</name>
     <message>
       <source>Any time</source>
-      <translation type="unfinished">Any time</translation>
+      <translation>في أي وقت</translation>
     </message>
     <message>
       <source>Last day</source>
@@ -2887,11 +2887,11 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Selected on Timeline</source>
-      <translation type="unfinished">Selected on Timeline</translation>
+      <translation>المحدد على المخطط الزمني</translation>
     </message>
     <message>
       <source>Time is unavailable due to DST changes</source>
-      <translation type="unfinished">Time is unavailable due to DST changes</translation>
+      <translation>الوقت غير متاح بسبب تغييرات التوقيت الصيفي</translation>
     </message>
   </context>
   <context>
@@ -2913,7 +2913,7 @@ Press Alt + Click to follow object</source>
     <name>UserCreateDialog</name>
     <message>
       <source>New User</source>
-      <translation type="unfinished">New User</translation>
+      <translation>مستخدم جديد</translation>
     </message>
     <message>
       <source>General</source>
@@ -2940,7 +2940,7 @@ Press Alt + Click to follow object</source>
     <name>UserCreateTab</name>
     <message>
       <source>New User</source>
-      <translation type="unfinished">New User</translation>
+      <translation>مستخدم جديد</translation>
     </message>
     <message>
       <source>Type</source>
@@ -2976,11 +2976,11 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Allow insecure (digest) authentication</source>
-      <translation type="unfinished">Allow insecure (digest) authentication</translation>
+      <translation>السماح بالمصادقة غير الآمنة (Digest)</translation>
     </message>
     <message>
       <source>You need to specify only user&apos;s email address.</source>
-      <translation type="unfinished">You need to specify only user&apos;s email address.</translation>
+      <translation>يجب عليك تحديد عنوان البريد الإلكتروني للمستخدم&apos;فقط.</translation>
     </message>
     <message>
       <source>Permission Groups</source>
@@ -2988,15 +2988,15 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Access</source>
-      <translation type="unfinished">Access</translation>
+      <translation>الوصول</translation>
     </message>
     <message>
       <source>Regular user with credentials</source>
-      <translation type="unfinished">Regular user with credentials</translation>
+      <translation>مستخدم عادي ببيانات تسجيل الدخول</translation>
     </message>
     <message>
       <source>Temporary with link</source>
-      <translation type="unfinished">Temporary with link</translation>
+      <translation>مستخدم مؤقت عبر رابط</translation>
     </message>
     <message>
       <source>Passwords do not match</source>
@@ -3004,7 +3004,7 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>The added site will quickly become visible to users with an existing cloud account, while users without an existing cloud account will receive instructions by Email.</source>
-      <translation type="unfinished">The added site will quickly become visible to users with an existing cloud account, while users without an existing cloud account will receive instructions by Email.</translation>
+      <translation>سيصبح الموقع المضاف مرئيًا سريعًا للمستخدمين الذين لديهم حساب سحابي بالفعل، بينما سيتلقى المستخدمون الذين ليس لديهم حساب سحابي بالفعل تعليمات عبر البريد الالكتروني.</translation>
     </message>
     <message>
       <source>Notification Language</source>
@@ -3015,7 +3015,7 @@ Press Alt + Click to follow object</source>
     <name>UserEditDialog</name>
     <message>
       <source>User - %1</source>
-      <translation type="unfinished">User - %1</translation>
+      <translation>المستخدم - %1</translation>
     </message>
     <message>
       <source>General</source>
@@ -3043,11 +3043,11 @@ Press Alt + Click to follow object</source>
     <name>UserEnabledSwitch</name>
     <message>
       <source>Enabled user</source>
-      <translation type="unfinished">Enabled user</translation>
+      <translation>مستخدم مفعّل</translation>
     </message>
     <message>
       <source>Disabled user</source>
-      <translation type="unfinished">Disabled user</translation>
+      <translation>مستخدم معطّل</translation>
     </message>
   </context>
   <context>
@@ -3082,15 +3082,15 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Set password to enable insecure authentication</source>
-      <translation type="unfinished">Set password to enable insecure authentication</translation>
+      <translation>عيّن كلمة مرور لتمكين المصادقة غير الآمنة</translation>
     </message>
     <message>
       <source>Allow insecure (digest) authentication</source>
-      <translation type="unfinished">Allow insecure (digest) authentication</translation>
+      <translation>السماح بالمصادقة غير الآمنة (Digest)</translation>
     </message>
     <message>
       <source>This user is not found in LDAP database and is not able to log in.</source>
-      <translation type="unfinished">This user is not found in LDAP database and is not able to log in.</translation>
+      <translation>هذا المستخدم غير موجود في قاعدة بيانات LDAP ولا يمكنه تسجيل الدخول.</translation>
     </message>
     <message>
       <source>Permission Groups</source>
@@ -3098,11 +3098,11 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Access expires</source>
-      <translation type="unfinished">Access expires</translation>
+      <translation>انتهاء صلاحية الوصول</translation>
     </message>
     <message>
       <source>Access Link</source>
-      <translation type="unfinished">Access Link</translation>
+      <translation>رابط الوصول</translation>
     </message>
     <message>
       <source>Copy Link</source>
@@ -3110,7 +3110,7 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Terminate</source>
-      <translation type="unfinished">Terminate</translation>
+      <translation>إنهاء</translation>
     </message>
     <message>
       <source>New Link...</source>
@@ -3118,7 +3118,7 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>No valid link for this user</source>
-      <translation type="unfinished">No valid link for this user</translation>
+      <translation>لا يوجد رابط صالح لهذا المستخدم</translation>
     </message>
     <message>
       <source>Copied</source>
@@ -3127,24 +3127,24 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Obtaining Link...</source>
-      <translation type="unfinished">Obtaining Link...</translation>
+      <translation>جارٍ الحصول على الرابط...</translation>
     </message>
     <message>
       <source>Ensure that this computer is able to connect to the %1</source>
       <comment>%1 is the cloud name</comment>
-      <translation type="unfinished">Ensure that this computer is able to connect to the %1</translation>
+      <translation>تأكد من أن هذا الكمبيوتر قادر على الاتصال بـ %1</translation>
     </message>
     <message>
       <source>LDAP server is offline. User is not able to log in.</source>
-      <translation type="unfinished">LDAP server is offline. User is not able to log in.</translation>
+      <translation>خادم LDAP غير متصل. لا يستطيع المستخدم تسجيل الدخول.</translation>
     </message>
     <message>
       <source>When continuous sync with LDAP server is disabled, user membership in groups does not synchronize automatically. To update this information, initiate a manual sync.</source>
-      <translation type="unfinished">When continuous sync with LDAP server is disabled, user membership in groups does not synchronize automatically. To update this information, initiate a manual sync.</translation>
+      <translation>عند تعطيل المزامنة المستمرة مع خادم LDAP، لا تتم مزامنة عضوية المستخدم في المجموعات تلقائيًا. لتحديث هذه المعلومات، ابدأ مزامنة يدوية.</translation>
     </message>
     <message>
       <source>This user’s login duplicates the login of another user. None of them is able to log in. To resolve this issue you can change user’s login or disable or delete users with duplicating logins.</source>
-      <translation type="unfinished">This user’s login duplicates the login of another user. None of them is able to log in. To resolve this issue you can change user’s login or disable or delete users with duplicating logins.</translation>
+      <translation>اسم تسجيل الدخول لهذا المستخدم مكرر لدى مستخدم آخر. لا يستطيع أيٌّ منهما تسجيل الدخول. لحل هذه المشكلة، يمكنك تغيير اسم تسجيل دخول المستخدم أو تعطيل المستخدمين الذين لديهم أسماء تسجيل دخول مكررة أو حذفهم.</translation>
     </message>
     <message>
       <source>Notification Language</source>
@@ -3152,29 +3152,29 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Interface Language</source>
-      <translation type="unfinished">Interface Language</translation>
+      <translation>لغة الواجهة</translation>
     </message>
   </context>
   <context>
     <name>VisibilityMenu</name>
     <message>
       <source>Hidden</source>
-      <translation type="unfinished">Hidden</translation>
+      <translation>مخفي</translation>
     </message>
     <message>
       <source>Favorites</source>
-      <translation type="unfinished">Favorites</translation>
+      <translation>المفضلة</translation>
     </message>
     <message>
       <source>All Sites</source>
-      <translation type="unfinished">All Sites</translation>
+      <translation>جميع المواقع</translation>
     </message>
   </context>
   <context>
     <name>VmsRulesDialog</name>
     <message>
       <source>Add Rule</source>
-      <translation type="unfinished">Add Rule</translation>
+      <translation>إضافة قاعدة</translation>
     </message>
     <message>
       <source>Duplicate</source>
@@ -3194,11 +3194,11 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>Reset To Defaults...</source>
-      <translation type="unfinished">Reset To Defaults...</translation>
+      <translation>إعادة التعيين إلى الوضع الافتراضي...</translation>
     </message>
     <message>
       <source>Test Events...</source>
-      <translation type="unfinished">Test Events...</translation>
+      <translation>اختبار الأحداث...</translation>
     </message>
     <message>
       <source>Event Rules</source>
@@ -3225,11 +3225,11 @@ Press Alt + Click to follow object</source>
     <name>WelcomeScreen</name>
     <message>
       <source>Official Website</source>
-      <translation type="unfinished">Official Website</translation>
+      <translation>الموقع الرسمي</translation>
     </message>
     <message>
       <source>Help &amp; User Manual</source>
-      <translation type="unfinished">Help &amp; User Manual</translation>
+      <translation>المساعدة ودليل المستخدم</translation>
     </message>
     <message>
       <source>Support</source>
@@ -3237,28 +3237,28 @@ Press Alt + Click to follow object</source>
     </message>
     <message>
       <source>You do not have access to the %1. Please check your internet connection.</source>
-      <translation type="unfinished">You do not have access to the %1. Please check your internet connection.</translation>
+      <translation>لا يمكنك الوصول إلى %1. يُرجى التحقق من اتصالك بالإنترنت.</translation>
     </message>
   </context>
   <context>
     <name>XAxis</name>
     <message>
       <source>Move the joystick left and right several times.</source>
-      <translation type="unfinished">Move the joystick left and right several times.</translation>
+      <translation>حرّك عصا التحكم إلى اليسار واليمين عدة مرات.</translation>
     </message>
   </context>
   <context>
     <name>YAxis</name>
     <message>
       <source>Move the joystick up and down several times.</source>
-      <translation type="unfinished">Move the joystick up and down several times.</translation>
+      <translation>حرّك عصا التحكم إلى الأعلى والأسفل عدة مرات.</translation>
     </message>
   </context>
   <context>
     <name>ZAxis</name>
     <message>
       <source>Rotate the joystick clockwise and counterclockwise several times.</source>
-      <translation type="unfinished">Rotate the joystick clockwise and counterclockwise several times.</translation>
+      <translation>أدِر عصا التحكم عدة مرات مع عقارب الساعة وعكسها.</translation>
     </message>
   </context>
 </TS>

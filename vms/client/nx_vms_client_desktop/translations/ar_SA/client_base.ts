@@ -63,13 +63,13 @@
     </message>
     <message numerus="yes">
       <source>%1 with %n attributes</source>
-      <translation type="unfinished">
+      <translation>
         <numerusform>%1 مع %n سمات</numerusform>
-        <numerusform>%1 with %n attributes</numerusform>
-        <numerusform>%1 with %n attributes</numerusform>
-        <numerusform>%1 with %n attributes</numerusform>
-        <numerusform>%1 with %n attributes</numerusform>
-        <numerusform>%1 with %n attributes</numerusform>
+        <numerusform>%1 مع %n سمات</numerusform>
+        <numerusform>%1 مع %n سمات</numerusform>
+        <numerusform>%1 مع %n سمات</numerusform>
+        <numerusform>%1 مع %n سمات</numerusform>
+        <numerusform>%1 مع %n سمات</numerusform>
       </translation>
     </message>
   </context>
@@ -85,25 +85,25 @@
     <message numerus="yes">
       <source>%1 are used</source>
       <comment>Numerus: text like &apos;5/10 Professional Licenses&apos; will be substituted</comment>
-      <translation type="unfinished">
+      <translation>
         <numerusform>%1مستخدم</numerusform>
-        <numerusform>%1 are used</numerusform>
-        <numerusform>%1 are used</numerusform>
-        <numerusform>%1 are used</numerusform>
-        <numerusform>%1 are used</numerusform>
-        <numerusform>%1 are used</numerusform>
+        <numerusform>%1مستخدم</numerusform>
+        <numerusform>%1مستخدم</numerusform>
+        <numerusform>%1مستخدم</numerusform>
+        <numerusform>%1مستخدم</numerusform>
+        <numerusform>%1مستخدم</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>%1 are required</source>
       <comment>Numerus: text like &apos;5 Professional Licenses&apos; will be substituted</comment>
-      <translation type="unfinished">
+      <translation>
         <numerusform>%1 مطلوب</numerusform>
-        <numerusform>%1 are required</numerusform>
-        <numerusform>%1 are required</numerusform>
-        <numerusform>%1 are required</numerusform>
-        <numerusform>%1 are required</numerusform>
-        <numerusform>%1 are required</numerusform>
+        <numerusform>%1 مطلوب</numerusform>
+        <numerusform>%1 مطلوب</numerusform>
+        <numerusform>%1 مطلوب</numerusform>
+        <numerusform>%1 مطلوب</numerusform>
+        <numerusform>%1 مطلوب</numerusform>
       </translation>
     </message>
   </context>
@@ -530,7 +530,7 @@
     </message>
     <message>
       <source>Object Actions</source>
-      <translation type="unfinished">Object Actions</translation>
+      <translation>إجراءات الكائن</translation>
     </message>
     <message>
       <source>Delete from Disk</source>
@@ -1147,37 +1147,37 @@
     <message numerus="yes">
       <source>Show on Items</source>
       <comment>Numerus form depends on the amount of items</comment>
-      <translation type="unfinished">
+      <translation>
         <numerusform>عرض على العناصر</numerusform>
-        <numerusform>Show on Items</numerusform>
-        <numerusform>Show on Items</numerusform>
-        <numerusform>Show on Items</numerusform>
-        <numerusform>Show on Items</numerusform>
-        <numerusform>Show on Items</numerusform>
+        <numerusform>عرض على العناصر</numerusform>
+        <numerusform>عرض على العناصر</numerusform>
+        <numerusform>عرض على العناصر</numerusform>
+        <numerusform>عرض على العناصر</numerusform>
+        <numerusform>عرض على العناصر</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Mute Items</source>
       <comment>Numerus form depends on the amount of items</comment>
-      <translation type="unfinished">
-        <numerusform>Mute Items</numerusform>
+      <translation>
         <numerusform>كتم صوت العناصر</numerusform>
-        <numerusform>Mute Items</numerusform>
-        <numerusform>Mute Items</numerusform>
-        <numerusform>Mute Items</numerusform>
-        <numerusform>Mute Items</numerusform>
+        <numerusform>كتم صوت العناصر</numerusform>
+        <numerusform>كتم صوت العناصر</numerusform>
+        <numerusform>كتم صوت العناصر</numerusform>
+        <numerusform>كتم صوت العناصر</numerusform>
+        <numerusform>كتم صوت العناصر</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Unmute Items</source>
       <comment>Numerus form depends on the amount of items</comment>
-      <translation type="unfinished">
-        <numerusform>Unmute Items</numerusform>
+      <translation>
         <numerusform>إلغاء كتم العناصر</numerusform>
-        <numerusform>Unmute Items</numerusform>
-        <numerusform>Unmute Items</numerusform>
-        <numerusform>Unmute Items</numerusform>
-        <numerusform>Unmute Items</numerusform>
+        <numerusform>إلغاء كتم العناصر</numerusform>
+        <numerusform>إلغاء كتم العناصر</numerusform>
+        <numerusform>إلغاء كتم العناصر</numerusform>
+        <numerusform>إلغاء كتم العناصر</numerusform>
+        <numerusform>إلغاء كتم العناصر</numerusform>
       </translation>
     </message>
     <message>
@@ -1294,35 +1294,35 @@
     <name>ExternalLinks</name>
     <message>
       <source>Open external link?</source>
-      <translation type="unfinished">Open external link?</translation>
+      <translation>هل تريد فتح الرابط الخارجي؟</translation>
     </message>
     <message>
       <source>This link will open in your web browser:</source>
-      <translation type="unfinished">This link will open in your web browser:</translation>
+      <translation>سيُفتح هذا الرابط في متصفح الويب لديك:</translation>
     </message>
     <message>
       <source>Make sure you trust this link before continuing.</source>
-      <translation type="unfinished">Make sure you trust this link before continuing.</translation>
+      <translation>تأكد من أنك تثق بهذا الرابط قبل المتابعة.</translation>
     </message>
     <message>
       <source>Open this link?</source>
-      <translation type="unfinished">Open this link?</translation>
+      <translation>هل تريد فتح هذا الرابط؟</translation>
     </message>
     <message>
       <source>This link will open the following location outside of the application:</source>
-      <translation type="unfinished">This link will open the following location outside of the application:</translation>
+      <translation>سيفتح هذا الرابط الموقع التالي خارج التطبيق:</translation>
     </message>
     <message>
       <source>Links like this can open files or programs on your computer and may be harmful. Open it only if you recognize this location.</source>
-      <translation type="unfinished">Links like this can open files or programs on your computer and may be harmful. Open it only if you recognize this location.</translation>
+      <translation>قد تفتح روابط كهذا ملفات أو برامج على جهاز الكمبيوتر، وقد تكون ضارة. لا تفتح الرابط إلا إذا كنت تعرف هذا الموقع.</translation>
     </message>
     <message>
       <source>Open Link</source>
-      <translation type="unfinished">Open Link</translation>
+      <translation>فتح الرابط</translation>
     </message>
     <message>
       <source>Open Anyway</source>
-      <translation type="unfinished">Open Anyway</translation>
+      <translation>افتح على أي حال</translation>
     </message>
   </context>
   <context>
@@ -1371,13 +1371,13 @@
     </message>
     <message numerus="yes">
       <source>Delete %n groups?</source>
-      <translation type="unfinished">
-        <numerusform>Delete %n groups?</numerusform>
+      <translation>
         <numerusform>حذف مجموعات %n؟</numerusform>
-        <numerusform>Delete %n groups?</numerusform>
-        <numerusform>Delete %n groups?</numerusform>
-        <numerusform>Delete %n groups?</numerusform>
-        <numerusform>Delete %n groups?</numerusform>
+        <numerusform>حذف مجموعات %n؟</numerusform>
+        <numerusform>حذف مجموعات %n؟</numerusform>
+        <numerusform>حذف مجموعات %n؟</numerusform>
+        <numerusform>حذف مجموعات %n؟</numerusform>
+        <numerusform>حذف مجموعات %n؟</numerusform>
       </translation>
     </message>
   </context>
@@ -1644,13 +1644,13 @@ License Key: %2</source>
     <message numerus="yes">
       <source>File name must not contain the following reserved characters:</source>
       <comment>Numerus form depends on the amount of characters</comment>
-      <translation type="unfinished">
+      <translation>
         <numerusform>يجب ألا يحتوي اسم الملف على الأحرف المحجوزة التالية:</numerusform>
-        <numerusform>File name must not contain the following reserved characters:</numerusform>
-        <numerusform>File name must not contain the following reserved characters:</numerusform>
-        <numerusform>File name must not contain the following reserved characters:</numerusform>
-        <numerusform>File name must not contain the following reserved characters:</numerusform>
-        <numerusform>File name must not contain the following reserved characters:</numerusform>
+        <numerusform>يجب ألا يحتوي اسم الملف على الأحرف المحجوزة التالية:</numerusform>
+        <numerusform>يجب ألا يحتوي اسم الملف على الأحرف المحجوزة التالية:</numerusform>
+        <numerusform>يجب ألا يحتوي اسم الملف على الأحرف المحجوزة التالية:</numerusform>
+        <numerusform>يجب ألا يحتوي اسم الملف على الأحرف المحجوزة التالية:</numerusform>
+        <numerusform>يجب ألا يحتوي اسم الملف على الأحرف المحجوزة التالية:</numerusform>
       </translation>
     </message>
   </context>
@@ -1659,12 +1659,12 @@ License Key: %2</source>
     <message>
       <source>Cannot connect to Server %1.</source>
       <comment>%1 is a Server name</comment>
-      <translation type="unfinished">Cannot connect to Server %1.</translation>
+      <translation>لا يمكن الاتصال بالخادم %1.</translation>
     </message>
     <message>
       <source>Server %1 cannot connect to %2. Make sure the address is correct and the target Site is online and reachable from %1.</source>
       <comment>%1 is a Server name, %2 is an address of the target Site</comment>
-      <translation type="unfinished">Server %1 cannot connect to %2. Make sure the address is correct and the target Site is online and reachable from %1.</translation>
+      <translation>يتعذر على الخادم %1 الاتصال بـ %2. تأكد من صحة العنوان ومن أن الموقع المستهدف متصل بالإنترنت ويمكن الوصول إليه من %1.</translation>
     </message>
   </context>
   <context>
@@ -1786,7 +1786,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Enter a short Site description here.</source>
-      <translation type="unfinished">Enter a short Site description here.</translation>
+      <translation>أدخل وصفًا موجزًا للموقع هنا.</translation>
     </message>
   </context>
   <context>
@@ -1805,13 +1805,13 @@ License Key: %2</source>
     </message>
     <message numerus="yes">
       <source>Password should contain %n different combinations of either characters, symbols, or digits</source>
-      <translation type="unfinished">
-        <numerusform>Password should contain %n different combinations of either characters, symbols, or digits</numerusform>
-        <numerusform>Password should contain %n different combinations of either characters, symbols, or digits</numerusform>
-        <numerusform>Password should contain %n different combinations of either characters, symbols, or digits</numerusform>
-        <numerusform>Password should contain %n different combinations of either characters, symbols, or digits</numerusform>
-        <numerusform>Password should contain %n different combinations of either characters, symbols, or digits</numerusform>
-        <numerusform>Password should contain %n different combinations of either characters, symbols, or digits</numerusform>
+      <translation>
+        <numerusform>يجب أن تحتوي كلمة المرور على %n من تركيبات مختلفة من الأحرف أو الرموز أو الأرقام.</numerusform>
+        <numerusform>يجب أن تحتوي كلمة المرور على %n من تركيبات مختلفة من الأحرف أو الرموز أو الأرقام.</numerusform>
+        <numerusform>يجب أن تحتوي كلمة المرور على %n من تركيبات مختلفة من الأحرف أو الرموز أو الأرقام.</numerusform>
+        <numerusform>يجب أن تحتوي كلمة المرور على %n من تركيبات مختلفة من الأحرف أو الرموز أو الأرقام.</numerusform>
+        <numerusform>يجب أن تحتوي كلمة المرور على %n من تركيبات مختلفة من الأحرف أو الرموز أو الأرقام.</numerusform>
+        <numerusform>يجب أن تحتوي كلمة المرور على %n من تركيبات مختلفة من الأحرف أو الرموز أو الأرقام.</numerusform>
       </translation>
     </message>
     <message>
@@ -1820,7 +1820,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Long</source>
-      <translation type="unfinished">Long</translation>
+      <translation>طويل</translation>
     </message>
     <message>
       <source>Common</source>
@@ -1833,35 +1833,35 @@ License Key: %2</source>
     <message numerus="yes">
       <source>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</source>
       <comment>Numerus: %n is the number of required categories, 2 or more</comment>
-      <translation type="unfinished">
-        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
-        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
-        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
-        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
-        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
-        <numerusform>Password must contain at least %n of the following: lowercase letters, uppercase letters, digits, special characters</numerusform>
+      <translation>
+        <numerusform>يجب أن تحتوي كلمة المرور على الأقل على %n من العناصر التالية: أحرف صغيرة، أحرف كبيرة، أرقام، رموز خاصة</numerusform>
+        <numerusform>يجب أن تحتوي كلمة المرور على الأقل على %n من العناصر التالية: أحرف صغيرة، أحرف كبيرة، أرقام، رموز خاصة</numerusform>
+        <numerusform>يجب أن تحتوي كلمة المرور على الأقل على %n من العناصر التالية: أحرف صغيرة، أحرف كبيرة، أرقام، رموز خاصة</numerusform>
+        <numerusform>يجب أن تحتوي كلمة المرور على الأقل على %n من العناصر التالية: أحرف صغيرة، أحرف كبيرة، أرقام، رموز خاصة</numerusform>
+        <numerusform>يجب أن تحتوي كلمة المرور على الأقل على %n من العناصر التالية: أحرف صغيرة، أحرف كبيرة، أرقام، رموز خاصة</numerusform>
+        <numerusform>يجب أن تحتوي كلمة المرور على الأقل على %n من العناصر التالية: أحرف صغيرة، أحرف كبيرة، أرقام، رموز خاصة</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Password must be at least %n characters long</source>
-      <translation type="unfinished">
-        <numerusform>Password must be at least %n characters long</numerusform>
-        <numerusform>Password must be at least %n characters long</numerusform>
-        <numerusform>Password must be at least %n characters long</numerusform>
-        <numerusform>Password must be at least %n characters long</numerusform>
-        <numerusform>Password must be at least %n characters long</numerusform>
-        <numerusform>Password must be at least %n characters long</numerusform>
+      <translation>
+        <numerusform>يجب أن تتكون كلمة المرور من %n حرفًا على الأقل</numerusform>
+        <numerusform>يجب أن تتكون كلمة المرور من %n حرفًا على الأقل</numerusform>
+        <numerusform>يجب أن تتكون كلمة المرور من %n حرفًا على الأقل</numerusform>
+        <numerusform>يجب أن تتكون كلمة المرور من %n حرفًا على الأقل</numerusform>
+        <numerusform>يجب أن تتكون كلمة المرور من %n حرفًا على الأقل</numerusform>
+        <numerusform>يجب أن تتكون كلمة المرور من %n حرفًا على الأقل</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Password must be no longer than %n characters</source>
-      <translation type="unfinished">
-        <numerusform>Password must be no longer than %n characters</numerusform>
-        <numerusform>Password must be no longer than %n characters</numerusform>
-        <numerusform>Password must be no longer than %n characters</numerusform>
-        <numerusform>Password must be no longer than %n characters</numerusform>
-        <numerusform>Password must be no longer than %n characters</numerusform>
-        <numerusform>Password must be no longer than %n characters</numerusform>
+      <translation>
+        <numerusform>يجب ألا يتجاوز طول كلمة المرور %n حرفًا</numerusform>
+        <numerusform>يجب ألا يتجاوز طول كلمة المرور %n حرفًا</numerusform>
+        <numerusform>يجب ألا يتجاوز طول كلمة المرور %n حرفًا</numerusform>
+        <numerusform>يجب ألا يتجاوز طول كلمة المرور %n حرفًا</numerusform>
+        <numerusform>يجب ألا يتجاوز طول كلمة المرور %n حرفًا</numerusform>
+        <numerusform>يجب ألا يتجاوز طول كلمة المرور %n حرفًا</numerusform>
       </translation>
     </message>
     <message>
@@ -1870,7 +1870,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Only latin letters, numbers and keyboard symbols %1 are allowed</source>
-      <translation type="unfinished">Only latin letters, numbers and keyboard symbols %1 are allowed</translation>
+      <translation>لا يُسمح إلا بالأحرف اللاتينية والأرقام ورموز لوحة المفاتيح %1</translation>
     </message>
     <message>
       <source>Only latin letters, numbers and keyboard symbols are allowed</source>
@@ -1879,25 +1879,25 @@ License Key: %2</source>
     <message numerus="yes">
       <source>Password should not contain %n or more consecutive characters together</source>
       <comment>Numerus: %n is a hardcoded 4</comment>
-      <translation type="unfinished">
-        <numerusform>Password should not contain %n or more consecutive characters together</numerusform>
-        <numerusform>Password should not contain %n or more consecutive characters together</numerusform>
-        <numerusform>Password should not contain %n or more consecutive characters together</numerusform>
-        <numerusform>Password should not contain %n or more consecutive characters together</numerusform>
-        <numerusform>Password should not contain %n or more consecutive characters together</numerusform>
-        <numerusform>Password should not contain %n or more consecutive characters together</numerusform>
+      <translation>
+        <numerusform>يجب ألا تحتوي كلمة المرور على %n أو أكثر من الأحرف المتتالية معًا</numerusform>
+        <numerusform>يجب ألا تحتوي كلمة المرور على %n أو أكثر من الأحرف المتتالية معًا</numerusform>
+        <numerusform>يجب ألا تحتوي كلمة المرور على %n أو أكثر من الأحرف المتتالية معًا</numerusform>
+        <numerusform>يجب ألا تحتوي كلمة المرور على %n أو أكثر من الأحرف المتتالية معًا</numerusform>
+        <numerusform>يجب ألا تحتوي كلمة المرور على %n أو أكثر من الأحرف المتتالية معًا</numerusform>
+        <numerusform>يجب ألا تحتوي كلمة المرور على %n أو أكثر من الأحرف المتتالية معًا</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Password should not contain %n or more repeating characters</source>
       <comment>Numerus: %n is a hardcoded 4</comment>
-      <translation type="unfinished">
-        <numerusform>Password should not contain %n or more repeating characters</numerusform>
-        <numerusform>Password should not contain %n or more repeating characters</numerusform>
-        <numerusform>Password should not contain %n or more repeating characters</numerusform>
-        <numerusform>Password should not contain %n or more repeating characters</numerusform>
-        <numerusform>Password should not contain %n or more repeating characters</numerusform>
-        <numerusform>Password should not contain %n or more repeating characters</numerusform>
+      <translation>
+        <numerusform>يجب ألا تحتوي كلمة المرور على %n أو أكثر من الأحرف المتكررة</numerusform>
+        <numerusform>يجب ألا تحتوي كلمة المرور على %n أو أكثر من الأحرف المتكررة</numerusform>
+        <numerusform>يجب ألا تحتوي كلمة المرور على %n أو أكثر من الأحرف المتكررة</numerusform>
+        <numerusform>يجب ألا تحتوي كلمة المرور على %n أو أكثر من الأحرف المتكررة</numerusform>
+        <numerusform>يجب ألا تحتوي كلمة المرور على %n أو أكثر من الأحرف المتكررة</numerusform>
+        <numerusform>يجب ألا تحتوي كلمة المرور على %n أو أكثر من الأحرف المتكررة</numerusform>
       </translation>
     </message>
   </context>
@@ -1936,11 +1936,11 @@ License Key: %2</source>
     <name>PtzInstrument</name>
     <message>
       <source>Layout is locked</source>
-      <translation type="unfinished">Layout is locked</translation>
+      <translation>التخطيط مقفل</translation>
     </message>
     <message>
       <source>This camera does not support advanced PTZ</source>
-      <translation type="unfinished">This camera does not support advanced PTZ</translation>
+      <translation>لا تدعم هذه الكاميرا وظائف PTZ المتقدمة</translation>
     </message>
     <message>
       <source>Zooming out...</source>
@@ -1960,7 +1960,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>PTZ can only be used in the live mode</source>
-      <translation type="unfinished">PTZ can only be used in the live mode</translation>
+      <translation>لا يمكن استخدام PTZ إلا في الوضع المباشر</translation>
     </message>
   </context>
   <context>
@@ -1994,7 +1994,7 @@ License Key: %2</source>
     <name>QWebEnginePage</name>
     <message>
       <source>Are you sure you want to leave this page? Changes that you made may not be saved.</source>
-      <translation type="unfinished">Are you sure you want to leave this page? Changes that you made may not be saved.</translation>
+      <translation>هل أنت متأكد من أنك تريد مغادرة هذه الصفحة؟ قد لا يتم حفظ التغييرات التي أجريتها.</translation>
     </message>
   </context>
   <context>
@@ -2025,11 +2025,11 @@ License Key: %2</source>
     </message>
     <message>
       <source>Regional / License support</source>
-      <translation type="unfinished">Regional / License support</translation>
+      <translation>الدعم الإقليمي / دعم الترخيص</translation>
     </message>
     <message>
       <source>Partner information</source>
-      <translation type="unfinished">Partner information</translation>
+      <translation>معلومات الشريك</translation>
     </message>
     <message>
       <source>Phones</source>
@@ -2041,39 +2041,39 @@ License Key: %2</source>
     </message>
     <message>
       <source>RHI backend</source>
-      <translation type="unfinished">RHI backend</translation>
+      <translation>الواجهة الخلفية لـ RHI</translation>
     </message>
     <message>
       <source>RHI device</source>
-      <translation type="unfinished">RHI device</translation>
+      <translation>جهاز RHI</translation>
     </message>
     <message>
       <source>RHI device ID</source>
-      <translation type="unfinished">RHI device ID</translation>
+      <translation>معرّف جهاز RHI</translation>
     </message>
     <message>
       <source>RHI vendor ID</source>
-      <translation type="unfinished">RHI vendor ID</translation>
+      <translation>معرّف مورّد RHI</translation>
     </message>
     <message>
       <source>RHI max texture size</source>
-      <translation type="unfinished">RHI max texture size</translation>
+      <translation>الحد الأقصى لحجم النسيج في RHI</translation>
     </message>
     <message>
       <source>Graphics API</source>
-      <translation type="unfinished">Graphics API</translation>
+      <translation>واجهة برمجة الرسوميات</translation>
     </message>
     <message>
       <source>Unable to get GPU information for %1</source>
-      <translation type="unfinished">Unable to get GPU information for %1</translation>
+      <translation>تعذر الحصول على معلومات وحدة معالجة الرسومات لـ %1</translation>
     </message>
     <message>
       <source>Platform</source>
-      <translation type="unfinished">Platform</translation>
+      <translation>منصة</translation>
     </message>
     <message>
       <source>Developer Build</source>
-      <translation type="unfinished">Developer Build</translation>
+      <translation>إصدار المطور</translation>
     </message>
   </context>
   <context>
@@ -2102,15 +2102,15 @@ License Key: %2</source>
     <name>QnAdvancedSettingsWidget</name>
     <message>
       <source>Helps avoid problems with OpenGL drawing which result in 100% CPU load.</source>
-      <translation type="unfinished">Helps avoid problems with OpenGL drawing which result in 100% CPU load.</translation>
+      <translation>يساعد على تجنب المشكلات في عرض الرسومات باستخدام OpenGL، والتي تؤدي إلى استخدام وحدة المعالجة المركزية بنسبة 100%.</translation>
     </message>
     <message>
       <source>Adjust to smallest value that does not degrade live view. Bigger buffer makes playback smoother but increases delay between real time and live view; smaller buffer decreases delay but can cause stutters.</source>
-      <translation type="unfinished">Adjust to smallest value that does not degrade live view. Bigger buffer makes playback smoother but increases delay between real time and live view; smaller buffer decreases delay but can cause stutters.</translation>
+      <translation>اضبطه على أصغر قيمة لا تؤثر سلبًا في العرض المباشر. تجعل سعة المخزن المؤقت الأكبر العرض أكثر سلاسة، لكنها تزيد التأخير بين الوقت الفعلي والعرض المباشر؛ أما سعة المخزن المؤقت الأصغر فتقلل التأخير، لكنها قد تسبب تقطّعًا.</translation>
     </message>
     <message>
       <source>Warning! This is an experimental option that saves CPU but may affect animation.</source>
-      <translation type="unfinished">Warning! This is an experimental option that saves CPU but may affect animation.</translation>
+      <translation>تحذير! هذا خيار تجريبي يقلل استهلاك وحدة المعالجة المركزية، لكنه قد يؤثر في الرسوم المتحركة.</translation>
     </message>
     <message>
       <source>Disabled</source>
@@ -2122,31 +2122,31 @@ License Key: %2</source>
     </message>
     <message>
       <source>Strict</source>
-      <translation type="unfinished">Strict</translation>
+      <translation>صارم</translation>
     </message>
     <message>
       <source>May lead to privacy issues</source>
-      <translation type="unfinished">May lead to privacy issues</translation>
+      <translation>قد يؤدي إلى مشكلات تتعلق بالخصوصية</translation>
     </message>
     <message>
       <source>Connect only servers with public certificate</source>
-      <translation type="unfinished">Connect only servers with public certificate</translation>
+      <translation>اتصل بالخوادم الحاصلة على شهادة عامة فقط</translation>
     </message>
     <message>
       <source>Certificate storage will be cleared.</source>
-      <translation type="unfinished">Certificate storage will be cleared.</translation>
+      <translation>سيتم مسح مخزن الشهادات.</translation>
     </message>
     <message>
       <source>Current client instance will be disconnected.</source>
-      <translation type="unfinished">Current client instance will be disconnected.</translation>
+      <translation>سيتم قطع اتصال العميل الحالي.</translation>
     </message>
     <message>
       <source>All other client windows will be closed.</source>
-      <translation type="unfinished">All other client windows will be closed.</translation>
+      <translation>سيتم إغلاق جميع نوافذ العميل الأخرى.</translation>
     </message>
     <message>
       <source>Security settings changed</source>
-      <translation type="unfinished">Security settings changed</translation>
+      <translation>تم تغيير إعدادات الأمان</translation>
     </message>
     <message>
       <source>Continue</source>
@@ -2154,50 +2154,50 @@ License Key: %2</source>
     </message>
     <message>
       <source>On the first connection to the server, your confirmation will be requested to accept the certificate if it contains errors</source>
-      <translation type="unfinished">On the first connection to the server, your confirmation will be requested to accept the certificate if it contains errors</translation>
+      <translation>عند الاتصال بالخادم لأول مرة، سيُطلب منك تأكيد قبول الشهادة إذا كانت تتضمن أخطاء.</translation>
     </message>
     <message>
       <source>Select Folder...</source>
-      <translation type="unfinished">Select Folder...</translation>
+      <translation>اختيار مجلد...</translation>
     </message>
     <message>
       <source>Failed to save logs to the selected folder</source>
-      <translation type="unfinished">Failed to save logs to the selected folder</translation>
+      <translation>تعذر حفظ السجلات في المجلد المحدد</translation>
     </message>
     <message>
       <source>Download complete!</source>
-      <translation type="unfinished">Download complete!</translation>
+      <translation>اكتمل التنزيل!</translation>
     </message>
     <message>
       <source>Note: Image Enhancement is not available when Hardware Video Decoding is turned on.</source>
-      <translation type="unfinished">Note: Image Enhancement is not available when Hardware Video Decoding is turned on.</translation>
+      <translation>ملاحظة: لا يتوفر تحسين الصورة عند تشغيل فك ترميز الفيديو باستخدام الأجهزة.</translation>
     </message>
     <message>
       <source>Cannot clear WebEngine cache</source>
-      <translation type="unfinished">Cannot clear WebEngine cache</translation>
+      <translation>تعذّر مسح ذاكرة التخزين المؤقت لـ WebEngine</translation>
     </message>
     <message>
       <source>Please close all web pages and try again.</source>
-      <translation type="unfinished">Please close all web pages and try again.</translation>
+      <translation>يرجى إغلاق جميع صفحات الويب والمحاولة مرة أخرى.</translation>
     </message>
     <message>
       <source>The files may be locked by another process.</source>
-      <translation type="unfinished">The files may be locked by another process.</translation>
+      <translation>قد تكون الملفات مقفلة بواسطة عملية أخرى.</translation>
     </message>
     <message>
       <source>WebEngine cache partially cleared</source>
-      <translation type="unfinished">WebEngine cache partially cleared</translation>
+      <translation>تم مسح جزء من ذاكرة التخزين المؤقت لـ WebEngine</translation>
     </message>
     <message>
       <source>Some files may be locked by another process.</source>
-      <translation type="unfinished">Some files may be locked by another process.</translation>
+      <translation>قد تكون بعض الملفات مقفلة بواسطة عملية أخرى.</translation>
     </message>
   </context>
   <context>
     <name>QnAttachToVideowallDialog</name>
     <message>
       <source>Site shut down. To attach to a Video Wall, the Site should be in active state. %1</source>
-      <translation type="unfinished">Site shut down. To attach to a Video Wall, the Site should be in active state. %1</translation>
+      <translation>تم إيقاف تشغيل الموقع. لإضافته إلى جدار فيديو، يجب أن يكون الموقع نشطًا. %1</translation>
     </message>
   </context>
   <context>
@@ -2220,7 +2220,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>internal</source>
-      <translation type="unfinished">internal</translation>
+      <translation>داخلي</translation>
     </message>
   </context>
   <context>
@@ -2284,69 +2284,69 @@ License Key: %2</source>
     <message numerus="yes">
       <source>Details for %n sessions of %1</source>
       <comment>Total number will be substituted as %1</comment>
-      <translation type="unfinished">
-        <numerusform>Details for %n sessions of %1</numerusform>
-        <numerusform>Details for %n sessions of %1</numerusform>
-        <numerusform>Details for %n sessions of %1</numerusform>
-        <numerusform>Details for %n sessions of %1</numerusform>
-        <numerusform>Details for %n sessions of %1</numerusform>
-        <numerusform>Details for %n sessions of %1</numerusform>
+      <translation>
+        <numerusform>تفاصيل جلسات %n من %1</numerusform>
+        <numerusform>تفاصيل جلسات %n من %1</numerusform>
+        <numerusform>تفاصيل جلسات %n من %1</numerusform>
+        <numerusform>تفاصيل جلسات %n من %1</numerusform>
+        <numerusform>تفاصيل جلسات %n من %1</numerusform>
+        <numerusform>تفاصيل جلسات %n من %1</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Details for %n cameras of %1</source>
       <comment>Total number will be substituted as %1</comment>
-      <translation type="unfinished">
-        <numerusform>Details for %n cameras of %1</numerusform>
-        <numerusform>Details for %n cameras of %1</numerusform>
-        <numerusform>Details for %n cameras of %1</numerusform>
-        <numerusform>Details for %n cameras of %1</numerusform>
-        <numerusform>Details for %n cameras of %1</numerusform>
-        <numerusform>Details for %n cameras of %1</numerusform>
+      <translation>
+        <numerusform>تفاصيل ل %n كاميرات ل %1</numerusform>
+        <numerusform>تفاصيل ل %n كاميرات ل %1</numerusform>
+        <numerusform>تفاصيل ل %n كاميرات ل %1</numerusform>
+        <numerusform>تفاصيل ل %n كاميرات ل %1</numerusform>
+        <numerusform>تفاصيل ل %n كاميرات ل %1</numerusform>
+        <numerusform>تفاصيل ل %n كاميرات ل %1</numerusform>
       </translation>
     </message>
     <message>
       <source>This server is removed from Site</source>
-      <translation type="unfinished">This server is removed from Site</translation>
+      <translation>تمت إزالة هذا الخادم من الموقع</translation>
     </message>
     <message>
       <source>This user is removed from Site</source>
-      <translation type="unfinished">This user is removed from Site</translation>
+      <translation>تمت إزالة هذا المستخدم من الموقع</translation>
     </message>
     <message numerus="yes">
       <source>These devices are removed from Site</source>
       <comment>Numerus form depends on the number of devices</comment>
-      <translation type="unfinished">
-        <numerusform>These devices are removed from Site</numerusform>
-        <numerusform>These devices are removed from Site</numerusform>
-        <numerusform>These devices are removed from Site</numerusform>
-        <numerusform>These devices are removed from Site</numerusform>
-        <numerusform>These devices are removed from Site</numerusform>
-        <numerusform>These devices are removed from Site</numerusform>
+      <translation>
+        <numerusform>تمت إزالة هذه الأجهزة من الموقع</numerusform>
+        <numerusform>تمت إزالة هذه الأجهزة من الموقع</numerusform>
+        <numerusform>تمت إزالة هذه الأجهزة من الموقع</numerusform>
+        <numerusform>تمت إزالة هذه الأجهزة من الموقع</numerusform>
+        <numerusform>تمت إزالة هذه الأجهزة من الموقع</numerusform>
+        <numerusform>تمت إزالة هذه الأجهزة من الموقع</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>These cameras are removed from Site</source>
       <comment>Numerus form depends on the number of cameras</comment>
-      <translation type="unfinished">
-        <numerusform>These cameras are removed from Site</numerusform>
-        <numerusform>These cameras are removed from Site</numerusform>
-        <numerusform>These cameras are removed from Site</numerusform>
-        <numerusform>These cameras are removed from Site</numerusform>
-        <numerusform>These cameras are removed from Site</numerusform>
-        <numerusform>These cameras are removed from Site</numerusform>
+      <translation>
+        <numerusform>تتم إزالة هذه الكاميرات من الموقع</numerusform>
+        <numerusform>تتم إزالة هذه الكاميرات من الموقع</numerusform>
+        <numerusform>تتم إزالة هذه الكاميرات من الموقع</numerusform>
+        <numerusform>تتم إزالة هذه الكاميرات من الموقع</numerusform>
+        <numerusform>تتم إزالة هذه الكاميرات من الموقع</numerusform>
+        <numerusform>تتم إزالة هذه الكاميرات من الموقع</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>These resources are removed from Site</source>
       <comment>Numerus form depends on the number of resources</comment>
-      <translation type="unfinished">
-        <numerusform>These resources are removed from Site</numerusform>
-        <numerusform>These resources are removed from Site</numerusform>
-        <numerusform>These resources are removed from Site</numerusform>
-        <numerusform>These resources are removed from Site</numerusform>
-        <numerusform>These resources are removed from Site</numerusform>
-        <numerusform>These resources are removed from Site</numerusform>
+      <translation>
+        <numerusform>تمت إزالة هذه الموارد من الموقع</numerusform>
+        <numerusform>تمت إزالة هذه الموارد من الموقع</numerusform>
+        <numerusform>تمت إزالة هذه الموارد من الموقع</numerusform>
+        <numerusform>تمت إزالة هذه الموارد من الموقع</numerusform>
+        <numerusform>تمت إزالة هذه الموارد من الموقع</numerusform>
+        <numerusform>تمت إزالة هذه الموارد من الموقع</numerusform>
       </translation>
     </message>
   </context>
@@ -2470,96 +2470,96 @@ License Key: %2</source>
     </message>
     <message>
       <source>Update installed</source>
-      <translation type="unfinished">Update installed</translation>
+      <translation>تم تثبيت التحديث</translation>
     </message>
     <message numerus="yes">
       <source>%n actions</source>
-      <translation type="unfinished">
-        <numerusform>%n actions</numerusform>
-        <numerusform>%n actions</numerusform>
-        <numerusform>%n actions</numerusform>
-        <numerusform>%n actions</numerusform>
-        <numerusform>%n actions</numerusform>
-        <numerusform>%n actions</numerusform>
+      <translation>
+        <numerusform>%n الإجراءات</numerusform>
+        <numerusform>%n الإجراءات</numerusform>
+        <numerusform>%n الإجراءات</numerusform>
+        <numerusform>%n الإجراءات</numerusform>
+        <numerusform>%n الإجراءات</numerusform>
+        <numerusform>%n الإجراءات</numerusform>
       </translation>
     </message>
     <message>
       <source>Event rule changed</source>
-      <translation type="unfinished">Event rule changed</translation>
+      <translation>تم تغيير قاعدة الحدث</translation>
     </message>
     <message>
       <source>Event rule removed</source>
-      <translation type="unfinished">Event rule removed</translation>
+      <translation>تمت إزالة قاعدة الحدث</translation>
     </message>
     <message>
       <source>Storage added</source>
-      <translation type="unfinished">Storage added</translation>
+      <translation>تمت إضافة وحدة تخزين</translation>
     </message>
     <message>
       <source>Storage updated</source>
-      <translation type="unfinished">Storage updated</translation>
+      <translation>تم تحديث التخزين</translation>
     </message>
     <message>
       <source>Storage removed</source>
-      <translation type="unfinished">Storage removed</translation>
+      <translation>تمت إزالة وحدة التخزين</translation>
     </message>
     <message>
       <source>MitM Attack</source>
-      <translation type="unfinished">MitM Attack</translation>
+      <translation>هجوم الوسيط (MitM)</translation>
     </message>
     <message>
       <source>MitM attack from server %1</source>
-      <translation type="unfinished">MitM attack from server %1</translation>
+      <translation>هجوم الوسيط من الخادم %1</translation>
     </message>
     <message>
       <source>Connected to %1</source>
       <comment>%1 is the Cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">Connected to %1</translation>
+      <translation>متصل بـ %1</translation>
     </message>
     <message>
       <source>Disconnected from %1</source>
       <comment>%1 is the Cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">Disconnected from %1</translation>
+      <translation>تم قطع الاتصال بـ %1</translation>
     </message>
     <message>
       <source>Connected to %1 via %2</source>
       <comment>%1 is the Cloud name (like Nx Cloud), %2 is a description of the agent used for establishing the connection (like Nx Witness Desktop Client 6.0.0.0)</comment>
-      <translation type="unfinished">Connected to %1 via %2</translation>
+      <translation>تم الاتصال بـ %1 عبر %2</translation>
     </message>
     <message>
       <source>Disconnected from %1 via %2</source>
       <comment>%1 is the Cloud name (like Nx Cloud), %2 is a description of the agent used for establishing the connection (like Nx Witness Desktop Client 6.0.0.0)</comment>
-      <translation type="unfinished">Disconnected from %1 via %2</translation>
+      <translation>انقطع الاتصال بـ %1 عبر %2</translation>
     </message>
     <message>
       <source>Site name changed</source>
-      <translation type="unfinished">Site name changed</translation>
+      <translation>تم تغيير اسم الموقع</translation>
     </message>
     <message>
       <source>Site merge</source>
-      <translation type="unfinished">Site merge</translation>
+      <translation>دمج الموقع</translation>
     </message>
     <message>
       <source>Server proxy connection</source>
-      <translation type="unfinished">Server proxy connection</translation>
+      <translation>اتصال الخادم عبر الوكيل</translation>
     </message>
     <message>
       <source>Site has been updated to version %1</source>
-      <translation type="unfinished">Site has been updated to version %1</translation>
+      <translation>تم تحديث الموقع إلى الإصدار %1</translation>
     </message>
     <message>
       <source>%1 - %2, Duration: %3, Target: %4</source>
       <comment>%1 is start time of proxy connection, %2 is end time of proxy connection, %3 is proxy connection duration, %4 is proxy connection target address</comment>
-      <translation type="unfinished">%1 - %2, Duration: %3, Target: %4</translation>
+      <translation>%1 - %2، المدة: %3، الهدف: %4</translation>
     </message>
     <message>
       <source>Start time: %1, Target: %2</source>
       <comment>%1 is start time of proxy connection, %2 is proxy connection target address</comment>
-      <translation type="unfinished">Start time: %1, Target: %2</translation>
+      <translation>وقت البدء: %1، الهدف: %2</translation>
     </message>
     <message>
       <source>User IP</source>
-      <translation type="unfinished">User IP</translation>
+      <translation>عنوان IP للمستخدم</translation>
     </message>
     <message>
       <source>Device</source>
@@ -2571,11 +2571,11 @@ License Key: %2</source>
     </message>
     <message>
       <source>Device IP</source>
-      <translation type="unfinished">Device IP</translation>
+      <translation>عنوان IP للجهاز</translation>
     </message>
     <message>
       <source>Camera IP</source>
-      <translation type="unfinished">Camera IP</translation>
+      <translation>عنوان IP للكاميرا</translation>
     </message>
     <message>
       <source>Server</source>
@@ -2583,7 +2583,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>This action was performed by a plugin.</source>
-      <translation type="unfinished">This action was performed by a plugin.</translation>
+      <translation>تم تنفيذ هذا الإجراء بواسطة مكوّن إضافي.</translation>
     </message>
   </context>
   <context>
@@ -2628,7 +2628,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Year</source>
-      <translation type="unfinished">Year</translation>
+      <translation>السنة</translation>
     </message>
   </context>
   <context>
@@ -2636,7 +2636,7 @@ License Key: %2</source>
     <message>
       <source>%1 Running</source>
       <comment>%1 will be substituted with desktop client display name, e.g &apos;NX Witness Client&apos;</comment>
-      <translation type="unfinished">%1 Running</translation>
+      <translation>%1 قيد التشغيل</translation>
     </message>
   </context>
   <context>
@@ -2647,7 +2647,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Create and Share...</source>
-      <translation type="unfinished">Create and Share...</translation>
+      <translation>إنشاء ومشاركة...</translation>
     </message>
   </context>
   <context>
@@ -2690,27 +2690,27 @@ License Key: %2</source>
     </message>
     <message>
       <source>Confirming target device provides primary media stream.</source>
-      <translation type="unfinished">Confirming target device provides primary media stream.</translation>
+      <translation>جارٍ التحقق من أن الجهاز المستهدف يوفّر تدفق الوسائط الأساسي.</translation>
     </message>
     <message>
       <source>Confirming target camera provides primary media stream.</source>
-      <translation type="unfinished">Confirming target camera provides primary media stream.</translation>
+      <translation>جارٍ التأكد من أن الكاميرا المستهدفة توفر تدفق الوسائط الأساسي.</translation>
     </message>
     <message>
       <source>Confirming target I/O module provides primary media stream.</source>
-      <translation type="unfinished">Confirming target I/O module provides primary media stream.</translation>
+      <translation>جارٍ التأكد من أن وحدة الإدخال/الإخراج المستهدفة توفر تدفق الوسائط الأساسي.</translation>
     </message>
     <message>
       <source>Confirming target device provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target device provides secondary media stream.</translation>
+      <translation>جارٍ التحقق من أن الجهاز المستهدف يوفّر تدفق وسائط ثانويًا.</translation>
     </message>
     <message>
       <source>Confirming target camera provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target camera provides secondary media stream.</translation>
+      <translation>جارٍ التأكد من أن الكاميرا المستهدفة توفر تدفق وسائط ثانويًا.</translation>
     </message>
     <message>
       <source>Confirming target I/O module provides secondary media stream.</source>
-      <translation type="unfinished">Confirming target I/O module provides secondary media stream.</translation>
+      <translation>جارٍ التحقق من أن وحدة الإدخال/الإخراج المستهدفة توفر تدفق وسائط ثانويًا.</translation>
     </message>
     <message>
       <source>Diagnostics for I/O module %1</source>
@@ -2843,7 +2843,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>ID</source>
-      <translation type="unfinished">ID</translation>
+      <translation>المعرّف</translation>
     </message>
     <message>
       <source>Logical ID</source>
@@ -2862,11 +2862,11 @@ License Key: %2</source>
     </message>
     <message>
       <source>Password should be at least 8 symbols long and contain different types of characters.</source>
-      <translation type="unfinished">Password should be at least 8 symbols long and contain different types of characters.</translation>
+      <translation>يجب ألا يقل طول كلمة المرور عن 8 أحرف وأن تتضمن أنواعًا مختلفة من الأحرف.</translation>
     </message>
     <message>
       <source>Password should not be equal to camera&apos;s user name</source>
-      <translation type="unfinished">Password should not be equal to camera&apos;s user name</translation>
+      <translation>يجب ألا تكون كلمة المرور مساوية لاسم مستخدم الكاميرا&apos;</translation>
     </message>
     <message>
       <source>Passwords do not match</source>
@@ -2914,37 +2914,37 @@ License Key: %2</source>
     <message>
       <source>Disconnect Site from %1</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">Disconnect Site from %1</translation>
+      <translation>فصل الموقع عن %1</translation>
     </message>
     <message>
       <source>Connect Site to %1...</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">Connect Site to %1...</translation>
+      <translation>توصيل الموقع بـ %1...</translation>
     </message>
     <message>
       <source>There is currently no connection between your site and %1.</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">There is currently no connection between your site and %1.</translation>
+      <translation>لا يوجد حاليًا أي اتصال بين موقعك و%1.</translation>
     </message>
     <message>
       <source>Enter your account password to disconnect Site from %1</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">Enter your account password to disconnect Site from %1</translation>
+      <translation>أدخل كلمة مرور حسابك لفصل الموقع عن %1</translation>
     </message>
     <message>
       <source>Cannot disconnect the Site from %1</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">Cannot disconnect the Site from %1</translation>
+      <translation>لا يمكن فصل الموقع عن %1</translation>
     </message>
     <message>
       <source>Site disconnected from %1</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">Site disconnected from %1</translation>
+      <translation>تم قطع اتصال الموقع بـ %1</translation>
     </message>
     <message>
       <source>Disconnect site from %1?</source>
       <comment>%1 is the cloud name, like Nx Cloud</comment>
-      <translation type="unfinished">Disconnect site from %1?</translation>
+      <translation>هل تريد فصل الموقع عن %1؟</translation>
     </message>
     <message>
       <source>Recording will stop and all Service Subscriptions will be removed</source>
@@ -2953,15 +2953,15 @@ License Key: %2</source>
     <message>
       <source>All %1 users will be removed from the site</source>
       <comment>%1 is the short cloud name (like Cloud)</comment>
-      <translation type="unfinished">All %1 users will be removed from the site</translation>
+      <translation>سيتم إزالة جميع مستخدمي %1 من الموقع</translation>
     </message>
     <message>
       <source>You will be logged out of the site. The site will be accessible only via local network</source>
-      <translation type="unfinished">You will be logged out of the site. The site will be accessible only via local network</translation>
+      <translation>سيتم تسجيل خروجك من الموقع. لن يكون الموقع متاحًا إلا عبر الشبكة المحلية</translation>
     </message>
     <message>
       <source>The site will be accessible only via local network</source>
-      <translation type="unfinished">The site will be accessible only via local network</translation>
+      <translation>سيكون الموقع متاحًا فقط عبر الشبكة المحلية</translation>
     </message>
     <message>
       <source>Existing data (site settings and archive) will be preserved</source>
@@ -2996,7 +2996,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Network error. Please check your Internet connection and try again.</source>
-      <translation type="unfinished">Network error. Please check your Internet connection and try again.</translation>
+      <translation>خطأ في الشبكة. يُرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.</translation>
     </message>
     <message>
       <source>Invalid login.</source>
@@ -3005,7 +3005,7 @@ License Key: %2</source>
     <message>
       <source>%1 is temporary unavailable. Please try again later.</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">%1 is temporary unavailable. Please try again later.</translation>
+      <translation>%1 غير متاح مؤقتًا. يُرجى المحاولة مرة أخرى لاحقًا.</translation>
     </message>
     <message>
       <source>Credentials are no longer valid.</source>
@@ -3025,16 +3025,16 @@ License Key: %2</source>
     </message>
     <message>
       <source>Account is not activated.</source>
-      <translation type="unfinished">Account is not activated.</translation>
+      <translation>الحساب غير مُفعّل.</translation>
     </message>
     <message>
       <source>Please log in to %1 and follow the provided instructions.</source>
       <comment>%1 is a cloud site name like &quot;Nx Cloud&quot;</comment>
-      <translation type="unfinished">Please log in to %1 and follow the provided instructions.</translation>
+      <translation>يرجى تسجيل الدخول إلى %1 واتباع التعليمات المقدمة.</translation>
     </message>
     <message>
       <source>Invalid password</source>
-      <translation type="unfinished">Invalid password</translation>
+      <translation>كلمة مرور غير صحيحة</translation>
     </message>
     <message>
       <source>Too many attempts. Try again in a minute.</source>
@@ -3064,7 +3064,7 @@ License Key: %2</source>
     <message>
       <source>Logged in as %1</source>
       <comment>%1 is the cloud login name (like user@domain.com</comment>
-      <translation type="unfinished">Logged in as %1</translation>
+      <translation>تم تسجيل الدخول باسم %1</translation>
     </message>
   </context>
   <context>
@@ -3140,15 +3140,15 @@ License Key: %2</source>
     </message>
     <message>
       <source>Download &amp;&amp; Install</source>
-      <translation type="unfinished">Download &amp;&amp; Install</translation>
+      <translation>تنزيل &amp;&amp; تثبيت</translation>
     </message>
     <message>
       <source>Failed to enter compatibility mode for version %1</source>
-      <translation type="unfinished">Failed to enter compatibility mode for version %1</translation>
+      <translation>تعذّر الدخول إلى وضع التوافق للإصدار %1</translation>
     </message>
     <message>
       <source>Log In...</source>
-      <translation type="unfinished">Log In...</translation>
+      <translation>تسجيل الدخول...</translation>
     </message>
     <message>
       <source>Your session has expired</source>
@@ -3156,15 +3156,15 @@ License Key: %2</source>
     </message>
     <message>
       <source>Please sign in again with your link to continue</source>
-      <translation type="unfinished">Please sign in again with your link to continue</translation>
+      <translation>يرجى تسجيل الدخول مجددًا باستخدام رابطك للمتابعة</translation>
     </message>
     <message>
       <source>Site is not compatible with two-factor authentication</source>
-      <translation type="unfinished">Site is not compatible with two-factor authentication</translation>
+      <translation>الموقع غير متوافق مع المصادقة الثنائية</translation>
     </message>
     <message>
       <source>Failed to log in to Site &quot;%1&quot;</source>
-      <translation type="unfinished">Failed to log in to Site &quot;%1&quot;</translation>
+      <translation>تعذر تسجيل الدخول إلى الموقع &quot;%1&quot;</translation>
     </message>
   </context>
   <context>
@@ -3203,7 +3203,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Database Backup Files</source>
-      <translation type="unfinished">Database Backup Files</translation>
+      <translation>ملفات النسخ الاحتياطي لقاعدة البيانات</translation>
     </message>
     <message>
       <source>Save Database Backup</source>
@@ -3211,7 +3211,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Enter your account password to create backup</source>
-      <translation type="unfinished">Enter your account password to create backup</translation>
+      <translation>أدخل كلمة مرور حسابك لإنشاء نسخة احتياطية</translation>
     </message>
     <message>
       <source>Create</source>
@@ -3219,7 +3219,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Restore from Database Backup</source>
-      <translation type="unfinished">Restore from Database Backup</translation>
+      <translation>استعادة من نسخة احتياطية لقاعدة البيانات</translation>
     </message>
     <message>
       <source>Restore</source>
@@ -3231,15 +3231,15 @@ License Key: %2</source>
     </message>
     <message>
       <source>Database successfully restored. Server application will restart shortly.</source>
-      <translation type="unfinished">Database successfully restored. Server application will restart shortly.</translation>
+      <translation>تمت استعادة قاعدة البيانات بنجاح. سيُعاد تشغيل تطبيق الخادم قريبًا.</translation>
     </message>
     <message>
       <source>Site configuration will be restored from backup, Server application will be restarted.</source>
-      <translation type="unfinished">Site configuration will be restored from backup, Server application will be restarted.</translation>
+      <translation>ستتم استعادة إعدادات الموقع من النسخة الاحتياطية، وستتم إعادة تشغيل تطبيق الخادم.</translation>
     </message>
     <message>
       <source>Enter your account password to restore Site from backup</source>
-      <translation type="unfinished">Enter your account password to restore Site from backup</translation>
+      <translation>أدخل كلمة مرور حسابك لاستعادة الموقع من النسخة الاحتياطية</translation>
     </message>
   </context>
   <context>
@@ -3276,15 +3276,15 @@ License Key: %2</source>
     </message>
     <message>
       <source>Auto (%1)</source>
-      <translation type="unfinished">Auto (%1)</translation>
+      <translation>تلقائي (%1)</translation>
     </message>
     <message>
       <source>Select Folder...</source>
-      <translation type="unfinished">Select Folder...</translation>
+      <translation>اختيار مجلد...</translation>
     </message>
     <message>
       <source>Notifications filters are moved to the right panel</source>
-      <translation type="unfinished">Notifications filters are moved to the right panel</translation>
+      <translation>تم نقل عوامل تصفية الإشعارات إلى اللوحة اليمنى</translation>
     </message>
   </context>
   <context>
@@ -3427,18 +3427,18 @@ License Key: %2</source>
     </message>
     <message>
       <source>ID</source>
-      <translation type="unfinished">ID</translation>
+      <translation>المعرّف</translation>
     </message>
   </context>
   <context>
     <name>QnInputDialog</name>
     <message>
       <source>Please enter a value.</source>
-      <translation type="unfinished">Please enter a value.</translation>
+      <translation>يُرجى إدخال قيمة.</translation>
     </message>
     <message>
       <source>Please enter a password.</source>
-      <translation type="unfinished">Please enter a password.</translation>
+      <translation>يرجى إدخال كلمة مرور.</translation>
     </message>
   </context>
   <context>
@@ -3464,7 +3464,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Locked to Hardware ID</source>
-      <translation type="unfinished">Locked to Hardware ID</translation>
+      <translation>مقفل بمعرّف الجهاز</translation>
     </message>
     <message>
       <source>Generic</source>
@@ -3488,7 +3488,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Deactivations Remaining</source>
-      <translation type="unfinished">Deactivations Remaining</translation>
+      <translation>عدد مرات إلغاء التفعيل المتبقية</translation>
     </message>
   </context>
   <context>
@@ -3570,7 +3570,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Not verified</source>
-      <translation type="unfinished">Not verified</translation>
+      <translation>لم يتم التحقق منه</translation>
     </message>
   </context>
   <context>
@@ -3593,16 +3593,16 @@ License Key: %2</source>
     </message>
     <message>
       <source>Please send the provided License Key and Hardware ID to your Regional / License support to obtain an Activation Key file.</source>
-      <translation type="unfinished">Please send the provided License Key and Hardware ID to your Regional / License support to obtain an Activation Key file.</translation>
+      <translation>يُرجى إرسال مفتاح الترخيص ومعرّف الأجهزة المُقدَّمين إلى فريق الدعم الإقليمي / دعم التراخيص للحصول على ملف مفتاح التفعيل.</translation>
     </message>
     <message>
       <source>Please send the provided License Key and Hardware ID to your Regional / License support (%1) to obtain an Activation Key file.</source>
       <comment>%1 will be substituted by a list of contacts</comment>
-      <translation type="unfinished">Please send the provided License Key and Hardware ID to your Regional / License support (%1) to obtain an Activation Key file.</translation>
+      <translation>يُرجى إرسال مفتاح الترخيص ومعرّف الأجهزة المرفقين إلى فريق الدعم الإقليمي / دعم التراخيص (%1) للحصول على ملف مفتاح التنشيط.</translation>
     </message>
     <message>
       <source>Text Files</source>
-      <translation type="unfinished">Text Files</translation>
+      <translation>ملفات نصية</translation>
     </message>
   </context>
   <context>
@@ -3641,7 +3641,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Settings are read-only. Please contact your site administrator. All changes will be lost after program exit.</source>
-      <translation type="unfinished">Settings are read-only. Please contact your site administrator. All changes will be lost after program exit.</translation>
+      <translation>الإعدادات للقراءة فقط. يُرجى التواصل مع مسؤول الموقع. ستُفقد جميع التغييرات بعد الخروج من البرنامج.</translation>
     </message>
   </context>
   <context>
@@ -3688,15 +3688,15 @@ License Key: %2</source>
     </message>
     <message>
       <source>Sets the time to use in the client (timeline, timestamps, etc.) when client and server machines are in different time zones.</source>
-      <translation type="unfinished">Sets the time to use in the client (timeline, timestamps, etc.) when client and server machines are in different time zones.</translation>
+      <translation>يحدد الوقت الذي سيُستخدم في العميل (الخط الزمني والطوابع الزمنية وما إلى ذلك) عندما تكون أجهزة العميل والخادم في مناطق زمنية مختلفة.</translation>
     </message>
     <message>
       <source>Length of time each camera on layout will be displayed if you start a Tour.</source>
-      <translation type="unfinished">Length of time each camera on layout will be displayed if you start a Tour.</translation>
+      <translation>المدة التي ستُعرض فيها كل كاميرا في التخطيط عند بدء جولة.</translation>
     </message>
     <message>
       <source>Displays IP addresses for cameras and servers.</source>
-      <translation type="unfinished">Displays IP addresses for cameras and servers.</translation>
+      <translation>يعرض عناوين IP للكاميرات والخوادم.</translation>
     </message>
   </context>
   <context>
@@ -3739,19 +3739,19 @@ License Key: %2</source>
     </message>
     <message>
       <source>Area Zoom</source>
-      <translation type="unfinished">Area Zoom</translation>
+      <translation>تكبير منطقة</translation>
     </message>
     <message>
       <source>Motion Search</source>
-      <translation type="unfinished">Motion Search</translation>
+      <translation>البحث عن الحركة</translation>
     </message>
     <message>
       <source>Object Search</source>
-      <translation type="unfinished">Object Search</translation>
+      <translation>البحث عن الأجسام</translation>
     </message>
     <message>
       <source>Hotspots</source>
-      <translation type="unfinished">Hotspots</translation>
+      <translation>النقاط الفعّالة</translation>
     </message>
     <message>
       <source>Mute</source>
@@ -3759,13 +3759,13 @@ License Key: %2</source>
     </message>
     <message numerus="yes">
       <source>Set for %n devices</source>
-      <translation type="unfinished">
-        <numerusform>Set for %n devices</numerusform>
-        <numerusform>Set for %n devices</numerusform>
-        <numerusform>Set for %n devices</numerusform>
-        <numerusform>Set for %n devices</numerusform>
-        <numerusform>Set for %n devices</numerusform>
-        <numerusform>Set for %n devices</numerusform>
+      <translation>
+        <numerusform>تم ضبطه لأجهزة %n</numerusform>
+        <numerusform>تم ضبطه لأجهزة %n</numerusform>
+        <numerusform>تم ضبطه لأجهزة %n</numerusform>
+        <numerusform>تم ضبطه لأجهزة %n</numerusform>
+        <numerusform>تم ضبطه لأجهزة %n</numerusform>
+        <numerusform>تم ضبطه لأجهزة %n</numerusform>
       </translation>
     </message>
   </context>
@@ -3804,7 +3804,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Virtual Camera %1</source>
-      <translation type="unfinished">Virtual Camera %1</translation>
+      <translation>الكاميرا الافتراضية %1</translation>
     </message>
     <message>
       <source>Name</source>
@@ -3816,7 +3816,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>&quot;Virtual Camera&quot; is a virtual storage for video files, which could be uploaded to any server on your Site and be accessed by any user.</source>
-      <translation type="unfinished">&quot;Virtual Camera&quot; is a virtual storage for video files, which could be uploaded to any server on your Site and be accessed by any user.</translation>
+      <translation>&quot;الكاميرا الافتراضية&quot; هي وحدة تخزين افتراضية لملفات الفيديو، ويمكن تحميلها إلى أي خادم على موقعك والوصول إليها من قبل أي مستخدم.</translation>
     </message>
   </context>
   <context>
@@ -3892,7 +3892,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Apply changes before exiting?</source>
-      <translation type="unfinished">Apply changes before exiting?</translation>
+      <translation>هل تريد تطبيق التغييرات قبل الخروج؟</translation>
     </message>
   </context>
   <context>
@@ -3973,13 +3973,13 @@ License Key: %2</source>
     </message>
     <message numerus="yes">
       <source>about %n minutes</source>
-      <translation type="unfinished">
-        <numerusform>about %n minutes</numerusform>
-        <numerusform>about %n minutes</numerusform>
-        <numerusform>about %n minutes</numerusform>
-        <numerusform>about %n minutes</numerusform>
-        <numerusform>about %n minutes</numerusform>
-        <numerusform>about %n minutes</numerusform>
+      <translation>
+        <numerusform>حوالي %n دقيقة</numerusform>
+        <numerusform>حوالي %n دقيقة</numerusform>
+        <numerusform>حوالي %n دقيقة</numerusform>
+        <numerusform>حوالي %n دقيقة</numerusform>
+        <numerusform>حوالي %n دقيقة</numerusform>
+        <numerusform>حوالي %n دقيقة</numerusform>
       </translation>
     </message>
   </context>
@@ -4131,7 +4131,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Current Bitrate</source>
-      <translation type="unfinished">Current Bitrate</translation>
+      <translation>معدل البت الحالي</translation>
     </message>
   </context>
   <context>
@@ -4161,7 +4161,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Enter Fullscreen</source>
-      <translation type="unfinished">Enter Fullscreen</translation>
+      <translation>دخول وضع ملء الشاشة</translation>
     </message>
     <message>
       <source>Zoom Window</source>
@@ -4169,7 +4169,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Move to a dedicated window</source>
-      <translation type="unfinished">Move to a dedicated window</translation>
+      <translation>نقل إلى نافذة مستقلة</translation>
     </message>
   </context>
   <context>
@@ -4199,19 +4199,19 @@ License Key: %2</source>
     <name>QnScreenshotLoader</name>
     <message>
       <source>Top left corner</source>
-      <translation type="unfinished">Top left corner</translation>
+      <translation>الزاوية العلوية اليسرى</translation>
     </message>
     <message>
       <source>Top right corner</source>
-      <translation type="unfinished">Top right corner</translation>
+      <translation>الزاوية العلوية اليمنى</translation>
     </message>
     <message>
       <source>Bottom left corner</source>
-      <translation type="unfinished">Bottom left corner</translation>
+      <translation>الزاوية السفلية اليسرى</translation>
     </message>
     <message>
       <source>Bottom right corner</source>
-      <translation type="unfinished">Bottom right corner</translation>
+      <translation>الزاوية السفلية اليمنى</translation>
     </message>
   </context>
   <context>
@@ -4295,25 +4295,25 @@ License Key: %2</source>
     <name>QnSelectLayoutsButton</name>
     <message>
       <source>Any Layout</source>
-      <translation type="unfinished">Any Layout</translation>
+      <translation>أي تخطيط</translation>
     </message>
     <message>
       <source>All Layouts</source>
-      <translation type="unfinished">All Layouts</translation>
+      <translation>كل التخطيطات</translation>
     </message>
     <message>
       <source>Select Layouts...</source>
-      <translation type="unfinished">Select Layouts...</translation>
+      <translation>اختر المخططات...</translation>
     </message>
     <message numerus="yes">
       <source>%n Layouts</source>
-      <translation type="unfinished">
-        <numerusform>%n Layouts</numerusform>
-        <numerusform>%n Layouts</numerusform>
-        <numerusform>%n Layouts</numerusform>
-        <numerusform>%n Layouts</numerusform>
-        <numerusform>%n Layouts</numerusform>
-        <numerusform>%n Layouts</numerusform>
+      <translation>
+        <numerusform>%n تخطيطات</numerusform>
+        <numerusform>%n تخطيطات</numerusform>
+        <numerusform>%n تخطيطات</numerusform>
+        <numerusform>%n تخطيطات</numerusform>
+        <numerusform>%n تخطيطات</numerusform>
+        <numerusform>%n تخطيطات</numerusform>
       </translation>
     </message>
   </context>
@@ -4446,13 +4446,13 @@ License Key: %2</source>
     <name>QnServerSettingsWidget</name>
     <message numerus="yes">
       <source>Server utilizes these %n SSL certificates to authenticate its identity</source>
-      <translation type="unfinished">
-        <numerusform>Server utilizes these %n SSL certificates to authenticate its identity</numerusform>
-        <numerusform>Server utilizes these %n SSL certificates to authenticate its identity</numerusform>
-        <numerusform>Server utilizes these %n SSL certificates to authenticate its identity</numerusform>
-        <numerusform>Server utilizes these %n SSL certificates to authenticate its identity</numerusform>
-        <numerusform>Server utilizes these %n SSL certificates to authenticate its identity</numerusform>
-        <numerusform>Server utilizes these %n SSL certificates to authenticate its identity</numerusform>
+      <translation>
+        <numerusform>يستخدم الخادم شهادات SSL هذه %n للتحقق من هويته</numerusform>
+        <numerusform>يستخدم الخادم شهادات SSL هذه %n للتحقق من هويته</numerusform>
+        <numerusform>يستخدم الخادم شهادات SSL هذه %n للتحقق من هويته</numerusform>
+        <numerusform>يستخدم الخادم شهادات SSL هذه %n للتحقق من هويته</numerusform>
+        <numerusform>يستخدم الخادم شهادات SSL هذه %n للتحقق من هويته</numerusform>
+        <numerusform>يستخدم الخادم شهادات SSL هذه %n للتحقق من هويته</numerusform>
       </translation>
     </message>
     <message>
@@ -4461,30 +4461,30 @@ License Key: %2</source>
     </message>
     <message>
       <source>The certificate received from the Server does not match the pinned certificate.</source>
-      <translation type="unfinished">The certificate received from the Server does not match the pinned certificate.</translation>
+      <translation>الشهادة المستلَمة من الخادم لا تطابق الشهادة المثبّتة.</translation>
     </message>
     <message>
       <source>Certificate details are not available</source>
-      <translation type="unfinished">Certificate details are not available</translation>
+      <translation>تفاصيل الشهادة غير متاحة</translation>
     </message>
     <message>
       <source>To access certificate details, enable the Audit Trail feature.</source>
-      <translation type="unfinished">To access certificate details, enable the Audit Trail feature.</translation>
+      <translation>للوصول إلى تفاصيل الشهادة، فعِّل ميزة سجل التدقيق.</translation>
     </message>
     <message>
       <source>Insecure (digest) authentication must be disabled for your account before remote access will be available.</source>
-      <translation type="unfinished">Insecure (digest) authentication must be disabled for your account before remote access will be available.</translation>
+      <translation>يجب تعطيل المصادقة غير الآمنة (Digest) لحسابك قبل أن يصبح الوصول عن بُعد متاحًا.</translation>
     </message>
     <message numerus="yes">
       <source>Certificates</source>
       <comment>Numerus form depends on the certificates count</comment>
-      <translation type="unfinished">
-        <numerusform>Certificates</numerusform>
-        <numerusform>Certificates</numerusform>
-        <numerusform>Certificates</numerusform>
-        <numerusform>Certificates</numerusform>
-        <numerusform>Certificates</numerusform>
-        <numerusform>Certificates</numerusform>
+      <translation>
+        <numerusform>الشهادات</numerusform>
+        <numerusform>الشهادات</numerusform>
+        <numerusform>الشهادات</numerusform>
+        <numerusform>الشهادات</numerusform>
+        <numerusform>الشهادات</numerusform>
+        <numerusform>الشهادات</numerusform>
       </translation>
     </message>
   </context>
@@ -4531,11 +4531,11 @@ License Key: %2</source>
     </message>
     <message>
       <source>Unlock</source>
-      <translation type="unfinished">Unlock</translation>
+      <translation>إلغاء القفل</translation>
     </message>
     <message>
       <source>Authorize</source>
-      <translation type="unfinished">Authorize</translation>
+      <translation>تفويض</translation>
     </message>
     <message>
       <source>Set</source>
@@ -4547,14 +4547,14 @@ License Key: %2</source>
     </message>
     <message>
       <source>Set Up 2FA</source>
-      <translation type="unfinished">Set Up 2FA</translation>
+      <translation>إعداد المصادقة الثنائية</translation>
     </message>
   </context>
   <context>
     <name>QnStatusOverlayWidget</name>
     <message>
       <source>NOT ENOUGH LICENSES</source>
-      <translation type="unfinished">NOT ENOUGH LICENSES</translation>
+      <translation>لا توجد تراخيص كافية</translation>
     </message>
     <message>
       <source>OFFLINE</source>
@@ -4566,7 +4566,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>UNSUPPORTED</source>
-      <translation type="unfinished">UNSUPPORTED</translation>
+      <translation>غير مدعوم</translation>
     </message>
     <message>
       <source>PASSWORD REQUIRED</source>
@@ -4574,11 +4574,11 @@ License Key: %2</source>
     </message>
     <message>
       <source>SITE SHUT DOWN</source>
-      <translation type="unfinished">SITE SHUT DOWN</translation>
+      <translation>تم إيقاف تشغيل الموقع</translation>
     </message>
     <message>
       <source>INFORMATION REQUIRED</source>
-      <translation type="unfinished">INFORMATION REQUIRED</translation>
+      <translation>يلزم تقديم معلومات</translation>
     </message>
     <message>
       <source>NO DATA</source>
@@ -4590,11 +4590,11 @@ License Key: %2</source>
     </message>
     <message>
       <source>NO EXPORT PERMISSION</source>
-      <translation type="unfinished">NO EXPORT PERMISSION</translation>
+      <translation>لا توجد صلاحية للتصدير</translation>
     </message>
     <message>
       <source>TOO MANY CONNECTIONS</source>
-      <translation type="unfinished">TOO MANY CONNECTIONS</translation>
+      <translation>عدد كبير جدًا من الاتصالات</translation>
     </message>
     <message>
       <source>NO LIVE STREAM</source>
@@ -4602,27 +4602,27 @@ License Key: %2</source>
     </message>
     <message>
       <source>ARCHIVE ENCRYPTED</source>
-      <translation type="unfinished">ARCHIVE ENCRYPTED</translation>
+      <translation>الأرشيف مُشفّر</translation>
     </message>
     <message>
       <source>CERTIFICATE ERROR</source>
-      <translation type="unfinished">CERTIFICATE ERROR</translation>
+      <translation>خطأ في الشهادة</translation>
     </message>
     <message>
       <source>This camera is not accessible. Run camera diagnostics in the Desktop Client for more information.</source>
-      <translation type="unfinished">This camera is not accessible. Run camera diagnostics in the Desktop Client for more information.</translation>
+      <translation>لا يمكن الوصول إلى هذه الكاميرا. أجرِ تشخيصات الكاميرا في برنامج سطح المكتب لمزيد من المعلومات.</translation>
     </message>
     <message>
       <source>Access to this camera requires authorization credentials.</source>
-      <translation type="unfinished">Access to this camera requires authorization credentials.</translation>
+      <translation>يتطلب الوصول إلى هذه الكاميرا بيانات اعتماد التفويض.</translation>
     </message>
     <message>
       <source>CONNECTION LOST</source>
-      <translation type="unfinished">CONNECTION LOST</translation>
+      <translation>انقطع الاتصال</translation>
     </message>
     <message>
       <source>NOT ACTIVATED</source>
-      <translation type="unfinished">NOT ACTIVATED</translation>
+      <translation>غير مُفعّل</translation>
     </message>
     <message>
       <source>2FA DISABLED</source>
@@ -4653,23 +4653,23 @@ License Key: %2</source>
     </message>
     <message>
       <source>Last 5 minutes</source>
-      <translation type="unfinished">Last 5 minutes</translation>
+      <translation>آخر 5 دقائق</translation>
     </message>
     <message>
       <source>Last 60 minutes</source>
-      <translation type="unfinished">Last 60 minutes</translation>
+      <translation>آخر 60 دقيقة</translation>
     </message>
     <message>
       <source>Last 24 hours</source>
-      <translation type="unfinished">Last 24 hours</translation>
+      <translation>آخر 24 ساعة</translation>
     </message>
     <message>
       <source>Longest period available</source>
-      <translation type="unfinished">Longest period available</translation>
+      <translation>أطول فترة متاحة</translation>
     </message>
     <message>
       <source>Forecast available only for cameras with enabled recording.</source>
-      <translation type="unfinished">Forecast available only for cameras with enabled recording.</translation>
+      <translation>التوقعات متاحة فقط للكاميرات التي تم تمكين التسجيل لها.</translation>
     </message>
     <message>
       <source>TB</source>
@@ -4729,7 +4729,7 @@ License Key: %2</source>
     </message>
     <message>
       <source>Reindexing can fix problems with archive or backup if they have been lost or damaged, or if some hardware has been replaced.</source>
-      <translation type="unfinished">Reindexing can fix problems with archive or backup if they have been lost or damaged, or if some hardware has been replaced.</translation>
+      <translation>يمكن أن تساعد إعادة الفهرسة في إصلاح مشكلات الأرشيف أو النسخ الاحتياطي عند فقدهما أو تلفهما، أو عند استبدال بعض الأجهزة.</translation>
     </message>
     <message>
       <source>What to do with current analytics data?</source>
@@ -4750,20 +4750,20 @@ License Key: %2</source>
     <message>
       <source>Current analytics data will not be automatically moved to another location and will become inaccessible. You can keep it and manually move later, or delete permanently.
 If you intended to move analytics data to another storage location, please contact support before proceeding.</source>
-      <translation type="unfinished">Current analytics data will not be automatically moved to another location and will become inaccessible. You can keep it and manually move later, or delete permanently.
-If you intended to move analytics data to another storage location, please contact support before proceeding.</translation>
+      <translation>لن تُنقل بيانات التحليلات الحالية تلقائيًا إلى موقع آخر، وسيصبح الوصول إليها متعذرًا. يمكنك الاحتفاظ بها ونقلها يدويًا لاحقًا، أو حذفها نهائيًا.
+إذا كنت تنوي نقل بيانات التحليلات إلى موقع تخزين آخر، يُرجى التواصل مع الدعم قبل المتابعة.</translation>
     </message>
     <message>
       <source>Insufficient permissions to store analytics data.</source>
-      <translation type="unfinished">Insufficient permissions to store analytics data.</translation>
+      <translation>أذونات غير كافية لتخزين بيانات التحليلات.</translation>
     </message>
     <message>
       <source>Analytics data can take up large amounts of space. We recommend choosing another location for it instead of the system partition.</source>
-      <translation type="unfinished">Analytics data can take up large amounts of space. We recommend choosing another location for it instead of the system partition.</translation>
+      <translation>يمكن أن تشغل بيانات Analytics مساحة كبيرة. نوصي باختيار موقع آخر لها بدلاً من قسم النظام.</translation>
     </message>
     <message>
       <source>Analytics and motion data will continue to be stored on the disabled storage</source>
-      <translation type="unfinished">Analytics and motion data will continue to be stored on the disabled storage</translation>
+      <translation>ستظل بيانات التحليلات وبيانات الحركة مخزنة على وحدة التخزين المعطلة</translation>
     </message>
     <message>
       <source>Recording to disabled storage location will stop. However, deleting outdated footage from it will continue.</source>
@@ -4775,7 +4775,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Choose a read-write policy to define how interact with storage directories.</source>
-      <translation type="unfinished">Choose a read-write policy to define how interact with storage directories.</translation>
+      <translation>اختر سياسة للقراءة والكتابة لتحديد كيفية التعامل مع مجلدات التخزين.</translation>
     </message>
     <message>
       <source>Exclusive</source>
@@ -4791,32 +4791,32 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>The Site Servers have different read-write policies for the storage</source>
-      <translation type="unfinished">The Site Servers have different read-write policies for the storage</translation>
+      <translation>تتبع خوادم المواقع سياسات مختلفة للقراءة والكتابة لوحدة التخزين</translation>
     </message>
     <message>
       <source>URL: %1</source>
       <comment>%1 will be substituted with storage URL, e.g &apos;192.168.1.10/media&apos;</comment>
-      <translation type="unfinished">URL: %1</translation>
+      <translation>عنوان URL: %1</translation>
     </message>
     <message>
       <source>Exclusive - server reads from all folders but writes only to its own folder. It deletes old data from all folders.</source>
-      <translation type="unfinished">Exclusive - server reads from all folders but writes only to its own folder. It deletes old data from all folders.</translation>
+      <translation>حصري - يقرأ الخادم من جميع المجلدات، لكنه يكتب في مجلده فقط. ويحذف البيانات القديمة من جميع المجلدات.</translation>
     </message>
     <message>
       <source>Shared - server reads from all folders but writes only to its own folder. It deletes old data only from its own folder.</source>
-      <translation type="unfinished">Shared - server reads from all folders but writes only to its own folder. It deletes old data only from its own folder.</translation>
+      <translation>مشترك - يقرأ الخادم من جميع المجلدات، لكنه يكتب في مجلده الخاص فقط. ويحذف البيانات القديمة من مجلده الخاص فقط.</translation>
     </message>
     <message>
       <source>Isolated - server reads and writes exclusively to its own folder. It deletes old data only from its own folder.</source>
-      <translation type="unfinished">Isolated - server reads and writes exclusively to its own folder. It deletes old data only from its own folder.</translation>
+      <translation>معزول - يقرأ الخادم من مجلده الخاص ويكتب إليه حصريًا. ويحذف البيانات القديمة من مجلده الخاص فقط.</translation>
     </message>
     <message>
       <source>Cloud storage cannot be enabled.</source>
-      <translation type="unfinished">Cloud storage cannot be enabled.</translation>
+      <translation>لا يمكن تفعيل التخزين السحابي.</translation>
     </message>
     <message>
       <source>To activate it add %1 more suitable services or reduce the number of cameras with backup enabled.</source>
-      <translation type="unfinished">To activate it add %1 more suitable services or reduce the number of cameras with backup enabled.</translation>
+      <translation>لتفعيلها، أضف %1 خدمة إضافية مناسبة أو قلّل عدد الكاميرات التي تم تفعيل النسخ الاحتياطي لها.</translation>
     </message>
     <message>
       <source>Insufficient services</source>
@@ -4824,31 +4824,31 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>All non-cloud backup storages will be disabled when cloud backup is enabled. Devices configured with &quot;All archive&quot; setting will be changed to &quot;Motion, Object, and Bookmarks&quot;</source>
-      <translation type="unfinished">All non-cloud backup storages will be disabled when cloud backup is enabled. Devices configured with &quot;All archive&quot; setting will be changed to &quot;Motion, Object, and Bookmarks&quot;</translation>
+      <translation>سيتم تعطيل جميع وحدات التخزين الاحتياطية غير السحابية عند تفعيل النسخ الاحتياطي السحابي. سيتم تغيير إعدادات الأجهزة المُهيأة باستخدام &quot;جميع الأرشيفات&quot; إلى &quot;الحركة، والكائنات، والإشارات المرجعية&quot;</translation>
     </message>
     <message>
       <source>Devices configured with &quot;All archive&quot; setting will be changed to &quot;Motion, Object, and Bookmarks&quot; when cloud backup is enabled</source>
-      <translation type="unfinished">Devices configured with &quot;All archive&quot; setting will be changed to &quot;Motion, Object, and Bookmarks&quot; when cloud backup is enabled</translation>
+      <translation>سيتم تغيير الأجهزة المهيأة بإعداد &quot;كل الأرشيف&quot; إلى &quot;الحركة والكائنات والإشارات المرجعية&quot; عند تمكين النسخ الاحتياطي السحابي</translation>
     </message>
     <message>
       <source>Cloud backup has been stopped because the Site has been shut down. It must be active to perform a backup to cloud storage. Contact your channel partner for assistance.</source>
-      <translation type="unfinished">Cloud backup has been stopped because the Site has been shut down. It must be active to perform a backup to cloud storage. Contact your channel partner for assistance.</translation>
+      <translation>تم إيقاف النسخ الاحتياطي السحابي لأن الموقع قد تم إيقاف تشغيله. يجب أن يكون نشطًا لإجراء نسخ احتياطي إلى التخزين السحابي. اتصل بشريك القناة للحصول على المساعدة.</translation>
     </message>
     <message>
       <source>Cloud backup continues, but the Site is currently suspended. It must be active to modify the backup configuration or to enable cloud storage location. Contact your channel partner for assistance.</source>
-      <translation type="unfinished">Cloud backup continues, but the Site is currently suspended. It must be active to modify the backup configuration or to enable cloud storage location. Contact your channel partner for assistance.</translation>
+      <translation>يستمر النسخ الاحتياطي السحابي، لكن الموقع معلّق حاليًا. يجب أن يكون نشطًا لتعديل إعدادات النسخ الاحتياطي أو لتمكين موقع التخزين السحابي. تواصل مع شريك القناة للحصول على المساعدة.</translation>
     </message>
     <message>
       <source>The Site must be active to enable cloud storage location. Contact your channel partner for assistance.</source>
-      <translation type="unfinished">The Site must be active to enable cloud storage location. Contact your channel partner for assistance.</translation>
+      <translation>يجب أن يكون الموقع نشطًا لتمكين موقع التخزين السحابي. اتصل بشريك القناة للحصول على المساعدة.</translation>
     </message>
     <message>
       <source>Site suspended</source>
-      <translation type="unfinished">Site suspended</translation>
+      <translation>الموقع معلّق</translation>
     </message>
     <message>
       <source>Disabling cloud storage on one server will disable it on all servers. Local backup must be configured manually.</source>
-      <translation type="unfinished">Disabling cloud storage on one server will disable it on all servers. Local backup must be configured manually.</translation>
+      <translation>يؤدي تعطيل التخزين السحابي على خادم واحد إلى تعطيله على جميع الخوادم. يجب إعداد النسخ الاحتياطي المحلي يدويًا.</translation>
     </message>
   </context>
   <context>
@@ -4903,15 +4903,15 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>ram</source>
-      <translation type="unfinished">ram</translation>
+      <translation>ذاكرة الوصول العشوائي</translation>
     </message>
     <message>
       <source>optical</source>
-      <translation type="unfinished">optical</translation>
+      <translation>ضوئي</translation>
     </message>
     <message>
       <source>swap</source>
-      <translation type="unfinished">swap</translation>
+      <translation>تبديل</translation>
     </message>
     <message>
       <source>network</source>
@@ -4919,15 +4919,15 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>smb</source>
-      <translation type="unfinished">smb</translation>
+      <translation>SMB</translation>
     </message>
     <message>
       <source>Use to store analytics and motion data</source>
-      <translation type="unfinished">Use to store analytics and motion data</translation>
+      <translation>يُستخدم لتخزين بيانات التحليلات والحركة</translation>
     </message>
     <message>
       <source>Stores analytics and motion data</source>
-      <translation type="unfinished">Stores analytics and motion data</translation>
+      <translation>يخزّن بيانات التحليلات والحركة</translation>
     </message>
     <message>
       <source>cloud</source>
@@ -4943,7 +4943,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Purpose</source>
-      <translation type="unfinished">Purpose</translation>
+      <translation>الغرض</translation>
     </message>
     <message>
       <source>Size</source>
@@ -4963,7 +4963,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Undefined</source>
-      <translation type="unfinished">Undefined</translation>
+      <translation>غير محدد</translation>
     </message>
     <message>
       <source>removable</source>
@@ -4971,7 +4971,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Unknown size</source>
-      <translation type="unfinished">Unknown size</translation>
+      <translation>حجم غير معروف</translation>
     </message>
     <message>
       <source>The storage has different read-write policies across various Servers in the Site</source>
@@ -4979,7 +4979,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Click on the icon to see Servers list</source>
-      <translation type="unfinished">Click on the icon to see Servers list</translation>
+      <translation>انقر على الأيقونة لعرض قائمة الخوادم</translation>
     </message>
     <message>
       <source>Read-Write Policy</source>
@@ -5045,7 +5045,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Storage is available but will not be writable because it is too small in comparison to the already present storages</source>
-      <translation type="unfinished">Storage is available but will not be writable because it is too small in comparison to the already present storages</translation>
+      <translation>وحدة التخزين متاحة، لكنها لن تكون قابلة للكتابة لأن سعتها صغيرة جدًا مقارنةً بوحدات التخزين الموجودة بالفعل.</translation>
     </message>
   </context>
   <context>
@@ -5076,11 +5076,11 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Time Sync</source>
-      <translation type="unfinished">Time Sync</translation>
+      <translation>مزامنة الوقت</translation>
     </message>
     <message>
       <source>Routing</source>
-      <translation type="unfinished">Routing</translation>
+      <translation>التوجيه</translation>
     </message>
     <message>
       <source>Plugins</source>
@@ -5100,7 +5100,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Failed to save site settings</source>
-      <translation type="unfinished">Failed to save site settings</translation>
+      <translation>فشل حفظ إعدادات الموقع</translation>
     </message>
   </context>
   <context>
@@ -5167,7 +5167,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Archive integrity problem detected</source>
-      <translation type="unfinished">Archive integrity problem detected</translation>
+      <translation>تم اكتشاف مشكلة في سلامة الأرشيف</translation>
     </message>
     <message>
       <source>Some cameras require passwords to be set</source>
@@ -5175,23 +5175,23 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>No server has internet access for time synchronization</source>
-      <translation type="unfinished">No server has internet access for time synchronization</translation>
+      <translation>لا يوجد أي خادم لديه إمكانية الوصول إلى الإنترنت لمزامنة الوقت</translation>
     </message>
     <message>
       <source>Backup storage is not configured</source>
-      <translation type="unfinished">Backup storage is not configured</translation>
+      <translation>لم يتم إعداد مساحة تخزين النسخ الاحتياطي</translation>
     </message>
     <message>
       <source>Camera recording schedule is invalid</source>
-      <translation type="unfinished">Camera recording schedule is invalid</translation>
+      <translation>جدول تسجيل الكاميرا غير صالح</translation>
     </message>
     <message>
       <source>Storage for analytics data is not set</source>
-      <translation type="unfinished">Storage for analytics data is not set</translation>
+      <translation>لم يتم تعيين مساحة تخزين لبيانات التحليلات</translation>
     </message>
     <message>
       <source>System storage is used for analytics data</source>
-      <translation type="unfinished">System storage is used for analytics data</translation>
+      <translation>تُستخدم مساحة تخزين النظام لبيانات التحليلات</translation>
     </message>
     <message>
       <source>Analytics data can take up large amounts of space.</source>
@@ -5199,224 +5199,224 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>We recommend choosing another location for it instead of the system partition.</source>
-      <translation type="unfinished">We recommend choosing another location for it instead of the system partition.</translation>
+      <translation>نوصي باختيار موقع آخر له بدلاً من قسم النظام.</translation>
     </message>
     <message>
       <source>Local recording services overused</source>
-      <translation type="unfinished">Local recording services overused</translation>
+      <translation>تم تجاوز الحد المسموح به لاستخدام خدمات التسجيل المحلية</translation>
     </message>
     <message>
       <source>Cloud storage services overused</source>
-      <translation type="unfinished">Cloud storage services overused</translation>
+      <translation>الاستخدام المفرط لخدمات التخزين السحابي</translation>
     </message>
     <message>
       <source>Paid integrations services overused</source>
-      <translation type="unfinished">Paid integrations services overused</translation>
+      <translation>استخدام مفرط لخدمات التكامل المدفوعة</translation>
     </message>
     <message>
       <source>Intercom call</source>
-      <translation type="unfinished">Intercom call</translation>
+      <translation>مكالمة إنتركوم</translation>
     </message>
     <message>
       <source>Intercom missed call</source>
-      <translation type="unfinished">Intercom missed call</translation>
+      <translation>مكالمة إنتركوم فائتة</translation>
     </message>
     <message>
       <source>The Site has no internet access for time synchronization</source>
-      <translation type="unfinished">The Site has no internet access for time synchronization</translation>
+      <translation>لا يتوفر للموقع اتصال بالإنترنت لمزامنة الوقت</translation>
     </message>
     <message>
       <source>System partition is used for analytics data</source>
-      <translation type="unfinished">System partition is used for analytics data</translation>
+      <translation>يُستخدم قسم النظام لبيانات التحليلات</translation>
     </message>
     <message>
       <source>Site suspended</source>
-      <translation type="unfinished">Site suspended</translation>
+      <translation>الموقع معلّق</translation>
     </message>
     <message>
       <source>Site shut down</source>
-      <translation type="unfinished">Site shut down</translation>
+      <translation>تم إيقاف تشغيل الموقع</translation>
     </message>
     <message>
       <source>Email address is not set for your account</source>
-      <translation type="unfinished">Email address is not set for your account</translation>
+      <translation>لم يتم تعيين Email لحسابك</translation>
     </message>
     <message>
       <source>Calling...</source>
-      <translation type="unfinished">Calling...</translation>
+      <translation>جارٍ الاتصال...</translation>
     </message>
     <message>
       <source>Missed call</source>
-      <translation type="unfinished">Missed call</translation>
+      <translation>مكالمة فائتة</translation>
     </message>
     <message numerus="yes">
       <source>Storage is not configured on %n servers</source>
-      <translation type="unfinished">
-        <numerusform>Storage is not configured on %n servers</numerusform>
-        <numerusform>Storage is not configured on %n servers</numerusform>
-        <numerusform>Storage is not configured on %n servers</numerusform>
-        <numerusform>Storage is not configured on %n servers</numerusform>
-        <numerusform>Storage is not configured on %n servers</numerusform>
-        <numerusform>Storage is not configured on %n servers</numerusform>
+      <translation>
+        <numerusform>لم يتم إعداد التخزين على الخوادم %n</numerusform>
+        <numerusform>لم يتم إعداد التخزين على الخوادم %n</numerusform>
+        <numerusform>لم يتم إعداد التخزين على الخوادم %n</numerusform>
+        <numerusform>لم يتم إعداد التخزين على الخوادم %n</numerusform>
+        <numerusform>لم يتم إعداد التخزين على الخوادم %n</numerusform>
+        <numerusform>لم يتم إعداد التخزين على الخوادم %n</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Backup storage is not configured on %n servers</source>
-      <translation type="unfinished">
-        <numerusform>Backup storage is not configured on %n servers</numerusform>
-        <numerusform>Backup storage is not configured on %n servers</numerusform>
-        <numerusform>Backup storage is not configured on %n servers</numerusform>
-        <numerusform>Backup storage is not configured on %n servers</numerusform>
-        <numerusform>Backup storage is not configured on %n servers</numerusform>
-        <numerusform>Backup storage is not configured on %n servers</numerusform>
+      <translation>
+        <numerusform>لم يتم إعداد وحدة تخزين النسخ الاحتياطي على الخوادم %n</numerusform>
+        <numerusform>لم يتم إعداد وحدة تخزين النسخ الاحتياطي على الخوادم %n</numerusform>
+        <numerusform>لم يتم إعداد وحدة تخزين النسخ الاحتياطي على الخوادم %n</numerusform>
+        <numerusform>لم يتم إعداد وحدة تخزين النسخ الاحتياطي على الخوادم %n</numerusform>
+        <numerusform>لم يتم إعداد وحدة تخزين النسخ الاحتياطي على الخوادم %n</numerusform>
+        <numerusform>لم يتم إعداد وحدة تخزين النسخ الاحتياطي على الخوادم %n</numerusform>
       </translation>
     </message>
     <message>
       <source>Recording schedule is invalid</source>
-      <translation type="unfinished">Recording schedule is invalid</translation>
+      <translation>جدول التسجيل غير صالح</translation>
     </message>
     <message numerus="yes">
       <source>Recording schedule is invalid on %n cameras</source>
-      <translation type="unfinished">
-        <numerusform>Recording schedule is invalid on %n cameras</numerusform>
-        <numerusform>Recording schedule is invalid on %n cameras</numerusform>
-        <numerusform>Recording schedule is invalid on %n cameras</numerusform>
-        <numerusform>Recording schedule is invalid on %n cameras</numerusform>
-        <numerusform>Recording schedule is invalid on %n cameras</numerusform>
-        <numerusform>Recording schedule is invalid on %n cameras</numerusform>
+      <translation>
+        <numerusform>جدول التسجيل غير صالح على كاميرات %n</numerusform>
+        <numerusform>جدول التسجيل غير صالح على كاميرات %n</numerusform>
+        <numerusform>جدول التسجيل غير صالح على كاميرات %n</numerusform>
+        <numerusform>جدول التسجيل غير صالح على كاميرات %n</numerusform>
+        <numerusform>جدول التسجيل غير صالح على كاميرات %n</numerusform>
+        <numerusform>جدول التسجيل غير صالح على كاميرات %n</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Email address is not set for %n users</source>
-      <translation type="unfinished">
-        <numerusform>Email address is not set for %n users</numerusform>
-        <numerusform>Email address is not set for %n users</numerusform>
-        <numerusform>Email address is not set for %n users</numerusform>
-        <numerusform>Email address is not set for %n users</numerusform>
-        <numerusform>Email address is not set for %n users</numerusform>
-        <numerusform>Email address is not set for %n users</numerusform>
+      <translation>
+        <numerusform>لم يتم تعيين عنوان بريد إلكتروني لـ %n مستخدم</numerusform>
+        <numerusform>لم يتم تعيين عنوان بريد إلكتروني لـ %n مستخدم</numerusform>
+        <numerusform>لم يتم تعيين عنوان بريد إلكتروني لـ %n مستخدم</numerusform>
+        <numerusform>لم يتم تعيين عنوان بريد إلكتروني لـ %n مستخدم</numerusform>
+        <numerusform>لم يتم تعيين عنوان بريد إلكتروني لـ %n مستخدم</numerusform>
+        <numerusform>لم يتم تعيين عنوان بريد إلكتروني لـ %n مستخدم</numerusform>
       </translation>
     </message>
     <message>
       <source>Check out %1</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">Check out %1</translation>
+      <translation>اطلع على %1</translation>
     </message>
     <message>
       <source>Remote archive synchronization failed</source>
-      <translation type="unfinished">Remote archive synchronization failed</translation>
+      <translation>فشلت مزامنة الأرشيف عن بُعد</translation>
     </message>
     <message numerus="yes">
       <source>Storage for analytics data is not set on %n Servers</source>
-      <translation type="unfinished">
-        <numerusform>Storage for analytics data is not set on %n Servers</numerusform>
-        <numerusform>Storage for analytics data is not set on %n Servers</numerusform>
-        <numerusform>Storage for analytics data is not set on %n Servers</numerusform>
-        <numerusform>Storage for analytics data is not set on %n Servers</numerusform>
-        <numerusform>Storage for analytics data is not set on %n Servers</numerusform>
-        <numerusform>Storage for analytics data is not set on %n Servers</numerusform>
+      <translation>
+        <numerusform>لم يتم تعيين مساحة تخزين لبيانات التحليلات على الخوادم %n</numerusform>
+        <numerusform>لم يتم تعيين مساحة تخزين لبيانات التحليلات على الخوادم %n</numerusform>
+        <numerusform>لم يتم تعيين مساحة تخزين لبيانات التحليلات على الخوادم %n</numerusform>
+        <numerusform>لم يتم تعيين مساحة تخزين لبيانات التحليلات على الخوادم %n</numerusform>
+        <numerusform>لم يتم تعيين مساحة تخزين لبيانات التحليلات على الخوادم %n</numerusform>
+        <numerusform>لم يتم تعيين مساحة تخزين لبيانات التحليلات على الخوادم %n</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>System storage is used for analytics data on %n servers</source>
-      <translation type="unfinished">
-        <numerusform>System storage is used for analytics data on %n servers</numerusform>
-        <numerusform>System storage is used for analytics data on %n servers</numerusform>
-        <numerusform>System storage is used for analytics data on %n servers</numerusform>
-        <numerusform>System storage is used for analytics data on %n servers</numerusform>
-        <numerusform>System storage is used for analytics data on %n servers</numerusform>
-        <numerusform>System storage is used for analytics data on %n servers</numerusform>
+      <translation>
+        <numerusform>تُستخدم وحدة تخزين النظام لبيانات التحليلات على خوادم %n</numerusform>
+        <numerusform>تُستخدم وحدة تخزين النظام لبيانات التحليلات على خوادم %n</numerusform>
+        <numerusform>تُستخدم وحدة تخزين النظام لبيانات التحليلات على خوادم %n</numerusform>
+        <numerusform>تُستخدم وحدة تخزين النظام لبيانات التحليلات على خوادم %n</numerusform>
+        <numerusform>تُستخدم وحدة تخزين النظام لبيانات التحليلات على خوادم %n</numerusform>
+        <numerusform>تُستخدم وحدة تخزين النظام لبيانات التحليلات على خوادم %n</numerusform>
       </translation>
     </message>
     <message>
       <source>Connect to your Site from anywhere!</source>
-      <translation type="unfinished">Connect to your Site from anywhere!</translation>
+      <translation>اتصل بموقعك من أي مكان!</translation>
     </message>
     <message>
       <source>No online server in the site has internet access for time synchronization.</source>
-      <translation type="unfinished">No online server in the site has internet access for time synchronization.</translation>
+      <translation>لا يوجد أي خادم متصل في الموقع لديه إمكانية الوصول إلى الإنترنت لمزامنة الوقت.</translation>
     </message>
     <message>
       <source>You cannot receive Site notifications by email.</source>
-      <translation type="unfinished">You cannot receive Site notifications by email.</translation>
+      <translation>لا يمكنك تلقي إشعارات الموقع عبر البريد ألإلكتروني.</translation>
     </message>
     <message>
       <source>They cannot receive Site notifications by email.</source>
-      <translation type="unfinished">They cannot receive Site notifications by email.</translation>
+      <translation>لا يمكنهم تلقي إشعارات الموقع عبر البريد ألإلكتروني.</translation>
     </message>
     <message>
       <source>Some cameras are set to record in a mode they do not support.</source>
-      <translation type="unfinished">Some cameras are set to record in a mode they do not support.</translation>
+      <translation>تم ضبط بعض الكاميرات على التسجيل في وضع لا تدعمه.</translation>
     </message>
     <message>
       <source>Site will stop functioning soon</source>
-      <translation type="unfinished">Site will stop functioning soon</translation>
+      <translation>سيتوقف الموقع عن العمل قريبًا</translation>
     </message>
     <message>
       <source>Site has stopped functioning</source>
-      <translation type="unfinished">Site has stopped functioning</translation>
+      <translation>توقف الموقع عن العمل</translation>
     </message>
     <message>
       <source>Site will stop functioning today</source>
-      <translation type="unfinished">Site will stop functioning today</translation>
+      <translation>سيتوقف الموقع عن العمل اليوم</translation>
     </message>
     <message>
       <source>Site will stop functioning tomorrow</source>
-      <translation type="unfinished">Site will stop functioning tomorrow</translation>
+      <translation>سيتوقف الموقع عن العمل غدًا</translation>
     </message>
     <message numerus="yes">
       <source>Site will stop functioning in %n days</source>
-      <translation type="unfinished">
-        <numerusform>Site will stop functioning in %n days</numerusform>
-        <numerusform>Site will stop functioning in %n days</numerusform>
-        <numerusform>Site will stop functioning in %n days</numerusform>
-        <numerusform>Site will stop functioning in %n days</numerusform>
-        <numerusform>Site will stop functioning in %n days</numerusform>
-        <numerusform>Site will stop functioning in %n days</numerusform>
+      <translation>
+        <numerusform>سيتوقف الموقع عن العمل خلال %n يومًا</numerusform>
+        <numerusform>سيتوقف الموقع عن العمل خلال %n يومًا</numerusform>
+        <numerusform>سيتوقف الموقع عن العمل خلال %n يومًا</numerusform>
+        <numerusform>سيتوقف الموقع عن العمل خلال %n يومًا</numerusform>
+        <numerusform>سيتوقف الموقع عن العمل خلال %n يومًا</numerusform>
+        <numerusform>سيتوقف الموقع عن العمل خلال %n يومًا</numerusform>
       </translation>
     </message>
     <message>
       <source>Notification and interface languages differ</source>
-      <translation type="unfinished">Notification and interface languages differ</translation>
+      <translation>تختلف لغة الإشعارات عن لغة الواجهة</translation>
     </message>
     <message>
       <source>Notifications language differs from the interface language</source>
-      <translation type="unfinished">Notifications language differs from the interface language</translation>
+      <translation>تختلف لغة الإشعارات عن لغة الواجهة</translation>
     </message>
     <message>
       <source>Recording disabled</source>
-      <translation type="unfinished">Recording disabled</translation>
+      <translation>التسجيل معطّل</translation>
     </message>
     <message>
       <source>Cloud storage backup disabled</source>
-      <translation type="unfinished">Cloud storage backup disabled</translation>
+      <translation>تم تعطيل النسخ الاحتياطي إلى التخزين السحابي</translation>
     </message>
     <message>
       <source>Paid integration services disabled</source>
-      <translation type="unfinished">Paid integration services disabled</translation>
+      <translation>تم تعطيل خدمات التكامل المدفوعة</translation>
     </message>
     <message>
       <source>Cloud storage is available</source>
-      <translation type="unfinished">Cloud storage is available</translation>
+      <translation>التخزين السحابي متاح</translation>
     </message>
     <message>
       <source>Cloud storage is enabled</source>
-      <translation type="unfinished">Cloud storage is enabled</translation>
+      <translation>تم تفعيل التخزين السحابي</translation>
     </message>
     <message>
       <source>Cloud Storage is enabled</source>
-      <translation type="unfinished">Cloud Storage is enabled</translation>
+      <translation>تم تفعيل التخزين السحابي</translation>
     </message>
     <message numerus="yes">
       <source>+ %n more</source>
       <comment>Numerus: placeholder for more items</comment>
-      <translation type="unfinished">
-        <numerusform>+ %n more</numerusform>
-        <numerusform>+ %n more</numerusform>
-        <numerusform>+ %n more</numerusform>
-        <numerusform>+ %n more</numerusform>
-        <numerusform>+ %n more</numerusform>
-        <numerusform>+ %n more</numerusform>
+      <translation>
+        <numerusform>+ %n المزيد</numerusform>
+        <numerusform>+ %n المزيد</numerusform>
+        <numerusform>+ %n المزيد</numerusform>
+        <numerusform>+ %n المزيد</numerusform>
+        <numerusform>+ %n المزيد</numerusform>
+        <numerusform>+ %n المزيد</numerusform>
       </translation>
     </message>
     <message>
@@ -5425,42 +5425,42 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Unlock exclusive features for actionable video intelligence and data-driven operations at scale</source>
-      <translation type="unfinished">Unlock exclusive features for actionable video intelligence and data-driven operations at scale</translation>
+      <translation>افتح الميزات الحصرية للاستفادة من ذكاء الفيديو القابل للتنفيذ والعمليات القائمة على البيانات على نطاق واسع</translation>
     </message>
   </context>
   <context>
     <name>QnSystemSettingsWidget</name>
     <message>
       <source>Does not include any personal information and is completely anonymous.</source>
-      <translation type="unfinished">Does not include any personal information and is completely anonymous.</translation>
+      <translation>لا يتضمن أي معلومات شخصية وهو مجهول الهوية تمامًا.</translation>
     </message>
     <message>
       <source>Enable devices and servers autodiscovery and automated device status check</source>
-      <translation type="unfinished">Enable devices and servers autodiscovery and automated device status check</translation>
+      <translation>تمكين الاكتشاف التلقائي للأجهزة والخوادم والتحقق الآلي من حالة الأجهزة</translation>
     </message>
     <message>
       <source>Enable cameras and servers autodiscovery and automated camera status check</source>
-      <translation type="unfinished">Enable cameras and servers autodiscovery and automated camera status check</translation>
+      <translation>تفعيل الاكتشاف التلقائي للكاميرات والخوادم والتحقق الآلي من حالة الكاميرا</translation>
     </message>
     <message>
       <source>If Failover is enabled, server may still request camera status updates regardless of this setting.</source>
-      <translation type="unfinished">If Failover is enabled, server may still request camera status updates regardless of this setting.</translation>
+      <translation>إذا كان تجاوز الفشل مفعّلًا، فقد يظل الخادم يطلب تحديثات حالة الكاميرا بصرف النظر عن هذا الإعداد.</translation>
     </message>
     <message>
       <source>When enabled, new cameras and servers are continuously discovered and discovery requests are sent to cameras for status updates.</source>
-      <translation type="unfinished">When enabled, new cameras and servers are continuously discovered and discovery requests are sent to cameras for status updates.</translation>
+      <translation>عند تمكين هذا الخيار، يجري اكتشاف الكاميرات والخوادم الجديدة باستمرار، وتُرسل طلبات اكتشاف إلى الكاميرات للحصول على تحديثات الحالة.</translation>
     </message>
     <message>
       <source>Includes information about site, such as cameras models and firmware versions, number of servers, etc.</source>
-      <translation type="unfinished">Includes information about site, such as cameras models and firmware versions, number of servers, etc.</translation>
+      <translation>يتضمن معلومات عن الموقع، مثل طرازات الكاميرات وإصدارات البرامج الثابتة وعدد الخوادم وما إلى ذلك.</translation>
     </message>
     <message>
       <source>Allow optimize device settings</source>
-      <translation type="unfinished">Allow optimize device settings</translation>
+      <translation>السماح بتحسين إعدادات الأجهزة</translation>
     </message>
     <message>
       <source>Allow optimize camera settings</source>
-      <translation type="unfinished">Allow optimize camera settings</translation>
+      <translation>السماح بتحسين إعدادات الكاميرا</translation>
     </message>
   </context>
   <context>
@@ -5475,11 +5475,11 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>HTML file</source>
-      <translation type="unfinished">HTML file</translation>
+      <translation>ملف HTML</translation>
     </message>
     <message>
       <source>Spread Sheet (CSV) File</source>
-      <translation type="unfinished">Spread Sheet (CSV) File</translation>
+      <translation>ملف جدول بيانات (CSV)</translation>
     </message>
   </context>
   <context>
@@ -5497,7 +5497,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Custom access rights</source>
-      <translation type="unfinished">Custom access rights</translation>
+      <translation>صلاحيات الوصول المخصصة</translation>
     </message>
   </context>
   <context>
@@ -5568,15 +5568,15 @@ If you intended to move analytics data to another storage location, please conta
     <name>QnWebResourceWidget</name>
     <message>
       <source>Integration settings...</source>
-      <translation type="unfinished">Integration settings...</translation>
+      <translation>إعدادات التكامل...</translation>
     </message>
     <message>
       <source>Web Page settings...</source>
-      <translation type="unfinished">Web Page settings...</translation>
+      <translation>إعدادات صفحة الويب...</translation>
     </message>
     <message>
       <source>Auto-refresh every %1</source>
-      <translation type="unfinished">Auto-refresh every %1</translation>
+      <translation>تحديث تلقائي كل %1</translation>
     </message>
     <message>
       <source>Refresh</source>
@@ -5614,14 +5614,14 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Bookmarks can only be shared on an online Server.</source>
-      <translation type="unfinished">Bookmarks can only be shared on an online Server.</translation>
+      <translation>لا يمكن مشاركة الإشارات المرجعية إلا على خادم متصل.</translation>
     </message>
   </context>
   <context>
     <name>QnWorkbenchController</name>
     <message>
       <source>To switch between cameras press Shift + Arrow</source>
-      <translation type="unfinished">To switch between cameras press Shift + Arrow</translation>
+      <translation>للتبديل بين الكاميرات، اضغط على Shift + سهم الاتجاه</translation>
     </message>
   </context>
   <context>
@@ -5644,7 +5644,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Camera %1 does not support PTZ</source>
-      <translation type="unfinished">Camera %1 does not support PTZ</translation>
+      <translation>الكاميرا %1 لا تدعم PTZ</translation>
     </message>
   </context>
   <context>
@@ -5704,19 +5704,19 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>PNG Image</source>
-      <translation type="unfinished">PNG Image</translation>
+      <translation>صورة PNG</translation>
     </message>
     <message>
       <source>JPEG Image</source>
-      <translation type="unfinished">JPEG Image</translation>
+      <translation>صورة JPEG</translation>
     </message>
     <message>
       <source>No timestamp</source>
-      <translation type="unfinished">No timestamp</translation>
+      <translation>لا يوجد طابع زمني</translation>
     </message>
     <message>
       <source>No camera name</source>
-      <translation type="unfinished">No camera name</translation>
+      <translation>لا يوجد اسم للكاميرا</translation>
     </message>
     <message>
       <source>Camera name:</source>
@@ -5787,64 +5787,64 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message numerus="yes">
       <source>Failed to open %n devices on the video wall:</source>
-      <translation type="unfinished">
-        <numerusform>Failed to open %n devices on the video wall:</numerusform>
-        <numerusform>Failed to open %n devices on the video wall:</numerusform>
-        <numerusform>Failed to open %n devices on the video wall:</numerusform>
-        <numerusform>Failed to open %n devices on the video wall:</numerusform>
-        <numerusform>Failed to open %n devices on the video wall:</numerusform>
-        <numerusform>Failed to open %n devices on the video wall:</numerusform>
+      <translation>
+        <numerusform>فشل فتح الأجهزة %n على جدار الفيديو:</numerusform>
+        <numerusform>فشل فتح الأجهزة %n على جدار الفيديو:</numerusform>
+        <numerusform>فشل فتح الأجهزة %n على جدار الفيديو:</numerusform>
+        <numerusform>فشل فتح الأجهزة %n على جدار الفيديو:</numerusform>
+        <numerusform>فشل فتح الأجهزة %n على جدار الفيديو:</numerusform>
+        <numerusform>فشل فتح الأجهزة %n على جدار الفيديو:</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Failed to open %n cameras on the video wall:</source>
-      <translation type="unfinished">
-        <numerusform>Failed to open %n cameras on the video wall:</numerusform>
-        <numerusform>Failed to open %n cameras on the video wall:</numerusform>
-        <numerusform>Failed to open %n cameras on the video wall:</numerusform>
-        <numerusform>Failed to open %n cameras on the video wall:</numerusform>
-        <numerusform>Failed to open %n cameras on the video wall:</numerusform>
-        <numerusform>Failed to open %n cameras on the video wall:</numerusform>
+      <translation>
+        <numerusform>فشل فتح كاميرات %n على جدار الفيديو:</numerusform>
+        <numerusform>فشل فتح كاميرات %n على جدار الفيديو:</numerusform>
+        <numerusform>فشل فتح كاميرات %n على جدار الفيديو:</numerusform>
+        <numerusform>فشل فتح كاميرات %n على جدار الفيديو:</numerusform>
+        <numerusform>فشل فتح كاميرات %n على جدار الفيديو:</numerusform>
+        <numerusform>فشل فتح كاميرات %n على جدار الفيديو:</numerusform>
       </translation>
     </message>
     <message>
       <source>Screen is locked and cannot be changed</source>
-      <translation type="unfinished">Screen is locked and cannot be changed</translation>
+      <translation>الشاشة مقفلة ولا يمكن تغييرها</translation>
     </message>
     <message>
       <source>Site shut down</source>
-      <translation type="unfinished">Site shut down</translation>
+      <translation>تم إيقاف تشغيل الموقع</translation>
     </message>
     <message>
       <source>To add a Video Wall, the Site should be in active state. %1</source>
-      <translation type="unfinished">To add a Video Wall, the Site should be in active state. %1</translation>
+      <translation>لإضافة جدار فيديو، يجب أن يكون الموقع في حالة نشطة. %1</translation>
     </message>
     <message>
       <source>Cannot find compatible client version: %1</source>
-      <translation type="unfinished">Cannot find compatible client version: %1</translation>
+      <translation>تعذّر العثور على إصدار متوافق من العميل: %1</translation>
     </message>
     <message numerus="yes">
       <source>You cannot add to the video wall devices for which you do not have View Live permission.</source>
       <comment>Numerus form depends on the number of devices</comment>
-      <translation type="unfinished">
-        <numerusform>You cannot add to the video wall devices for which you do not have View Live permission.</numerusform>
-        <numerusform>You cannot add to the video wall devices for which you do not have View Live permission.</numerusform>
-        <numerusform>You cannot add to the video wall devices for which you do not have View Live permission.</numerusform>
-        <numerusform>You cannot add to the video wall devices for which you do not have View Live permission.</numerusform>
-        <numerusform>You cannot add to the video wall devices for which you do not have View Live permission.</numerusform>
-        <numerusform>You cannot add to the video wall devices for which you do not have View Live permission.</numerusform>
+      <translation>
+        <numerusform>لا يمكنك إضافة أجهزة إلى جدار الفيديو التي لا تملك إذن "عرض البث المباشر" لها.</numerusform>
+        <numerusform>لا يمكنك إضافة أجهزة إلى جدار الفيديو التي لا تملك إذن "عرض البث المباشر" لها.</numerusform>
+        <numerusform>لا يمكنك إضافة أجهزة إلى جدار الفيديو التي لا تملك إذن "عرض البث المباشر" لها.</numerusform>
+        <numerusform>لا يمكنك إضافة أجهزة إلى جدار الفيديو التي لا تملك إذن "عرض البث المباشر" لها.</numerusform>
+        <numerusform>لا يمكنك إضافة أجهزة إلى جدار الفيديو التي لا تملك إذن "عرض البث المباشر" لها.</numerusform>
+        <numerusform>لا يمكنك إضافة أجهزة إلى جدار الفيديو التي لا تملك إذن "عرض البث المباشر" لها.</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>You cannot add to the video wall cameras for which you do not have View Live permission.</source>
       <comment>Numerus form depends on the number of cameras</comment>
-      <translation type="unfinished">
-        <numerusform>You cannot add to the video wall cameras for which you do not have View Live permission.</numerusform>
-        <numerusform>You cannot add to the video wall cameras for which you do not have View Live permission.</numerusform>
-        <numerusform>You cannot add to the video wall cameras for which you do not have View Live permission.</numerusform>
-        <numerusform>You cannot add to the video wall cameras for which you do not have View Live permission.</numerusform>
-        <numerusform>You cannot add to the video wall cameras for which you do not have View Live permission.</numerusform>
-        <numerusform>You cannot add to the video wall cameras for which you do not have View Live permission.</numerusform>
+      <translation>
+        <numerusform>لا يمكنك إضافة كاميرات إلى جدار الفيديو التي لا تملك إذن "عرض البث المباشر" لها.</numerusform>
+        <numerusform>لا يمكنك إضافة كاميرات إلى جدار الفيديو التي لا تملك إذن "عرض البث المباشر" لها.</numerusform>
+        <numerusform>لا يمكنك إضافة كاميرات إلى جدار الفيديو التي لا تملك إذن "عرض البث المباشر" لها.</numerusform>
+        <numerusform>لا يمكنك إضافة كاميرات إلى جدار الفيديو التي لا تملك إذن "عرض البث المباشر" لها.</numerusform>
+        <numerusform>لا يمكنك إضافة كاميرات إلى جدار الفيديو التي لا تملك إذن "عرض البث المباشر" لها.</numerusform>
+        <numerusform>لا يمكنك إضافة كاميرات إلى جدار الفيديو التي لا تملك إذن "عرض البث المباشر" لها.</numerusform>
       </translation>
     </message>
   </context>
@@ -5999,7 +5999,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Stop uploading?</source>
-      <translation type="unfinished">Stop uploading?</translation>
+      <translation>هل تريد إيقاف التحميل؟</translation>
     </message>
     <message>
       <source>Stop</source>
@@ -6007,34 +6007,34 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message numerus="yes">
       <source>Some video files are still being uploaded to %n virtual cameras:</source>
-      <translation type="unfinished">
-        <numerusform>Some video files are still being uploaded to %n virtual cameras:</numerusform>
-        <numerusform>Some video files are still being uploaded to %n virtual cameras:</numerusform>
-        <numerusform>Some video files are still being uploaded to %n virtual cameras:</numerusform>
-        <numerusform>Some video files are still being uploaded to %n virtual cameras:</numerusform>
-        <numerusform>Some video files are still being uploaded to %n virtual cameras:</numerusform>
-        <numerusform>Some video files are still being uploaded to %n virtual cameras:</numerusform>
+      <translation>
+        <numerusform>لا تزال بعض ملفات الفيديو قيد التحميل إلى %n كاميرات افتراضية:</numerusform>
+        <numerusform>لا تزال بعض ملفات الفيديو قيد التحميل إلى %n كاميرات افتراضية</numerusform>
+        <numerusform>لا تزال بعض ملفات الفيديو قيد التحميل إلى %n كاميرات افتراضية</numerusform>
+        <numerusform>لا تزال بعض ملفات الفيديو قيد التحميل إلى %n كاميرات افتراضية</numerusform>
+        <numerusform>لا تزال بعض ملفات الفيديو قيد التحميل إلى %n كاميرات افتراضية</numerusform>
+        <numerusform>لا تزال بعض ملفات الفيديو قيد التحميل إلى %n كاميرات افتراضية</numerusform>
       </translation>
     </message>
     <message>
       <source>Merge this group with %1?</source>
-      <translation type="unfinished">Merge this group with %1?</translation>
+      <translation>هل تريد دمج هذه المجموعة مع %1؟</translation>
     </message>
     <message>
       <source>Two groups with the same name cannot exist.</source>
-      <translation type="unfinished">Two groups with the same name cannot exist.</translation>
+      <translation>لا يمكن أن توجد مجموعتان بالاسم نفسه.</translation>
     </message>
     <message>
       <source>Merge</source>
-      <translation type="unfinished">Merge</translation>
+      <translation>دمج</translation>
     </message>
     <message>
       <source>Proxying all contents exposes any service or device on the server&apos;s network to the users of this webpage.</source>
-      <translation type="unfinished">Proxying all contents exposes any service or device on the server&apos;s network to the users of this webpage.</translation>
+      <translation>يؤدي توجيه جميع المحتويات إلى كشف أي خدمة أو جهاز على شبكة الخادم&apos;لمستخدمي صفحة الويب هذه.</translation>
     </message>
     <message>
       <source>Move anyway?</source>
-      <translation type="unfinished">Move anyway?</translation>
+      <translation>هل تريد النقل على أي حال؟</translation>
     </message>
     <message>
       <source>Move</source>
@@ -6046,56 +6046,56 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Virtual cameras, USB or web cameras cannot be moved between servers. These devices will remain on %1:</source>
-      <translation type="unfinished">Virtual cameras, USB or web cameras cannot be moved between servers. These devices will remain on %1:</translation>
+      <translation>لا يمكن نقل الكاميرات الافتراضية أو كاميرات USB أو كاميرات الويب بين الخوادم. ستبقى هذه الأجهزة على %1:</translation>
     </message>
     <message>
       <source>USB or web cameras cannot be moved between servers. These devices will remain on %1:</source>
-      <translation type="unfinished">USB or web cameras cannot be moved between servers. These devices will remain on %1:</translation>
+      <translation>لا يمكن نقل كاميرات USB أو كاميرات الويب بين الخوادم. ستظل هذه الأجهزة على %1:</translation>
     </message>
     <message>
       <source>Virtual cameras cannot be moved between servers. These devices will remain on %1:</source>
-      <translation type="unfinished">Virtual cameras cannot be moved between servers. These devices will remain on %1:</translation>
+      <translation>لا يمكن نقل الكاميرات الافتراضية بين الخوادم. ستبقى هذه الأجهزة على %1:</translation>
     </message>
     <message>
       <source>Virtual cameras, USB or web cameras cannot be moved between servers</source>
-      <translation type="unfinished">Virtual cameras, USB or web cameras cannot be moved between servers</translation>
+      <translation>لا يمكن نقل الكاميرات الافتراضية أو كاميرات USB أو كاميرات الويب بين الخوادم</translation>
     </message>
     <message>
       <source>Virtual cameras cannot be moved between servers</source>
-      <translation type="unfinished">Virtual cameras cannot be moved between servers</translation>
+      <translation>لا يمكن نقل الكاميرات الافتراضية بين الخوادم</translation>
     </message>
     <message>
       <source>USB or web cameras cannot be moved between servers</source>
-      <translation type="unfinished">USB or web cameras cannot be moved between servers</translation>
+      <translation>لا يمكن نقل كاميرات USB أو كاميرات الويب بين الخوادم</translation>
     </message>
     <message>
       <source>Only some of the selected devices can be moved to %1</source>
-      <translation type="unfinished">Only some of the selected devices can be moved to %1</translation>
+      <translation>يمكن نقل بعض الأجهزة المحددة فقط إلى %1</translation>
     </message>
     <message>
       <source>Move Partially</source>
-      <translation type="unfinished">Move Partially</translation>
+      <translation>نقل جزئيًا</translation>
     </message>
     <message numerus="yes">
       <source>Delete %n layouts?</source>
-      <translation type="unfinished">
-        <numerusform>Delete %n layouts?</numerusform>
-        <numerusform>Delete %n layouts?</numerusform>
-        <numerusform>Delete %n layouts?</numerusform>
-        <numerusform>Delete %n layouts?</numerusform>
-        <numerusform>Delete %n layouts?</numerusform>
-        <numerusform>Delete %n layouts?</numerusform>
+      <translation>
+        <numerusform>حذف تخطيطات %n؟</numerusform>
+        <numerusform>حذف تخطيطات %n؟</numerusform>
+        <numerusform>حذف تخطيطات %n؟</numerusform>
+        <numerusform>حذف تخطيطات %n؟</numerusform>
+        <numerusform>حذف تخطيطات %n؟</numerusform>
+        <numerusform>حذف تخطيطات %n؟</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>%n items were not deleted.</source>
-      <translation type="unfinished">
-        <numerusform>%n items were not deleted.</numerusform>
-        <numerusform>%n items were not deleted.</numerusform>
-        <numerusform>%n items were not deleted.</numerusform>
-        <numerusform>%n items were not deleted.</numerusform>
-        <numerusform>%n items were not deleted.</numerusform>
-        <numerusform>%n items were not deleted.</numerusform>
+      <translation>
+        <numerusform>لم يتم حذف العناصر %n.</numerusform>
+        <numerusform>لم يتم حذف العناصر %n.</numerusform>
+        <numerusform>لم يتم حذف العناصر %n.</numerusform>
+        <numerusform>لم يتم حذف العناصر %n.</numerusform>
+        <numerusform>لم يتم حذف العناصر %n.</numerusform>
+        <numerusform>لم يتم حذف العناصر %n.</numerusform>
       </translation>
     </message>
     <message>
@@ -6120,22 +6120,22 @@ If you intended to move analytics data to another storage location, please conta
     <message>
       <source>All members of %1 and %2 groups will get access to this layout</source>
       <comment>%1 and %2 will be substituted with user group names</comment>
-      <translation type="unfinished">All members of %1 and %2 groups will get access to this layout</translation>
+      <translation>سيحصل جميع أعضاء مجموعتي %1 و%2 على إمكانية الوصول إلى هذا التخطيط</translation>
     </message>
     <message>
       <source>Convert</source>
       <comment>Converting layout to shared</comment>
-      <translation type="unfinished">Convert</translation>
+      <translation>تحويل</translation>
     </message>
     <message numerus="yes">
       <source>%n layouts are shared with other users, so they will be deleted for their accounts as well.</source>
-      <translation type="unfinished">
-        <numerusform>%n layouts are shared with other users, so they will be deleted for their accounts as well.</numerusform>
-        <numerusform>%n layouts are shared with other users, so they will be deleted for their accounts as well.</numerusform>
-        <numerusform>%n layouts are shared with other users, so they will be deleted for their accounts as well.</numerusform>
-        <numerusform>%n layouts are shared with other users, so they will be deleted for their accounts as well.</numerusform>
-        <numerusform>%n layouts are shared with other users, so they will be deleted for their accounts as well.</numerusform>
-        <numerusform>%n layouts are shared with other users, so they will be deleted for their accounts as well.</numerusform>
+      <translation>
+        <numerusform>%n تتم مشاركة التخطيطات مع مستخدمين آخرين، لذلك سيتم حذفها من حساباتهم أيضًا.</numerusform>
+        <numerusform>%n تتم مشاركة التخطيطات مع مستخدمين آخرين، لذلك سيتم حذفها من حساباتهم أيضًا.</numerusform>
+        <numerusform>%n تتم مشاركة التخطيطات مع مستخدمين آخرين، لذلك سيتم حذفها من حساباتهم أيضًا.</numerusform>
+        <numerusform>%n تتم مشاركة التخطيطات مع مستخدمين آخرين، لذلك سيتم حذفها من حساباتهم أيضًا.</numerusform>
+        <numerusform>%n تتم مشاركة التخطيطات مع مستخدمين آخرين، لذلك سيتم حذفها من حساباتهم أيضًا.</numerusform>
+        <numerusform>%n تتم مشاركة التخطيطات مع مستخدمين آخرين، لذلك سيتم حذفها من حساباتهم أيضًا.</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -6151,65 +6151,65 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Unable to move device</source>
-      <translation type="unfinished">Unable to move device</translation>
+      <translation>تعذّر نقل الجهاز</translation>
     </message>
     <message>
       <source>Maximum number of devices for this server is reached</source>
-      <translation type="unfinished">Maximum number of devices for this server is reached</translation>
+      <translation>تم بلوغ الحد الأقصى لعدد الأجهزة لهذا الخادم</translation>
     </message>
     <message numerus="yes">
       <source>These layouts are shared with other users, so they will be deleted for their accounts as well.</source>
       <comment>Numerus form depends on the amount of layouts</comment>
-      <translation type="unfinished">
-        <numerusform>These layouts are shared with other users, so they will be deleted for their accounts as well.</numerusform>
-        <numerusform>These layouts are shared with other users, so they will be deleted for their accounts as well.</numerusform>
-        <numerusform>These layouts are shared with other users, so they will be deleted for their accounts as well.</numerusform>
-        <numerusform>These layouts are shared with other users, so they will be deleted for their accounts as well.</numerusform>
-        <numerusform>These layouts are shared with other users, so they will be deleted for their accounts as well.</numerusform>
-        <numerusform>These layouts are shared with other users, so they will be deleted for their accounts as well.</numerusform>
+      <translation>
+        <numerusform>تتم مشاركة هذه التخطيطات مع مستخدمين آخرين، لذا ستُحذف من حساباتهم أيضًا.</numerusform>
+        <numerusform>تتم مشاركة هذه التخطيطات مع مستخدمين آخرين، لذا ستُحذف من حساباتهم أيضًا.</numerusform>
+        <numerusform>تتم مشاركة هذه التخطيطات مع مستخدمين آخرين، لذا ستُحذف من حساباتهم أيضًا.</numerusform>
+        <numerusform>تتم مشاركة هذه التخطيطات مع مستخدمين آخرين، لذا ستُحذف من حساباتهم أيضًا.</numerusform>
+        <numerusform>تتم مشاركة هذه التخطيطات مع مستخدمين آخرين، لذا ستُحذف من حساباتهم أيضًا.</numerusform>
+        <numerusform>تتم مشاركة هذه التخطيطات مع مستخدمين آخرين، لذا ستُحذف من حساباتهم أيضًا.</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>You are about to move these web pages to Server &quot;%1&quot;. These web pages proxy all requested contents, and their proxy server will change to Server &quot;%1&quot;.</source>
       <comment>Numerus form depends on the amount of web pages</comment>
-      <translation type="unfinished">
-        <numerusform>You are about to move these web pages to Server &quot;%1&quot;. These web pages proxy all requested contents, and their proxy server will change to Server &quot;%1&quot;.</numerusform>
-        <numerusform>You are about to move these web pages to Server &quot;%1&quot;. These web pages proxy all requested contents, and their proxy server will change to Server &quot;%1&quot;.</numerusform>
-        <numerusform>You are about to move these web pages to Server &quot;%1&quot;. These web pages proxy all requested contents, and their proxy server will change to Server &quot;%1&quot;.</numerusform>
-        <numerusform>You are about to move these web pages to Server &quot;%1&quot;. These web pages proxy all requested contents, and their proxy server will change to Server &quot;%1&quot;.</numerusform>
-        <numerusform>You are about to move these web pages to Server &quot;%1&quot;. These web pages proxy all requested contents, and their proxy server will change to Server &quot;%1&quot;.</numerusform>
-        <numerusform>You are about to move these web pages to Server &quot;%1&quot;. These web pages proxy all requested contents, and their proxy server will change to Server &quot;%1&quot;.</numerusform>
+      <translation>
+        <numerusform>أنت على وشك نقل صفحات الويب هذه إلى الخادم &quot;%1&quot;. تعمل صفحات الويب هذه كوكيل لجميع المحتويات المطلوبة، وسيتغير خادم الوكيل الخاص بها إلى الخادم &quot;%1&quot;.</numerusform>
+        <numerusform>أنت على وشك نقل صفحات الويب هذه إلى الخادم &quot;%1&quot;. تعمل صفحات الويب هذه كوكيل لجميع المحتويات المطلوبة، وسيتغير خادم الوكيل الخاص بها إلى الخادم &quot;%1&quot;.</numerusform>
+        <numerusform>أنت على وشك نقل صفحات الويب هذه إلى الخادم &quot;%1&quot;. تعمل صفحات الويب هذه كوكيل لجميع المحتويات المطلوبة، وسيتغير خادم الوكيل الخاص بها إلى الخادم &quot;%1&quot;.</numerusform>
+        <numerusform>أنت على وشك نقل صفحات الويب هذه إلى الخادم &quot;%1&quot;. تعمل صفحات الويب هذه كوكيل لجميع المحتويات المطلوبة، وسيتغير خادم الوكيل الخاص بها إلى الخادم &quot;%1&quot;.</numerusform>
+        <numerusform>أنت على وشك نقل صفحات الويب هذه إلى الخادم &quot;%1&quot;. تعمل صفحات الويب هذه كوكيل لجميع المحتويات المطلوبة، وسيتغير خادم الوكيل الخاص بها إلى الخادم &quot;%1&quot;.</numerusform>
+        <numerusform>أنت على وشك نقل صفحات الويب هذه إلى الخادم &quot;%1&quot;. تعمل صفحات الويب هذه كوكيل لجميع المحتويات المطلوبة، وسيتغير خادم الوكيل الخاص بها إلى الخادم &quot;%1&quot;.</numerusform>
       </translation>
     </message>
     <message>
       <source>Failed to delete cloud layout</source>
-      <translation type="unfinished">Failed to delete cloud layout</translation>
+      <translation>تعذر حذف التخطيط السحابي</translation>
     </message>
     <message>
       <source>Connection to the cloud has been lost. Please try again later.</source>
-      <translation type="unfinished">Connection to the cloud has been lost. Please try again later.</translation>
+      <translation>فُقد الاتصال بالسحابة. يُرجى المحاولة مرة أخرى لاحقًا.</translation>
     </message>
   </context>
   <context>
     <name>RestErrorStrings</name>
     <message>
       <source>Error code: %1</source>
-      <translation type="unfinished">Error code: %1</translation>
+      <translation>رمز الخطأ: %1</translation>
     </message>
   </context>
   <context>
     <name>ServerStatusItemDelegate::ServerStatusWidget</name>
     <message>
       <source>Skipped</source>
-      <translation type="unfinished">Skipped</translation>
+      <translation>تم التخطي</translation>
     </message>
     <message>
       <source>Waiting for server to respond...</source>
-      <translation type="unfinished">Waiting for server to respond...</translation>
+      <translation>بانتظار استجابة الخادم...</translation>
     </message>
     <message>
       <source>Installed</source>
-      <translation type="unfinished">Installed</translation>
+      <translation>تم التثبيت</translation>
     </message>
     <message>
       <source>Installing...</source>
@@ -6217,7 +6217,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Downloaded</source>
-      <translation type="unfinished">Downloaded</translation>
+      <translation>تم التنزيل</translation>
     </message>
   </context>
   <context>
@@ -6231,7 +6231,7 @@ If you intended to move analytics data to another storage location, please conta
     <name>SimpleMotionSearchWidget::Private</name>
     <message>
       <source>Select area on the video to filter results</source>
-      <translation type="unfinished">Select area on the video to filter results</translation>
+      <translation>حدد منطقة في الفيديو لتصفية النتائج</translation>
     </message>
     <message>
       <source>In selected area</source>
@@ -6266,65 +6266,65 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Undefined</source>
-      <translation type="unfinished">Undefined</translation>
+      <translation>غير محدد</translation>
     </message>
     <message>
       <source>Lst</source>
       <extracomment>Short for &apos;Lowest&apos;</extracomment>
-      <translation type="unfinished">Lst</translation>
+      <translation>الحد الأدنى</translation>
     </message>
     <message>
       <source>Lo</source>
       <extracomment>Short for &apos;Low&apos;</extracomment>
-      <translation type="unfinished">Lo</translation>
+      <translation>منخفض</translation>
     </message>
     <message>
       <source>Me</source>
       <extracomment>Short for &apos;Medium&apos;</extracomment>
-      <translation type="unfinished">Me</translation>
+      <translation>متوسط</translation>
     </message>
     <message>
       <source>Hi</source>
       <extracomment>Short for &apos;High&apos;</extracomment>
-      <translation type="unfinished">Hi</translation>
+      <translation>عالٍ</translation>
     </message>
     <message>
       <source>Bst</source>
       <extracomment>Short for &apos;Best&apos;</extracomment>
-      <translation type="unfinished">Bst</translation>
+      <translation>أفضل</translation>
     </message>
     <message>
       <source>Ps</source>
       <extracomment>Short for &apos;Preset&apos;</extracomment>
-      <translation type="unfinished">Ps</translation>
+      <translation>إعداد مسبق</translation>
     </message>
   </context>
   <context>
     <name>Strings</name>
     <message numerus="yes">
       <source>%n Layouts</source>
-      <translation type="unfinished">
-        <numerusform>%n Layouts</numerusform>
-        <numerusform>%n Layouts</numerusform>
-        <numerusform>%n Layouts</numerusform>
-        <numerusform>%n Layouts</numerusform>
-        <numerusform>%n Layouts</numerusform>
-        <numerusform>%n Layouts</numerusform>
+      <translation>
+        <numerusform>%n تخطيطات</numerusform>
+        <numerusform>%n تخطيطات</numerusform>
+        <numerusform>%n تخطيطات</numerusform>
+        <numerusform>%n تخطيطات</numerusform>
+        <numerusform>%n تخطيطات</numerusform>
+        <numerusform>%n تخطيطات</numerusform>
       </translation>
     </message>
     <message>
       <source>Source Server</source>
-      <translation type="unfinished">Source Server</translation>
+      <translation>الخادم المصدر</translation>
     </message>
     <message numerus="yes">
       <source>Source Server and %n Servers</source>
-      <translation type="unfinished">
-        <numerusform>Source Server and %n Servers</numerusform>
-        <numerusform>Source Server and %n Servers</numerusform>
-        <numerusform>Source Server and %n Servers</numerusform>
-        <numerusform>Source Server and %n Servers</numerusform>
-        <numerusform>Source Server and %n Servers</numerusform>
-        <numerusform>Source Server and %n Servers</numerusform>
+      <translation>
+        <numerusform>خادم المصدر وخوادم %n</numerusform>
+        <numerusform>خادم المصدر وخوادم %n</numerusform>
+        <numerusform>خادم المصدر وخوادم %n</numerusform>
+        <numerusform>خادم المصدر وخوادم %n</numerusform>
+        <numerusform>خادم المصدر وخوادم %n</numerusform>
+        <numerusform>خادم المصدر وخوادم %n</numerusform>
       </translation>
     </message>
     <message>
@@ -6361,7 +6361,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Undefined</source>
-      <translation type="unfinished">Undefined</translation>
+      <translation>غير محدد</translation>
     </message>
     <message>
       <source>Auto</source>
@@ -6410,113 +6410,113 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Is listed</source>
-      <translation type="unfinished">Is listed</translation>
+      <translation>مدرج</translation>
     </message>
     <message>
       <source>Is not listed</source>
-      <translation type="unfinished">Is not listed</translation>
+      <translation>غير مُدرج</translation>
     </message>
     <message>
       <source>In</source>
-      <translation type="unfinished">In</translation>
+      <translation>في</translation>
     </message>
     <message numerus="yes">
       <source>%n removed devices</source>
       <translation type="unfinished">
+        <numerusform>%n الأجهزة التي تمت إزالتها</numerusform>
+        <numerusform>%n الأجهزة التي تمت إزالتها</numerusform>
+        <numerusform>%n الأجهزة التي تمت إزالتها</numerusform>
         <numerusform>%n removed devices</numerusform>
-        <numerusform>%n removed devices</numerusform>
-        <numerusform>%n removed devices</numerusform>
-        <numerusform>%n removed devices</numerusform>
-        <numerusform>%n removed devices</numerusform>
-        <numerusform>%n removed devices</numerusform>
+        <numerusform>%n الأجهزة التي تمت إزالتها</numerusform>
+        <numerusform>%n الأجهزة التي تمت إزالتها</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>%n removed cameras</source>
-      <translation type="unfinished">
-        <numerusform>%n removed cameras</numerusform>
-        <numerusform>%n removed cameras</numerusform>
-        <numerusform>%n removed cameras</numerusform>
-        <numerusform>%n removed cameras</numerusform>
-        <numerusform>%n removed cameras</numerusform>
-        <numerusform>%n removed cameras</numerusform>
+      <translation>
+        <numerusform>تمت إزالة الكاميرات %n</numerusform>
+        <numerusform>تمت إزالة الكاميرات %n</numerusform>
+        <numerusform>تمت إزالة الكاميرات %n</numerusform>
+        <numerusform>تمت إزالة الكاميرات %n</numerusform>
+        <numerusform>تمت إزالة الكاميرات %n</numerusform>
+        <numerusform>تمت إزالة الكاميرات %n</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>%n removed servers</source>
-      <translation type="unfinished">
-        <numerusform>%n removed servers</numerusform>
-        <numerusform>%n removed servers</numerusform>
-        <numerusform>%n removed servers</numerusform>
-        <numerusform>%n removed servers</numerusform>
-        <numerusform>%n removed servers</numerusform>
-        <numerusform>%n removed servers</numerusform>
+      <translation>
+        <numerusform>%n تم حذف الخوادم</numerusform>
+        <numerusform>%n تم حذف الخوادم</numerusform>
+        <numerusform>%n تم حذف الخوادم</numerusform>
+        <numerusform>%n تم حذف الخوادم</numerusform>
+        <numerusform>%n تم حذف الخوادم</numerusform>
+        <numerusform>%n تم حذف الخوادم</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>%n removed layouts</source>
-      <translation type="unfinished">
-        <numerusform>%n removed layouts</numerusform>
-        <numerusform>%n removed layouts</numerusform>
-        <numerusform>%n removed layouts</numerusform>
-        <numerusform>%n removed layouts</numerusform>
-        <numerusform>%n removed layouts</numerusform>
-        <numerusform>%n removed layouts</numerusform>
+      <translation>
+        <numerusform>%n تم حذف التخطيطات</numerusform>
+        <numerusform>%n تم حذف التخطيطات</numerusform>
+        <numerusform>%n تم حذف التخطيطات</numerusform>
+        <numerusform>%n تم حذف التخطيطات</numerusform>
+        <numerusform>%n تم حذف التخطيطات</numerusform>
+        <numerusform>%n تم حذف التخطيطات</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>%n subjects more</source>
-      <translation type="unfinished">
-        <numerusform>%n subjects more</numerusform>
-        <numerusform>%n subjects more</numerusform>
-        <numerusform>%n subjects more</numerusform>
-        <numerusform>%n subjects more</numerusform>
-        <numerusform>%n subjects more</numerusform>
-        <numerusform>%n subjects more</numerusform>
+      <translation>
+        <numerusform>%n مواضيع أكثر</numerusform>
+        <numerusform>%n مواضيع أكثر</numerusform>
+        <numerusform>%n مواضيع أكثر</numerusform>
+        <numerusform>%n مواضيع أكثر</numerusform>
+        <numerusform>%n مواضيع أكثر</numerusform>
+        <numerusform>%n مواضيع أكثر</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>%n devices more</source>
-      <translation type="unfinished">
-        <numerusform>%n devices more</numerusform>
-        <numerusform>%n devices more</numerusform>
-        <numerusform>%n devices more</numerusform>
-        <numerusform>%n devices more</numerusform>
-        <numerusform>%n devices more</numerusform>
-        <numerusform>%n devices more</numerusform>
+      <translation>
+        <numerusform>%n المزيد من الأجهزة</numerusform>
+        <numerusform>%n المزيد من الأجهزة</numerusform>
+        <numerusform>%n المزيد من الأجهزة</numerusform>
+        <numerusform>%n المزيد من الأجهزة</numerusform>
+        <numerusform>%n المزيد من الأجهزة</numerusform>
+        <numerusform>%n المزيد من الأجهزة</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>%n cameras more</source>
-      <translation type="unfinished">
-        <numerusform>%n cameras more</numerusform>
-        <numerusform>%n cameras more</numerusform>
-        <numerusform>%n cameras more</numerusform>
-        <numerusform>%n cameras more</numerusform>
-        <numerusform>%n cameras more</numerusform>
-        <numerusform>%n cameras more</numerusform>
+      <translation>
+        <numerusform>%n كاميرات أكثر</numerusform>
+        <numerusform>%n كاميرات أكثر</numerusform>
+        <numerusform>%n كاميرات أكثر</numerusform>
+        <numerusform>%n كاميرات أكثر</numerusform>
+        <numerusform>%n كاميرات أكثر</numerusform>
+        <numerusform>%n كاميرات أكثر</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>%n servers more</source>
-      <translation type="unfinished">
-        <numerusform>%n servers more</numerusform>
-        <numerusform>%n servers more</numerusform>
-        <numerusform>%n servers more</numerusform>
-        <numerusform>%n servers more</numerusform>
-        <numerusform>%n servers more</numerusform>
-        <numerusform>%n servers more</numerusform>
+      <translation>
+        <numerusform>%n المزيد من الخوادم</numerusform>
+        <numerusform>%n المزيد من الخوادم</numerusform>
+        <numerusform>%n المزيد من الخوادم</numerusform>
+        <numerusform>%n المزيد من الخوادم</numerusform>
+        <numerusform>%n المزيد من الخوادم</numerusform>
+        <numerusform>%n المزيد من الخوادم</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>%n layouts more</source>
-      <translation type="unfinished">
-        <numerusform>%n layouts more</numerusform>
-        <numerusform>%n layouts more</numerusform>
-        <numerusform>%n layouts more</numerusform>
-        <numerusform>%n layouts more</numerusform>
-        <numerusform>%n layouts more</numerusform>
-        <numerusform>%n layouts more</numerusform>
+      <translation>
+        <numerusform>%n تخطيط إضافي</numerusform>
+        <numerusform>%n تخطيط إضافي</numerusform>
+        <numerusform>%n تخطيط إضافي</numerusform>
+        <numerusform>%n تخطيط إضافي</numerusform>
+        <numerusform>%n تخطيط إضافي</numerusform>
+        <numerusform>%n تخطيط إضافي</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -6534,13 +6534,13 @@ If you intended to move analytics data to another storage location, please conta
     <message numerus="yes">
       <source>Source and %n more Cameras</source>
       <comment>Numerus: placeholder for more items</comment>
-      <translation type="unfinished">
-        <numerusform>Source and %n more Cameras</numerusform>
-        <numerusform>Source and %n more Cameras</numerusform>
-        <numerusform>Source and %n more Cameras</numerusform>
-        <numerusform>Source and %n more Cameras</numerusform>
-        <numerusform>Source and %n more Cameras</numerusform>
-        <numerusform>Source and %n more Cameras</numerusform>
+      <translation>
+        <numerusform>المصدر و%n كاميرات إضافية</numerusform>
+        <numerusform>المصدر و%n كاميرات إضافية</numerusform>
+        <numerusform>المصدر و%n كاميرات إضافية</numerusform>
+        <numerusform>المصدر و%n كاميرات إضافية</numerusform>
+        <numerusform>المصدر و%n كاميرات إضافية</numerusform>
+        <numerusform>المصدر و%n كاميرات إضافية</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -6560,19 +6560,19 @@ If you intended to move analytics data to another storage location, please conta
     <name>TierUsageStrings</name>
     <message>
       <source>Number of servers per Site</source>
-      <translation type="unfinished">Number of servers per Site</translation>
+      <translation>عدد الخوادم لكل موقع</translation>
     </message>
     <message>
       <source>Number of devices per server</source>
-      <translation type="unfinished">Number of devices per server</translation>
+      <translation>عدد الأجهزة لكل خادم</translation>
     </message>
     <message>
       <source>Number of items on layout</source>
-      <translation type="unfinished">Number of items on layout</translation>
+      <translation>عدد العناصر في التخطيط</translation>
     </message>
     <message>
       <source>Number of days of archive</source>
-      <translation type="unfinished">Number of days of archive</translation>
+      <translation>عدد أيام الأرشيف</translation>
     </message>
     <message>
       <source>LDAP</source>
@@ -6584,28 +6584,28 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Cross-Site features</source>
-      <translation type="unfinished">Cross-Site features</translation>
+      <translation>ميزات عبر المواقع</translation>
     </message>
   </context>
   <context>
     <name>UpdateStrings</name>
     <message>
       <source>This Linux platform is no longer supported</source>
-      <translation type="unfinished">This Linux platform is no longer supported</translation>
+      <translation>لم تعد منصة Linux هذه مدعومة</translation>
     </message>
     <message>
       <source>This OS version is no longer supported</source>
-      <translation type="unfinished">This OS version is no longer supported</translation>
+      <translation>لم تعد هذه النسخة من نظام التشغيل مدعومة</translation>
     </message>
     <message>
       <source>This %1 version is no longer supported</source>
       <comment>%1 is OS name, e.g. Windows</comment>
-      <translation type="unfinished">This %1 version is no longer supported</translation>
+      <translation>لم تعد هذه النسخة من %1 مدعومة</translation>
     </message>
     <message>
       <source>%1 %2 is no longer supported</source>
       <comment>%1 %2 are OS name and version, e.g. Windows 7</comment>
-      <translation type="unfinished">%1 %2 is no longer supported</translation>
+      <translation>%1 %2 لم يعد مدعومًا</translation>
     </message>
   </context>
   <context>
@@ -6624,52 +6624,52 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Multiple groups share the same name, which can lead to confusion. To maintain a clear and organized structure, we suggest providing unique names for each group.</source>
-      <translation type="unfinished">Multiple groups share the same name, which can lead to confusion. To maintain a clear and organized structure, we suggest providing unique names for each group.</translation>
+      <translation>تستخدم مجموعات متعددة الاسم نفسه، مما قد يؤدي إلى الالتباس. وللحفاظ على بنية واضحة ومنظمة، نقترح تعيين اسم فريد لكل مجموعة.</translation>
     </message>
     <message numerus="yes">
       <source>%n existing LDAP groups are not found in the LDAP database.</source>
-      <translation type="unfinished">
-        <numerusform>%n existing LDAP groups are not found in the LDAP database.</numerusform>
-        <numerusform>%n existing LDAP groups are not found in the LDAP database.</numerusform>
-        <numerusform>%n existing LDAP groups are not found in the LDAP database.</numerusform>
-        <numerusform>%n existing LDAP groups are not found in the LDAP database.</numerusform>
-        <numerusform>%n existing LDAP groups are not found in the LDAP database.</numerusform>
-        <numerusform>%n existing LDAP groups are not found in the LDAP database.</numerusform>
+      <translation>
+        <numerusform>لم يتم العثور على %n من مجموعات LDAP الموجودة في قاعدة بيانات LDAP.</numerusform>
+        <numerusform>لم يتم العثور على %n من مجموعات LDAP الموجودة في قاعدة بيانات LDAP.</numerusform>
+        <numerusform>لم يتم العثور على %n من مجموعات LDAP الموجودة في قاعدة بيانات LDAP.</numerusform>
+        <numerusform>لم يتم العثور على %n من مجموعات LDAP الموجودة في قاعدة بيانات LDAP.</numerusform>
+        <numerusform>لم يتم العثور على %n من مجموعات LDAP الموجودة في قاعدة بيانات LDAP.</numerusform>
+        <numerusform>لم يتم العثور على %n من مجموعات LDAP الموجودة في قاعدة بيانات LDAP.</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Delete %n groups</source>
-      <translation type="unfinished">
-        <numerusform>Delete %n groups</numerusform>
-        <numerusform>Delete %n groups</numerusform>
-        <numerusform>Delete %n groups</numerusform>
-        <numerusform>Delete %n groups</numerusform>
-        <numerusform>Delete %n groups</numerusform>
-        <numerusform>Delete %n groups</numerusform>
+      <translation>
+        <numerusform>حذف %n مجموعات</numerusform>
+        <numerusform>حذف %n مجموعات</numerusform>
+        <numerusform>حذف %n مجموعات</numerusform>
+        <numerusform>حذف %n مجموعات</numerusform>
+        <numerusform>حذف %n مجموعات</numerusform>
+        <numerusform>حذف %n مجموعات</numerusform>
       </translation>
     </message>
     <message>
       <source>Failed to delete group &quot;%1&quot;.</source>
-      <translation type="unfinished">Failed to delete group &quot;%1&quot;.</translation>
+      <translation>تعذر حذف المجموعة &quot;%1&quot;.</translation>
     </message>
     <message>
       <source>Failed to delete group.</source>
-      <translation type="unfinished">Failed to delete group.</translation>
+      <translation>فشل حذف المجموعة.</translation>
     </message>
     <message numerus="yes">
       <source>Failed to delete %n groups.</source>
-      <translation type="unfinished">
-        <numerusform>Failed to delete %n groups.</numerusform>
-        <numerusform>Failed to delete %n groups.</numerusform>
-        <numerusform>Failed to delete %n groups.</numerusform>
-        <numerusform>Failed to delete %n groups.</numerusform>
-        <numerusform>Failed to delete %n groups.</numerusform>
-        <numerusform>Failed to delete %n groups.</numerusform>
+      <translation>
+        <numerusform>تعذّر حذف %n مجموعات.</numerusform>
+        <numerusform>تعذّر حذف %n مجموعات.</numerusform>
+        <numerusform>تعذّر حذف %n مجموعات.</numerusform>
+        <numerusform>تعذّر حذف %n مجموعات.</numerusform>
+        <numerusform>تعذّر حذف %n مجموعات.</numerusform>
+        <numerusform>تعذّر حذف %n مجموعات.</numerusform>
       </translation>
     </message>
     <message>
       <source>Some groups have each other as both their parent and child members, or are part of such a circular reference chain. This can lead to incorrect calculations of permissions.</source>
-      <translation type="unfinished">Some groups have each other as both their parent and child members, or are part of such a circular reference chain. This can lead to incorrect calculations of permissions.</translation>
+      <translation>تتبادل بعض المجموعات أدوار المجموعة الأصل والعضو التابع، أو تكون جزءًا من سلسلة إحالات دائرية من هذا النوع. وقد يؤدي ذلك إلى حساب الأذونات على نحو غير صحيح.</translation>
     </message>
   </context>
   <context>
@@ -6684,15 +6684,15 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Users with Digest Authentication</source>
-      <translation type="unfinished">Users with Digest Authentication</translation>
+      <translation>المستخدمون الذين يستخدمون مصادقة Digest</translation>
     </message>
     <message>
       <source>No users found</source>
-      <translation type="unfinished">No users found</translation>
+      <translation>لم يتم العثور على مستخدمين</translation>
     </message>
     <message>
       <source>Change search criteria or create a new user</source>
-      <translation type="unfinished">Change search criteria or create a new user</translation>
+      <translation>غيّر معايير البحث أو أنشئ مستخدمًا جديدًا</translation>
     </message>
     <message>
       <source>Edit</source>
@@ -6700,7 +6700,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Multiple users share the same login, causing login failures. To resolve this issue, either update the affected user logins or disable/delete duplicates.</source>
-      <translation type="unfinished">Multiple users share the same login, causing login failures. To resolve this issue, either update the affected user logins or disable/delete duplicates.</translation>
+      <translation>يتشارك عدة مستخدمين بيانات اعتماد تسجيل الدخول نفسها، مما يؤدي إلى فشل تسجيل الدخول. لحل هذه المشكلة، حدّث بيانات تسجيل الدخول للمستخدمين المتأثرين أو عطّل المستخدمين المكررين أو احذفهم.</translation>
     </message>
     <message numerus="yes">
       <source>Delete %n users</source>
@@ -6715,44 +6715,44 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message numerus="yes">
       <source>LDAP server is offline. %n users are not able to log in.</source>
-      <translation type="unfinished">
-        <numerusform>LDAP server is offline. %n users are not able to log in.</numerusform>
-        <numerusform>LDAP server is offline. %n users are not able to log in.</numerusform>
-        <numerusform>LDAP server is offline. %n users are not able to log in.</numerusform>
-        <numerusform>LDAP server is offline. %n users are not able to log in.</numerusform>
-        <numerusform>LDAP server is offline. %n users are not able to log in.</numerusform>
-        <numerusform>LDAP server is offline. %n users are not able to log in.</numerusform>
+      <translation>
+        <numerusform>خادم LDAP غير متصل. يتعذر على %n مستخدم تسجيل الدخول.</numerusform>
+        <numerusform>خادم LDAP غير متصل. يتعذر على %n مستخدم تسجيل الدخول.</numerusform>
+        <numerusform>خادم LDAP غير متصل. يتعذر على %n مستخدم تسجيل الدخول.</numerusform>
+        <numerusform>خادم LDAP غير متصل. يتعذر على %n مستخدم تسجيل الدخول.</numerusform>
+        <numerusform>خادم LDAP غير متصل. يتعذر على %n مستخدم تسجيل الدخول.</numerusform>
+        <numerusform>خادم LDAP غير متصل. يتعذر على %n مستخدم تسجيل الدخول.</numerusform>
       </translation>
     </message>
     <message>
       <source>Failed to delete user &quot;%1&quot;.</source>
-      <translation type="unfinished">Failed to delete user &quot;%1&quot;.</translation>
+      <translation>فشل حذف المستخدم &quot;%1&quot;.</translation>
     </message>
     <message numerus="yes">
       <source>Failed to delete %n users.</source>
-      <translation type="unfinished">
-        <numerusform>Failed to delete %n users.</numerusform>
-        <numerusform>Failed to delete %n users.</numerusform>
-        <numerusform>Failed to delete %n users.</numerusform>
-        <numerusform>Failed to delete %n users.</numerusform>
-        <numerusform>Failed to delete %n users.</numerusform>
-        <numerusform>Failed to delete %n users.</numerusform>
+      <translation>
+        <numerusform>فشل حذف المستخدمين %n.</numerusform>
+        <numerusform>فشل حذف المستخدمين %n.</numerusform>
+        <numerusform>فشل حذف المستخدمين %n.</numerusform>
+        <numerusform>فشل حذف المستخدمين %n.</numerusform>
+        <numerusform>فشل حذف المستخدمين %n.</numerusform>
+        <numerusform>فشل حذف المستخدمين %n.</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>%n existing LDAP users are not found in the LDAP database</source>
-      <translation type="unfinished">
-        <numerusform>%n existing LDAP users are not found in the LDAP database</numerusform>
-        <numerusform>%n existing LDAP users are not found in the LDAP database</numerusform>
-        <numerusform>%n existing LDAP users are not found in the LDAP database</numerusform>
-        <numerusform>%n existing LDAP users are not found in the LDAP database</numerusform>
-        <numerusform>%n existing LDAP users are not found in the LDAP database</numerusform>
-        <numerusform>%n existing LDAP users are not found in the LDAP database</numerusform>
+      <translation>
+        <numerusform>لم يُعثر على %n من مستخدمي LDAP الحاليين في قاعدة بيانات LDAP</numerusform>
+        <numerusform>لم يُعثر على %n من مستخدمي LDAP الحاليين في قاعدة بيانات LDAP</numerusform>
+        <numerusform>لم يُعثر على %n من مستخدمي LDAP الحاليين في قاعدة بيانات LDAP</numerusform>
+        <numerusform>لم يُعثر على %n من مستخدمي LDAP الحاليين في قاعدة بيانات LDAP</numerusform>
+        <numerusform>لم يُعثر على %n من مستخدمي LDAP الحاليين في قاعدة بيانات LDAP</numerusform>
+        <numerusform>لم يُعثر على %n من مستخدمي LDAP الحاليين في قاعدة بيانات LDAP</numerusform>
       </translation>
     </message>
     <message>
       <source>LDAP Users</source>
-      <translation type="unfinished">LDAP Users</translation>
+      <translation>مستخدمو LDAP</translation>
     </message>
   </context>
   <context>
@@ -6790,17 +6790,17 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Reset all rules to defaults?</source>
-      <translation type="unfinished">Reset all rules to defaults?</translation>
+      <translation>هل تريد إعادة تعيين جميع القواعد إلى الإعدادات الافتراضية؟</translation>
     </message>
     <message numerus="yes">
       <source>Delete %n rules?</source>
-      <translation type="unfinished">
-        <numerusform>Delete %n rules?</numerusform>
-        <numerusform>Delete %n rules?</numerusform>
-        <numerusform>Delete %n rules?</numerusform>
-        <numerusform>Delete %n rules?</numerusform>
-        <numerusform>Delete %n rules?</numerusform>
-        <numerusform>Delete %n rules?</numerusform>
+      <translation>
+        <numerusform>هل تريد حذف %n من القواعد؟</numerusform>
+        <numerusform>هل تريد حذف %n من القواعد؟</numerusform>
+        <numerusform>هل تريد حذف %n من القواعد؟</numerusform>
+        <numerusform>هل تريد حذف %n من القواعد؟</numerusform>
+        <numerusform>هل تريد حذف %n من القواعد؟</numerusform>
+        <numerusform>هل تريد حذف %n من القواعد؟</numerusform>
       </translation>
     </message>
   </context>
@@ -6808,17 +6808,17 @@ If you intended to move analytics data to another storage location, please conta
     <name>WorkbenchExportHandler::Private</name>
     <message>
       <source>Cannot write file</source>
-      <translation type="unfinished">Cannot write file</translation>
+      <translation>تعذّرت كتابة الملف</translation>
     </message>
     <message>
       <source>%1 filename length is more than %2 characters.</source>
       <comment>%1 is file name</comment>
-      <translation type="unfinished">%1 filename length is more than %2 characters.</translation>
+      <translation>طول اسم الملف %1 أكبر من %2 حرفًا.</translation>
     </message>
     <message>
       <source>%1 is in use by another export.</source>
       <comment>%1 is file name</comment>
-      <translation type="unfinished">%1 is in use by another export.</translation>
+      <translation>%1 قيد الاستخدام في عملية تصدير أخرى.</translation>
     </message>
     <message>
       <source>Saving layout</source>
@@ -6830,11 +6830,11 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Stop Saving</source>
-      <translation type="unfinished">Stop Saving</translation>
+      <translation>إيقاف الحفظ</translation>
     </message>
     <message>
       <source>Stop Export</source>
-      <translation type="unfinished">Stop Export</translation>
+      <translation>إيقاف التصدير</translation>
     </message>
     <message>
       <source>Minimize</source>
@@ -6842,11 +6842,11 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Video transcoding is required. Export session restarted.</source>
-      <translation type="unfinished">Video transcoding is required. Export session restarted.</translation>
+      <translation>يلزم تحويل ترميز الفيديو. أُعيد تشغيل جلسة التصدير.</translation>
     </message>
     <message>
       <source>Audio transcoding is required. Export session restarted.</source>
-      <translation type="unfinished">Audio transcoding is required. Export session restarted.</translation>
+      <translation>يلزم تحويل ترميز الصوت. أُعيد تشغيل جلسة التصدير.</translation>
     </message>
   </context>
   <context>
@@ -6900,11 +6900,11 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Selected on Timeline</source>
-      <translation type="unfinished">Selected on Timeline</translation>
+      <translation>المحدد على المخطط الزمني</translation>
     </message>
     <message>
       <source>Any time</source>
-      <translation type="unfinished">Any time</translation>
+      <translation>في أي وقت</translation>
     </message>
     <message>
       <source>Devices on layout</source>
@@ -6940,7 +6940,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Selected media</source>
-      <translation type="unfinished">Selected media</translation>
+      <translation>الوسائط المحددة</translation>
     </message>
     <message>
       <source>none</source>
@@ -6998,15 +6998,15 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Depending on the resource type it either allows user to modify device settings or to control video wall.</source>
-      <translation type="unfinished">Depending on the resource type it either allows user to modify device settings or to control video wall.</translation>
+      <translation>بحسب نوع المورد، يتيح للمستخدم إما تعديل إعدادات الجهاز أو التحكم في جدار الفيديو.</translation>
     </message>
     <message>
       <source>Allows users to access a resource and view live footage from a camera.</source>
-      <translation type="unfinished">Allows users to access a resource and view live footage from a camera.</translation>
+      <translation>يتيح للمستخدمين الوصول إلى مورد ومشاهدة البث المباشر من كاميرا.</translation>
     </message>
     <message>
       <source>Allows user to control PTZ, use 2-Way Audio, Soft Triggers and I/O buttons.</source>
-      <translation type="unfinished">Allows user to control PTZ, use 2-Way Audio, Soft Triggers and I/O buttons.</translation>
+      <translation>يتيح للمستخدم التحكم في PTZ واستخدام الصوت ثنائي الاتجاه والمشغلات البرمجية وأزرار الإدخال/الإخراج.</translation>
     </message>
     <message>
       <source>View Live.</source>
@@ -7026,7 +7026,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Allows users to access an audio stream from a device. Used in combination with View Live and/or View Archive.</source>
-      <translation type="unfinished">Allows users to access an audio stream from a device. Used in combination with View Live and/or View Archive.</translation>
+      <translation>يتيح للمستخدمين الوصول إلى تدفق صوتي من جهاز. يُستخدم بالاقتران مع «عرض مباشر» و/أو «عرض الأرشيف».</translation>
     </message>
   </context>
   <context>
@@ -7044,7 +7044,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Logs Management</source>
-      <translation type="unfinished">Logs Management</translation>
+      <translation>إدارة السجلات</translation>
     </message>
   </context>
   <context>
@@ -7058,11 +7058,11 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::AnalyticsSearchListModel</name>
     <message>
       <source>Add To List</source>
-      <translation type="unfinished">Add To List</translation>
+      <translation>إضافة إلى القائمة</translation>
     </message>
     <message>
       <source>Create New List...</source>
-      <translation type="unfinished">Create New List...</translation>
+      <translation>إنشاء قائمة جديدة...</translation>
     </message>
     <message>
       <source>Create Bookmark...</source>
@@ -7077,13 +7077,13 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message numerus="yes">
       <source>%n objects</source>
-      <translation type="unfinished">
-        <numerusform>%n objects</numerusform>
-        <numerusform>%n objects</numerusform>
-        <numerusform>%n objects</numerusform>
-        <numerusform>%n objects</numerusform>
-        <numerusform>%n objects</numerusform>
-        <numerusform>%n objects</numerusform>
+      <translation>
+        <numerusform>%n عناصر</numerusform>
+        <numerusform>%n عناصر</numerusform>
+        <numerusform>%n عناصر</numerusform>
+        <numerusform>%n عناصر</numerusform>
+        <numerusform>%n عناصر</numerusform>
+        <numerusform>%n عناصر</numerusform>
       </translation>
     </message>
     <message>
@@ -7106,11 +7106,11 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::AudioRedirectPickerWidget</name>
     <message>
       <source>Select Device...</source>
-      <translation type="unfinished">Select Device...</translation>
+      <translation>اختر جهازًا...</translation>
     </message>
     <message>
       <source>Use audio stream from</source>
-      <translation type="unfinished">Use audio stream from</translation>
+      <translation>استخدم تدفق الصوت من</translation>
     </message>
     <message>
       <source>Transmit audio stream to</source>
