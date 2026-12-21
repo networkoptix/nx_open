@@ -20,7 +20,7 @@ void StripDefaultComposer::endArray(int)
 
 void StripDefaultComposer::startObject()
 {
-    m_structured.push_back({});
+    m_structured.push_back({.isObject = true});
 }
 
 void StripDefaultComposer::endObject(int)
@@ -62,10 +62,7 @@ void StripDefaultComposer::writeNull()
 
 void StripDefaultComposer::writeAttributeName(std::string_view name)
 {
-    if (m_structured.back().writtenCount != 0)
-        Composer::writeAttributeName(name);
-    else
-        m_structured.back().firstAttributeWritten = name;
+    m_structured.back().pendingAttribute = name;
 }
 
 void StripDefaultComposer::onWriteValue()
@@ -76,15 +73,17 @@ void StripDefaultComposer::onWriteValue()
 
 void StripDefaultComposer::addValue(std::vector<Structured>::reverse_iterator structured)
 {
-    if (structured->writtenCount != 0)
+    if (structured->writtenCount == 0)
     {
-        ++structured->writtenCount;
-        return;
+        if (auto next = std::next(structured); next != m_structured.rend())
+            addValue(next);
+        if (structured->isObject)
+            Composer::startObject();
+        else
+            Composer::startArray();
     }
-
-    if (auto next = std::next(structured); next != m_structured.rend())
-        addValue(next);
-    structured->start(this);
+    if (structured->isObject)
+        Composer::writeAttributeName(structured->pendingAttribute);
     ++structured->writtenCount;
 }
 
