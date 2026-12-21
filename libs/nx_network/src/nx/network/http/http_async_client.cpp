@@ -1084,6 +1084,7 @@ void AsyncClient::resetDataBeforeNewRequest()
     m_authorizationTried = false;
     m_proxyAuthorizationTried = false;
     m_ha1RecalcTried = false;
+    m_cachedAuthorizationSent = false;
     m_numberOfRedirectsTried = 0;
     m_request = nx::network::http::Request();
     m_responseMessageBody.clear();
@@ -1301,6 +1302,8 @@ bool AsyncClient::repeatRequestIfNeeded(const Response& response)
     {
         case StatusCode::unauthorized:
         {
+            const bool cachedAuthorizationRejected =
+                std::exchange(m_cachedAuthorizationSent, false);
             if (!m_ha1RecalcTried &&
                 response.headers.find(Qn::REALM_HEADER_NAME) != response.headers.cend())
             {
@@ -1313,6 +1316,14 @@ bool AsyncClient::repeatRequestIfNeeded(const Response& response)
                 //trying authorization
                 if (resendRequestWithAuthorization(response))
                     return true;
+            }
+
+            // Some servers reject a reused nonce without a new challenge: ask for one.
+            if (cachedAuthorizationRejected)
+            {
+                removeHeader(&m_request.headers, header::Authorization::NAME);
+                initiateHttpMessageDelivery();
+                return true;
             }
 
             break;
@@ -1529,7 +1540,7 @@ void AsyncClient::addAppropriateAuthenticationInformation()
         if (cachedServerResponse &&
             cachedServerResponse->authScheme == header::AuthScheme::digest)
         {
-            addDigestAuthorizationToRequest(
+            m_cachedAuthorizationSent = addDigestAuthorizationToRequest(
                 url::getEndpoint(m_contentLocationUrl),
                 server::Role::resourceServer,
                 credentials(),

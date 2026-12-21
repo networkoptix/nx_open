@@ -326,4 +326,84 @@ TEST_F(HttpClientAsyncAuthorization, cached_authorization_of_a_different_user_is
     thenLastRequestAuthorizedOnServerAsUser("Petya");
 }
 
+//-------------------------------------------------------------------------------------------------
+
+namespace {
+
+// Accepts each nonce once and rejects a reused one without a new challenge, as some cameras do.
+class SingleUseNonceServer: public nx::network::test::SynchronousStreamSocketServer
+{
+private:
+    std::string m_nonce;
+    bool m_nonceUsed = false;
+    int m_noncesIssued = 0;
+
+    virtual void processConnection(AbstractStreamSocket* connection) override
+    {
+        connection->setRecvTimeout(kNoTimeout);
+        nx::Buffer buffer;
+        buffer.resize(4096);
+        for (int rc; (rc = connection->recv(buffer.data(), buffer.size())) > 0;)
+        {
+            Request request;
+            ASSERT_TRUE(request.parse(buffer.substr(0, rc)));
+            const auto response = respond(request);
+            ASSERT_EQ(response.size(), connection->send(response.data(), response.size()));
+        }
+    }
+
+    std::string respond(const Request& request)
+    {
+        const auto authorization = request.headers.find(header::Authorization::NAME);
+        if (authorization == request.headers.end())
+        {
+            m_nonce = "nonce" + std::to_string(++m_noncesIssued);
+            m_nonceUsed = false;
+            return "HTTP/1.1 401 Unauthorized\r\nContent-Length: 0\r\n"
+                   "WWW-Authenticate: Digest realm=\"VMS\", nonce=\""
+                + m_nonce + "\"\r\n\r\n";
+        }
+
+        header::Authorization digest;
+        if (digest.parse(authorization->second) && digest.digest
+            && digest.digest->params["nonce"] == m_nonce && !std::exchange(m_nonceUsed, true))
+        {
+            return "HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n";
+        }
+        return "HTTP/1.1 401 Unauthorized\r\nContent-Length: 0\r\n\r\n";
+    }
+};
+
+} // namespace
+
+TEST(HttpClientAsyncAuthorizationCache, cached_nonce_rejected_without_challenge_is_renewed)
+{
+    SingleUseNonceServer server;
+    ASSERT_TRUE(server.bindAndListen(SocketAddress::anyPrivateAddress));
+    server.start();
+
+    const auto url =
+        url::Builder()
+            .setScheme(kUrlSchemeName)
+            .setEndpoint(server.endpoint())
+            .setPath(kTestPath)
+            .setUserName(kDefaultUsername)
+            .setPassword(kDefaultPassword)
+            .toUrl();
+
+    // The second request is sent with the Digest cached from the first one.
+    for (int i = 0; i < 2; ++i)
+    {
+        AsyncClient client(ssl::kAcceptAnyCertificate);
+        client.setTimeouts(AsyncClient::kInfiniteTimeouts);
+        client.setAuthType(AuthType::authDigest);
+        std::promise<void> done;
+        client.doGet(url, [&done]() { done.set_value(); });
+        done.get_future().wait();
+        ASSERT_TRUE(client.response());
+        ASSERT_EQ(StatusCode::ok, client.response()->statusLine.statusCode) << "request " << i;
+        client.pleaseStopSync();
+    }
+}
+
 } // namespace nx::network::http::test
