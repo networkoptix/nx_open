@@ -75,7 +75,7 @@ struct SdpParseResult
     static SdpParseResult parse(const std::string& sdp);
 };
 
-struct IceCandidate
+struct NX_WEBRTC_API IceCandidate
 {
     static constexpr int kIceMaxPriority = std::numeric_limits<int>::max();
     static constexpr int kIceMinIndex = 0;

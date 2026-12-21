@@ -2,6 +2,8 @@
 
 #include "webrtc_reader.h"
 
+#include <nx/utils/log/log.h>
+
 namespace nx::webrtc {
 
 Reader::Iterator::Iterator(std::weak_ptr<Reader>&& reader, int id):
@@ -98,15 +100,17 @@ std::optional<Reader::Iterator> Reader::iter()
 {
     NX_MUTEX_LOCKER lock(&m_mutex);
     auto id = emitIteratorId();
-    if (!NX_ASSERT(id != -1))
+    if (id == -1)
+    {
+        NX_WARNING(this, "Iterator limit reached");
         return std::nullopt;
-    std::optional<size_t> position;
-    if (m_keyIndex != -1)
-       *position = m_counter + m_keyIndex;
-    else
-       emitKeyframeIfNeededUnsafe();
+    }
+    // The position is picked by the first next(), at the newest keyframe: one picked here may
+    // be at the head of a full queue, and the next pushFrame() would erase the iterator.
+    if (m_keyIndex == -1)
+        emitKeyframeIfNeededUnsafe();
 
-    m_iterators.emplace_back(IteratorInfo{position, id});
+    m_iterators.emplace_back(IteratorInfo{std::nullopt, id});
     return Reader::Iterator(weak_from_this(), id);
 }
 

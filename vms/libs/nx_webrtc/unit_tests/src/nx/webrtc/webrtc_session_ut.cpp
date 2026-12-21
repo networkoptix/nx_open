@@ -14,8 +14,11 @@
 #include <nx/utils/timer_manager.h>
 #include <nx/vms/common/test_support/test_context.h>
 #include <nx/webrtc/webrtc_codecs.h>
+#include <nx/webrtc/webrtc_dtls.h>
+#include <nx/webrtc/webrtc_ice.h>
 #include <nx/webrtc/webrtc_session.h>
 #include <nx/webrtc/webrtc_session_pool.h>
+#include <nx/webrtc/webrtc_streamer.h>
 
 namespace nx::webrtc::test {
 namespace {
@@ -87,11 +90,24 @@ public:
 
     bool isLiveMode() const override { return true; }
     bool paused() const override { return false; }
-    bool play(int64_t) override { return true; }
+    bool play(int64_t positionUs) override
+    {
+        m_playedUs = positionUs;
+        return true;
+    }
+    // Where the last play() put it; nullopt if it was never told to play.
+    std::optional<int64_t> playedUs() const { return m_playedUs; }
     bool changeQuality(nx::vms::api::StreamIndex) override { return true; }
     bool pause() override { return true; }
     bool resume() override { return true; }
     bool nextFrame() override { return true; }
+    bool setSpeed(float speed) override
+    {
+        m_speed = speed;
+        return true;
+    }
+    // The last speed set; nullopt if none was.
+    std::optional<float> speed() const { return m_speed; }
     void stop() override {}
     void suspend() override { m_suspended = true; }
     bool suspended() const { return m_suspended; }
@@ -102,6 +118,8 @@ private:
     CodecParametersConstPtr m_video;
     CodecParametersConstPtr m_audio;
     std::atomic<bool> m_suspended = false;
+    std::optional<int64_t> m_playedUs;
+    std::optional<float> m_speed;
 };
 
 // The space-separated values of every SDP line starting with `prefix`, in order.
@@ -117,29 +135,6 @@ std::vector<std::string> valuesOf(std::string_view sdp, std::string_view prefix)
             result.emplace_back(value.begin(), value.end());
     }
     return result;
-}
-
-struct BundleTagInSdp
-{
-    std::string mid;
-    int mLineIndex = -1;
-};
-
-// The tag of the BUNDLE group as the offer itself states it: the first mid of the group, and
-// where that mid's m-line sits. Every m-line has exactly one a=mid, so the a=mid lines are the
-// m-lines, in order.
-BundleTagInSdp bundleTagOf(std::string_view offer)
-{
-    const auto bundled = valuesOf(offer, "a=group:BUNDLE ");
-    if (bundled.empty())
-        return {};
-
-    const auto mids = valuesOf(offer, "a=mid:");
-    const auto it = std::ranges::find(mids, bundled.front());
-    if (it == mids.end())
-        return {bundled.front(), -1};
-
-    return {bundled.front(), (int) (it - mids.begin())};
 }
 
 // The media description of `mid`: its m= line and everything up to the next one.
@@ -198,6 +193,25 @@ std::string makeAnswer(const std::vector<std::string>& mids,
 
 // A Session that can be handed Devices `a` to `d`. `b` fails to initialize; `a`, `c` and `d`
 // stream VP8, `d` with a G.711 audio track beside it.
+/** An ICE which is never connected: enough to start a Streamer, which only keeps it. */
+class UnconnectedIce: public Ice
+{
+public:
+    UnconnectedIce(SessionPool* pool, nx::network::aio::AbstractAioThread* aioThread):
+        Ice(pool, SessionConfig{}, aioThread)
+    {
+    }
+
+    ~UnconnectedIce() override { m_pollable.pleaseStopSync(); }
+
+    IceCandidate::Filter type() const override { return IceCandidate::Filter::UdpHost; }
+
+protected:
+    void asyncSendPacketUnsafe() override {}
+    nx::network::SocketAddress iceRemoteAddress() const override { return {}; }
+    nx::network::SocketAddress iceLocalAddress() const override { return {}; }
+};
+
 class WebRtcSession: public ::testing::Test
 {
 protected:
@@ -274,10 +288,26 @@ protected:
     Device* m_lastDevice = nullptr;
     std::unique_ptr<Session> m_session;
 
-    // A packet of what the Device puts out now.
-    QnConstAbstractMediaDataPtr packetOf(nx::Uuid deviceId, QnAbstractMediaData::DataType type)
+    // The stream of `camera` in the session, the last one added if there are several; null if
+    // there is none.
+    nx::Uuid streamOf(const QnVirtualCameraResourcePtr& camera) const
     {
-        const auto device = std::dynamic_pointer_cast<Device>(m_session->provider(deviceId));
+        nx::Uuid result;
+        for (const auto& [_, track]: m_session->tracks()->tracks())
+        {
+            if (const auto provider = m_session->provider(track->streamId);
+                provider && provider->resource() == camera)
+            {
+                result = track->streamId;
+            }
+        }
+        return result;
+    }
+
+    // A packet of what the Device of `streamId` puts out now.
+    QnConstAbstractMediaDataPtr packetOf(nx::Uuid streamId, QnAbstractMediaData::DataType type)
+    {
+        const auto device = std::dynamic_pointer_cast<Device>(m_session->provider(streamId));
         QnAbstractMediaDataPtr packet;
         if (type == QnAbstractMediaData::VIDEO)
         {
@@ -290,27 +320,48 @@ protected:
                 /*capacity*/ 0, device->audioParameters());
         }
         packet->compressionType = packet->context->getCodecId();
-        packet->deviceId = deviceId;
         return packet;
     }
 
-    // The encoder of the `type` track of `deviceId`, if the Device holds that track and the
+    // The encoder of the `type` track of `streamId`, if the stream holds that track and the
     // track has one.
-    const QnUniversalRtpEncoder* encoderOf(nx::Uuid deviceId, TrackType type) const
+    const QnUniversalRtpEncoder* encoderOf(nx::Uuid streamId, TrackType type) const
     {
         const Track* track = type == TrackType::video
-            ? m_session->tracks()->videoTrack(deviceId)
-            : m_session->tracks()->audioTrack(deviceId);
+            ? m_session->tracks()->videoTrack(streamId)
+            : m_session->tracks()->audioTrack(streamId);
         return track ? track->encoder.get() : nullptr;
     }
 
     // What such a packet does to its track, see Consumer::processNextData().
-    bool deliverPacket(nx::Uuid deviceId, QnAbstractMediaData::DataType type)
+    bool deliverPacket(nx::Uuid streamId, QnAbstractMediaData::DataType type)
     {
-        const auto encoder = m_session->consumer()->encoderFor(packetOf(deviceId, type));
+        const auto encoder = m_session->consumer()->encoderFor(streamId, packetOf(streamId, type));
         return encoder && *encoder;
     }
 };
+
+// Given: a Device added before the ICE is up, which is how every Session starts.
+// When: the streaming starts.
+// Expect: the Device is told to play. Its stream is not named by the id of the Device, which
+//     would find no stream, and the Device would never play.
+TEST_F(WebRtcSession, DeviceAddedBeforeTheStreamingPlaysOnceItStarts)
+{
+    ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
+    Device* const device = m_lastDevice;
+
+    UnconnectedIce ice(m_pool.get(), m_session->aioThread());
+    const Dtls dtls(m_session->id(), m_session->getPem());
+    Streamer streamer(m_session.get());
+    ASSERT_TRUE(streamer.start(ice, dtls));
+
+    // Read in the session thread, after what start() has posted there.
+    std::promise<std::optional<int64_t>> played;
+    m_session->consumer()->runInMuxingThread([&]() { played.set_value(device->playedUs()); });
+    EXPECT_TRUE(played.get_future().get());
+
+    streamer.stop();
+}
 
 // Given: the Device that was streaming is removed.
 // When: the next offer is built.
@@ -319,10 +370,10 @@ protected:
 TEST_F(WebRtcSession, DeviceRemoved)
 {
     ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
-    ASSERT_TRUE(m_session->removeProvider(m_a->getId()));
+    ASSERT_TRUE(m_session->removeProvider(streamOf(m_a)));
 
     const std::string offer = m_session->constructSdp();
-    EXPECT_EQ(valuesOf(offer, "a=mid:"), (std::vector<std::string>{"0", "128"})) << offer;
+    EXPECT_EQ(valuesOf(offer, "a=mid:"), (std::vector<std::string>{"128", "0"})) << offer;
     EXPECT_NE(offer.find("\r\nm=video 0 "), std::string::npos) << offer;
     EXPECT_EQ(valuesOf(offer, "a=group:BUNDLE "), (std::vector<std::string>{"128"})) << offer;
 }
@@ -336,13 +387,13 @@ TEST_F(WebRtcSession, DeviceRemoved)
 TEST_F(WebRtcSession, DeviceFailingOnRecycledMid)
 {
     ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
-    ASSERT_TRUE(m_session->removeProvider(m_a->getId()));
+    ASSERT_TRUE(m_session->removeProvider(streamOf(m_a)));
     ASSERT_FALSE(m_session->createProvider(m_b->getId(), std::nullopt, {}, std::nullopt));
 
     const std::string offer = m_session->constructSdp();
     const auto mids = valuesOf(offer, "a=mid:");
     ASSERT_EQ(mids.size(), 2u) << offer; //< no m-line was added for B
-    EXPECT_EQ(mids.back(), "128") << offer;
+    EXPECT_EQ(mids.front(), "128") << offer;
     EXPECT_NE(offer.find("\r\nm=video 0 "), std::string::npos) << offer;
 
     for (const auto& bundled: valuesOf(offer, "a=group:BUNDLE "))
@@ -357,7 +408,7 @@ TEST_F(WebRtcSession, ClientTakesTheTrack)
     ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
 
     const auto mids = valuesOf(m_session->constructSdp(), "a=mid:");
-    ASSERT_EQ(mids, (std::vector<std::string>{"0", "128"}));
+    ASSERT_EQ(mids, (std::vector<std::string>{"128", "0"}));
     EXPECT_TRUE(m_session->processSdpAnswer(makeAnswer(mids, mids)));
 }
 
@@ -381,7 +432,7 @@ TEST_F(WebRtcSession, ClientTakesNoTrack)
 TEST_F(WebRtcSession, AnswerToAnOfferWithoutTracks)
 {
     ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
-    ASSERT_TRUE(m_session->removeProvider(m_a->getId()));
+    ASSERT_TRUE(m_session->removeProvider(streamOf(m_a)));
 
     const auto mids = valuesOf(m_session->constructSdp(), "a=mid:");
     EXPECT_TRUE(m_session->processSdpAnswer(makeAnswer(mids, {"128"})));
@@ -394,12 +445,12 @@ TEST_F(WebRtcSession, AnswerToAnOfferWithoutTracks)
 TEST_F(WebRtcSession, RemovedDeviceLeavesNoEncoder)
 {
     ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
-    ASSERT_TRUE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
-    const Track* track = m_session->tracks()->videoTrack(m_a->getId());
+    ASSERT_TRUE(deliverPacket(streamOf(m_a), QnAbstractMediaData::VIDEO));
+    const Track* track = m_session->tracks()->videoTrack(streamOf(m_a));
     ASSERT_TRUE(track);
     ASSERT_TRUE(track->encoder);
 
-    ASSERT_TRUE(m_session->removeProvider(m_a->getId()));
+    ASSERT_TRUE(m_session->removeProvider(streamOf(m_a)));
     EXPECT_FALSE(track->encoder);
 }
 
@@ -413,30 +464,89 @@ TEST_F(WebRtcSession, AnswerToAnEarlierOffer)
 {
     ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
     const auto offered = valuesOf(m_session->constructSdp(), "a=mid:");
-    ASSERT_EQ(offered, (std::vector<std::string>{"0", "128"}));
+    ASSERT_EQ(offered, (std::vector<std::string>{"128", "0"}));
 
     ASSERT_TRUE(m_session->createProvider(m_c->getId(), std::nullopt, {}, std::nullopt));
     ASSERT_EQ(valuesOf(m_session->constructSdp(), "a=mid:"),
-        (std::vector<std::string>{"0", "1", "128"}));
+        (std::vector<std::string>{"128", "0", "1"}));
 
     EXPECT_TRUE(m_session->processSdpAnswer(makeAnswer(offered, offered)));
-    EXPECT_TRUE(m_session->tracks()->videoTrack(m_c->getId()));
+    EXPECT_TRUE(m_session->tracks()->videoTrack(streamOf(m_c)));
 }
 
-// Given: a Device that is already streaming is added once more, as a repeated `add` over the
-//     data channel would.
-// When: the second add is made.
-// Expect: it is refused and changes nothing. The Device is keyed by its id, so a second add used
-//     to leave the provider that streams in place while giving it another set of m-lines -- and
-//     if that second add failed, it was the streaming one that dropProvider() took down.
-TEST_F(WebRtcSession, DeviceAddedTwice)
+// Given: a Device that is already streaming.
+// When: it is added once more, to play another position of its archive.
+// Expect: it is a second stream, with an m-line and a MediaStream of its own: the client tells
+//     the two apart by the msid, and the session by the stream id.
+TEST_F(WebRtcSession, DeviceAddedTwiceStreamsTwice)
 {
-    ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
-    const auto mids = valuesOf(m_session->constructSdp(), "a=mid:");
+    const auto first =
+        m_session->createProvider(m_a->getId(), std::chrono::milliseconds(1000), {}, std::nullopt);
+    ASSERT_TRUE(first);
+    const auto second =
+        m_session->createProvider(m_a->getId(), std::chrono::milliseconds(2000), {}, std::nullopt);
+    ASSERT_TRUE(second);
+    ASSERT_NE(first->streamId(), second->streamId());
+    EXPECT_EQ(m_session->provider(first->streamId()), first);
+    EXPECT_EQ(m_session->provider(second->streamId()), second);
 
-    EXPECT_FALSE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
-    EXPECT_TRUE(m_session->tracks()->videoTrack(m_a->getId()));
-    EXPECT_EQ(valuesOf(m_session->constructSdp(), "a=mid:"), mids);
+    const std::string offer = m_session->constructSdp();
+    EXPECT_EQ(valuesOf(offer, "a=mid:"), (std::vector<std::string>{"128", "0", "1"})) << offer;
+    const auto msids = valuesOf(offer, "a=msid:");
+    ASSERT_EQ(msids.size(), 4u) << offer; //< a MediaStream id and a track id of each m-line
+    EXPECT_EQ(msids[0], first->streamId().toSimpleStdString()) << offer;
+    EXPECT_EQ(msids[2], second->streamId().toSimpleStdString()) << offer;
+
+    // A packet goes to the track of its own stream, though both carry the same Device.
+    const Track* firstTrack = m_session->tracks()->videoTrack(first->streamId());
+    const Track* secondTrack = m_session->tracks()->videoTrack(second->streamId());
+    ASSERT_TRUE(firstTrack && secondTrack);
+    ASSERT_NE(firstTrack, secondTrack);
+    ASSERT_TRUE(deliverPacket(second->streamId(), QnAbstractMediaData::VIDEO));
+    EXPECT_FALSE(firstTrack->encoder);
+    EXPECT_TRUE(secondTrack->encoder);
+}
+
+// Given: a Device streamed twice.
+// When: one of the streams is sought, the other one slowed down, then the first one removed.
+// Expect: each command reaches its own stream only, and only the m-line of the removed one is
+//     freed: the other one plays on.
+TEST_F(WebRtcSession, StreamsOfOneDeviceAreControlledApart)
+{
+    const auto first = std::dynamic_pointer_cast<Device>(
+        m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
+    const auto second = std::dynamic_pointer_cast<Device>(
+        m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
+    ASSERT_TRUE(first && second);
+
+    std::promise<Consumer::StreamStatus> sought;
+    m_session->consumer()->seek(second->streamId(),
+        /*timestampUs*/ 5'000'000,
+        [&](nx::Uuid streamId, Consumer::StreamStatus status)
+        {
+            EXPECT_EQ(streamId, second->streamId());
+            sought.set_value(status);
+        });
+    EXPECT_EQ(sought.get_future().get(), Consumer::StreamStatus::success);
+    EXPECT_EQ(second->playedUs(), 5'000'000);
+    EXPECT_FALSE(first->playedUs());
+
+    std::promise<Consumer::StreamStatus> slowed;
+    m_session->consumer()->setSpeed(first->streamId(),
+        /*speed*/ 0.5f,
+        [&](nx::Uuid streamId, Consumer::StreamStatus status)
+        {
+            EXPECT_EQ(streamId, first->streamId());
+            slowed.set_value(status);
+        });
+    EXPECT_EQ(slowed.get_future().get(), Consumer::StreamStatus::success);
+    EXPECT_EQ(first->speed(), 0.5f);
+    EXPECT_FALSE(second->speed());
+
+    ASSERT_TRUE(m_session->removeProvider(second->streamId()));
+    EXPECT_FALSE(m_session->tracks()->videoTrack(second->streamId()));
+    EXPECT_TRUE(m_session->tracks()->videoTrack(first->streamId()));
+    EXPECT_EQ(m_session->provider(first->streamId()), first);
 }
 
 // Given: the Device of the first m-line is removed, which offers that m-line as rejected, and
@@ -450,16 +560,16 @@ TEST_F(WebRtcSession, RecycledMLineGetsANewMid)
 {
     ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
     ASSERT_EQ(
-        valuesOf(m_session->constructSdp(), "a=mid:"), (std::vector<std::string>{"0", "128"}));
+        valuesOf(m_session->constructSdp(), "a=mid:"), (std::vector<std::string>{"128", "0"}));
 
-    ASSERT_TRUE(m_session->removeProvider(m_a->getId()));
+    ASSERT_TRUE(m_session->removeProvider(streamOf(m_a)));
     ASSERT_TRUE(m_session->createProvider(m_c->getId(), std::nullopt, {}, std::nullopt));
 
     const std::string offer = m_session->constructSdp();
     const auto mids = valuesOf(offer, "a=mid:");
     ASSERT_EQ(mids.size(), 2u) << offer; //< the m-line was taken over, not added to
-    EXPECT_NE(mids.front(), "0") << offer;
-    EXPECT_EQ(valuesOf(offer, "a=group:BUNDLE "), (std::vector<std::string>{mids.front(), "128"}))
+    EXPECT_NE(mids.back(), "0") << offer;
+    EXPECT_EQ(valuesOf(offer, "a=group:BUNDLE "), (std::vector<std::string>{"128", mids.back()}))
         << offer;
 }
 
@@ -476,10 +586,10 @@ TEST_F(WebRtcSession, RefusedTrackIsRetired)
 {
     ASSERT_TRUE(m_session->createProvider(m_d->getId(), std::nullopt, {}, std::nullopt));
     const auto mids = valuesOf(m_session->constructSdp(), "a=mid:");
-    ASSERT_EQ(mids, (std::vector<std::string>{"0", "1", "128"})); //< video, audio, data channel
-    ASSERT_TRUE(deliverPacket(m_d->getId(), QnAbstractMediaData::VIDEO));
-    ASSERT_TRUE(deliverPacket(m_d->getId(), QnAbstractMediaData::AUDIO));
-    const Track* audio = m_session->tracks()->audioTrack(m_d->getId());
+    ASSERT_EQ(mids, (std::vector<std::string>{"128", "0", "1"})); //< data channel, video, audio
+    ASSERT_TRUE(deliverPacket(streamOf(m_d), QnAbstractMediaData::VIDEO));
+    ASSERT_TRUE(deliverPacket(streamOf(m_d), QnAbstractMediaData::AUDIO));
+    const Track* audio = m_session->tracks()->audioTrack(streamOf(m_d));
     ASSERT_TRUE(audio);
     ASSERT_TRUE(audio->encoder);
 
@@ -488,9 +598,9 @@ TEST_F(WebRtcSession, RefusedTrackIsRetired)
     const std::string offer = m_session->constructSdp();
     EXPECT_EQ(valuesOf(offer, "a=mid:"), mids) << offer; //< the client has seen it, it stays
     EXPECT_NE(offer.find("\r\nm=audio 0 "), std::string::npos) << offer;
-    EXPECT_EQ(valuesOf(offer, "a=group:BUNDLE "), (std::vector<std::string>{"0", "128"})) << offer;
+    EXPECT_EQ(valuesOf(offer, "a=group:BUNDLE "), (std::vector<std::string>{"128", "0"})) << offer;
     EXPECT_FALSE(audio->encoder);
-    EXPECT_NE(encoderOf(m_d->getId(), TrackType::video), nullptr);
+    EXPECT_NE(encoderOf(streamOf(m_d), TrackType::video), nullptr);
 }
 
 // Given: the client refused the audio m-line of a Device, and another Device is added, which is
@@ -503,79 +613,51 @@ TEST_F(WebRtcSession, RefusedTrackStaysRetiredInLaterOffers)
 {
     ASSERT_TRUE(m_session->createProvider(m_d->getId(), std::nullopt, {}, std::nullopt));
     const auto mids = valuesOf(m_session->constructSdp(), "a=mid:");
-    ASSERT_EQ(mids, (std::vector<std::string>{"0", "1", "128"}));
+    ASSERT_EQ(mids, (std::vector<std::string>{"128", "0", "1"}));
     ASSERT_TRUE(m_session->processSdpAnswer(makeAnswer(mids, {"0", "128"})));
 
     ASSERT_TRUE(m_session->createProvider(m_c->getId(), std::nullopt, {}, std::nullopt));
 
     const std::string offer = m_session->constructSdp();
-    EXPECT_EQ(valuesOf(offer, "a=mid:"), (std::vector<std::string>{"0", "1", "2", "128"}))
+    EXPECT_EQ(valuesOf(offer, "a=mid:"), (std::vector<std::string>{"128", "0", "1", "2"}))
         << offer;
     EXPECT_NE(offer.find("\r\nm=audio 0 "), std::string::npos) << offer;
-    EXPECT_EQ(valuesOf(offer, "a=group:BUNDLE "), (std::vector<std::string>{"0", "2", "128"}))
+    EXPECT_EQ(valuesOf(offer, "a=group:BUNDLE "), (std::vector<std::string>{"128", "0", "2"}))
         << offer;
 }
 
-// Given: a Device is streaming.
-// When: the offer is built.
-// Expect: the tag of its BUNDLE group is the Device's m-line, not the data channel one. A
-//     candidate naming a bundled m-line that is not the tag is lost with that m-line's
-//     transport, and the client makes no connectivity check at all (Tracker::sendIce()).
-TEST_F(WebRtcSession, BundleTagIsTheFirstBundledMLine)
+// Checks that `offer` names the data channel, its first m-line, as the tag of its BUNDLE group,
+// which the ICE candidates name, see Tracker::sendIce().
+void expectDataChannelIsTheBundleTag(const std::string& offer)
 {
-    ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
-
-    Session::BundleTag tag;
-    const std::string offer = m_session->constructSdp(&tag);
-    const auto expected = bundleTagOf(offer);
-    ASSERT_EQ(expected.mid, "0") << offer;
-    ASSERT_EQ(expected.mLineIndex, 0) << offer;
-
-    EXPECT_EQ(std::to_string(tag.mid), expected.mid) << offer;
-    EXPECT_EQ(tag.mLineIndex, expected.mLineIndex) << offer;
-}
-
-// Given: the Device of the first m-line is removed and no other takes that m-line over, while a
-//     second one goes on streaming from the m-line after it.
-// When: the offer is built.
-// Expect: the tag passes over the rejected m-line, which is out of the group.
-TEST_F(WebRtcSession, BundleTagSkipsARejectedMLine)
-{
-    ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
-    ASSERT_TRUE(m_session->createProvider(m_c->getId(), std::nullopt, {}, std::nullopt));
-    ASSERT_TRUE(m_session->removeProvider(m_a->getId()));
-
-    Session::BundleTag tag;
-    const std::string offer = m_session->constructSdp(&tag);
-    ASSERT_NE(offer.find("\r\nm=video 0 "), std::string::npos) << offer;
-    const auto expected = bundleTagOf(offer);
-    ASSERT_EQ(expected.mLineIndex, 1) << offer; //< the rejected m-line is the one before it
-
-    EXPECT_EQ(std::to_string(tag.mid), expected.mid) << offer;
-    EXPECT_EQ(tag.mLineIndex, expected.mLineIndex) << offer;
-}
-
-// Given: the only Device is removed, so no m-line of a track is left.
-// When: the offer is built.
-// Expect: the tag is the data channel m-line, all the group has left.
-TEST_F(WebRtcSession, BundleTagWithoutTracksIsTheDataChannel)
-{
-    ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
-    ASSERT_TRUE(m_session->removeProvider(m_a->getId()));
-
-    Session::BundleTag tag;
-    const std::string offer = m_session->constructSdp(&tag);
-    const auto expected = bundleTagOf(offer);
-    ASSERT_EQ(expected.mid, std::to_string(kDataChannelMid)) << offer;
-    ASSERT_EQ(expected.mLineIndex, 1) << offer; //< the rejected m-line of the Device comes first
-
-    EXPECT_EQ(tag.mid, kDataChannelMid) << offer;
-    EXPECT_EQ(tag.mLineIndex, expected.mLineIndex) << offer;
+    const auto dataChannel = std::to_string(kDataChannelMid);
+    const auto bundled = valuesOf(offer, "a=group:BUNDLE ");
+    ASSERT_FALSE(bundled.empty()) << offer;
+    EXPECT_EQ(bundled.front(), dataChannel) << offer;
+    EXPECT_EQ(valuesOf(offer, "a=mid:").front(), dataChannel) << offer;
 
     // As the tag it holds the address:port of the group, instead of being `bundle-only` on 0.
     const auto tagSection = mediaSectionOf(offer, std::to_string(kDataChannelMid));
     EXPECT_FALSE(tagSection.starts_with("m=application 0 ")) << tagSection;
     EXPECT_EQ(tagSection.find("a=bundle-only"), std::string::npos) << tagSection;
+}
+
+// Given: a session no Device has been added to yet, as the JSON-RPC signaling opens one.
+// When: its offer is built, and then the one after a Device is added.
+// Expect: the first offer carries the data channel alone, and the second one appends the m-line
+//     of the Device after it. An offer may gain m-lines but cannot reorder the ones the client
+//     has seen, which is why the data channel is the first m-line of every offer.
+TEST_F(WebRtcSession, DevicesFollowTheDataChannel)
+{
+    std::string offer = m_session->constructSdp();
+    EXPECT_EQ(valuesOf(offer, "a=mid:"), (std::vector<std::string>{"128"})) << offer;
+    expectDataChannelIsTheBundleTag(offer);
+
+    ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
+    offer = m_session->constructSdp();
+    EXPECT_EQ(valuesOf(offer, "a=mid:"), (std::vector<std::string>{"128", "0"})) << offer;
+    EXPECT_EQ(valuesOf(offer, "a=group:BUNDLE "), (std::vector<std::string>{"128", "0"})) << offer;
+    expectDataChannelIsTheBundleTag(offer);
 }
 
 // Given: a Device with a video and an audio track, both taken into the BUNDLE group.
@@ -586,65 +668,13 @@ TEST_F(WebRtcSession, OnlyTheBundleTagIsNotBundleOnly)
 {
     ASSERT_TRUE(m_session->createProvider(m_d->getId(), std::nullopt, {}, std::nullopt));
 
-    Session::BundleTag tag;
-    const std::string offer = m_session->constructSdp(&tag);
-    ASSERT_EQ(valuesOf(offer, "a=group:BUNDLE "), (std::vector<std::string>{"0", "1", "128"}))
+    const std::string offer = m_session->constructSdp();
+    ASSERT_EQ(valuesOf(offer, "a=group:BUNDLE "), (std::vector<std::string>{"128", "0", "1"}))
         << offer;
-    ASSERT_EQ(tag.mid, 0) << offer;
+    expectDataChannelIsTheBundleTag(offer);
 
-    const auto tagSection = mediaSectionOf(offer, "0");
-    EXPECT_FALSE(tagSection.starts_with("m=video 0 ")) << tagSection;
-    EXPECT_EQ(tagSection.find("a=bundle-only"), std::string::npos) << tagSection;
-
-    for (const auto& mid: {"1"s, std::to_string(kDataChannelMid)})
+    for (const auto& mid: {"0"s, "1"s})
         EXPECT_NE(mediaSectionOf(offer, mid).find("a=bundle-only"), std::string::npos) << offer;
-}
-
-// Given: the Device of the tag m-line is removed after the client answered the offer that
-//     carried it, and another Device takes that m-line over under a mid of its own.
-// When: the next offer is built.
-// Expect: the tag follows to the new mid. RFC 8843 section 7.5 lets a later offer pick any
-//     bundled m-line as its tag, and this one is the first of the group.
-TEST_F(WebRtcSession, BundleTagFollowsARecycledMLine)
-{
-    ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
-    Session::BundleTag tag;
-    const auto mids = valuesOf(m_session->constructSdp(&tag), "a=mid:");
-    ASSERT_EQ(tag.mid, 0);
-    ASSERT_TRUE(m_session->processSdpAnswer(makeAnswer(mids, mids)));
-
-    ASSERT_TRUE(m_session->removeProvider(m_a->getId()));
-    ASSERT_TRUE(m_session->createProvider(m_c->getId(), std::nullopt, {}, std::nullopt));
-
-    const std::string offer = m_session->constructSdp(&tag);
-    const auto expected = bundleTagOf(offer);
-    EXPECT_NE(expected.mid, "0") << offer; //< the recycled m-line carries a new mid
-    EXPECT_EQ(std::to_string(tag.mid), expected.mid) << offer;
-    EXPECT_EQ(tag.mLineIndex, 0) << offer;
-    EXPECT_EQ(mediaSectionOf(offer, expected.mid).find("a=bundle-only"), std::string::npos)
-        << offer;
-}
-
-// Given: the client takes the audio track of a Device but refuses its video one, which was the
-//     tag of the offer it answered.
-// When: the next offer is built.
-// Expect: the tag moves to the audio m-line. The refused one is offered rejected and out of the
-//     group, so it holds no transport for a candidate to name.
-TEST_F(WebRtcSession, BundleTagLeavesARefusedTrack)
-{
-    ASSERT_TRUE(m_session->createProvider(m_d->getId(), std::nullopt, {}, std::nullopt));
-    Session::BundleTag tag;
-    const auto mids = valuesOf(m_session->constructSdp(&tag), "a=mid:");
-    ASSERT_EQ(mids, (std::vector<std::string>{"0", "1", "128"}));
-    ASSERT_EQ(tag.mid, 0);
-
-    ASSERT_TRUE(m_session->processSdpAnswer(makeAnswer(mids, {"1", "128"})));
-
-    const std::string offer = m_session->constructSdp(&tag);
-    ASSERT_NE(offer.find("\r\nm=video 0 "), std::string::npos) << offer;
-    EXPECT_EQ(valuesOf(offer, "a=group:BUNDLE "), (std::vector<std::string>{"1", "128"})) << offer;
-    EXPECT_EQ(tag.mid, 1) << offer;
-    EXPECT_EQ(tag.mLineIndex, 1) << offer;
 }
 
 // Given: the client names a Device the session does not stream.
@@ -705,18 +735,18 @@ TEST_F(WebRtcSession, VideoCodecSwitchKeepsTheTrack)
     m_videoCodec = AV_CODEC_ID_H264;
     ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
     const auto mids = valuesOf(m_session->constructSdp(), "a=mid:");
-    ASSERT_EQ(mids, (std::vector<std::string>{"0", "128"}));
+    ASSERT_EQ(mids, (std::vector<std::string>{"128", "0"}));
     ASSERT_TRUE(m_session->processSdpAnswer(makeAnswer(mids, mids, {{"0", "96 100"}})));
-    ASSERT_TRUE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
+    ASSERT_TRUE(deliverPacket(streamOf(m_a), QnAbstractMediaData::VIDEO));
 
-    const Track* track = m_session->tracks()->videoTrack(m_a->getId());
+    const Track* track = m_session->tracks()->videoTrack(streamOf(m_a));
     ASSERT_TRUE(track);
     const auto ssrc = track->ssrc;
     const auto mid = track->mid;
 
     ASSERT_TRUE(m_lastDevice);
     m_lastDevice->setVideoCodec(AV_CODEC_ID_H265);
-    ASSERT_TRUE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
+    ASSERT_TRUE(deliverPacket(streamOf(m_a), QnAbstractMediaData::VIDEO));
 
     EXPECT_EQ(track->ssrc, ssrc);
     EXPECT_EQ(track->mid, mid);
@@ -734,17 +764,17 @@ TEST_F(WebRtcSession, CodecTheClientLeftOutIsRefused)
     const auto mids = valuesOf(m_session->constructSdp(), "a=mid:");
     ASSERT_TRUE(m_session->processSdpAnswer(makeAnswer(mids, mids, {{"0", "96"}})));
 
-    EXPECT_FALSE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
-    EXPECT_EQ(encoderOf(m_a->getId(), TrackType::video), nullptr);
+    EXPECT_FALSE(deliverPacket(streamOf(m_a), QnAbstractMediaData::VIDEO));
+    EXPECT_EQ(encoderOf(streamOf(m_a), TrackType::video), nullptr);
 
     ASSERT_TRUE(m_lastDevice);
     m_lastDevice->setVideoCodec(AV_CODEC_ID_H264);
-    ASSERT_TRUE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
-    const auto* encoder = encoderOf(m_a->getId(), TrackType::video);
+    ASSERT_TRUE(deliverPacket(streamOf(m_a), QnAbstractMediaData::VIDEO));
+    const auto* encoder = encoderOf(streamOf(m_a), TrackType::video);
 
     m_lastDevice->setVideoCodec(AV_CODEC_ID_H265);
-    EXPECT_FALSE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
-    EXPECT_EQ(encoderOf(m_a->getId(), TrackType::video), encoder);
+    EXPECT_FALSE(deliverPacket(streamOf(m_a), QnAbstractMediaData::VIDEO));
+    EXPECT_EQ(encoderOf(streamOf(m_a), TrackType::video), encoder);
 }
 
 // Given: a Device whose audio track streams G.711 mu-law on an m-line the client took every
@@ -755,17 +785,17 @@ TEST_F(WebRtcSession, AudioCodecSwitchKeepsTheTrack)
 {
     ASSERT_TRUE(m_session->createProvider(m_d->getId(), std::nullopt, {}, std::nullopt));
     const auto mids = valuesOf(m_session->constructSdp(), "a=mid:");
-    ASSERT_EQ(mids, (std::vector<std::string>{"0", "1", "128"}));
+    ASSERT_EQ(mids, (std::vector<std::string>{"128", "0", "1"}));
     ASSERT_TRUE(m_session->processSdpAnswer(makeAnswer(mids, mids, {{"1", "0 8 9"}})));
-    ASSERT_TRUE(deliverPacket(m_d->getId(), QnAbstractMediaData::AUDIO));
+    ASSERT_TRUE(deliverPacket(streamOf(m_d), QnAbstractMediaData::AUDIO));
 
-    const Track* track = m_session->tracks()->audioTrack(m_d->getId());
+    const Track* track = m_session->tracks()->audioTrack(streamOf(m_d));
     ASSERT_TRUE(track);
     const auto ssrc = track->ssrc;
 
     ASSERT_TRUE(m_lastDevice);
     m_lastDevice->setAudioCodec(AV_CODEC_ID_PCM_ALAW);
-    ASSERT_TRUE(deliverPacket(m_d->getId(), QnAbstractMediaData::AUDIO));
+    ASSERT_TRUE(deliverPacket(streamOf(m_d), QnAbstractMediaData::AUDIO));
 
     EXPECT_EQ(track->ssrc, ssrc);
     EXPECT_EQ(track->payloadType, 8);
@@ -783,16 +813,16 @@ TEST_F(WebRtcSession, StreamedCodecLeftOutOfTheAnswer)
     const Device* device = m_lastDevice;
 
     const auto mids = valuesOf(m_session->constructSdp(), "a=mid:");
-    ASSERT_TRUE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
+    ASSERT_TRUE(deliverPacket(streamOf(m_a), QnAbstractMediaData::VIDEO));
     ASSERT_TRUE(m_session->processSdpAnswer(makeAnswer(mids, mids, {{"0", "96 100"}})));
 
-    // Consumer::stopDevice() runs in the session thread.
+    // Consumer::stopStream() runs in the session thread.
     for (int i = 0; i < 1000 && !device->suspended(); ++i)
         std::this_thread::sleep_for(10ms);
     EXPECT_TRUE(device->suspended());
 
-    const auto encoder =
-        m_session->consumer()->encoderFor(packetOf(m_a->getId(), QnAbstractMediaData::VIDEO));
+    const auto encoder = m_session->consumer()->encoderFor(
+        streamOf(m_a), packetOf(streamOf(m_a), QnAbstractMediaData::VIDEO));
     ASSERT_FALSE(encoder);
     EXPECT_EQ(encoder.error(), Consumer::StreamStatus::codecNotSupported);
 }
@@ -810,8 +840,8 @@ TEST_F(WebRtcSession, DeviceIsStoppedLater)
     m_session->consumer()->runInMuxingThread(
         [&]()
         {
-            m_session->consumer()->stopDevice(
-                m_a->getId(), Consumer::StreamStatus::codecNotSupported);
+            m_session->consumer()->stopStream(
+                streamOf(m_a), Consumer::StreamStatus::codecNotSupported);
             suspendedInline.set_value(device->suspended());
         });
     EXPECT_FALSE(suspendedInline.get_future().get());
@@ -829,12 +859,12 @@ TEST_F(WebRtcSession, CodecSwitchBeforeTheAnswer)
 {
     ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
     (void) m_session->constructSdp();
-    ASSERT_TRUE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
+    ASSERT_TRUE(deliverPacket(streamOf(m_a), QnAbstractMediaData::VIDEO));
 
     ASSERT_TRUE(m_lastDevice);
     m_lastDevice->setVideoCodec(AV_CODEC_ID_H264);
-    EXPECT_TRUE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
-    EXPECT_EQ(m_session->tracks()->videoTrack(m_a->getId())->payloadType, 96);
+    EXPECT_TRUE(deliverPacket(streamOf(m_a), QnAbstractMediaData::VIDEO));
+    EXPECT_EQ(m_session->tracks()->videoTrack(streamOf(m_a))->payloadType, 96);
 }
 
 // Given: a Device just added to the session, which has sent nothing yet.
@@ -843,8 +873,8 @@ TEST_F(WebRtcSession, CodecSwitchBeforeTheAnswer)
 TEST_F(WebRtcSession, OfferNeedsNoEncoder)
 {
     ASSERT_TRUE(m_session->createProvider(m_d->getId(), std::nullopt, {}, std::nullopt));
-    EXPECT_EQ(encoderOf(m_d->getId(), TrackType::video), nullptr);
-    EXPECT_EQ(encoderOf(m_d->getId(), TrackType::audio), nullptr);
+    EXPECT_EQ(encoderOf(streamOf(m_d), TrackType::video), nullptr);
+    EXPECT_EQ(encoderOf(streamOf(m_d), TrackType::audio), nullptr);
 
     const std::string offer = m_session->constructSdp();
     EXPECT_NE(offer.find(" UDP/TLS/RTP/SAVPF 96 100 103 101\r\n"), std::string::npos) << offer;
@@ -864,18 +894,18 @@ TEST_F(WebRtcSession, FirstPacketBuildsTheEncoder)
     ASSERT_TRUE(m_session->processSdpAnswer(
         makeAnswer(mids, mids, {{"0", "96 100 103 101"}, {"1", "0 8 9 111"}})));
 
-    const Track* track = m_session->tracks()->videoTrack(m_d->getId());
+    const Track* track = m_session->tracks()->videoTrack(streamOf(m_d));
     ASSERT_TRUE(track);
     const auto ssrc = track->ssrc;
 
-    ASSERT_TRUE(deliverPacket(m_d->getId(), QnAbstractMediaData::VIDEO));
-    const auto* encoder = encoderOf(m_d->getId(), TrackType::video);
+    ASSERT_TRUE(deliverPacket(streamOf(m_d), QnAbstractMediaData::VIDEO));
+    const auto* encoder = encoderOf(streamOf(m_d), TrackType::video);
     ASSERT_TRUE(encoder);
-    EXPECT_FALSE(encoderOf(m_d->getId(), TrackType::audio));
+    EXPECT_FALSE(encoderOf(streamOf(m_d), TrackType::audio));
 
     // The next packet in the same codec goes on with the same encoder.
-    const auto next =
-        m_session->consumer()->encoderFor(packetOf(m_d->getId(), QnAbstractMediaData::VIDEO));
+    const auto next = m_session->consumer()->encoderFor(
+        streamOf(m_d), packetOf(streamOf(m_d), QnAbstractMediaData::VIDEO));
     ASSERT_TRUE(next);
     EXPECT_EQ(*next, encoder);
 
@@ -953,8 +983,8 @@ TEST_F(WebRtcSession, CodecNothingCanSendStopsTheDevice)
     m_videoCodec = AV_CODEC_ID_MJPEG;
     ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
 
-    const auto encoder =
-        m_session->consumer()->encoderFor(packetOf(m_a->getId(), QnAbstractMediaData::VIDEO));
+    const auto encoder = m_session->consumer()->encoderFor(
+        streamOf(m_a), packetOf(streamOf(m_a), QnAbstractMediaData::VIDEO));
     ASSERT_FALSE(encoder);
     EXPECT_EQ(encoder.error(), Consumer::StreamStatus::codecNotSupported);
 }
@@ -967,8 +997,8 @@ TEST_F(WebRtcSession, OpusAudioGoesAsItIs)
     m_audioCodec = AV_CODEC_ID_OPUS;
     ASSERT_TRUE(m_session->createProvider(m_d->getId(), std::nullopt, {}, std::nullopt));
 
-    ASSERT_TRUE(deliverPacket(m_d->getId(), QnAbstractMediaData::AUDIO));
-    const Track* track = m_session->tracks()->audioTrack(m_d->getId());
+    ASSERT_TRUE(deliverPacket(streamOf(m_d), QnAbstractMediaData::AUDIO));
+    const Track* track = m_session->tracks()->audioTrack(streamOf(m_d));
     ASSERT_TRUE(track);
     EXPECT_EQ(track->payloadType, 111);
 }
@@ -981,8 +1011,8 @@ TEST_F(WebRtcSession, Av1VideoGoesAsItIs)
     m_videoCodec = AV_CODEC_ID_AV1;
     ASSERT_TRUE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
 
-    ASSERT_TRUE(deliverPacket(m_a->getId(), QnAbstractMediaData::VIDEO));
-    const Track* track = m_session->tracks()->videoTrack(m_a->getId());
+    ASSERT_TRUE(deliverPacket(streamOf(m_a), QnAbstractMediaData::VIDEO));
+    const Track* track = m_session->tracks()->videoTrack(streamOf(m_a));
     ASSERT_TRUE(track);
     EXPECT_EQ(track->payloadType, 103);
 }
@@ -1004,7 +1034,6 @@ TEST_F(WebRtcSessionWithoutVideoTranscoding, VideoAskedForIsRefused)
         nx::vms::api::ResolutionData(QSize(320, 240)),
         /*resolutionWhenTranscoding*/ std::nullopt);
     EXPECT_FALSE(m_session->createProvider(m_a->getId(), std::nullopt, {}, std::nullopt));
-    EXPECT_FALSE(m_session->provider(m_a->getId()));
     EXPECT_EQ(valuesOf(m_session->constructSdp(), "a=mid:"), (std::vector<std::string>{"128"}));
 }
 

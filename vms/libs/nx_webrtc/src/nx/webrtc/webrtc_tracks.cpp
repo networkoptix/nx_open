@@ -82,31 +82,32 @@ const std::string& toSdpAttribute(Purpose purpose)
     }
 }
 
-Track* Tracks::deviceTrack(nx::Uuid deviceId, TrackType trackType) const
+Track* Tracks::streamTrack(nx::Uuid streamId, TrackType trackType) const
 {
     for (const auto& [_, track]: m_tracks)
     {
-        if (!track->isFree() && track->deviceId == deviceId && track->trackType == trackType)
+        // A recv session has the tracks of no stream, under the null id.
+        if (!track->isFree() && track->streamId == streamId && track->trackType == trackType)
             return track.get();
     }
     return nullptr;
 }
 
-Track* Tracks::videoTrack(nx::Uuid deviceId) const
+Track* Tracks::videoTrack(nx::Uuid streamId) const
 {
-    return deviceTrack(deviceId, TrackType::video);
+    return streamTrack(streamId, TrackType::video);
 }
 
-Track* Tracks::audioTrack(nx::Uuid deviceId) const
+Track* Tracks::audioTrack(nx::Uuid streamId) const
 {
-    return deviceTrack(deviceId, TrackType::audio);
+    return streamTrack(streamId, TrackType::audio);
 }
 
-void Tracks::freeTracks(nx::Uuid deviceId)
+void Tracks::freeTracks(nx::Uuid streamId)
 {
     for (auto& [_, track]: m_tracks)
     {
-        if (track->deviceId != deviceId)
+        if (track->streamId != streamId)
             continue;
 
         freeTrack(track.get());
@@ -116,7 +117,7 @@ void Tracks::freeTracks(nx::Uuid deviceId)
 void Tracks::freeTrack(Track* track)
 {
     track->offerState = TrackState::inactive;
-    track->deviceId = {};
+    track->streamId = {};
     track->encoder.reset();
 }
 
@@ -147,14 +148,15 @@ void Tracks::addTrack(std::unique_ptr<Track> track)
     } while (isSsrcTaken(track->ssrc));
     track->purpose = m_session->purpose();
 
-    // Find existing track with same deviceId
+    // The tracks of a stream share its cname and its MediaStream, which the client tells the
+    // streams apart by, even two of the same Device.
     bool found = false;
     for (const auto& [_, t]: m_tracks)
     {
-        if (t->deviceId == track->deviceId)
+        if (!track->streamId.isNull() && t->streamId == track->streamId)
         {
             track->cname = t->cname;
-            track->streamId = t->streamId;
+            track->msid = t->msid;
             found = true;
             break;
         }
@@ -162,15 +164,15 @@ void Tracks::addTrack(std::unique_ptr<Track> track)
     if (!found)
     {
         track->cname = nx::Uuid::createUuid().toSimpleStdString();
-        const nx::Uuid guid = track->deviceId.isNull() ? nx::Uuid::createUuid() : track->deviceId;
-        track->streamId = guid.toSimpleStdString();
+        const nx::Uuid guid = track->streamId.isNull() ? nx::Uuid::createUuid() : track->streamId;
+        track->msid = guid.toSimpleStdString();
     }
     track->trackId = nx::Uuid::createUuid().toSimpleStdString();
 
     // A free m-line of the same type is taken over, keeping its place in the offer; otherwise a
     // new one is opened at the end. Either way this is a transceiver the client has not seen, so
     // the m-line carries a mid of its own: a rejected m-line stops the transceiver behind it for
-    // good, and recycling it under the mid it used to have would tie the Device to that dead
+    // good, and recycling it under the mid it used to have would tie the stream to that dead
     // transceiver (RFC 8829 section 5.2.2).
     int index = (int) m_tracks.size();
     for (const auto& [freeIndex, t]: m_tracks)
@@ -231,7 +233,7 @@ std::string Tracks::getSdpForTrack(const Track* track, uint16_t /*port*/) const
      * MUST mark the stream as sendonly with the "a=sendonly" attribute.
      * */
     // Probably unused fields.
-    sdp += "a=msid:" + track->streamId + " " + track->trackId + ENDL;
+    sdp += "a=msid:" + track->msid + " " + track->trackId + ENDL;
     if (track->offerState == TrackState::active)
     {
         sdp += toSdpAttribute(track->purpose) + ENDL;
@@ -257,7 +259,7 @@ std::string Tracks::rejectedSdpForTrack(const Track* track) const
 {
     const std::string mediaType = track->trackType == TrackType::audio ? "audio" : "video";
 
-    // Port 0 rejects the m-line, and nothing but its mid means anything while no Device backs
+    // Port 0 rejects the m-line, and nothing but its mid means anything while no stream backs
     // it. The format list is not read either, but it cannot be empty, so the payload type this
     // m-line last offered stays on it.
     return "m=" + mediaType + " 0 UDP/TLS/RTP/SAVPF " + std::to_string(track->payloadType)

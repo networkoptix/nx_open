@@ -10,8 +10,8 @@
 #include <nx/media/ffmpeg_helper.h>
 #include <nx/utils/byte_array.h>
 #include <transcoding/abstract_codec_transcoder.h>
-#include <transcoding/ffmpeg_audio_resampler.h>
 #include <transcoding/audio_encoder.h>
+#include <transcoding/ffmpeg_audio_resampler.h>
 
 //< Minimal supported sample rate in mp4(with mp3), see ffmpeg(7.0.1) movenc.c:7579
 constexpr int kMinMp4Mp3SampleRate = 16000;
@@ -93,7 +93,6 @@ private:
 
     bool m_isOpened = false;
     int m_channelNumber = 0;
-    nx::Uuid m_deviceId;
 };
 
 using QnFfmpegAudioTranscoderPtr = std::unique_ptr<QnFfmpegAudioTranscoder>;

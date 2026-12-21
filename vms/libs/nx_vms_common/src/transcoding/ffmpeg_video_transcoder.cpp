@@ -337,9 +337,6 @@ int QnFfmpegVideoTranscoder::transcodePacketImpl(const QnConstCompressedVideoDat
         return !video && m_encoder.isHardware() && result ? encodeFrame({}, result) : 0;
     }
 
-    if (video)
-        m_deviceId = video->deviceId;
-
     if (result)
         *result = QnCompressedVideoDataPtr();
 
@@ -460,7 +457,6 @@ int QnFfmpegVideoTranscoder::encodeFrame(
     resultVideoData->context = m_codecParamaters;
     resultVideoData->width = m_encoder.context()->width;
     resultVideoData->height = m_encoder.context()->height;
-    resultVideoData->deviceId = m_deviceId;
     *result = QnCompressedVideoDataPtr(resultVideoData);
 
     m_droppedFrames = 0;

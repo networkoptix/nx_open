@@ -272,7 +272,7 @@ void Ice::onDataChannelOpened()
         return;
 
     // Start streaming.
-    if (!session->transceiver()->start(this, m_sessionDescription->dtls.get()))
+    if (!session->transceiver()->start(*this, *m_sessionDescription->dtls))
     {
         NX_DEBUG(this, "Failed to start streaming");
         stopUnsafe();
@@ -291,9 +291,8 @@ bool Ice::handleSrtp(const uint8_t* data, int size)
     return session->transceiver()->onSrtp(std::move(buffer));
 }
 
-Ice::Stage Ice::demuxMessageStage(const uint8_t* data, size_t size)
+Ice::Stage Ice::demuxMessageStage(const uint8_t* data)
 {
-    NX_CRITICAL(size >= 2);
     if (((data[0] == 0x0 || data[0] == 0x1) && data[1] == 0x1) || m_stage == Stage::binding)
     {
         /* Actually, second byte 0x1 means binding request.
@@ -318,28 +317,25 @@ Ice::Stage Ice::demuxMessageStage(const uint8_t* data, size_t size)
 
 bool Ice::processIncomingPacket(const uint8_t* data, int size)
 {
-    Stage currentStage;
-    if (size < 2 || (currentStage = demuxMessageStage(data, size)) == Stage::unknown)
+    if (size >= 2)
     {
-        NX_DEBUG(
-            this,
-            "Unexpected packet received for %1",
-            (m_sessionDescription ? m_sessionDescription->id : "(null)"));
-        return true; //< Not a fatal error.
+        switch (demuxMessageStage(data))
+        {
+            case Stage::binding:
+                return handleStun(data, size);
+            case Stage::dtls:
+                return handleDtls(data, size);
+            case Stage::streaming:
+                return handleSrtp(data, size);
+            case Stage::unknown:
+                break;
+        }
     }
 
-    switch (currentStage)
-    {
-        case Stage::binding:
-            return handleStun(data, size);
-        case Stage::dtls:
-            return handleDtls(data, size);
-        case Stage::streaming:
-            return handleSrtp(data, size);
-        default:
-            NX_ASSERT(false);
-            return false;
-    }
+    NX_DEBUG(this,
+        "Unexpected packet received for %1",
+        (m_sessionDescription ? m_sessionDescription->id : "(null)"));
+    return true; //< Not a fatal error.
 }
 
 void Ice::writePacket(const char* data, int size, bool foreground)

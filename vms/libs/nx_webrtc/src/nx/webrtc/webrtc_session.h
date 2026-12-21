@@ -46,18 +46,9 @@ public:
 
     void start(const QList<nx::network::SocketAddress>& addresses);
     void setAddress(const nx::network::SocketAddress& address);
-    // The tag of the BUNDLE group: the m-line carrying the transport every bundled one shares,
-    // and the one a trickled ICE candidate names, see Tracker::sendIce().
-    struct BundleTag
-    {
-        int mid = kDataChannelMid;
-        int mLineIndex = 0;
-    };
-
-    // Builds the next offer and reports the tag of its BUNDLE group.
-    // NOTE: the tag moves from one offer to the next, so a candidate sent with it is good only
-    // for a client that has applied this offer. Both go out over the same WebSocket, in order.
-    std::string constructSdp(BundleTag* bundleTag = nullptr);
+    // Builds the next offer. The tag of its BUNDLE group, which a trickled ICE candidate names, is
+    // always the data channel: the first m-line, of mid kDataChannelMid.
+    std::string constructSdp();
     // Applies the answer to this session. Returns false if it leaves the session unusable.
     bool processSdpAnswer(const std::string& sdp);
     Purpose purpose() const { return m_purpose; }
@@ -68,6 +59,29 @@ public:
     const nx::network::ssl::Pem& getPem() const { return m_pem; }
     void addIceCandidate(const IceCandidate& iceCandidate);
     std::shared_ptr<Tracker> tracker();
+
+    /** Receives an offer the Session has just constructed. */
+    using OfferHandler = std::function<void(const std::string& sdp)>;
+    /**
+     * Set by a signaling implementation which does not use Tracker, such as the JSON-RPC methods:
+     * without it an offer born inside the Session (a Device added or removed, a refused track)
+     * would never reach the client.
+     */
+    void setOfferHandler(OfferHandler handler);
+    /**
+     * Sends a new offer via whatever signaling this Session was set up with. To be called in
+     * aioThread(), which owns the tracks the offer describes.
+     */
+    void sendOffer();
+
+    /** Receives a local ICE candidate as soon as it is known. */
+    using IceCandidateHandler = std::function<void(const IceCandidate&)>;
+    /**
+     * Set by a signaling implementation which does not use Tracker, such as the JSON-RPC methods.
+     * Without it the candidates which are resolved asynchronously, the srflx and the relay ones,
+     * would never reach the client.
+     */
+    void setIceCandidateHandler(IceCandidateHandler handler);
     void releaseTracker();
 
     SessionPool* sessionPool() const { return m_sessionPool; }
@@ -85,6 +99,7 @@ public:
      */
     nx::network::aio::AbstractAioThread* aioThread() const { return m_aioThread; }
     void setStreamDataFilter(nx::vms::api::StreamDataFilters filter) { m_streamDataFilter = filter; }
+    /** Applies to the streams attached after this call, see attachProvider(). */
     void setTranscodingParams(const nx::core::transcoding::Settings& transcodingParams,
         std::optional<nx::vms::api::ResolutionData> resolution,
         std::optional<nx::vms::api::ResolutionData> resolutionWhenTranscoding,
@@ -94,13 +109,19 @@ public:
     Receiver* receiver() const;
     Demuxer* demuxer() { return m_demuxer.get(); }
     Tracks* tracks() { return m_tracks.get(); }
-    std::shared_ptr<AbstractCameraDataProvider> provider(nx::Uuid deviceId) const;
+    // Keyed by AbstractCameraDataProvider::streamId(): a Device may stream more than once.
+    std::shared_ptr<AbstractCameraDataProvider> provider(nx::Uuid streamId) const;
     std::vector<std::shared_ptr<AbstractCameraDataProvider>> allProviders() const;
     Consumer* consumer() { return m_consumer.get(); }
     AbstractIceDelegate* transceiver() { return m_transceiver.get(); }
 	void gotIceFromTracker(const IceCandidate& iceCandidate);
     void stopAllProviders();
 
+    /**
+     * Adds a stream of `deviceId` to the session, which gets an m-line of each of its tracks in
+     * the next offer. Its id is the streamId() of the provider returned. A Device can be added
+     * again, as another stream with its own m-lines and position.
+     */
     AbstractCameraDataProviderPtr createProvider(
         nx::Uuid deviceId,
         std::optional<std::chrono::milliseconds> positionMs,
@@ -108,23 +129,22 @@ public:
         std::optional<float> speedOpt);
 
     /**
-     * Adds a Device to the session and starts streaming it: the asynchronous counterpart of
-     * createProvider(), for a caller that is not in the session thread. The work is posted to
-     * aioThread(), the one that owns the providers and the consumer, and `handler` -- which may be
-     * empty -- is called there with `success`, or with `nodata` for a Device that could not be
-     * added, an unknown one and one the session already has among them.
+     * The first half of createProvider(): only makes the provider, leaving the session as it
+     * is. The factory may block, e.g. on a connection to the Server of the Device, so this is not
+     * to be called in an AIO thread, aioThread() included, which would wait for itself then.
      */
-    void addDevice(nx::Uuid deviceId,
+    AbstractCameraDataProviderPtr makeProvider(nx::Uuid deviceId,
         std::optional<std::chrono::milliseconds> positionMs,
         nx::vms::api::StreamIndex stream,
-        Consumer::StatusHandler handler = nullptr);
+        std::optional<float> speedOpt);
 
     /**
-     * Removes a Device from the session: the asynchronous counterpart of removeProvider(). See
-     * addDevice() for the threading and for `handler`, which gets `nodata` for a Device the
-     * session does not have.
+     * The second half of createProvider(): adds a stream of a provider made by makeProvider() to
+     * the session, with the transcoding params set by now. The tracks are read by Consumer in
+     * aioThread() without a lock, so this is to be called there once the session is streaming.
+     * @return False if the video asked for cannot be made, which leaves the session as it was.
      */
-    void removeDevice(nx::Uuid deviceId, Consumer::StatusHandler handler = nullptr);
+    bool attachProvider(const AbstractCameraDataProviderPtr& provider);
 
     /**
      * @return false, if session already locked.
@@ -138,23 +158,23 @@ public:
     void unlock();
     bool hasExpired(std::chrono::milliseconds timeout) const;
 
-    bool removeProvider(nx::Uuid deviceId);
+    bool removeProvider(nx::Uuid streamId);
 
     std::string idForToStringFromPtr() const;
 
 private:
-    std::string dataChannelSdp(bool isBundleTag) const;
+    std::string dataChannelSdp() const;
     std::string constructFingerprint() const;
     AbstractCameraDataProvider::DeliveryRequirements makeDeliveryRequirements() const;
     // Empty when the codec asked for has no encoder or cannot be delivered.
     std::optional<QnFfmpegVideoTranscoder::Config> videoTranscoderConfig() const;
-    std::unique_ptr<Track> makeTrack(nx::Uuid deviceId, TrackType trackType) const;
-    void addProvider(std::shared_ptr<AbstractCameraDataProvider> provider);
-    // Detaches the provider of `deviceId` from the session and stops it, leaving its tracks alone.
-    std::shared_ptr<AbstractCameraDataProvider> takeProvider(nx::Uuid deviceId);
-    // Takes the Device out of the session, with its queue and m-lines, sending no offer.
-    bool dropProvider(nx::Uuid deviceId);
-    void sendOffer();
+    std::unique_ptr<Track> makeTrack(nx::Uuid streamId, TrackType trackType) const;
+    /** @return False if the session is stopped, which leaves it and the provider as they were. */
+    bool addProvider(std::shared_ptr<AbstractCameraDataProvider> provider);
+    // Detaches the provider of `streamId` from the session and stops it, leaving its tracks alone.
+    std::shared_ptr<AbstractCameraDataProvider> takeProvider(nx::Uuid streamId);
+    // Takes the stream out of the session, with its queue and m-lines, sending no offer.
+    bool dropProvider(nx::Uuid streamId);
     SessionDescription describeUnsafe() const;
 
 private:
@@ -167,8 +187,8 @@ private:
     Purpose m_purpose = Purpose::send;
     std::unique_ptr<Tracks> m_tracks;
     std::unique_ptr<AbstractIceDelegate> m_transceiver;
-    std::map<nx::Uuid, std::shared_ptr<AbstractCameraDataProvider>>
-        m_providers; //< Streaming side. Can be null.
+    // Keyed by stream id. Streaming side. Can be empty.
+    std::map<nx::Uuid, std::shared_ptr<AbstractCameraDataProvider>> m_providers;
     std::shared_ptr<Consumer> m_consumer; //< Streaming side. Can be null.
     std::unique_ptr<Demuxer> m_demuxer; //< Receiving side. Can be null.
     SdpParseResult m_sdpParseResult;
@@ -185,6 +205,8 @@ private:
      * So, access to these fields should be guarded by this mutex.
      * */
     std::shared_ptr<Tracker> m_tracker;
+    OfferHandler m_offerHandler;
+    IceCandidateHandler m_iceCandidateHandler;
     std::shared_ptr<Dtls> m_dtls;
     std::vector<IceCandidate> m_iceCandidates;
 

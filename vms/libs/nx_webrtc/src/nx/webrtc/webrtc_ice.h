@@ -23,7 +23,7 @@ class NX_WEBRTC_API AbstractIceDelegate
 {
 public:
     // All these methods are called from Ice's AIO Thread.
-    virtual bool start(Ice* ice, Dtls* dtls) = 0;
+    virtual bool start(Ice& ice, const Dtls& dtls) = 0;
     virtual void stop() = 0;
     virtual bool onSrtp(std::vector<uint8_t> buffer) = 0;
     virtual void onDataChannelString(const std::string& data, int streamId) = 0;
@@ -31,9 +31,7 @@ public:
     virtual ~AbstractIceDelegate() = default;
 };
 
-class Ice:
-    public AbstractDataChannelDelegate,
-    public AbstractDtlsDelegate
+class NX_WEBRTC_API Ice: public AbstractDataChannelDelegate, public AbstractDtlsDelegate
 {
 protected:
     enum Stage
@@ -93,7 +91,8 @@ protected:
 
 private:
     // Protocol related.
-    Stage demuxMessageStage(const uint8_t* data, size_t size);
+    /** @param data At least 2 bytes. */
+    Stage demuxMessageStage(const uint8_t* data);
     bool handleStun(const uint8_t* data, int size);
     bool handleDtls(const uint8_t* data, int size);
     bool handleSrtp(const uint8_t* data, int size);

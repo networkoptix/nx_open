@@ -154,7 +154,6 @@ public:
 public:
     QnAbstractStreamDataProvider* dataProvider = nullptr;
     DataType dataType;
-    nx::Uuid deviceId;
     AVCodecID compressionType = AV_CODEC_ID_NONE;
     mutable MediaFlags flags = MediaFlags_None;
     // Video or audio channel number. Some devices might have more than one sensor.

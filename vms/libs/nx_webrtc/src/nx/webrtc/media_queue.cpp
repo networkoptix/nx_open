@@ -2,8 +2,8 @@
 
 #include "media_queue.h"
 
-#include <nx/utils/log/log.h>
 #include <nx/media/video_data_packet.h>
+#include <nx/utils/log/log.h>
 
 namespace nx::vms::server {
 
@@ -21,25 +21,24 @@ void MediaQueue::clearTillLastGopUnsafe()
     for (auto media = m_mediaQueue.begin(); media != m_mediaQueue.end(); ++media)
     {
         bool isKeyFrame = false;
-        if (const auto* video = dynamic_cast<const QnCompressedVideoData*>(media->get()))
+        if (const auto* video = dynamic_cast<const QnCompressedVideoData*>(media->media.get()))
             isKeyFrame = video->isKeyFrame();
 
         if (isKeyFrame)
         {
-            auto deviceId = (*media)->deviceId;
-            auto channelNumber = (*media)->channelNumber;
-            NX_DEBUG(this, "Clear GOP for device: %1, channel: %2", deviceId, channelNumber);
-            media->get()->flags |= QnAbstractMediaData::MediaFlags_Discontinuity;
+            auto key = media->key;
+            auto channelNumber = media->media->channelNumber;
+            NX_DEBUG(this, "Clear GOP for stream: %1, channel: %2", key, channelNumber);
+            media->media->flags |= QnAbstractMediaData::MediaFlags_Discontinuity;
             bool removed = false;
-            auto erasedVideoStart = std::remove_if(
-                m_mediaQueue.begin(),
+            auto erasedVideoStart = std::remove_if(m_mediaQueue.begin(),
                 media,
-                [&channelNumber, deviceId, &removed](const auto& value)
+                [&channelNumber, key, &removed](const Entry& value)
                 {
                     if (const auto* video =
-                        dynamic_cast<const QnCompressedVideoData*>(value.get()))
+                            dynamic_cast<const QnCompressedVideoData*>(value.media.get()))
                     {
-                        if (video->channelNumber == channelNumber && video->deviceId == deviceId)
+                        if (video->channelNumber == channelNumber && value.key == key)
                         {
                             removed = true;
                             return true;
@@ -51,13 +50,12 @@ void MediaQueue::clearTillLastGopUnsafe()
             {
                 // Clean not video packets until the same key frame,
                 media = m_mediaQueue.erase(erasedVideoStart, media);
-                auto erasedAudioStart = std::remove_if(
-                    m_mediaQueue.begin(),
+                auto erasedAudioStart = std::remove_if(m_mediaQueue.begin(),
                     media,
-                    [deviceId](const auto& value)
+                    [key](const Entry& value)
                     {
-                        return value->deviceId == deviceId
-                            && value->dataType != QnAbstractMediaData::VIDEO;
+                        return value.key == key
+                            && value.media->dataType != QnAbstractMediaData::VIDEO;
                     });
                 m_mediaQueue.erase(erasedAudioStart, media);
                 // `media` is invalidated at this moment.
@@ -82,7 +80,7 @@ int MediaQueue::size() const
     return (int) m_mediaQueue.size();
 }
 
-void MediaQueue::putData(const QnConstAbstractMediaDataPtr& media)
+void MediaQueue::putData(const QnConstAbstractMediaDataPtr& media, nx::Uuid key)
 {
     NX_MUTEX_LOCKER lock(&m_mutex);
     if ((int)m_mediaQueue.size() >= m_maxSize)
@@ -91,7 +89,7 @@ void MediaQueue::putData(const QnConstAbstractMediaDataPtr& media)
     if (const auto& video = std::dynamic_pointer_cast<const QnCompressedVideoData>(media))
     {
         const bool isKeyFrame = video->isKeyFrame();
-        auto& keyDataFound = m_keyDataFound[video->deviceId];
+        auto& keyDataFound = m_keyDataFound[key];
         if (keyDataFound.size() <= video->channelNumber)
             keyDataFound.resize(video->channelNumber + 1);
         if (isKeyFrame)
@@ -102,12 +100,17 @@ void MediaQueue::putData(const QnConstAbstractMediaDataPtr& media)
             return;
         }
     }
-    m_mediaQueue.push_back(media);
+    m_mediaQueue.push_back({key, media});
     m_needToStop = false;
     m_waitForFrame.wakeAll();
 }
 
 QnConstAbstractMediaDataPtr MediaQueue::popData(bool blocked)
+{
+    return popEntry(blocked).media;
+}
+
+MediaQueue::Entry MediaQueue::popEntry(bool blocked)
 {
     NX_MUTEX_LOCKER lock(&m_mutex);
     if (blocked)
@@ -117,11 +120,11 @@ QnConstAbstractMediaDataPtr MediaQueue::popData(bool blocked)
     }
 
     if (m_mediaQueue.empty())
-        return nullptr;
+        return {};
 
-    auto media = m_mediaQueue.front();
+    auto entry = std::move(m_mediaQueue.front());
     m_mediaQueue.pop_front();
-    return media;
+    return entry;
 }
 
 void MediaQueue::stop()
@@ -138,13 +141,12 @@ void MediaQueue::clearUnprocessedData()
     m_keyDataFound.clear();
 }
 
-void MediaQueue::clearDataForDevice(nx::Uuid deviceId)
+void MediaQueue::clearDataFor(nx::Uuid key)
 {
     NX_MUTEX_LOCKER lock(&m_mutex);
-    std::erase_if(
-        m_mediaQueue, [deviceId](const auto& value) { return value->deviceId == deviceId; });
-    // The device restarts from scratch, so require a keyframe again, like clearUnprocessedData().
-    m_keyDataFound.erase(deviceId);
+    std::erase_if(m_mediaQueue, [key](const Entry& value) { return value.key == key; });
+    // The stream restarts from scratch, so require a keyframe again, like clearUnprocessedData().
+    m_keyDataFound.erase(key);
 }
 
 } // namespace nx::vms::server

@@ -125,6 +125,8 @@ Session::Session(nx::vms::common::SystemContext* context,
 
 Session::~Session()
 {
+    // The handlers capture `this`, and the fetcher may still be waiting for the cloud.
+    m_sessionPool->turnInfoFetcher().removeTurnInfoHandler(id());
     m_sessionPool->turnInfoFetcher().removeOauthInfoHandler(id());
     m_transceiver->stop();
     releaseTracker(); //< Should be guarded.
@@ -206,6 +208,34 @@ void Session::start(const QList<nx::network::SocketAddress>& addresses)
         });
 }
 
+void Session::setOfferHandler(OfferHandler handler)
+{
+    NX_MUTEX_LOCKER lock(&m_mutex);
+    m_offerHandler = std::move(handler);
+}
+
+void Session::sendOffer()
+{
+    std::shared_ptr<Tracker> tracker;
+    OfferHandler handler;
+    {
+        NX_MUTEX_LOCKER lock(&m_mutex);
+        tracker = m_tracker;
+        handler = m_offerHandler;
+    }
+
+    if (tracker && tracker->isStarted())
+    {
+        tracker->sendOffer();
+        return;
+    }
+
+    // The offer is constructed here and not by the handler, so that a handler which only has to
+    // deliver it does not have to know about the Session at all.
+    if (handler)
+        handler(constructSdp());
+}
+
 void Session::gotIceFromTracker(const IceCandidate& iceCandidate)
 {
     NX_DEBUG(this, "Got ice srflx from peer: %1", iceCandidate.serialize());
@@ -223,25 +253,36 @@ AbstractCameraDataProviderPtr Session::createProvider(
     nx::vms::api::StreamIndex stream,
     std::optional<float> speedOpt)
 {
+    auto provider = makeProvider(deviceId, positionMs, stream, speedOpt);
+    if (!provider || !attachProvider(provider))
+        return nullptr;
+
+    return provider;
+}
+
+AbstractCameraDataProviderPtr Session::makeProvider(nx::Uuid deviceId,
+    std::optional<std::chrono::milliseconds> positionMs,
+    nx::vms::api::StreamIndex stream,
+    std::optional<float> speedOpt)
+{
+    // A socket made in an AIO thread is bound to it, so the factory waiting for a connection
+    // there would wait for itself.
+    NX_ASSERT(!nx::network::SocketGlobals::aioService().isInAnyAioThread(),
+        "The provider factory may block");
     auto provider = m_providerFactory(deviceId, positionMs, stream, speedOpt, m_localUfrag);
     if (!provider)
-    {
         NX_WARNING(this, "No data provider for device %1", deviceId);
-        return nullptr;
-    }
+    return provider;
+}
+
+bool Session::attachProvider(const AbstractCameraDataProviderPtr& provider)
+{
     provider->setDeliveryRequirements(m_deliveryRequirements);
     provider->setStreamDataFilter(m_streamDataFilter);
 
-    // The provider is keyed by the id of the resource the factory resolved, which is what the
-    // calls below have to follow -- `deviceId` is only what was asked for.
+    // The id of the resource the factory resolved -- the id asked for may be a flexible one. A
+    // Device may be added more than once, each time as a stream of its own, see addProvider().
     const auto providerId = provider->resource()->getId();
-    if (this->provider(providerId))
-    {
-        // Adding it again would give it a second set of m-lines while m_providers kept the
-        // provider it already has, and dropProvider() would then take down the one that streams.
-        NX_WARNING(this, "Device %1 is in the session already", providerId);
-        return nullptr;
-    }
 
     // The video the client asked for cannot be made: transcoding is off in the server settings,
     // or the codec asked for cannot be sent. Leave the session as it was, with no offer round
@@ -250,19 +291,23 @@ AbstractCameraDataProviderPtr Session::createProvider(
         && !m_deliveryRequirements.videoConfig)
     {
         NX_WARNING(this, "The video asked for can't be made for device %1", providerId);
-        return nullptr;
+        return false;
     }
 
     // Encoders come with the first packet of each track, see Consumer::encoderFor().
-    addProvider(provider);
+    if (!addProvider(provider))
+    {
+        NX_DEBUG(this, "The session is stopped, device %1 is not added", providerId);
+        return false;
+    }
     sendOffer();
 
-    return provider;
+    return true;
 }
 
-bool Session::removeProvider(nx::Uuid deviceId)
+bool Session::removeProvider(nx::Uuid streamId)
 {
-    if (!dropProvider(deviceId))
+    if (!dropProvider(streamId))
         return false;
 
     sendOffer();
@@ -270,60 +315,12 @@ bool Session::removeProvider(nx::Uuid deviceId)
     return true;
 }
 
-void Session::addDevice(nx::Uuid deviceId,
-    std::optional<std::chrono::milliseconds> positionMs,
-    nx::vms::api::StreamIndex stream,
-    Consumer::StatusHandler handler)
-{
-    if (!NX_ASSERT(m_consumer))
-        return;
-
-    // Providers and the consumer belong to the session thread, which is not the caller's: the
-    // signaling connection the call arrives on lives in a thread of its own.
-    m_consumer->runInMuxingThread(
-        [this, deviceId, positionMs, stream, handler = std::move(handler)]()
-        {
-            auto status = Consumer::StreamStatus::nodata;
-            try
-            {
-                if (createProvider(deviceId, positionMs, stream, std::nullopt /*speedOpt*/))
-                {
-                    m_consumer->startProvidersIfNeeded(); // TODO It looks suspicious.
-                    status = Consumer::StreamStatus::success;
-                }
-            }
-            catch (const std::exception& e)
-            {
-                NX_WARNING(this, "Can't create provider: %1", e.what());
-            }
-
-            if (handler)
-                handler(deviceId, status);
-        });
-}
-
-void Session::removeDevice(nx::Uuid deviceId, Consumer::StatusHandler handler)
-{
-    if (!NX_ASSERT(m_consumer))
-        return;
-
-    m_consumer->runInMuxingThread(
-        [this, deviceId, handler = std::move(handler)]()
-        {
-            const auto status = removeProvider(deviceId) ? Consumer::StreamStatus::success
-                                                         : Consumer::StreamStatus::nodata;
-
-            if (handler)
-                handler(deviceId, status);
-        });
-}
-
-std::shared_ptr<AbstractCameraDataProvider> Session::takeProvider(nx::Uuid deviceId)
+std::shared_ptr<AbstractCameraDataProvider> Session::takeProvider(nx::Uuid streamId)
 {
     std::shared_ptr<AbstractCameraDataProvider> provider;
     {
         NX_MUTEX_LOCKER lock(&m_mutex);
-        auto it = m_providers.find(deviceId);
+        auto it = m_providers.find(streamId);
         if (it == m_providers.end())
             return nullptr;
         provider = it->second;
@@ -333,54 +330,56 @@ std::shared_ptr<AbstractCameraDataProvider> Session::takeProvider(nx::Uuid devic
     return provider;
 }
 
-bool Session::dropProvider(nx::Uuid deviceId)
+bool Session::dropProvider(nx::Uuid streamId)
 {
-    if (!takeProvider(deviceId))
+    if (!takeProvider(streamId))
         return false;
 
-    // Nothing of this Device is to be sent any more: what it has left in the queue would be
+    // Nothing of this stream is to be sent any more: what it has left in the queue would be
     // packetized under the ssrc of an m-line that is not its own by then.
     if (m_consumer)
-        m_consumer->forgetDevice(deviceId);
+        m_consumer->forgetStream(streamId);
 
-    // The m-lines of the Device stay in the offer, rejected, until another Device takes them:
-    // the client has seen them and they cannot disappear. Freed, they cannot shadow the tracks of
-    // the same Device if it is added again.
+    // The m-lines of the stream stay in the offer, rejected, until another stream takes them:
+    // the client has seen them and they cannot disappear.
     // NOTE: Tracks belongs to the session AIO thread, which every caller of this runs in. The
     // lock only mirrors addProvider(), where these tracks were added.
     NX_MUTEX_LOCKER lock(&m_mutex);
-    m_tracks->freeTracks(deviceId);
+    m_tracks->freeTracks(streamId);
 
     return true;
 }
 
-std::unique_ptr<Track> Session::makeTrack(nx::Uuid deviceId, TrackType trackType) const
+std::unique_ptr<Track> Session::makeTrack(nx::Uuid streamId, TrackType trackType) const
 {
     // Every codec is offered; the first one stands until the Device starts streaming.
     return std::make_unique<Track>(Track{
         .payloadType = offeredPayloadTypes(trackType).front(),
-        .deviceId = deviceId,
+        .streamId = streamId,
         .trackType = trackType,
         .offerState = TrackState::active,
     });
 }
 
-void Session::addProvider(std::shared_ptr<AbstractCameraDataProvider> provider)
+bool Session::addProvider(std::shared_ptr<AbstractCameraDataProvider> provider)
 {
-    const auto deviceId = provider->resource()->getId();
+    // Of this stream alone: the same Device may stream again under another one, at another
+    // position of its archive.
+    const auto streamId = nx::Uuid::createUuid();
 
     NX_MUTEX_LOCKER lock(&m_mutex);
     if (m_stopped)
-        return;
+        return false;
 
     if (provider->hasVideo())
-        m_tracks->addTrack(makeTrack(deviceId, TrackType::video));
+        m_tracks->addTrack(makeTrack(streamId, TrackType::video));
 
     if (provider->hasAudio())
-        m_tracks->addTrack(makeTrack(deviceId, TrackType::audio));
+        m_tracks->addTrack(makeTrack(streamId, TrackType::audio));
 
-    m_providers.emplace(deviceId, provider);
-    provider->setDataConsumer(m_consumer);
+    m_providers.emplace(streamId, provider);
+    provider->setDataConsumer(m_consumer, streamId);
+    return true;
 }
 
 void Session::setTranscodingParams(const nx::core::transcoding::Settings& transcodingSettings,
@@ -503,21 +502,19 @@ SessionDescription Session::describeUnsafe() const
     };
 }
 
-std::string Session::dataChannelSdp(bool isBundleTag) const
+std::string Session::dataChannelSdp() const
 {
 #define ENDL "\r\n";
     std::string sdp;
-    // As the tag of the BUNDLE group this m-line holds the address:port the group shares; as any
-    // other bundled one it is `bundle-only` on port 0 (RFC 8843 section 7.5).
-    const auto port = isBundleTag ? m_localAddress.port : 0;
+    // The tag of the BUNDLE group, so it holds the address:port the whole group shares and is not
+    // `bundle-only` (RFC 8843 section 7.5). See constructSdp().
+    const auto port = m_localAddress.port;
     sdp += "m=application " + std::to_string(port) + " UDP/DTLS/SCTP webrtc-datachannel" ENDL;
     sdp += "a=mid:" + std::to_string(kDataChannelMid) + ENDL;
     // Port in SCTP level.
     sdp += "a=sctp-port:" + std::to_string(kDefaultSctpPort) + ENDL;
     // SCTP max message size.
     sdp += "a=max-message-size:" + std::to_string(kSctpMaxMessageSize) + ENDL;
-    if (!isBundleTag)
-        sdp += "a=bundle-only" ENDL;
     /* https://datatracker.ietf.org/doc/html/rfc3264#section-5.1
      * If the offerer wishes to only send media on a stream to its peer, it
      * MUST mark the stream as sendonly with the "a=sendonly" attribute.
@@ -545,47 +542,35 @@ std::string Session::constructFingerprint() const
     return result;
 }
 
-std::string Session::constructSdp(BundleTag* bundleTag)
+std::string Session::constructSdp()
 {
     const auto port = m_localAddress.port;
 
+    // The data channel is the first m-line and the tag of the BUNDLE group, the tracks follow it.
+    // A subsequent offer may only add m-lines, never move them, and a Session which starts with no
+    // Device at all offers its data channel alone, so the data channel has to keep position zero.
+    // Being the tag it holds the address:port the whole group shares, and is the only bundled
+    // m-line that is not `bundle-only` (RFC 8843 section 7.5) -- which is why the ICE candidates
+    // name it, see Tracker::sendIce().
+    //
     // An m-line with nothing to describe is still offered, rejected, so that the client keeps
     // every m-line it has seen. Such an m-line is out of the BUNDLE group, which may name only
-    // m-lines the offer carries, or the client rejects the offer whole. The first m-line of the
-    // group is its tag; with no track left in the group that is the data channel m-line.
+    // m-lines the offer carries, or the client rejects the offer whole.
     std::string mediaSections;
-    std::string bundleMids;
-    int tagMid = kDataChannelMid;
-    int tagIndex = (int) m_tracks->tracks().size();
-    int mLineIndex = 0;
+    std::string bundleMids = " " + std::to_string(kDataChannelMid);
     for (const auto& [_, track]: m_tracks->tracks())
     {
         const auto media = m_tracks->getSdpForTrack(track.get(), port);
         if (media.empty())
         {
             mediaSections += m_tracks->rejectedSdpForTrack(track.get());
-            ++mLineIndex;
             continue;
         }
 
-        // The tag holds the address:port the whole group shares, and is the only bundled m-line
-        // that is not `bundle-only` (RFC 8843 section 7.5) -- which is why the ICE candidates
-        // name it, see Tracker::sendIce().
-        const bool isTag = bundleMids.empty();
-        if (isTag)
-        {
-            tagMid = track->mid;
-            tagIndex = mLineIndex;
-        }
         bundleMids += " " + std::to_string(track->mid);
         mediaSections += media;
-        if (!isTag)
-            mediaSections += "a=bundle-only\r\n";
-        ++mLineIndex;
+        mediaSections += "a=bundle-only\r\n";
     }
-    bundleMids += " " + std::to_string(kDataChannelMid);
-    if (bundleTag)
-        *bundleTag = {tagMid, tagIndex};
 
     std::string sdp;
     std::string localAddress =
@@ -601,7 +586,7 @@ std::string Session::constructSdp(BundleTag* bundleTag)
     sdp += "a=ice-lite" ENDL;
     // Fingerprint of certificate which will be used for DTLS.
     sdp += constructFingerprint() + ENDL;
-    // Every m-line the offer carries, the data channel one last.
+    // Every m-line the offer carries, the data channel one first.
     sdp += "a=group:BUNDLE" + bundleMids + ENDL;
     // Inform that ice candidates will be sent later.
     sdp += "a=ice-options:trickle" ENDL;
@@ -611,8 +596,8 @@ std::string Session::constructSdp(BundleTag* bundleTag)
     sdp += "a=ice-ufrag:" + m_localUfrag + ENDL;
     sdp += "a=ice-pwd:" + m_localPwd + ENDL;
 
+    sdp += dataChannelSdp();
     sdp += mediaSections;
-    sdp += dataChannelSdp(tagMid == kDataChannelMid);
     return sdp;
 }
 
@@ -645,11 +630,11 @@ bool Session::processSdpAnswer(const std::string& sdp)
     // client did not take is not offered as active any more, and nothing is packetized for it,
     // see Consumer::encoderFor().
     //
-    // How many of its offered tracks the client took, per Device: one that is in here with none
+    // How many of its offered tracks the client took, per stream: one that is in here with none
     // taken streams nothing at all.
-    std::map<nx::Uuid, int> acceptedPerDevice;
+    std::map<nx::Uuid, int> acceptedPerStream;
     std::vector<Track*> refused;
-    // Devices streaming a codec the client did not take.
+    // Streams sending a codec the client did not take.
     std::set<nx::Uuid> codecNotTaken;
     int offeredTracks = 0;
     int acceptedTracks = 0;
@@ -662,15 +647,15 @@ bool Session::processSdpAnswer(const std::string& sdp)
 
         // An answer carries an m-line for each one of the offer it answers (RFC 3264 section 6),
         // so a mid it says nothing about belongs to an m-line it has never been offered -- a
-        // Device added while the client was still answering an earlier offer. Reading that
-        // silence as a refusal would drop a Device the client has not been asked about yet, or
+        // stream added while the client was still answering an earlier offer. Reading that
+        // silence as a refusal would drop a stream the client has not been asked about yet, or
         // end the session, if it were the only one streaming by then.
         const auto state = answered.find(track->mid);
         if (state == answered.end())
             continue;
 
         ++offeredTracks;
-        auto& accepted = acceptedPerDevice[track->deviceId];
+        auto& accepted = acceptedPerStream[track->streamId];
         if (state->second == TrackState::active)
         {
             ++accepted;
@@ -696,9 +681,9 @@ bool Session::processSdpAnswer(const std::string& sdp)
                 // that says one thing in its format list and another in its group attribute.
                 // Go by the latter: the codec being streamed is the one it just accepted.
                 NX_DEBUG(this,
-                    "The answer takes track %1 of device %2 but none of the codecs it offers",
+                    "The answer takes track %1 of stream %2 but none of the codecs it offers",
                     track->mid,
-                    track->deviceId);
+                    track->streamId);
                 negotiated.insert(track->payloadType);
             }
 
@@ -708,17 +693,17 @@ bool Session::processSdpAnswer(const std::string& sdp)
             if (track->encoder && !track->negotiatedPayloadTypes.contains(track->payloadType))
             {
                 NX_DEBUG(this,
-                    "The client did not take payload type %1 of track %2, device %3",
+                    "The client did not take payload type %1 of track %2, stream %3",
                     track->payloadType,
                     track->mid,
-                    track->deviceId);
-                codecNotTaken.insert(track->deviceId);
+                    track->streamId);
+                codecNotTaken.insert(track->streamId);
             }
             continue;
         }
 
         NX_DEBUG(
-            this, "Track %1 of device %2 was rejected by the client", track->mid, track->deviceId);
+            this, "Track %1 of stream %2 was rejected by the client", track->mid, track->streamId);
         track->offerState = TrackState::inactive;
         refused.push_back(track.get());
     }
@@ -732,22 +717,22 @@ bool Session::processSdpAnswer(const std::string& sdp)
         return false;
     }
 
-    // A Device left without a single track streams nothing, and the client has said as much
+    // A stream left without a single track sends nothing, and the client has said as much
     // itself, so there is nothing to renegotiate and no offer to send.
-    for (const auto& [deviceId, accepted]: acceptedPerDevice)
+    for (const auto& [streamId, accepted]: acceptedPerStream)
     {
-        if (accepted > 0 || deviceId.isNull())
+        if (accepted > 0 || streamId.isNull())
             continue;
 
-        NX_DEBUG(this, "No track of device %1 was taken by the client, drop it", deviceId);
-        dropProvider(deviceId);
-        codecNotTaken.erase(deviceId);
+        NX_DEBUG(this, "No track of stream %1 was taken by the client, drop it", streamId);
+        dropProvider(streamId);
+        codecNotTaken.erase(streamId);
     }
 
-    for (const auto& deviceId: codecNotTaken)
+    for (const auto& streamId: codecNotTaken)
     {
         if (m_consumer)
-            m_consumer->stopDevice(deviceId, Consumer::StreamStatus::codecNotSupported);
+            m_consumer->stopStream(streamId, Consumer::StreamStatus::codecNotSupported);
     }
 
     // A refused m-line is answered with port 0 and left out of the BUNDLE group, which stops the
@@ -755,11 +740,11 @@ bool Session::processSdpAnswer(const std::string& sdp)
     // same mid is what RFC 8829 section 5.2.2 forbids -- and the client is free to reject the
     // whole offer over it, taking down the tracks it did take along with it. Hand the m-line
     // back instead: from here on it is offered rejected, like any other free one, until
-    // addTrack() gives it to another Device under a mid of its own.
+    // addTrack() gives it to another stream under a mid of its own.
     for (Track* track: refused)
     {
-        if (track->deviceId.isNull())
-            continue; //< Its Device took nothing of the offer and is gone, m-lines and all.
+        if (track->streamId.isNull())
+            continue; //< Its stream took nothing of the offer and is gone, m-lines and all.
 
         // NOTE: the lock mirrors the one in dropProvider(), see the note there.
         NX_MUTEX_LOCKER lock(&m_mutex);
@@ -801,32 +786,43 @@ bool Session::hasExpired(std::chrono::milliseconds timeout) const
 
 void Session::addIceCandidate(const IceCandidate& iceCandidate)
 {
-    NX_MUTEX_LOCKER lk(&m_mutex);
-    int index = IceCandidate::kIceMinIndex;
-    int priority = IceCandidate::kIceMaxPriority;
-    if (!m_iceCandidates.empty())
+    IceCandidateHandler handler;
+    IceCandidate added;
     {
-        index = m_iceCandidates.back().foundation + 1;
-        priority = m_iceCandidates.back().priority - 1;
-    }
-    m_iceCandidates.push_back(iceCandidate);
-    m_iceCandidates.back().foundation = index;
-    m_iceCandidates.back().priority = priority;
+        NX_MUTEX_LOCKER lk(&m_mutex);
+        int index = IceCandidate::kIceMinIndex;
+        int priority = IceCandidate::kIceMaxPriority;
+        if (!m_iceCandidates.empty())
+        {
+            index = m_iceCandidates.back().foundation + 1;
+            priority = m_iceCandidates.back().priority - 1;
+        }
+        m_iceCandidates.push_back(iceCandidate);
+        m_iceCandidates.back().foundation = index;
+        m_iceCandidates.back().priority = priority;
 
-    if (m_tracker)
-        m_tracker->onIceCandidate(m_iceCandidates.back());
+        if (m_tracker)
+            m_tracker->onIceCandidate(m_iceCandidates.back());
+
+        added = m_iceCandidates.back();
+        handler = m_iceCandidateHandler;
+    }
+
+    // Called outside the lock: a handler is free to do whatever it needs to deliver the candidate.
+    if (handler)
+        handler(added);
+}
+
+void Session::setIceCandidateHandler(IceCandidateHandler handler)
+{
+    NX_MUTEX_LOCKER lock(&m_mutex);
+    m_iceCandidateHandler = std::move(handler);
 }
 
 std::shared_ptr<Tracker> Session::tracker()
 {
     NX_MUTEX_LOCKER lk(&m_mutex);
     return m_tracker;
-}
-
-void Session::sendOffer()
-{
-    if (auto tracker = this->tracker(); tracker && tracker->isStarted())
-        tracker->sendOffer();
 }
 
 void Session::releaseTracker()
@@ -836,10 +832,10 @@ void Session::releaseTracker()
     std::swap(tracker, m_tracker);
 }
 
-std::shared_ptr<AbstractCameraDataProvider> Session::provider(nx::Uuid deviceId) const
+std::shared_ptr<AbstractCameraDataProvider> Session::provider(nx::Uuid streamId) const
 {
     NX_MUTEX_LOCKER lock(&m_mutex);
-    auto it = m_providers.find(deviceId);
+    auto it = m_providers.find(streamId);
     return it != m_providers.end() ? it->second : nullptr;
 }
 

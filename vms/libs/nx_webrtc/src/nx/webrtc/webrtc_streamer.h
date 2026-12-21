@@ -2,8 +2,8 @@
 
 #pragma once
 
-#include "webrtc_ice.h"
 #include "webrtc_consumer.h"
+#include "webrtc_ice.h"
 
 namespace nx::webrtc {
 
@@ -13,7 +13,7 @@ public:
     Streamer(Session* session);
 
     // From AbstractIceDelegate.
-    virtual bool start(Ice* ice, Dtls* dtls) override final;
+    virtual bool start(Ice& ice, const Dtls& dtls) override final;
     virtual void stop() override final;
     virtual bool onSrtp(std::vector<uint8_t> buffer) override final;
     virtual void onDataChannelString(const std::string& data, int streamId) override final;
@@ -22,8 +22,9 @@ public:
 
     // Interface for Consumer.
     Ice* ice();
-    void sendTimestamp(int64_t timestampUs, uint32_t rtpTimestamp);
-    void handleStreamStatus(nx::Uuid deviceId, Consumer::StreamStatus result);
+    // The messages below name the stream they are of, and its Device.
+    void sendTimestamp(nx::Uuid streamId, int64_t timestampUs, uint32_t rtpTimestamp);
+    void handleStreamStatus(nx::Uuid streamId, Consumer::StreamStatus result);
 
     std::string idForToStringFromPtr() const;
 

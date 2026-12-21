@@ -6,9 +6,11 @@
 
 namespace nx::webrtc {
 
-void AbstractCameraDataProvider::setDataConsumer(std::weak_ptr<Consumer> consumer)
+void AbstractCameraDataProvider::setDataConsumer(
+    std::weak_ptr<Consumer> consumer, nx::Uuid streamId)
 {
     m_consumer = std::move(consumer);
+    m_streamId = streamId;
 }
 
 } // namespace nx::webrtc

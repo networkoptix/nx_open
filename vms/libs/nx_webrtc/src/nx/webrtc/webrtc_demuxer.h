@@ -33,7 +33,6 @@ public:
     CodecParametersConstPtr audioCodecParameters() const { return m_audioCodecParameters; }
 
 private:
-    bool demux(const char* data, size_t size);
     bool processRtp(const nx::utils::ByteArray& array);
     bool processRtcp(const nx::utils::ByteArray& array);
     void encryptPacket(nx::Buffer& buffer);
@@ -54,6 +53,7 @@ private:
             payloadType(payloadType)
         {}
         nx::rtp::RtpParser parser;
+        nx::rtp::ReorderingCache reorderer;
         std::vector<uint8_t> buffer;
         nx::rtp::RtcpSenderReport senderReport;
         uint32_t senderSsrc = 0;
@@ -70,9 +70,10 @@ private:
         int reportedUnexpectedPayloadType = -1;
     };
 
+    bool demux(ParserContext& context, uint32_t ssrc, const char* data, size_t size);
+
 private:
     const Tracks* m_tracks = nullptr;
-    std::map<uint32_t, nx::rtp::ReorderingCache> m_reorderers; //< ssrc ->reorderer.
     std::map<uint32_t, ParserContext> m_parsers; //< ssrc -> parser.
     std::unique_ptr<rtsp::SrtpEncryptor> m_encryptor;
     std::unique_ptr<rtsp::SrtpDecryptor> m_decryptor;

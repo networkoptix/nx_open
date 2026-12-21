@@ -114,7 +114,6 @@ private:
     nx::analytics::ExportCachingMetadataConsumer<nx::common::metadata::ObjectMetadataPacketPtr>
         m_metadataObjectsCache;
     nx::analytics::ExportCachingMetadataConsumer<QnConstMetaDataV1Ptr> m_metadataMotionCache;
-    nx::Uuid m_deviceId;
 };
 
 typedef QSharedPointer<QnFfmpegVideoTranscoder> QnFfmpegVideoTranscoderPtr;

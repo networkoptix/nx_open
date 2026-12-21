@@ -30,7 +30,12 @@ public:
     }
     virtual bool isStarted() const = 0;
 
-    void setDataConsumer(std::weak_ptr<Consumer> consumer);
+    /**
+     * Set by the Session as it adds the provider. `streamId` tells this stream apart from any
+     * other of the session, of the same Device too, and goes with every packet handed over.
+     */
+    void setDataConsumer(std::weak_ptr<Consumer> consumer, nx::Uuid streamId);
+    nx::Uuid streamId() const { return m_streamId; }
 
 public: // Initialize.
     void setAuditHandle(const AuditHandle& handle) { m_auditHandle = handle; }
@@ -67,6 +72,11 @@ public: // Playback.
     virtual bool pause() = 0;
     virtual bool resume() = 0;
     virtual bool nextFrame() = 0;
+    /**
+     * Plays the archive `speed` times faster than real time, slower below 1. Live goes on as it
+     * is, and the archive played afterwards takes the speed.
+     */
+    virtual bool setSpeed(float speed) = 0;
     virtual void stop() = 0;
 
     /**
@@ -80,6 +90,7 @@ protected:
     int64_t m_positionUs = DATETIME_NOW;
     AuditHandle m_auditHandle;
     std::weak_ptr<Consumer> m_consumer;
+    nx::Uuid m_streamId;
 };
 
 using AbstractCameraDataProviderPtr = std::shared_ptr<AbstractCameraDataProvider>;

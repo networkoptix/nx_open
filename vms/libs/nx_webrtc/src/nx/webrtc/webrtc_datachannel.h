@@ -115,6 +115,8 @@ private:
     int m_lastUpcallEvents = 0;
     std::vector<uint8_t> m_receiveBuffer;
     std::string m_lastMessage;
+    // Set while the rest of a message larger than kSctpMaxMessageSize is being skipped.
+    bool m_discardingMessage = false;
     std::string m_partialString;
     std::string m_partialBinary;
     std::string m_partialNotification;

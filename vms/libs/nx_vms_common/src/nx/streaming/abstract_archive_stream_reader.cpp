@@ -78,19 +78,27 @@ void QnAbstractArchiveStreamReader::resetRealtimeDelay()
     m_sendTimeBaseUs = -1;
 }
 
+void QnAbstractArchiveStreamReader::setRealtimeSpeed(float value)
+{
+    m_realTimeSpeed = value;
+    resetRealtimeDelay();
+}
+
 std::chrono::milliseconds QnAbstractArchiveStreamReader::getDelay(int64_t timestamp)
 {
-    if (!m_realTimeSpeed.has_value())
+    const float speed = m_realTimeSpeed;
+    if (speed <= 0)
         return std::chrono::milliseconds();
 
-    if (m_sendTimeBaseUs == -1)
+    const int64_t sendTimeBaseUs = m_sendTimeBaseUs;
+    if (sendTimeBaseUs == -1)
     {
         m_timer.restart();
         m_sendTimeBaseUs = timestamp;
         return std::chrono::milliseconds();
     }
 
-    const int64_t dtUs = (timestamp - m_sendTimeBaseUs) / *m_realTimeSpeed;
+    const int64_t dtUs = (timestamp - sendTimeBaseUs) / speed;
     const auto sleepTime = std::chrono::milliseconds(dtUs / 1000) - m_timer.elapsed();
     if (sleepTime > MAX_FRAME_DURATION)
     {
@@ -121,7 +129,7 @@ void QnAbstractArchiveStreamReader::runCycleImpl()
 
     QnAbstractMediaDataPtr data = getNextData();
 
-    if (data && m_realTimeSpeed.has_value())
+    if (data && m_realTimeSpeed > 0)
     {
         auto mediaRes = resource().dynamicCast<QnMediaResource>();
         if (mediaRes && !mediaRes->hasVideo(this) && data->dataType == QnAbstractMediaData::AUDIO)
@@ -188,7 +196,6 @@ void QnAbstractArchiveStreamReader::runCycleImpl()
     if(data)
     {
         data->dataProvider = this;
-        data->deviceId = resource()->getId();
         if (data->flags &
             (QnAbstractMediaData::MediaFlags_AfterEOF | QnAbstractMediaData::MediaFlags_BOF))
         {

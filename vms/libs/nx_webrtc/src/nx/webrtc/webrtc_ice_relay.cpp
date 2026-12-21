@@ -537,11 +537,6 @@ bool IceRelay::processRelayPackets()
                     return false;
                 break;
             }
-            default:
-            {
-                NX_ASSERT(false, "Unexpected state: %1 for %2", static_cast<int>(m_relayStage), m_sessionId);
-                return false;
-            }
         }
 
         m_readBuffer.erase(0, parsed);

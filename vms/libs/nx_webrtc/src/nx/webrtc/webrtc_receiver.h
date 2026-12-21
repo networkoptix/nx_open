@@ -13,7 +13,7 @@ public:
     Receiver(Session* session, std::shared_ptr<Reader> reader);
 
     // From AbstractIceDelegate.
-    virtual bool start(Ice* ice, Dtls* dtls) override final;
+    virtual bool start(Ice& ice, const Dtls& dtls) override final;
     virtual void stop() override final;
     virtual bool onSrtp(std::vector<uint8_t> buffer) override final;
     virtual void onDataChannelString(const std::string& data, int streamId) override final;

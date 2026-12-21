@@ -27,17 +27,16 @@ std::string Streamer::idForToStringFromPtr() const
     return m_session->id();
 }
 
-bool Streamer::start(Ice* ice, Dtls* dtls)
+bool Streamer::start(Ice& ice, const Dtls& dtls)
 {
-    NX_ASSERT(ice);
-    m_iceType = ice->type();
+    m_iceType = ice.type();
     updateMetrics(1);
 
     // m_ice and the consumer belong to the session thread, which is not this one when the stream
     // runs over IceTcp. The seek() calls below are posted to that thread from here as well, so
     // they run after this.
     m_session->consumer()->runInMuxingThread(
-        [this, ice, encryptionData = dtls->encryptionData()]()
+        [this, ice = &ice, encryptionData = dtls.encryptionData()]()
         {
             m_ice = ice;
             m_session->consumer()->setSrtpEncryptionData(encryptionData);
@@ -47,13 +46,10 @@ bool Streamer::start(Ice* ice, Dtls* dtls)
 
     for (auto& provider: m_session->allProviders())
     {
-        m_session->consumer()->seek(
-            provider->resource()->getId(),
+        m_session->consumer()->seek(provider->streamId(),
             provider->getPosition(),
-            [this, provider](nx::Uuid deviceId, Consumer::StreamStatus result)
-            {
-                handleStreamStatus(deviceId, result);
-            });
+            [this](nx::Uuid streamId, Consumer::StreamStatus result)
+            { handleStreamStatus(streamId, result); });
     }
     return true;
 }
@@ -107,9 +103,13 @@ void Streamer::onDataChannelString(const std::string& data, int /*streamId*/)
     if (!d.IsObject())
         return;
 
-    // A command of the data channel applies to every Device of the Session. Addressing a single
-    // Device is up to the JSON-RPC signaling, so a `deviceId` sent here is ignored.
-    const nx::Uuid deviceId;
+    // A command of the data channel applies to every stream of the Session. Addressing a single
+    // stream is up to the JSON-RPC signaling, so a `deviceId` sent here is ignored.
+    const nx::Uuid allStreams;
+    const auto report = [this](nx::Uuid streamId, Consumer::StreamStatus result)
+    {
+        handleStreamStatus(streamId, result);
+    };
     if (d.HasMember("seek"))
     {
         int64_t timestamp = 0;
@@ -122,13 +122,7 @@ void Streamer::onDataChannelString(const std::string& data, int /*streamId*/)
 
         // Assume that timestamp is in milliseconds since epoch.
         int64_t timestampUs = (timestamp < 0 ? DATETIME_NOW : (int64_t) timestamp * 1000);
-        m_session->consumer()->seek(
-            deviceId,
-            timestampUs,
-            [this](nx::Uuid deviceId, Consumer::StreamStatus result)
-            {
-                handleStreamStatus(deviceId, result);
-            });
+        m_session->consumer()->seek(allStreams, timestampUs, report);
     }
     else if (d.HasMember("stream"))
     {
@@ -138,40 +132,19 @@ void Streamer::onDataChannelString(const std::string& data, int /*streamId*/)
             || (streamValue.IsInt() && streamValue.GetInt() == 1))
             newStream = nx::vms::api::StreamIndex::secondary;
 
-        m_session->consumer()->changeQuality(
-            deviceId,
-            newStream,
-            [this](nx::Uuid deviceId, Consumer::StreamStatus result)
-            {
-                handleStreamStatus(deviceId, result);
-            });
+        m_session->consumer()->changeQuality(allStreams, newStream, report);
     }
     else if (d.HasMember("pause"))
     {
-        m_session->consumer()->pause(
-            deviceId,
-            [this](nx::Uuid deviceId, Consumer::StreamStatus result)
-            {
-                handleStreamStatus(deviceId, result);
-            });
+        m_session->consumer()->pause(allStreams, report);
     }
     else if (d.HasMember("resume"))
     {
-        m_session->consumer()->resume(
-            deviceId,
-            [this](nx::Uuid deviceId, Consumer::StreamStatus result)
-            {
-                handleStreamStatus(deviceId, result);
-            });
+        m_session->consumer()->resume(allStreams, report);
     }
     else if (d.HasMember("nextFrame"))
     {
-        m_session->consumer()->nextFrame(
-            deviceId,
-            [this](nx::Uuid deviceId, Consumer::StreamStatus result)
-            {
-                handleStreamStatus(deviceId, result);
-            });
+        m_session->consumer()->nextFrame(allStreams, report);
     }
 }
 
@@ -186,10 +159,24 @@ Ice* Streamer::ice()
     return m_ice;
 }
 
-void Streamer::sendTimestamp(int64_t timestampUs, uint32_t rtpTimestamp)
+// Names the stream a message is of, and its Device: a Device may stream more than once.
+static void addStreamIds(rapidjson::Document* message, Session* session, nx::Uuid streamId)
 {
-    // TODO: this function doesn't support multi camera streaming properly. It is needed to refactor it.
+    message->AddMember("streamId", streamId.toSimpleStdString(), message->GetAllocator());
+    if (const auto provider = session->provider(streamId))
+    {
+        message->AddMember("deviceId",
+            provider->resource()->getId().toSimpleStdString(),
+            message->GetAllocator());
+    }
+}
+
+void Streamer::sendTimestamp(nx::Uuid streamId, int64_t timestampUs, uint32_t rtpTimestamp)
+{
     rapidjson::Document message(rapidjson::kObjectType);
+    // A Session streams any number of streams, of the same Device too, so a timestamp is of no
+    // use without its stream.
+    addStreamIds(&message, m_session, streamId);
     message.AddMember("timestampMs", (int64_t) timestampUs / 1000, message.GetAllocator());
     message.AddMember("rtpTimestamp", rtpTimestamp, message.GetAllocator());
     rapidjson::StringBuffer buffer;
@@ -200,9 +187,9 @@ void Streamer::sendTimestamp(int64_t timestampUs, uint32_t rtpTimestamp)
     ice()->writeDataChannelString(data);
 }
 
-void Streamer::handleStreamStatus(nx::Uuid deviceId, Consumer::StreamStatus result)
+void Streamer::handleStreamStatus(nx::Uuid streamId, Consumer::StreamStatus result)
 {
-    auto provider = m_session->provider(deviceId);
+    auto provider = m_session->provider(streamId);
     if (!provider)
         return;
 
@@ -214,10 +201,7 @@ void Streamer::handleStreamStatus(nx::Uuid deviceId, Consumer::StreamStatus resu
     if (result == Consumer::StreamStatus::reconnect) //< If reconnect send timestamp to reconnect.
         positionMs = m_session->consumer()->lastTimestampMs();
 
-    message.AddMember(
-        "deviceId",
-        provider->resource()->getId().toSimpleStdString(),
-        message.GetAllocator());
+    addStreamIds(&message, m_session, streamId);
     message.AddMember(
         "timestampMs",
         positionMs,

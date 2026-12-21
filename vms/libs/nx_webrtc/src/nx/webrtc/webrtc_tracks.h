@@ -22,7 +22,8 @@ struct NX_WEBRTC_API Track
 {
     uint32_t ssrc = 0;
     std::string cname;
-    std::string streamId;
+    // The id of the MediaStream the track is part of, a=msid: the stream id as a string.
+    std::string msid;
     std::string trackId;
     int mid = -1;
     // The payload type of the codec being streamed; the first offered one until it starts.
@@ -30,7 +31,9 @@ struct NX_WEBRTC_API Track
     // The offered payload types the client took in its answer; only these can be streamed.
     std::set<int> negotiatedPayloadTypes;
     Purpose purpose = Purpose::sendrecv;
-    nx::Uuid deviceId;
+    // The stream of a Device the track carries, see AbstractCameraDataProvider::streamId(). A
+    // Device added twice streams twice, each time under a stream id of its own.
+    nx::Uuid streamId;
     TrackType trackType = TrackType::unknown;
 
     TrackState offerState{};
@@ -38,9 +41,9 @@ struct NX_WEBRTC_API Track
     // Built on the first packet and rebuilt on a codec change, see Consumer::encoderFor().
     QnUniversalRtpEncoderPtr encoder;
 
-    // No Device holds this m-line. It is still offered, as a rejected one, and the next Device
+    // No stream holds this m-line. It is still offered, as a rejected one, and the next stream
     // that needs an m-line of this type takes it, see Tracks::addTrack().
-    bool isFree() const { return deviceId.isNull() && offerState == TrackState::inactive; }
+    bool isFree() const { return streamId.isNull() && offerState == TrackState::inactive; }
 };
 
 const std::string& toSdpAttribute(Purpose purpose);
@@ -55,18 +58,18 @@ public:
     // is never taken away: a later offer can gain m-lines, but cannot lose or reorder them.
     void addTrack(std::unique_ptr<Track> track);
 
-    // Frees the m-lines of `deviceId`; they stay in the offer, rejected, until reused.
-    void freeTracks(nx::Uuid deviceId);
+    // Frees the m-lines of `streamId`; they stay in the offer, rejected, until reused.
+    void freeTracks(nx::Uuid streamId);
 
-    // Hands one m-line back, leaving the other m-lines of its Device alone: that Device goes on
-    // streaming whatever the client took of it. See freeTracks().
+    // Hands one m-line back, leaving the other m-lines of its stream alone: that stream goes on
+    // with whatever the client took of it. See freeTracks().
     void freeTrack(Track* track);
 
     Tracks(Session* session);
     virtual ~Tracks() = default;
 
-    Track* videoTrack(nx::Uuid deviceId) const;
-    Track* audioTrack(nx::Uuid deviceId) const;
+    Track* videoTrack(nx::Uuid streamId) const;
+    Track* audioTrack(nx::Uuid streamId) const;
     Track* track(uint32_t ssrc) const;
     // Every m-line of the session, keyed and ordered by its index in the offer.
     std::map<int, std::unique_ptr<Track>>& tracks() { return m_tracks; }
@@ -85,14 +88,14 @@ protected:
     Session* m_session = nullptr;
 
 private:
-    Track* deviceTrack(nx::Uuid deviceId, TrackType trackType) const;
+    Track* streamTrack(nx::Uuid streamId, TrackType trackType) const;
     bool isSsrcTaken(uint32_t ssrc) const;
     int nextMid();
 
 private:
     // Keyed by the index of the m-line in the offer, which a slot holds for the whole session.
     // What identifies it to the client, the mid, is a field of the track: a slot handed to
-    // another Device is a transceiver the client has not seen, and carries a new mid.
+    // another stream is a transceiver the client has not seen, and carries a new mid.
     std::map<int, std::unique_ptr<Track>> m_tracks;
     int m_nextMid = 0;
 };

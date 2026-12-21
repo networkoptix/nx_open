@@ -100,10 +100,8 @@ void Demuxer::setSrtpEncryptionData(const rtsp::EncryptionData& data)
 
 void Demuxer::setSdp(const std::string& value)
 {
-    // TODO: extract deviceId from SDP
-    // Currently irrelevant: a Demuxer only ever serves one device's recv session, so the
-    // videoTrack()/audioTrack() lookups below match on trackType alone regardless.
-    nx::Uuid deviceId;
+    // A recv session has the tracks of no stream, under the null id, see Tracks::streamTrack().
+    const nx::Uuid kRecvStreamId;
 
     nx::rtp::Sdp sdp;
     sdp.parse(QString::fromStdString(value));
@@ -148,7 +146,7 @@ void Demuxer::setSdp(const std::string& value)
                 m_hasVideo = true;
                 m_rtcpFir.sourceSsrc = media.ssrc;
                 m_videoMediaSsrc = media.ssrc;
-                if (const Track* track = m_tracks->videoTrack(deviceId))
+                if (const Track* track = m_tracks->videoTrack(kRecvStreamId))
                 {
                     senderSsrc = track->ssrc;
                     m_twcc.setSsrcs(media.ssrc, track->ssrc);
@@ -157,7 +155,7 @@ void Demuxer::setSdp(const std::string& value)
             else
             {
                 m_hasAudio = true;
-                if (const Track* track = m_tracks->audioTrack(deviceId))
+                if (const Track* track = m_tracks->audioTrack(kRecvStreamId))
                     senderSsrc = track->ssrc;
             }
 
@@ -193,7 +191,6 @@ void Demuxer::setSdp(const std::string& value)
                     media.payloadType,
                     media.rtpmap.codecName);
             }
-            m_reorderers[media.ssrc];
         }
     }
 }
@@ -224,8 +221,6 @@ bool Demuxer::processData(const char* data, size_t size)
             return false;
         }
 
-        if (!NX_ASSERT(newSize <= (int) size))
-            return false;
         array.resize(newSize);
     }
 
@@ -240,13 +235,13 @@ bool Demuxer::processRtp(const nx::utils::ByteArray& array)
 {
     auto header = reinterpret_cast<const nx::rtp::RtpHeader*>(array.data());
     uint32_t ssrc = ntohl(header->ssrc);
-    if (m_parsers.find(ssrc) == m_parsers.end())
+    const auto parser = m_parsers.find(ssrc);
+    if (parser == m_parsers.end())
     {
         NX_DEBUG(this, "Got unknown SSRC: %1", ssrc);
         return true;
     }
-    auto reorderer = m_reorderers.find(ssrc);
-    NX_ASSERT(reorderer != m_reorderers.end());
+    auto& context = parser->second;
 
     // Transport-wide congestion control: record the arrival timing of every
     // video RTP packet and echo it back as TWCC feedback. The publisher's
@@ -278,20 +273,20 @@ bool Demuxer::processRtp(const nx::utils::ByteArray& array)
         }
     }
 
-    auto status = reorderer->second.pushPacket(array, header->getSequence());
+    auto status = context.reorderer.pushPacket(array, header->getSequence());
     switch (status)
     {
         case nx::rtp::ReorderingCache::Status::pass:
         {
-            return demux(array.constData(), array.size());
+            return demux(context, ssrc, array.constData(), array.size());
         }
         case nx::rtp::ReorderingCache::Status::flush:
         {
             NX_VERBOSE(this, "Reordering status: flush");
             nx::utils::ByteArray toSend;
-            while (reorderer->second.getNextPacket(toSend))
+            while (context.reorderer.getNextPacket(toSend))
             {
-                if (!demux(toSend.constData(), toSend.size()))
+                if (!demux(context, ssrc, toSend.constData(), toSend.size()))
                     return false;
                 toSend.clear();
             }
@@ -300,7 +295,7 @@ bool Demuxer::processRtp(const nx::utils::ByteArray& array)
         case nx::rtp::ReorderingCache::Status::wait:
         {
             NX_VERBOSE(this, "Reordering status: wait");
-            auto nack = reorderer->second.getNextNackPacket(ssrc, ssrc); //< Seems to be the same.
+            auto nack = context.reorderer.getNextNackPacket(ssrc, ssrc); //< Seems to be the same.
             if (nack)
             {
                 nx::Buffer buffer(nack->serialized(), 0);
@@ -315,11 +310,6 @@ bool Demuxer::processRtp(const nx::utils::ByteArray& array)
         {
             NX_VERBOSE(this, "Reordering status: skip");
             return true;
-        }
-        default:
-        {
-            NX_ASSERT(false, "Unexpected return status: %1", status);
-            return false;
         }
     }
 
@@ -363,15 +353,9 @@ bool Demuxer::processRtcp(const nx::utils::ByteArray& array)
     }
 }
 
-bool Demuxer::demux(const char* data, size_t size)
+bool Demuxer::demux(ParserContext& context, uint32_t ssrc, const char* data, size_t size)
 {
-    NX_ASSERT(size >= sizeof(nx::rtp::RtpHeader));
     auto header = reinterpret_cast<const nx::rtp::RtpHeader*>(data);
-    NX_ASSERT(!header->isRtcp());
-    uint32_t ssrc = ntohl(header->ssrc);
-    auto parser = m_parsers.find(ssrc);
-    NX_ASSERT(parser != m_parsers.end());
-    auto& context = parser->second;
 
     if (header->payloadType != context.payloadType)
     {

@@ -2,6 +2,8 @@
 
 #pragma once
 
+#include <atomic>
+
 #include <nx/streaming/abstract_archive_delegate.h>
 #include <nx/streaming/abstract_media_stream_data_provider.h>
 #include <nx/streaming/abstract_navigator.h>
@@ -110,7 +112,7 @@ public:
     virtual bool jumpToEx(qint64 usec, qint64 skipTime, bool bindPositionToPlaybackMask, qint64* outJumpTime, bool useDelegate = true) = 0;
     virtual bool isJumpProcessing() const = 0;
 
-    void setRealtimeSpeed(float value) { m_realTimeSpeed = value; }
+    void setRealtimeSpeed(float value);
 
 protected:
     void resetRealtimeDelay();
@@ -140,11 +142,11 @@ protected:
 
 private:
     std::chrono::milliseconds getDelay(int64_t timestamp);
+
 private:
-    // For realtime delay.
-    std::optional<float> m_realTimeSpeed{};
+    std::atomic<float> m_realTimeSpeed{0};
     nx::utils::ElapsedTimer m_timer; //< Timer for realtime playback delay.
-    int64_t m_sendTimeBaseUs = -1;
+    std::atomic<int64_t> m_sendTimeBaseUs{-1};
 
     bool m_enabled = true;
     std::vector<std::shared_ptr<AbstractMediaDataFilter>> m_filters;

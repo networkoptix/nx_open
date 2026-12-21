@@ -24,12 +24,11 @@ Receiver::~Receiver()
     NX_ASSERT(!m_reader->isStarted());
 }
 
-bool Receiver::start(Ice* ice, Dtls* dtls)
+bool Receiver::start(Ice& ice, const Dtls& dtls)
 {
-    NX_ASSERT(ice);
-    m_ice = ice;
+    m_ice = &ice;
 
-    m_session->demuxer()->setSrtpEncryptionData(dtls->encryptionData());
+    m_session->demuxer()->setSrtpEncryptionData(dtls.encryptionData());
     m_reader->onKeyframeNeeded(
         [this]()
         {

@@ -417,9 +417,15 @@ bool DataChannel::handleRead()
         socklen_t infoLen = sizeof(info);
         unsigned int infoType = 0;
         int flags = 0;
-        ssize_t len = usrsctp_recvv(m_sctpSocket, m_receiveBuffer.data(), kSctpMaxMessageSize,
-            /*from*/ nullptr, &fromLen, &info, &infoLen, &infoType, &flags);
-        NX_CRITICAL(len < kSctpMaxMessageSize);
+        ssize_t len = usrsctp_recvv(m_sctpSocket,
+            m_receiveBuffer.data(),
+            kSctpMaxMessageSize,
+            /*from*/ nullptr,
+            &fromLen,
+            &info,
+            &infoLen,
+            &infoType,
+            &flags);
 
         const auto savedErrno = errno;
 
@@ -451,7 +457,22 @@ bool DataChannel::handleRead()
         }
         else
         {
-            // SCTP message.
+            // SCTP message. The peer may ignore the advertised max-message-size: such a message is
+            // dropped rather than buffered without a bound.
+            if (!m_discardingMessage
+                && m_lastMessage.size() + (size_t) len > (size_t) kSctpMaxMessageSize)
+            {
+                NX_DEBUG(this, "Drop SCTP message larger than %1 bytes", kSctpMaxMessageSize);
+                m_discardingMessage = true;
+                m_lastMessage.clear();
+            }
+            if (m_discardingMessage)
+            {
+                if (flags & MSG_EOR)
+                    m_discardingMessage = false;
+                continue;
+            }
+
             m_lastMessage.insert(m_lastMessage.size(), (char*) m_receiveBuffer.data(), len);
             if (flags & MSG_EOR)
             {
@@ -497,9 +518,6 @@ bool DataChannel::handleWrite()
         case Message::Type::reset:
             m_outputQueue.pop();
             return sendStreamReset(streamId);
-        default:
-            NX_CRITICAL(false);
-            break;
     }
 
     // Always use default reliability parameters: looks like all dataChannel implementations

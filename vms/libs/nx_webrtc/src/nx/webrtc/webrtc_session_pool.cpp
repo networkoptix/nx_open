@@ -122,9 +122,11 @@ std::shared_ptr<Session> SessionPool::createInternal(createDataProviderFactory p
     {
         NX_MUTEX_LOCKER lk(&m_mutex);
         const auto sessionIter = m_sessionById.find(localUfrag);
-        if (!NX_ASSERT(sessionIter != m_sessionById.end() && !sessionIter->second,
-            "Session ufrag should be taken before by takeUfrag() of emitUfrag()"))
+        // The ufrag is taken by takeUfrag() or emitUfrag(), but stop() may have cleared the pool
+        // since then, and takeUfrag() of another request may have taken the same ufrag again.
+        if (sessionIter == m_sessionById.end() || sessionIter->second)
         {
+            NX_DEBUG(this, "Session %1 is not created: the pool has been stopped", localUfrag);
             return nullptr;
         }
 

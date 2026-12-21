@@ -59,7 +59,6 @@ private:
         Allocate,
         CreatePermission,
         Indication,
-        Unknown
     };
     enum AuthorizationType
     {
