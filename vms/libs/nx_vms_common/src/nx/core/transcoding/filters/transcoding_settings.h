@@ -2,10 +2,10 @@
 
 #pragma once
 
+#include <QtCore/QList>
 #include <QtCore/QRectF>
 #include <QtCore/QSharedPointer>
 #include <QtCore/QTimeZone>
-#include <QtCore/QList>
 #include <QtGui/QColor>
 #include <QtGui/QImage>
 
@@ -67,7 +67,7 @@ struct Settings
 
     // Zoom window region, requires transcoding if not empty.
     QRectF zoomWindow;
-    bool zoomWindowAlignSize = true; //< Align result size to power of 2.
+    bool zoomWindowAlignSize = true; //< Crop on even edges.
 
     // Item dewarping, requires transcoding if enabled.
     nx::vms::api::dewarping::ViewData dewarping;

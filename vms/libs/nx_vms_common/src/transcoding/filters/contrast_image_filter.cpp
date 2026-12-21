@@ -18,15 +18,6 @@ bool QnContrastImageFilter::isFormatSupported(CLVideoDecoderOutput* frame) const
     return frame->data[1]; //< if several video planes are present, format is supported
 }
 
-#if defined(NX_SSE2_SUPPORTED)
-    static const __m128i sse_0000_intrs =
-        _mm_setr_epi32(0x00000000, 0x00000000, 0x00000000, 0x00000000);
-#elif defined(__arm__) && defined(__ARM_NEON)
-    // TODO: ARM.
-#else
-    // TODO: C fallback routine.
-#endif
-
 CLVideoDecoderOutputPtr QnContrastImageFilter::updateImage(const CLVideoDecoderOutputPtr& srcFrame)
 {
     const CLVideoDecoderOutputPtr& frame = srcFrame;
@@ -48,83 +39,37 @@ CLVideoDecoderOutputPtr QnContrastImageFilter::updateImage(const CLVideoDecoderO
         m_lastGamma = m_gamma.gamma;
     }
 
-    int left = 0;
-    int right = frame->width;
-    int top = 0;
-    int bottom = frame->height;
-
-    int xSteps = (right - left) / 16;
-
     #if defined(NX_SSE2_SUPPORTED)
-        quint16 aCoeff = quint16(m_gamma.aCoeff * 256.0f + 0.5);
-        __m128i  aFactorIntr  = _mm_setr_epi16(aCoeff, aCoeff, aCoeff, aCoeff, aCoeff, aCoeff, aCoeff, aCoeff);
+    const quint16 aCoeff = quint16(m_gamma.aCoeff * 256.0f + 0.5);
+    const __m128i aFactor = _mm_set1_epi16(aCoeff);
+    const quint8 bCoeff = quint8(qAbs(m_gamma.bCoeff) * 256.0 + 0.5);
+    const __m128i bFactor = _mm_set1_epi8(bCoeff);
 
-        quint8 bCoeff = quint8(qAbs(m_gamma.bCoeff) * 256.0 + 0.5);
-        __m128i  bFactorIntr  = _mm_setr_epi8(bCoeff, bCoeff, bCoeff, bCoeff, bCoeff, bCoeff, bCoeff, bCoeff,
-                                              bCoeff, bCoeff, bCoeff, bCoeff, bCoeff, bCoeff, bCoeff, bCoeff);
+    // A cropped frame references the source planes, so a line may start at any address and
+    // end in the middle of a vector.
+    for (int y = 0; y < frame->height; ++y)
+    {
+        quint8* const line = frame->data[0] + y * frame->linesize[0];
+        quint8* const lineEnd = line + frame->width;
+        quint8* pixel = line;
+        for (; lineEnd - pixel >= 16; pixel += 16)
+        {
+            const __m128i v = _mm_subs_epu8(_mm_loadu_si128((const __m128i*) pixel), bFactor);
+            _mm_storeu_si128((__m128i*) pixel,
+                _mm_packus_epi16(
+                    _mm_mulhi_epu16(_mm_unpacklo_epi8(_mm_setzero_si128(), v), aFactor),
+                    _mm_mulhi_epu16(_mm_unpackhi_epi8(_mm_setzero_si128(), v), aFactor)));
+        }
+        // The same arithmetic, the signed saturation of _mm_packus_epi16() included.
+        for (; pixel < lineEnd; ++pixel)
+            *pixel = qBound(0, int(qint16((qMax(*pixel - bCoeff, 0) * aCoeff) >> 8)), 255);
 
-        __m128i *srcY =    (__m128i*)  (frame->data[0] + top * frame->linesize[0] + left);
-        __m128i *srcYEnd = (__m128i*)  (frame->data[0] + bottom * frame->linesize[0] + left);
-        int strideCoeff = frame->linesize[0]/16 - xSteps;
         if (m_gamma.gamma != 1.0)
         {
-            while (srcY < srcYEnd)
-            {
-                for (int x = xSteps; x > 0; --x)
-                {
-                    __m128i y = _mm_subs_epu8(*srcY, bFactorIntr);
-                    __m128i y0 = _mm_unpacklo_epi8(sse_0000_intrs, y);
-                    __m128i y1 = _mm_unpackhi_epi8(sse_0000_intrs, y);
-
-                    typedef union
-                    {
-                        __m128i v;
-                        uint32_t a[4];
-                        uint8_t b[16];
-                    } U32;
-                    U32 tmp;
-
-                    tmp.v = _mm_packus_epi16(_mm_mulhi_epu16(y0, aFactorIntr), _mm_mulhi_epu16(y1, aFactorIntr));
-
-                    tmp.a[0] = m_gammaCorrection[(quint8)tmp.a[0]] +
-                                     (m_gammaCorrection[(quint8)(tmp.a[0]>>8)] << 8)+
-                                     (m_gammaCorrection[(quint8)(tmp.a[0]>>16)] << 16)+
-                                     (m_gammaCorrection[(quint8)(tmp.a[0]>>24)] << 24);
-
-                    tmp.a[1] = (quint32) m_gammaCorrection[tmp.b[4]] +
-                        (m_gammaCorrection[tmp.b[5]] << 8) +
-                        (m_gammaCorrection[tmp.b[6]] << 16) +
-                        (m_gammaCorrection[tmp.b[7]] << 24);
-
-                    tmp.a[2] = (quint32) m_gammaCorrection[tmp.b[8]] +
-                        (m_gammaCorrection[tmp.b[9]] << 8) +
-                        (m_gammaCorrection[tmp.b[10]] << 16) +
-                        (m_gammaCorrection[tmp.b[11]] << 24);
-
-                    tmp.a[3] = (quint32) m_gammaCorrection[tmp.b[12]] +
-                        (m_gammaCorrection[tmp.b[13]] << 8) +
-                        (m_gammaCorrection[tmp.b[14]] << 16) +
-                        (m_gammaCorrection[tmp.b[15]] << 24);
-
-                    *srcY++ = tmp.v;
-                }
-                srcY += strideCoeff;
-            }
+            for (pixel = line; pixel < lineEnd; ++pixel)
+                *pixel = m_gammaCorrection[*pixel];
         }
-        else {
-            while (srcY < srcYEnd)
-            {
-                for (int x = xSteps; x > 0; --x)
-                {
-                    __m128i y = _mm_subs_epu8(*srcY, bFactorIntr);
-                    __m128i y0 = _mm_unpacklo_epi8(sse_0000_intrs, y);
-                    __m128i y1 = _mm_unpackhi_epi8(sse_0000_intrs, y);
-
-                    *srcY++ = _mm_packus_epi16(_mm_mulhi_epu16(y0, aFactorIntr), _mm_mulhi_epu16(y1, aFactorIntr));
-                }
-                srcY += strideCoeff;
-            }
-        }
+    }
     #elif defined(__arm__) && defined(__ARM_NEON)
         // TODO: ARM.
     #else

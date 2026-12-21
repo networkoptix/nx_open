@@ -208,13 +208,13 @@ bool useMultiThreadEncode(AVCodecID codec, QSize resolution)
 
 QRect roundRect(const QRect& srcRect)
 {
-    int left = qPower2Floor((unsigned) srcRect.left(), CL_MEDIA_ALIGNMENT);
-    int top = qPower2Floor((unsigned) srcRect.top(), 2);
-
-    int width = qPower2Ceil((unsigned) srcRect.width(), 16);
-    int height = qPower2Ceil((unsigned) srcRect.height(), 2);
-
-    return QRect(left, top, width, height);
+    // Even edges for the chroma planes, enclosing the requested area.
+    const int left = srcRect.left() & ~1;
+    const int top = srcRect.top() & ~1;
+    return QRect(left,
+        top,
+        ((srcRect.left() + srcRect.width() + 1) & ~1) - left,
+        ((srcRect.top() + srcRect.height() + 1) & ~1) - top);
 }
 
 QSize roundSize(const QSize& size)

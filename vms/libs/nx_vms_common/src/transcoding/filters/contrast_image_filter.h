@@ -7,7 +7,7 @@
 
 #include "abstract_image_filter.h"
 
-class QnContrastImageFilter: public QnAbstractImageFilter
+class NX_VMS_COMMON_API QnContrastImageFilter: public QnAbstractImageFilter
 {
 public:
     QnContrastImageFilter(const nx::vms::api::ImageCorrectionData& params);
