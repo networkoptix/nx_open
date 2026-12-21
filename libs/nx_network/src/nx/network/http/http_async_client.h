@@ -454,6 +454,7 @@ private:
     bool m_authorizationTried = false;
     bool m_proxyAuthorizationTried = false;
     bool m_ha1RecalcTried = false;
+    bool m_cachedAuthorizationSent = false;
     int m_totalRequestsSentViaCurrentConnection = 0;
     int m_totalRequestsSent = 0;
     int m_totalRequestsScheduled = 0;
