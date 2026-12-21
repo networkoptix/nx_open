@@ -298,6 +298,37 @@ TEST(Json, ReflectStripDefault)
     ASSERT_EQ(nx::reflect::json_detail::getStringRepresentation(
             nx::json::serialized(list, /*stripDefault*/ true)),
         "[{\"parameters\":{\"parameter1\":{\"key\":\"value\"},\"parameter2\":{\"key\":\"value\"}}}]");
+
+    // Empty objects/arrays interspersed with non-empty values must not leave orphaned keys on the
+    // RapidJSON value stack.
+    list.front().parameters.emplace(QString{"aEmpty"}, QJsonObject{});
+    list.front().parameters.emplace(QString{"flavor"}, QJsonObject{});
+    list.front().parameters.emplace(QString{"guidConflictDetected"}, 5);
+    list.front().parameters.emplace(QString{"mEmptyArray"}, QJsonArray{});
+    list.front().parameters.emplace(
+        QString{"nvrPoePortPoweringModes"}, QJsonObject{{"id", true}, {"key", QJsonObject{}}});
+    list.front().parameters.emplace(
+        QString{"oMixedArray"}, QJsonArray{QJsonObject{}, QJsonObject{{"x", 1}}, QJsonArray{}});
+    list.front().parameters.emplace(QString{"zEmptyObject"}, QJsonObject{});
+    list.front().parameters.emplace(
+        QString{"zNestedEmpty"}, QJsonObject{{"a", QJsonObject{{"b", QJsonArray{}}}}});
+    ASSERT_EQ(nx::reflect::json_detail::getStringRepresentation(
+                  nx::json::serialized(list, /*stripDefault*/ true)),
+        "[{\"parameters\":{"
+        "\"guidConflictDetected\":5,"
+        "\"nvrPoePortPoweringModes\":{\"id\":true},"
+        "\"oMixedArray\":[{\"x\":1}],"
+        "\"parameter1\":{\"key\":\"value\"},"
+        "\"parameter2\":{\"key\":\"value\"}}}]");
+
+    // Empty-string object keys must still be serialized as objects, not arrays.
+    const std::map<QString, QJsonValue> emptyKey{
+        {QString{""}, 1},
+        {QString{"nested"}, QJsonObject{{"", 2}, {"empty", QJsonObject{}}}},
+    };
+    ASSERT_EQ(nx::reflect::json_detail::getStringRepresentation(
+                  nx::json::serialized(emptyKey, /*stripDefault*/ true)),
+        "{\"\":1,\"nested\":{\"\":2}}");
 }
 
 struct MockWithDouble

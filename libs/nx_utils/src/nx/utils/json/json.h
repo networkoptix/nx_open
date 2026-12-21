@@ -86,21 +86,9 @@ public:
 private:
     struct Structured //< Array or object.
     {
-        std::string firstAttributeWritten; //< Empty for arrays.
+        bool isObject = false;
+        std::string pendingAttribute; //< Written only once its value is, so empty ones vanish.
         int writtenCount = 0;
-
-        void start(Composer* composer) const
-        {
-            if (firstAttributeWritten.empty())
-            {
-                composer->Composer::startArray();
-            }
-            else
-            {
-                composer->Composer::startObject();
-                composer->Composer::writeAttributeName(firstAttributeWritten);
-            }
-        }
     };
 
 private:
