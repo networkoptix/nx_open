@@ -74,6 +74,11 @@ void RtspRestreamer::setUserAgent(const QString& value)
     m_reader.setUserAgent(value);
 }
 
+void RtspRestreamer::setUnencryptedMediaPolicy(QnRtspClient::UnencryptedMediaPolicy value)
+{
+    m_reader.rtspClient().setUnencryptedMediaPolicy(value);
+}
+
 const std::string& RtspRestreamer::cloudAddressTemplate()
 {
     // {server_id}.{system_id}.relay.cloud.host

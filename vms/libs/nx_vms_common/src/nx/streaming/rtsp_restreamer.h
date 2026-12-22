@@ -47,6 +47,7 @@ public:
     void setRole(Qn::ConnectionRole role);
     nx::Url getCurrentStreamUrl() const;
     void setUserAgent(const QString& value);
+    void setUnencryptedMediaPolicy(QnRtspClient::UnencryptedMediaPolicy value);
 
     static bool probeStream(
         const char* address,
