@@ -43,6 +43,6 @@ ToolTip
         target: control.toolBar
         enabled: control.available
 
-        function onToolBarClicked() { control.open() }
+        function onClicked() { control.open() }
     }
 }

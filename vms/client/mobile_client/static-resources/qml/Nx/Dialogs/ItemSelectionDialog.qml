@@ -11,10 +11,9 @@ DialogBase
 
     property string title: ""
     property string currentItem: ""
-    property int currentIndex: -1
     property alias model: repeater.model
 
-    signal itemActivated()
+    signal itemActivated(string value)
 
     Column
     {
@@ -33,7 +32,6 @@ DialogBase
             {
                 id: dialogItem
 
-                readonly property int row: index
                 readonly property string value: model.display || modelData
 
                 active: value == currentItem
@@ -41,9 +39,7 @@ DialogBase
 
                 onClicked:
                 {
-                    itemSelectionDialog.currentItem = value
-                    itemSelectionDialog.currentIndex = row
-                    itemSelectionDialog.itemActivated()
+                    itemSelectionDialog.itemActivated(value)
                     itemSelectionDialog.close()
                 }
             }

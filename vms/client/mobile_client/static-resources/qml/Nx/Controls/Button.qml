@@ -84,9 +84,6 @@ AbstractButton
             if (!control.enabled)
                 return control.color
 
-            if (control.highlighted)
-                return Qt.lighter(control.color)
-
             if (control.hovered)
                 return control.hoveredColor
 

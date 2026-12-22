@@ -5,6 +5,7 @@
 #include <QtCore/QSettings>
 #include <QtGui/QFont>
 #include <QtGui/QGuiApplication>
+#include <QtGui/QStyleHints>
 #include <QtQml/QQmlComponent>
 #include <QtQml/QQmlContext>
 #include <QtQml/QQmlEngine>
@@ -85,6 +86,9 @@ void QmlTestSetup::applicationAvailable()
 
     core::FontLoader::loadFonts(":/fonts");
     QGuiApplication::setFont(QFont("Roboto"));
+
+    // Keep the tests of a long press from waiting for the default interval.
+    QGuiApplication::styleHints()->setMousePressAndHoldInterval(50);
 }
 
 void QmlTestSetup::qmlEngineAvailable(QQmlEngine* engine)

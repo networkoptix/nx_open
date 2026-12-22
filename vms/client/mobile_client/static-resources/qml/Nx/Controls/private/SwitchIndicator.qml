@@ -6,6 +6,8 @@ import Nx.Controls 1.0
 
 Item
 {
+    id: switchIndicator
+
     property int checkState: Qt.Unchecked
     property color uncheckedColor: ColorTheme.colors.dark13
     property color uncheckedIndicatorColor: ColorTheme.colors.dark17
@@ -127,13 +129,15 @@ Item
 
             CircleBusyIndicator
             {
+                id: preloader
+
                 x: 2
                 y: 2
                 width: parent.width - 2 * x
                 height: parent.height - 2 * y
                 lineWidth: 1
                 color: preloaderColor
-                visible: control.enabled && checkState == Qt.PartiallyChecked
+                visible: switchIndicator.enabled && checkState == Qt.PartiallyChecked
             }
         }
     }

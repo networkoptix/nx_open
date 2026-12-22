@@ -23,22 +23,64 @@ ControlTestCase
 
     spiedSignals: ["accepted", "changed"]
 
-    // SystemHostsModel stays empty in the unit tests mode, so the hosts are given by another C++
-    // model, which has no `count` property either.
-    LinearizationListModel
-    {
-        id: hostsModel
-
-        sourceModel: ListModel
-        {
-            id: hosts
-        }
-    }
-
     function init()
     {
         hosts.clear()
+        users.clear()
         initBase()
+    }
+
+    /** The dialogs of the editor: each one chooses the text of its field. */
+    function dialogs()
+    {
+        return [
+            {
+                tag: "host",
+                rows: hosts,
+                modelProperty: "hostsModel",
+                model: hostsModel,
+                buttonId: "chooseHostButton",
+                dialogId: "hostSelectionDialog",
+                property: "address",
+                values: ["first.example.com", "second.example.com"]
+            },
+            {
+                tag: "user",
+                rows: users,
+                modelProperty: "authDataModel",
+                model: users,
+                buttonId: "chooseUserButton",
+                dialogId: "userSelectionDialog",
+                property: "login",
+                values: ["first", "second"]
+            }
+        ]
+    }
+
+    function fillModel(data)
+    {
+        for (const value of data.values)
+            data.rows.append({display: value})
+
+        control[data.modelProperty] = data.model
+    }
+
+    function openDialog(data)
+    {
+        mouseClick(findById(data.buttonId))
+
+        const dialog = findById(data.dialogId)
+        tryCompare(dialog, "opened", true)
+        return dialog
+    }
+
+    function chooseInDialog(data, row)
+    {
+        const dialog = openDialog(data)
+        const item = findById("repeater", dialog).itemAt(row)
+        verify(item, "Dialog item exists")
+        mouseClick(item)
+        tryCompare(dialog, "visible", false)
     }
 
     function test_chooseHostButtonIsShownForSeveralHosts()
@@ -59,22 +101,52 @@ ControlTestCase
         compare(button.visible, false)
     }
 
-    function test_hostIsChosenInDialog()
+    function test_itemIsChosenInDialog_data()
     {
-        hosts.append({display: "first.example.com"})
-        hosts.append({display: "second.example.com"})
-        control.hostsModel = hostsModel
+        return dialogs()
+    }
 
-        mouseClick(findById("chooseHostButton"))
+    function test_itemIsChosenInDialog(data)
+    {
+        fillModel(data)
 
-        const dialog = findById("hostSelectionDialog")
-        tryCompare(dialog, "opened", true)
+        chooseInDialog(data, 1)
+        compare(control[data.property], data.values[1])
+    }
 
-        const item = findById("repeater", dialog).itemAt(1)
-        verify(item, "Dialog item exists")
-        mouseClick(item)
-        compare(control.address, "second.example.com")
-        tryCompare(dialog, "visible", false)
+    function test_itemIsChosenAgainAfterEdit_data()
+    {
+        return dialogs()
+    }
+
+    function test_itemIsChosenAgainAfterEdit(data)
+    {
+        fillModel(data)
+        chooseInDialog(data, 0)
+        compare(control[data.property], data.values[0])
+
+        // The field is edited by hand, and then the same item is chosen once more.
+        control[data.property] = "typed by hand"
+        chooseInDialog(data, 0)
+        compare(control[data.property], data.values[0])
+    }
+
+    function test_dialogMarksTextOfField_data()
+    {
+        return dialogs()
+    }
+
+    function test_dialogMarksTextOfField(data)
+    {
+        fillModel(data)
+        chooseInDialog(data, 0)
+
+        // The dialog marks the text typed into the field, not the item chosen in it before.
+        control[data.property] = data.values[1]
+
+        const repeater = findById("repeater", openDialog(data))
+        compare(repeater.itemAt(0).active, false)
+        compare(repeater.itemAt(1).active, true)
     }
 
     function test_changed_data()
@@ -191,5 +263,25 @@ ControlTestCase
             component, testCase, {passwordErrorText: "Wrong password"})
         verify(!!editor, "Component exists")
         compare(editor.displayPasswordError, true)
+    }
+
+    // SystemHostsModel stays empty in the unit tests mode, so the hosts are given by another C++
+    // model, which has no `count` property either.
+    LinearizationListModel
+    {
+        id: hostsModel
+
+        sourceModel: ListModel
+        {
+            id: hosts
+        }
+    }
+
+    // AuthenticationDataModel cannot be filled from QML either.
+    ListModel
+    {
+        id: users
+
+        readonly property bool hasSavedCredentials: false
     }
 }

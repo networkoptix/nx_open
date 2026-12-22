@@ -31,6 +31,13 @@ Control
 
     readonly property alias down: d.down
 
+    /**
+     * Whether the button has an icon to show, loaded or not. The icon has no change signal, so a
+     * binding on `icon.source` is evaluated only once, while the label has an image item exactly
+     * when its icon has a source.
+     */
+    readonly property bool hasIcon: iconLabel.children.length > 0
+
     signal pressed()
     signal released()
     signal pressAndHold()
@@ -83,12 +90,12 @@ Control
         {
             id: iconImage
 
-            visible: source
+            visible: !!source.toString()
             anchors.centerIn: parent
             opacity: control.enabled && control.enabledMask ? 1.0 : 0.3
             width: iconLabel.implicitWidth
             height: iconLabel.implicitHeight
-            sourceSize: `${source}`.startsWith("data:") ? undefined : Qt.size(width, width)
+            sourceSize: `${source}`.startsWith("data:") ? undefined : Qt.size(width, height)
         }
 
         Indicator
@@ -117,10 +124,10 @@ Control
 
         function mouseOutsideButton(mouse)
         {
-            const w = control.compact ? width : control.width
-            const h = control.compact ? height : control.height
-            return mouse.x < 0 || mouse.y < 0
-                || mouse.x >= w || mouse.y >= h
+            // A compact button is smaller than its touch area.
+            return control.compact
+                ? !contains(Qt.point(mouse.x, mouse.y))
+                : !control.contains(mapToItem(control, mouse.x, mouse.y))
         }
 
         onPressed: (mouse) =>
@@ -133,7 +140,6 @@ Control
 
         onReleased: (mouse) =>
         {
-            d.pressedAndHeld = false
             d.down = false
             if (mouseOutsideButton(mouse))
             {
@@ -146,21 +152,18 @@ Control
             }
         }
 
-        onPressAndHold: (mouse) =>
-        {
-            control.pressAndHold()
-            d.pressedAndHeld = true
-        }
+        onPressAndHold: (mouse) => control.pressAndHold()
 
         onCanceled: () =>
         {
-            d.pressedAndHeld = false
             d.down = false
             control.canceled()
         }
 
         Rectangle
         {
+            id: backgroundRectangle
+
             anchors.fill: parent
             radius: Math.min(width, height) / 2
             visible: !control.down
@@ -171,6 +174,8 @@ Control
 
         Rectangle
         {
+            id: checkedRectangle
+
             anchors.centerIn: parent
             width: parent.width - control.checkedPadding * 2
             height: parent.height - control.checkedPadding * 2
@@ -193,7 +198,6 @@ Control
     {
         id: d
 
-        property bool pressedAndHeld: false
         property bool down: false
 
         readonly property int minTouchSize: 40

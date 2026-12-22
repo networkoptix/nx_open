@@ -30,6 +30,7 @@ QtObject
 
     signal backHandlerCalled()
 
+    /** Only reports the call, for SignalSpy. */
     function backHandler()
     {
         backHandlerCalled()

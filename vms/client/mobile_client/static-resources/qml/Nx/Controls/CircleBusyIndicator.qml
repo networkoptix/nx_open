@@ -29,7 +29,7 @@ BusyIndicator
 
     onVisibleChanged:
     {
-        if (progress >= 0)
+        if (!visible || !running || progress >= 0)
             return
 
         // Reset arc animation
@@ -40,6 +40,7 @@ BusyIndicator
     contentItem: Item
     {
         anchors.fill: parent
+        visible: control.running
 
         Canvas
         {
@@ -98,7 +99,7 @@ BusyIndicator
                 duration: canvas.animationDuration * 3
                 from: -90
                 to: 270
-                running: control.visible && progress < 0
+                running: control.running && control.visible && progress < 0
                 loops: Animation.Infinite
             }
 
@@ -106,7 +107,7 @@ BusyIndicator
             {
                 id: arcAnimation
 
-                running: control.visible && progress < 0
+                running: control.running && control.visible && progress < 0
                 loops: Animation.Infinite
 
                 ParallelAnimation

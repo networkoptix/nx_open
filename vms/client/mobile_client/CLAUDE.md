@@ -48,7 +48,7 @@ All paths relative to `static-resources/qml/Nx/`. Private subcomponents under `S
 - Too-small window notice (Unsupported layout mode hides the screens, they keep the last supported layout and interrupt the video) -> `Ui/UiContainer.qml`
 - Side panel -> `Items/Panel.qml`
 - Top bar -> `Controls/ToolBar.qml`
-- Bottom navigation -> `Controls/ScreenNavigationBar.qml`
+- Bottom navigation -> `Mobile/Ui/ScreenNavigationBar.qml`
 - Snackbar -> `Controls/SnackBar.qml`
 
 ### Sessions Screen -- `Screens/SessionsScreen.qml`
@@ -114,7 +114,7 @@ Subpages under `private/SettingsScreen/`: InterfaceSettingsPage, PerformanceSett
 ### Non-obvious shared controls
 
 - Sheet (bottom/right) -> `Mobile/Controls/AdaptiveSheet.qml`
-- Spinner -> `Controls/ActivityPreloader.qml`, `Controls/CircleBusyIndicator.qml`
+- Spinner -> `Controls/CircleBusyIndicator.qml`
 - Skeleton loader -> `Items/Skeleton.qml`
 - Popup -> `Mobile/Popups/PopupBase.qml`, `Mobile/Popups/StandardPopup.qml`
 

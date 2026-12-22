@@ -471,15 +471,8 @@ BaseSettingsPage
         id: logLevelDialog
         title: qsTr("Log Level")
         currentItem: helper.logLevel
-        onCurrentItemChanged: helper.logLevel = currentItem
-        model: [
-            "NONE",
-            "ALWAYS",
-            "ERROR",
-            "WARNING",
-            "INFO",
-            "DEBUG1",
-            "DEBUG2"]
+        model: helper.logLevels
+        onItemActivated: (value) => helper.logLevel = value
     }
 
     NxObject

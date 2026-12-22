@@ -45,6 +45,10 @@ function. `tst_CloudUserProfileWatcherMock.qml` compares its members with the
 Note: Settings are shared by all test files and some persist between runs, so a test restores the
 ones it changes in `cleanup()`.
 
+Note: A long press takes 50 ms (`QmlTestSetup` sets `mousePressAndHoldInterval`), so a press which
+is held while the test waits becomes a long press. A test of a long press waits for its effect
+(`tryCompare`, `tryVerify`) and never for a time.
+
 Note: A component with a C++ object which takes the window context from QML (a class derived
 from `WindowContextAware`) cannot be tested: the object gets the mock instead of the
 `WindowContext`, so its creation fails an `NX_ASSERT` or crashes. The `InteractiveItem` attached

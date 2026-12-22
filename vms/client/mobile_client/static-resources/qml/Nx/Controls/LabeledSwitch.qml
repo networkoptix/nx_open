@@ -173,6 +173,8 @@ Control
 
                     Rectangle
                     {
+                        id: separator
+
                         width: 1
                         height: 24
                         visible: control.showCustomArea
@@ -210,5 +212,9 @@ Control
         readonly property int kContentWithExtraTextHeight: 68
     }
 
-    onCustomAreaChanged: customArea.parent = customAreaHolder
+    onCustomAreaChanged:
+    {
+        if (customArea)
+            customArea.parent = customAreaHolder
+    }
 }

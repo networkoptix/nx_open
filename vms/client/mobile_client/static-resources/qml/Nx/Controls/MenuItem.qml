@@ -52,10 +52,12 @@ MenuItem
 
         MaterialEffect
         {
+            id: materialEffect
+
             anchors.fill: parent
             mouseArea: control
             highlightColor:
-                control.active ? ColorTheme.colors.brand_core : ColorTheme.colors.dark11
+                control.checked ? ColorTheme.colors.brand_core : ColorTheme.colors.dark11
         }
     }
 

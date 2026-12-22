@@ -193,7 +193,7 @@ Pane
         id: hostSelectionDialog
         title: qsTr("Hosts")
         currentItem: address
-        onCurrentItemChanged: addressField.text = currentItem
+        onItemActivated: (value) => addressField.text = value
     }
 
     ItemSelectionDialog
@@ -201,7 +201,7 @@ Pane
         id: userSelectionDialog
         title: qsTr("Users")
         currentItem: login
-        onItemActivated: loginField.text = currentItem
+        onItemActivated: (value) => loginField.text = value
     }
 
     ModelDataAccessor

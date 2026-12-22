@@ -13,7 +13,8 @@ CheckBox
 
     font.pixelSize: 16
     spacing: 16
-    implicitWidth: leftPadding + rightPadding + contentItem.implicitWidth + indicator.width
+    implicitWidth: leftPadding + indicator.width
+        + (text ? spacing + contentItem.implicitWidth : 0) + rightPadding
 
     contentItem: Text
     {

@@ -17,6 +17,8 @@ BusyIndicator
 
     Repeater
     {
+        id: repeater
+
         model: 3
         delegate: circle
     }
@@ -40,6 +42,8 @@ BusyIndicator
 
             SequentialAnimation
             {
+                id: animation
+
                 running: control.running
 
                 PauseAnimation

@@ -19,7 +19,6 @@ QuickControls.Page
     property bool titleUnderlineVisible: false
 
     property alias leftButtonIcon: toolBar.leftButtonIcon
-    property alias leftButtonImageSource: toolBar.leftButtonImageSource
     property alias leftButtonEnabled: toolBar.leftButtonEnabled
     property alias titleControls: toolBar.controls
     property alias warningText: warningPanel.text
@@ -34,7 +33,6 @@ QuickControls.Page
     property alias rightControl: toolBar.rightControl
 
     signal leftButtonClicked()
-    signal headerClicked()
 
     clip: true
 
@@ -60,7 +58,6 @@ QuickControls.Page
                 implicitHeight: StyleHints.headerHeight
 
                 onLeftButtonClicked: control.leftButtonClicked()
-                onClicked: control.headerClicked()
             }
 
             WarningPanel
@@ -72,6 +69,8 @@ QuickControls.Page
 
         Rectangle
         {
+            id: headerLine
+
             anchors.bottom: parent.bottom
 
             height: 1

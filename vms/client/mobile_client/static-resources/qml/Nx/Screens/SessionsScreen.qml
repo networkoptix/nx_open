@@ -147,7 +147,6 @@ AdaptiveScreen
         icon.source: "image://skin/32x32/Outline/avatar.svg"
         icon.width: 32
         icon.height: 32
-        onClicked: searchToolBar.open()
     }
 
     titleUnderlineVisible: breadcrumb.canBeShown
@@ -529,7 +528,7 @@ AdaptiveScreen
                 {
                     target: sessionsScreen.toolBar
 
-                    function onToolBarClicked()
+                    function onClicked()
                     {
                         if (breadcrumb.canBeShown)
                             breadcrumb.visible = !breadcrumb.visible

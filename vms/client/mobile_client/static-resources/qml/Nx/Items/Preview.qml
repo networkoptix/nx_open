@@ -15,6 +15,8 @@ import Nx.Ui
 
 import nx.vms.client.core
 
+import "private/Preview"
+
 Rectangle
 {
     id: root

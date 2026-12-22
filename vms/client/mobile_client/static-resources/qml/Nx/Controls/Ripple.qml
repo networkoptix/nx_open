@@ -10,10 +10,11 @@ Item
     property real centerY: 0
     property real size: 48
     property alias color: circle.color
-    property bool deleteWhenFinished: true
 
     property int fadeInDuration: 200
     property int fadeOutDuration: 300
+
+    /** The time for which the ripple of a splash grows. */
     property int scaleDuration: fadeInDuration + fadeOutDuration
 
     width: size
@@ -37,7 +38,6 @@ Item
             running: false
             from: 8
             to: size
-            duration: scaleDuration
             easing.type: Easing.InOutQuad
         }
 
@@ -49,6 +49,12 @@ Item
             to: 1.0
             duration: fadeInDuration
             easing.type: Easing.InOutQuad
+
+            onStopped:
+            {
+                if (d.splashing)
+                    ripple.fadeOut()
+            }
         }
 
         NumberAnimation on opacity
@@ -64,6 +70,14 @@ Item
         }
     }
 
+    QtObject
+    {
+        id: d
+
+        // A splash fades out by itself as soon as it has faded in.
+        property bool splashing: false
+    }
+
     function splash(x, y)
     {
         if (x != undefined && y != undefined)
@@ -75,13 +89,15 @@ Item
         circle.opacity = 0
         circle.width = 8
 
-        fadeInAnimation.stopped.connect(fadeOut)
+        d.splashing = true
+        sizeAnimation.duration = scaleDuration
         fadeInAnimation.start()
         sizeAnimation.start()
     }
 
     function fadeOut()
     {
+        d.splashing = false
         fadeInAnimation.stop()
         fadeOutAnimation.start()
     }
@@ -97,8 +113,8 @@ Item
         circle.opacity = 0
         circle.width = 8
 
-        scaleDuration = fadeInDuration
-
+        d.splashing = false
+        sizeAnimation.duration = fadeInDuration
         fadeInAnimation.start()
         sizeAnimation.start()
     }

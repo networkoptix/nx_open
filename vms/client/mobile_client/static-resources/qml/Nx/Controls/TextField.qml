@@ -36,12 +36,12 @@ TextField
     font.pixelSize: 16
     opacity: enabled ? 1.0 : 0.3
 
-    property real backgroundRightOffset: 0
-
     background: Item
     {
         Rectangle
         {
+            id: backgroundRectangle
+
             anchors.fill: parent
             color: control.backgroundColor
             radius: 8

@@ -3,3 +3,4 @@ module Nx.Mobile.Ui
 ResourceTreeDelegate 1.0 ResourceTreeDelegate.qml
 ResourceTreeItem 1.0 ResourceTreeItem.qml
 SaasPromoBanner 1.0 SaasPromoBanner.qml
+ScreenNavigationBar 1.0 ScreenNavigationBar.qml

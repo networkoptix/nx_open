@@ -16,7 +16,9 @@ Item
     property bool rounded: false
     property real radius: rounded ? width / 2 : 0
     property bool alwaysCompleteHighlightAnimation: false
-    property Ripple _currentRipple: null
+
+    /** The ripple of a long press, while the press lasts. */
+    readonly property alias currentRipple: d.currentRipple
 
     layer.enabled: radius > 0
     layer.effect: MaskEffect
@@ -31,8 +33,8 @@ Item
 
     Connections
     {
-        readonly property var mouseX: mouseArea.mouseX ?? mouseArea.pressX
-        readonly property var mouseY: mouseArea.mouseY ?? mouseArea.pressY
+        readonly property var mouseX: mouseArea?.mouseX ?? mouseArea?.pressX
+        readonly property var mouseY: mouseArea?.mouseY ?? mouseArea?.pressY
 
         target: mouseArea
         ignoreUnknownSignals: true
@@ -46,11 +48,11 @@ Item
                 return
             }
 
-            if (_currentRipple)
+            if (d.currentRipple)
             {
-                fadeOutAnimation.duration = _currentRipple.fadeOutDuration
-                _currentRipple.fadeOut()
-                _currentRipple = null
+                fadeOutAnimation.duration = d.currentRipple.fadeOutDuration
+                d.currentRipple.fadeOut()
+                d.currentRipple = null
             }
             else
             {
@@ -66,24 +68,25 @@ Item
 
         function onPressAndHold()
         {
-            _currentRipple = rippleComponent.createObject(materialEffect)
-            _currentRipple.fadeInDuration = 400
+            d.pressHasRipple = true
+            d.currentRipple = rippleComponent.createObject(materialEffect)
+            d.currentRipple.fadeInDuration = 400
 
             if (centered || mouseX == undefined || mouseY == undefined)
-                _currentRipple.fadeIn(width / 2, height / 2)
+                d.currentRipple.fadeIn(width / 2, height / 2)
             else
-                _currentRipple.fadeIn(mouseX, mouseY)
+                d.currentRipple.fadeIn(mouseX, mouseY)
         }
 
         function releaseAt(x, y)
         {
-            if (_currentRipple)
+            if (d.currentRipple)
             {
-                fadeOutAnimation.duration = _currentRipple.fadeOutDuration
-                _currentRipple.fadeOut()
-                _currentRipple = null
+                fadeOutAnimation.duration = d.currentRipple.fadeOutDuration
+                d.currentRipple.fadeOut()
+                d.currentRipple = null
             }
-            else
+            else if (!d.pressHasRipple)
             {
                 var ripple = rippleComponent.createObject(materialEffect)
                 fadeOutAnimation.duration = ripple.scaleDuration
@@ -93,11 +96,14 @@ Item
                     ripple.splash(x, y)
             }
 
+            d.pressHasRipple = false
             fadeInAnimation.complete()
             fadeOutAnimation.start()
         }
 
         function onReleased() { releaseAt(mouseX, mouseY) }
+
+        function onCanceled() { d.pressHasRipple = false }
 
         function onTapped(eventPoint, button)
         {
@@ -142,12 +148,26 @@ Item
         }
     }
 
+    QtObject
+    {
+        id: d
+
+        property Ripple currentRipple: null
+
+        // A button reports the end of a press before the release, so the ripple of a long press
+        // is already gone at the release, which would show a splash instead. The flag lasts till
+        // the release or the cancel: a button is pressed again when the pointer returns to it.
+        property bool pressHasRipple: false
+    }
+
     Component
     {
         id: rippleComponent
 
         Ripple
         {
+            id: ripple
+
             size: rippleSize
             color: rippleColor
         }

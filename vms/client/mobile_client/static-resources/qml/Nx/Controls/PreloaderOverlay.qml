@@ -31,6 +31,6 @@ Popup
     onVisibleChanged:
     {
         if (visible)
-            content.forceActiveFocus()
+            contentItem.forceActiveFocus()
     }
 }
