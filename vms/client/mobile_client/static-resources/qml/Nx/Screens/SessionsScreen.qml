@@ -13,12 +13,12 @@ import Nx.Mobile
 import Nx.Mobile.Controls
 import Nx.Models
 import Nx.Mobile.Ui.Sheets
+import Nx.Screens.Feed
 import Nx.Ui
 
 import nx.vms.client.core
 
 import "private/SessionsScreen"
-import "private/FeedScreen"
 
 AdaptiveScreen
 {
@@ -110,14 +110,21 @@ AdaptiveScreen
             return feed
         }
 
+        backButton
+        {
+            visible: feed.filterPageOpened
+
+            onClicked: feed.back()
+        }
+
         menuButton
         {
             icon.source: "image://skin/24x24/Outline/filter_list.svg?primary=%1"
                 .arg(StyleHints.foregroundColorName)
-            visible: feedStateProvider.count !== 0
+            visible: feed.canOpenFilters
             indicator.visible: feed.filtered
 
-            onClicked: feed.openFilterMenu()
+            onClicked: feed.openFilters()
         }
 
         onItemChanged:
@@ -130,6 +137,8 @@ AdaptiveScreen
         {
             if (visible)
                 Qt.callLater(() => feed.update()) //< Update after the feed is opened.
+            else
+                feed.closeFilters()
         }
     }
 
@@ -154,6 +163,19 @@ AdaptiveScreen
     customBackHandler:
         (isEscKeyPressed) =>
         {
+            // With side panels the Feed is in the right panel, not the content.
+            if (feed.filterPageOpened && (contentItem === feed || rightPanel.visible))
+            {
+                feed.back()
+                return
+            }
+
+            if (contentItem === feed)
+            {
+                sessionsScreen.contentItem = sessionsScreenContent
+                return
+            }
+
             if (rootIndex === NxGlobals.invalidModelIndex() && !searching && !isEscKeyPressed)
                 Workflow.goBack(isEscKeyPressed)
             else
@@ -226,9 +248,11 @@ AdaptiveScreen
             {
                 sessionsScreen
                 {
-                    title: "%1 - %2"
-                        .arg(feed.title)
-                        .arg(accessor.getData(linearizationListModel.sourceRoot, "display"))
+                    title: feed.filterPageOpened
+                        ? feed.title
+                        : "%1 - %2"
+                            .arg(feed.title)
+                            .arg(accessor.getData(linearizationListModel.sourceRoot, "display"))
                 }
 
                 leftButton
@@ -237,18 +261,18 @@ AdaptiveScreen
                         .arg(StyleHints.foregroundColorName)
                     icon.width: 24
                     icon.height: 24
-                    onClicked: sessionsScreen.contentItem = sessionsScreenContent
+                    onClicked: sessionsScreen.customBackHandler(/*isEscKeyPressed*/ false)
                 }
 
                 rightButton
                 {
                     icon.source: "image://skin/24x24/Outline/filter_list.svg?primary=%1"
                         .arg(StyleHints.foregroundColorName)
-                    visible: feedStateProvider.count !== 0
+                    visible: feed.canOpenFilters
 
                     indicator.visible: feed.filtered
 
-                    onClicked: feed.openFilterMenu()
+                    onClicked: feed.openFilters()
                 }
             }
         },
@@ -431,6 +455,9 @@ AdaptiveScreen
             cloudSystemIds: organizationsModel.childSystemIds(sessionsScreen.rootIndex)
         }
 
+        organizationsModel: organizationsModel
+        rootIndex: sessionsScreen.rootIndex
+
         onSelectedNotificationChanged:
         {
             if (!selectedNotification || !selectedNotification.url)
@@ -438,6 +465,23 @@ AdaptiveScreen
 
             windowContext.uriHandler.handleUrl(selectedNotification.url)
         }
+    }
+
+    // TODO: Should be right control, but tool bar does not work well with wide buttons.
+    TextButton
+    {
+        parent: LayoutController.hasSidePanels
+            ? rightPanel.availableHeaderArea
+            : sessionsScreen.toolBar
+        anchors.right: parent.right
+        anchors.rightMargin: LayoutController.hasSidePanels ? 0 : 20
+        anchors.verticalCenter: parent.verticalCenter
+
+        padding: 0
+        visible: !!action
+        action: LayoutController.hasSidePanels
+            ? rightPanel.item?.availableAction ?? null
+            : sessionsScreen.contentItem?.availableAction ?? null
     }
 
     NavigationPanel

@@ -21,6 +21,7 @@
 #include <nx/vms/client/mobile/window_context.h>
 
 #include "chunk_provider_mock.h"
+#include "organizations_model_mock.h"
 #include "test_utils.h"
 
 namespace nx::vms::client::mobile::test {
@@ -73,6 +74,7 @@ void QmlTestSetup::applicationAvailable()
     initializeQmlTypes();
     TestUtils::registerQmlType();
     ChunkProviderMock::registerQmlType();
+    OrganizationsModelMock::registerQmlType();
 
     // Registered after the types of the client: of two types with the same name and version QML
     // takes the one registered last.

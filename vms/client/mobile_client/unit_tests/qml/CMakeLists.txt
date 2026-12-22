@@ -16,6 +16,7 @@ nx_add_test(mobile_client_qml_ut
         Qt6::QuickTest
     ADDITIONAL_MOCABLES
         src/chunk_provider_mock.h
+        src/organizations_model_mock.h
         src/qml_test_setup.h
         src/test_utils.h
     ADDITIONAL_RESOURCES

@@ -22,24 +22,19 @@ Item
 
     objectName: "feed"
 
-    readonly property string title: qsTr("Feed")
-
-    required property FeedStateProvider feedState
+    required property QtObject feedState
 
     property color highlightColor: ColorTheme.colors.yellow_d1
 
     readonly property bool searching: !!search.text
-    readonly property bool filtered: filterModel.filter !== PushNotificationFilterModel.All
+    readonly property bool filtered: filteredByStatus || filteredBySites
+    readonly property bool filteredByStatus: filterModel.filter !== PushNotificationFilterModel.All
+    readonly property bool filteredBySites: filterModel.cloudSystemIds.length > 0
     readonly property bool empty: notifications.count === 0
 
     property alias filterModel: filterModel
 
     property var selectedNotification: null
-
-    function openFilterMenu()
-    {
-        filterMenu.open()
-    }
 
     function update()
     {
@@ -98,7 +93,7 @@ Item
         },
         State
         {
-            when: empty && !searching && !filtered
+            when: empty && !searching && !filteredByStatus
 
             PropertyChanges
             {
@@ -127,7 +122,7 @@ Item
         },
         State
         {
-            when: empty && !searching && filtered
+            when: empty && !searching && filteredByStatus
 
             PropertyChanges
             {
@@ -248,7 +243,6 @@ Item
             {
                 id: filterModel
 
-                filter: appContext.pushManager.lastUsedFilter
                 filterRegularExpression: search.regExp
                 filterExceptionId: LayoutController.hasSidePanels && feed.selectedNotification
                     ? feed.selectedNotification.id
@@ -268,7 +262,8 @@ Item
             {
                 id: delegate
 
-                readonly property bool animateActivation: feed.filtered && !notification.selected
+                readonly property bool animateActivation:
+                    feed.filteredByStatus && !notification.selected
 
                 width: notifications.width
 
@@ -384,32 +379,6 @@ Item
         }
     }
 
-    Menu
-    {
-        id: filterMenu
-
-        x: feed.width - width - contentLayout.anchors.rightMargin
-        width: 240
-
-        MenuItem
-        {
-            text: qsTr("Unviewed")
-            checkable: true
-            checked: filterModel.filter === PushNotificationFilterModel.Unviewed
-            onToggled: filterModel.filter = PushNotificationFilterModel.Unviewed
-            autoExclusive: true
-        }
-
-        MenuItem
-        {
-            text: qsTr("All")
-            checkable: true
-            checked: filterModel.filter === PushNotificationFilterModel.All
-            onToggled: filterModel.filter = PushNotificationFilterModel.All
-            autoExclusive: true
-        }
-    }
-
     Placeholder
     {
         id: placeholder
@@ -442,11 +411,15 @@ Item
         progress: refreshWatcher.refreshProgress
     }
 
-    Binding
+    Connections
     {
-        target: appContext.pushManager
-        property: "lastUsedFilter"
-        value: filterModel.filter
+        target: feed.feedState
+
+        function onCloudSystemIdsChanged()
+        {
+            feed.selectedNotification = null
+            feed.update()
+        }
     }
 
     function highlightMatchingText(text)

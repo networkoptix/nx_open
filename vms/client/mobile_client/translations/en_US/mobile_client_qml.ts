@@ -513,6 +513,17 @@
     </message>
 </context>
 <context>
+    <name>FeedSitesSelector</name>
+    <message numerus="yes">
+        <source>%n sites</source>
+        <comment>Number of selected sites</comment>
+        <translation>
+            <numerusform>%n site</numerusform>
+            <numerusform>%n sites</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>FiltersItem</name>
     <message>
         <source>Search Filters</source>

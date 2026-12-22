@@ -84,6 +84,9 @@ QVariant PushNotificationModel::data(const QModelIndex& index, int role) const
 
         case UrlRole:
             return QUrl{QString::fromStdString(item.url)};
+
+        case CloudSystemIdRole:
+            return QString::fromStdString(item.cloudSystemId);
     }
 
     NX_ASSERT(false, "Unexpected role: %1", role);
@@ -119,6 +122,7 @@ QHash<int, QByteArray> PushNotificationModel::roleNames() const
     result[TimeRole] = "time";
     result[ViewedRole] = "viewed";
     result[UrlRole] = "url";
+    result[CloudSystemIdRole] = "cloudSystemId";
     return result;
 }
 
@@ -161,30 +165,44 @@ void PushNotificationFilterModel::setFilterExceptionId(const QString& value)
     emit filterExceptionIdChanged();
 }
 
+void PushNotificationFilterModel::setCloudSystemIds(const QStringList& value)
+{
+    if (m_cloudSystemIds == value)
+        return;
+
+    beginFilterChange();
+    m_cloudSystemIds = value;
+    endFilterChange(Direction::Rows);
+
+    emit cloudSystemIdsChanged();
+}
+
 bool PushNotificationFilterModel::filterAcceptsRow(int row, const QModelIndex& parent) const
 {
     using Roles = PushNotificationModel::Roles;
     const QModelIndex index = sourceModel()->index(row, /*column*/ 0, parent);
 
-    auto hasFilterMatch =
-        [&]()
-        {
-            const bool isViewedFilter = (m_filter == Filter::Viewed);
-            return m_filter == Filter::All
-                || index.data(Roles::ViewedRole).toBool() == isViewedFilter
-                || index.data(Roles::IdRole).toString() == m_filterExceptionId;
-        };
+    auto hasFilterMatch = [&]()
+    {
+        const bool isViewedFilter = (m_filter == Filter::Viewed);
+        return m_filter == Filter::All || index.data(Roles::ViewedRole).toBool() == isViewedFilter
+            || index.data(Roles::IdRole).toString() == m_filterExceptionId;
+    };
 
-    auto hasRegExpMatch =
-        [&]()
-        {
-            const auto regExp = filterRegularExpression();
-            return !regExp.isValid()
-                || index.data(Roles::TitleRole).toString().contains(regExp)
-                || index.data(Roles::DescriptionRole).toString().contains(regExp);
-        };
+    auto hasRegExpMatch = [&]()
+    {
+        const auto regExp = filterRegularExpression();
+        return !regExp.isValid() || index.data(Roles::TitleRole).toString().contains(regExp)
+            || index.data(Roles::DescriptionRole).toString().contains(regExp);
+    };
 
-    return hasRegExpMatch() && hasFilterMatch();
+    auto hasSiteMatch = [&]()
+    {
+        return m_cloudSystemIds.isEmpty()
+            || m_cloudSystemIds.contains(index.data(Roles::CloudSystemIdRole).toString());
+    };
+
+    return hasSiteMatch() && hasRegExpMatch() && hasFilterMatch();
 }
 
 void PushNotificationFilterModel::registerQmlType()

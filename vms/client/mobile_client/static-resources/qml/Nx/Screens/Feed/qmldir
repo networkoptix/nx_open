@@ -1,0 +1,4 @@
+module Nx.Screens.Feed
+
+Feed 1.0 Feed.qml
+NotificationDetailsItem 1.0 NotificationDetailsItem.qml

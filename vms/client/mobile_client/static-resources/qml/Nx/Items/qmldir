@@ -16,6 +16,7 @@ Preview 1.0 Preview.qml
 ProxyItem 1.0 ProxyItem.qml
 RedesignedArchiveCalendar 1.0 RedesignedArchiveCalendar.qml
 SessionCredentialsEditor 1.0 SessionCredentialsEditor.qml
+SidePanelPopup 1.0 SidePanelPopup.qml
 SiteList 1.0 SiteList.qml
 SiteListItem 1.0 SiteListItem.qml
 Skeleton 1.0 Skeleton.qml

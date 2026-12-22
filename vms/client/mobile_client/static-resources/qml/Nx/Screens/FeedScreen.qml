@@ -6,13 +6,13 @@ import QtQuick.Layouts
 
 import Nx.Controls
 import Nx.Core
+import Nx.Core.Controls
 import Nx.Items
 import Nx.Mobile.Controls
+import Nx.Screens.Feed
 import Nx.Ui
 
 import nx.vms.client.mobile
-
-import "private/FeedScreen"
 
 AdaptiveScreen
 {
@@ -24,9 +24,16 @@ AdaptiveScreen
 
     title: feed.title
 
-    customBackHandler: contentItem === notificationDetailsItem
-        ? () => d.closeDetails()
-        : null
+    customBackHandler:
+    {
+        if (contentItem === notificationDetailsItem)
+            return () => d.closeDetails()
+
+        if (feed.filterPageOpened)
+            return () => feed.back()
+
+        return null
+    }
 
     // The right (Details) panel mirrors `feed.selectedNotification`. Clear the selection whenever
     // AdaptiveScreen closes the panel (close button, auto-close, or cross-close), otherwise
@@ -42,12 +49,12 @@ AdaptiveScreen
 
     leftPanel
     {
-        title: qsTr("Period")
+        title: leftPanel.item?.title ?? ""
         color: ColorTheme.colors.dark5
         iconSource: "image://skin/24x24/Outline/filter_list.svg?primary=dark1"
         interactive: true
         visible: false
-        item: LayoutController.hasSidePanels && d.canFilter ? leftPanelItem : null
+        item: feed.externalFilterRootPage ?? null
     }
 
     leftPanelButtonIndicator.visible: feed.filtered
@@ -73,11 +80,11 @@ AdaptiveScreen
         id: backButton
 
         anchors.centerIn: parent
-        visible: feedScreen.contentItem === notificationDetailsItem
+        visible: !!feedScreen.customBackHandler
         icon.source: "image://skin/24x24/Outline/arrow_back.svg?primary=%1"
             .arg(StyleHints.foregroundColorName)
 
-        onClicked: d.closeDetails()
+        onClicked: feedScreen.customBackHandler()
     }
 
     customRightControl: IconButton
@@ -91,9 +98,24 @@ AdaptiveScreen
 
         indicator.visible: feed.filtered
 
-        visible: !LayoutController.hasSidePanels && d.canFilter && feedScreen.contentItem === feed
+        visible: feedScreen.contentItem === feed && feed.canOpenFilters
 
-        onClicked: feed.openFilterMenu()
+        onClicked: feed.openFilters()
+    }
+
+    // TODO: Should be right control, but tool bar does not work well with wide buttons.
+    TextButton
+    {
+        parent: LayoutController.hasSidePanels ? leftPanel.availableHeaderArea : feedScreen.toolBar
+        anchors.right: parent.right
+        anchors.rightMargin: LayoutController.hasSidePanels ? 0 : 20
+        anchors.verticalCenter: parent.verticalCenter
+
+        action: LayoutController.hasSidePanels
+            ? leftPanel.item?.availableAction ?? null
+            : feedScreen.contentItem?.availableAction ?? null
+
+        visible: !!action
     }
 
     Feed
@@ -101,6 +123,7 @@ AdaptiveScreen
         id: feed
 
         feedState: feedScreen.feedState
+        externalFiltersMode: LayoutController.hasSidePanels
 
         onSelectedNotificationChanged:
         {
@@ -111,46 +134,20 @@ AdaptiveScreen
         }
     }
 
-    Item
+    SidePanelPopup
     {
-        id: leftPanelItem
+        id: filterPopup
 
-        ButtonGroup { id: filtersButtonGroup }
+        screen: feedScreen
+        edge: Qt.LeftEdge
+        item: feed.externalFilterOpenedPage
+        title: feed.externalFilterOpenedPage?.title ?? ""
+        action: feed.externalFilterOpenedPage?.availableAction ?? null
 
-        Column
+        onClosed:
         {
-            anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.margins: 20
-
-            spacing: 4
-
-            component FilterButton: StyledRadioButton
-            {
-                height: 56
-                width: parent.width
-                backgroundRadius: 8
-                indicator: null
-            }
-
-            FilterButton
-            {
-                text: qsTr("Unviewed")
-                checked: feed.filterModel.filter === PushNotificationFilterModel.Unviewed
-                onToggled: feed.filterModel.filter = PushNotificationFilterModel.Unviewed
-
-                ButtonGroup.group: filtersButtonGroup
-            }
-
-            FilterButton
-            {
-                text: qsTr("All")
-                checked: feed.filterModel.filter === PushNotificationFilterModel.All
-                onToggled: feed.filterModel.filter = PushNotificationFilterModel.All
-
-                ButtonGroup.group: filtersButtonGroup
-            }
+            if (item)
+                feed.back()
         }
     }
 
@@ -213,10 +210,6 @@ AdaptiveScreen
     QtObject
     {
         id: d
-
-        property bool canFilter: feedState.hasOsPermission
-            && feedState.notificationsEnabled
-            && (feedState.count !== 0 || feed.searching || feed.filtered)
 
         function closeDetails()
         {

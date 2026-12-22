@@ -4,6 +4,7 @@
 
 #include <QtCore/QAbstractListModel>
 #include <QtCore/QSortFilterProxyModel>
+#include <QtCore/QStringList>
 
 #include <nx/vms/client/mobile/push_notification/details/push_notification_storage.h>
 
@@ -50,10 +51,14 @@ private:
 };
 
 /**
- * Proxy model that filters notifications by viewed status and text search.
+ * Proxy model that filters notifications by viewed status, site and text search.
  *
  * Text filter (regex) is always active and matches against the notification title and description
  * regardless of the current viewed-status filter.
+ *
+ * Site filter (cloudSystemIds) accepts only notifications from the listed sites. An empty list
+ * accepts any site, unlike PushNotificationProvider::cloudSystemIds, since this filter only
+ * narrows the sites of the provider.
  *
  * Viewed-status filter has three modes: All, Viewed, and Unviewed. Additionally, filterExceptionId
  * may be used to exclude a notification from the viewed-status filtering.
@@ -62,8 +67,10 @@ class PushNotificationFilterModel: public QSortFilterProxyModel
 {
     Q_OBJECT
     Q_PROPERTY(Filter filter READ filter WRITE setFilter NOTIFY filterChanged)
-    Q_PROPERTY(QString filterExceptionId
-        READ filterExceptionId WRITE setFilterExceptionId NOTIFY filterExceptionIdChanged)
+    Q_PROPERTY(QString filterExceptionId READ filterExceptionId WRITE setFilterExceptionId NOTIFY
+            filterExceptionIdChanged)
+    Q_PROPERTY(QStringList cloudSystemIds READ cloudSystemIds WRITE setCloudSystemIds NOTIFY
+            cloudSystemIdsChanged)
 
 public:
     enum Filter
@@ -83,6 +90,9 @@ public:
     QString filterExceptionId() const { return m_filterExceptionId; }
     void setFilterExceptionId(const QString& value);
 
+    QStringList cloudSystemIds() const { return m_cloudSystemIds; }
+    void setCloudSystemIds(const QStringList& value);
+
     static void registerQmlType();
 
 protected:
@@ -91,10 +101,12 @@ protected:
 signals:
     void filterChanged();
     void filterExceptionIdChanged();
+    void cloudSystemIdsChanged();
 
 private:
     Filter m_filter = Filter::All;
     QString m_filterExceptionId;
+    QStringList m_cloudSystemIds;
 };
 
 } // namespace nx::vms::client::mobile

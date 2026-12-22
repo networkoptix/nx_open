@@ -18,6 +18,7 @@ NxObject
     readonly property bool hasOsPermission: appContext.pushManager.hasOsPermission
     readonly property bool active: hasOsPermission && notificationsEnabled
     property alias cloudSystemIds: notifications.cloudSystemIds
+    readonly property alias enabledSystemIds: d.selectedSystems
     property alias user: notifications.user
     property int updateIntervalMs: 4000
 

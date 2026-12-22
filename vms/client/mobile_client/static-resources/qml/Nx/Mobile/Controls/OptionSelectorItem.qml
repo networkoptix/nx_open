@@ -9,13 +9,15 @@ import Nx.Ui
 
 /**
  * Content of the option selection screen. Hosts `selector.screenDelegate` in a flickable area and
- * forwards `apply()`, `clear()` and the `applyRequested` signal to it. Opening and closing the
- * screen is up to the host.
+ * forwards `apply()`, `clear()` and the `applyRequested` signal to it. `apply()` also emits
+ * `selector.applied`. Opening and closing the screen is up to the host.
  *
  * Every member of the delegate interface is optional:
  *     - `selector` property: receives the current OptionSelector.
  *     - `searchEdit` property: receives the header SearchEdit, the delegate controls its
  *       visibility. Without this property the search field is hidden.
+ *     - `viewportHeight` property: receives the height of the visible area, for a delegate which
+ *       scrolls its content itself.
  *     - `setValue(value)`: called with the selector value once the delegate is loaded.
  *     - `apply()`: commits the delegate state to the selector.
  *     - `clear()`: resets the selected value.
@@ -30,18 +32,33 @@ Item
     property OptionSelector selector: null
 
     // Whether the active screen delegate auto-closes on a single-item selection (i.e. emits
-    // `applyRequested`). Used by the host screen to mirror this auto-close behavior on Reset.
+    // `applyRequested`), so `reset()` requests the apply as well.
     readonly property bool closesOnApply:
         !!delegateLoader.item && delegateLoader.item.hasOwnProperty("applyRequested")
+
+    // Whether every intermediate value of the selector is applied at once.
+    property bool applyImmediately: false
+
+    // Whether the value differs from the default one, so `reset()` changes it.
+    readonly property bool canReset: !!selector && !selector.isDefaultValue
 
     function apply()
     {
         d.callDelegateFunction("apply")
+        selector?.applied(selector.value)
     }
 
     function clear()
     {
         d.callDelegateFunction("clear")
+    }
+
+    /** Clears the selected value, and requests the apply if the delegate closes on apply. */
+    function reset()
+    {
+        clear()
+        if (closesOnApply)
+            applyRequested()
     }
 
     signal applyRequested
@@ -104,6 +121,9 @@ Item
                     else
                         searchEdit.visible = false
 
+                    if (item.hasOwnProperty("viewportHeight"))
+                        item.viewportHeight = Qt.binding(() => flickable.height)
+
                     if (item.hasOwnProperty("selector"))
                         item.selector = optionSelectorItem.selector
 
@@ -115,6 +135,14 @@ Item
                 }
             }
         }
+    }
+
+    Connections
+    {
+        target: optionSelectorItem.selector
+        enabled: optionSelectorItem.applyImmediately
+
+        function onIntermediateValueChanged() { optionSelectorItem.apply() }
     }
 
     NxObject

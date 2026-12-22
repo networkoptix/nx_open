@@ -20,6 +20,7 @@ Page
     property string iconSource
     property alias availableHeaderArea: availableHeaderArea
     property alias menuButton: menuButton
+    property alias backButton: backButton
 
     signal closeButtonClicked
 
@@ -45,6 +46,19 @@ Page
             anchors.rightMargin: 20
 
             spacing: 12
+
+            NxControls.IconButton
+            {
+                id: backButton
+
+                icon.source: "image://skin/24x24/Outline/arrow_back.svg?primary=%1"
+                    .arg(StyleHints.foregroundColorName)
+                icon.width: 24
+                icon.height: 24
+
+                visible: false
+                compact: true
+            }
 
             TitleLabel
             {
@@ -79,6 +93,8 @@ Page
 
             NxControls.IconButton
             {
+                id: closeButton
+
                 icon.source: "image://skin/24x24/Outline/close.svg?primary=%1"
                     .arg(StyleHints.foregroundColorName)
                 icon.width: 24

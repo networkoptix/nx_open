@@ -180,22 +180,10 @@ AdaptiveScreen
         anchors.rightMargin: 20
         anchors.verticalCenter: parent.verticalCenter
 
-        text: qsTr("Reset")
+        action: resetAction
         visible: !LayoutController.hasSidePanels
             && screen.contentItem === optionSelectorItem
-            && !!optionSelectorItem.selector
-            && !optionSelectorItem.selector.isDefaultValue
-
-        onClicked:
-        {
-            optionSelectorItem.clear()
-            if (optionSelectorItem.closesOnApply)
-            {
-                optionSelectorItem.apply()
-                screenController.updateIfRequired()
-                screen.contentItem = filtersItem
-            }
-        }
+            && optionSelectorItem.canReset
     }
 
     overlayItem: searchCanceller
@@ -519,8 +507,7 @@ AdaptiveScreen
             optionSelectorItem.selector = selector
             if (LayoutController.hasSidePanels)
             {
-                leftPanelPopupContent.item = optionSelectorItem
-                leftPanelPopup.open()
+                filterPopup.item = optionSelectorItem
             }
             else
             {
@@ -533,28 +520,25 @@ AdaptiveScreen
     {
         id: optionSelectorItem
 
+        // In tablet mode, even intermediate filter values are expected to be applied immediately.
+        applyImmediately: filterPopup.opened
+
         onApplyRequested:
         {
             apply()
             screenController.updateIfRequired()
 
             if (LayoutController.hasSidePanels)
-                leftPanelPopup.close()
+                filterPopup.close()
             else
                 screen.contentItem = filtersItem
         }
 
-        // In tablet mode, even intermediate filter values are expected to be applied immediately.
         Connections
         {
             target: optionSelectorItem.selector
-            enabled: leftPanelPopup.opened
 
-            function onIntermediateValueChanged()
-            {
-                optionSelectorItem.apply()
-                screenController.updateIfRequired()
-            }
+            function onApplied() { screenController.updateIfRequired() }
         }
     }
 
@@ -587,74 +571,29 @@ AdaptiveScreen
         }
     }
 
-    Controls.Popup
+    SidePanelPopup
     {
-        id: leftPanelPopup
+        id: filterPopup
 
-        parent: screen.leftPanel
-        x: screen.leftPanel.width + screen.spacing
-        height: screen.leftPanel.height
-        width: StyleHints.sheetWidth
-        closePolicy: Controls.Popup.CloseOnPressOutsideParent | Controls.Popup.CloseOnEscape
-        visible: false
-        modal: false
-        padding: 0
-        contentItem: Panel
-        {
-            id: leftPanelPopupContent
-
-            color: ColorTheme.colors.dark5
-            title: item?.title ?? ""
-            onCloseButtonClicked: leftPanelPopup.close()
-
-            TextButton
-            {
-                anchors.right: parent.right
-                anchors.top: parent.top
-                anchors.verticalCenter: parent.verticalCenter
-
-                parent: leftPanelPopupContent.availableHeaderArea
-                padding: 0
-                text: qsTr("Reset")
-                visible: optionSelectorItem.selector && !optionSelectorItem.selector.isDefaultValue
-                onClicked:
-                {
-                    optionSelectorItem.clear()
-                    if (optionSelectorItem.closesOnApply)
-                        leftPanelPopup.close()
-                }
-            }
-        }
+        screen: screen
+        title: optionSelectorItem.title
+        action: optionSelectorItem.canReset ? resetAction : null
 
         onClosed:
         {
+            item = null
             optionSelectorItem.apply()
             screenController.updateIfRequired()
         }
-
-        Connections
-        {
-            target: screen.leftPanel
-            enabled: leftPanelPopup.visible
-
-            function onVisibleChanged()
-            {
-                if (!screen.leftPanel.visible)
-                    leftPanelPopup.close()
-            }
-        }
     }
 
-    CustomPopupDimmer
+    Controls.Action
     {
-        id: filterPopupDimmer
+        id: resetAction
 
-        anchors.fill: parent
-        anchors.leftMargin: leftPanelPopup.x + leftPanelPopup.width
+        text: qsTr("Reset")
 
-        parent: screen
-        popup: leftPanelPopup
-        color: ColorTheme.transparent(ColorTheme.colors.dark1, 0.5)
+        onTriggered: optionSelectorItem.reset()
     }
 
     Item
@@ -931,7 +870,7 @@ AdaptiveScreen
             if (LayoutController.fullscreen)
                 return
 
-            leftPanelPopup.close()
+            filterPopup.close()
 
             if (screen.contentItem === optionSelectorItem)
             {

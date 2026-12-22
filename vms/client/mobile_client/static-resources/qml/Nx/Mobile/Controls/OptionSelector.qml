@@ -38,6 +38,8 @@ BaseOption
 
     property string screenTitle: text //< Title of the value selection screen.
 
+    signal applied(var value) //< On user apply via OptionSelectorItem, even if unchanged.
+
     Binding
     {
         target: control

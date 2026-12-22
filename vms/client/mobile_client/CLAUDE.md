@@ -91,8 +91,10 @@ Also known as: Camera Screen, Live View, Video View
 
 Also known as: Notifications Screen, Notifications Tab
 
-- Notification list -> `private/FeedScreen/Feed.qml`
-- Notification item -> `private/FeedScreen/Notification.qml`
+- Feed with its filters (module `Nx.Screens.Feed`, shown by the Sessions Screen too) -> `Screens/Feed/Feed.qml`
+- Notification list -> `Screens/Feed/FeedView.qml`
+- Pages of the filters (Sites, Status) -> `Screens/Feed/FeedFilters.qml`
+- Notification item -> `Screens/Feed/Notification.qml`
 - Feed state -> `Ui/FeedStateProvider.qml`
 
 ### Event Search Screen -- `Screens/EventSearch/EventSearchScreen.qml`
