@@ -7,6 +7,7 @@ set -eu
 TEST_DIR=/testdir
 VIDEO_FILE="$TEST_DIR/test_b_frames.mkv"
 FRAME_COUNT=20
+TLS_CERT=/tmp/rtsp_server.pem
 
 run_test()
 {
@@ -17,9 +18,15 @@ run_test()
     expected_checksum=${5-}
     client_rtp_transport=${6-$server_rtp_transport}
     expected_checker_exit_code=${7-0}
+    url_scheme=${8-rtsp}
     test_name="${mode}_${client_rtp_transport}"
     if [ "$client_rtp_transport" != "$server_rtp_transport" ]; then
         test_name="${test_name}_to_${server_rtp_transport}"
+    fi
+    server_tls_args=()
+    if [ "$url_scheme" = rtsps ]; then
+        test_name="${test_name}_rtsps"
+        server_tls_args=(--tls-cert "$TLS_CERT")
     fi
     raw_output="/tmp/${test_name}_video.h264"
     video_output="/tmp/${test_name}_video.mp4"
@@ -33,7 +40,8 @@ run_test()
         --rtp-transport "$server_rtp_transport" \
         --port "$port" \
         --ready-file "$ready_file" \
-        --video-file "$VIDEO_FILE" &
+        --video-file "$VIDEO_FILE" \
+        "${server_tls_args[@]}" &
     server_pid=$!
 
     cleanup()
@@ -57,7 +65,7 @@ run_test()
 
     checker_exit_code=0
     "$TEST_DIR/rtsp_checker" \
-        --url="rtsp://127.0.0.1:${port}/axis-media/media.amp" \
+        --url="${url_scheme}://127.0.0.1:${port}/axis-media/media.amp" \
         --auth=none \
         --rtp-transport="$client_rtp_transport" \
         --timeout=5000 \
@@ -126,6 +134,10 @@ check_camera_time()
     fi
 }
 
+# Self-signed certificate of the RTSPS test server.
+openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=127.0.0.1" \
+    -keyout "$TLS_CERT" -out "$TLS_CERT" 2>/dev/null
+
 # Run a non-secure RTSP/TCP test to obtain the expected checksum.
 run_test gstreamer_rtsp_server.py avp tcp 8553
 EXPECTED_VIDEO_SHA256=$(sha256sum /tmp/avp_tcp_video.h264 | cut -d " " -f 1)
@@ -157,3 +169,12 @@ run_test rtsp_server.py savp_axis_gcm tcp 8559 "$EXPECTED_VIDEO_SHA256"
 run_test rtsp_server.py savp_axis_unparseable tcp 8560 "$EXPECTED_VIDEO_SHA256"
 # Verify a single replayed (rejected) SRTP packet over TCP-interleaved does not kill the session.
 run_test rtsp_server.py savp_axis_replayed_packet tcp 8563 "$EXPECTED_VIDEO_SHA256"
+# RTSPS media as RTP/SAVP without a key, received as plain RTP inside TLS (VMS-63816).
+run_test rtsp_server.py savp_keyless tcp 8569 "$EXPECTED_VIDEO_SHA256" tcp 0 rtsps
+run_test rtsp_server.py savp_keyless tcp 8570 "$EXPECTED_VIDEO_SHA256" automatic 0 rtsps
+run_test rtsp_server.py savp_keyless_savp_answer tcp 8574 "$EXPECTED_VIDEO_SHA256" tcp 0 rtsps
+# Outside TLS, over UDP or on an rtsp URL, it is not set up.
+run_test rtsp_server.py savp_keyless_rejected tcp 8571 "" udp 2 rtsps
+run_test rtsp_server.py savp_keyless_rejected tcp 8572 "" tcp 2
+# If TCP is rejected, automatic transport does not fall back to UDP.
+run_test rtsp_server.py savp_keyless_tcp_rejected tcp 8573 "" automatic 2 rtsps

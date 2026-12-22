@@ -84,6 +84,7 @@ struct VideoAlternative
     QString profile;
     bool hasCodec = true;
     bool hasKeyManagement = true; //< Used for secure profiles only.
+    bool hasSdesKey = false;
 };
 
 // SDP with audio, the given alternatives of one video stream and metadata. The video alternatives
@@ -105,6 +106,8 @@ QString makeSdpWithAlternativeVideo(const std::vector<VideoAlternative>& alterna
         result += "a=control:trackID=1\r\n";
         if (alternative.profile.startsWith("RTP/SAVP") && alternative.hasKeyManagement)
             result += "a=key-mgmt:mikey AQAFgM0XflABAAAAAAAAAAAAAA==\r\n";
+        if (alternative.hasSdesKey)
+            result += "a=crypto:1 AES_CM_128_HMAC_SHA1_80 inline:MTIzNDU2Nzg5MDEy\r\n";
         if (alternative.hasCodec)
             result += "a=rtpmap:" + type + " H264/90000\r\n";
     }
@@ -174,6 +177,10 @@ TEST(Sdp, SelectStreamMedia)
         {{{"RTP/SAVP", true, false}, {"RTP/AVP"}}, kRtspsTcp, 97},
         {{{"RTP/SAVP"}, {"RTP/AVP"}}, kRtspsMulticast, 96},
         {{{"RTP/SAVP"}, {"RTP/AVP"}}, kRtspsProxied, 96},
+        // SRTP without a key is plain RTP inside TLS, keeping SRTP with a key as the alternative.
+        {{{"RTP/SAVP", true, false}}, kRtspsTcp, 96},
+        {{{"RTP/SAVP", true, false}}, kRtspsAutomatic, 96},
+        {{{"RTP/SAVP", true, false}, {"RTP/SAVP"}}, kRtspsAutomatic, 96, 97},
     };
 
     for (size_t i = 0; i < testCases.size(); ++i)
@@ -193,6 +200,22 @@ TEST(Sdp, SelectStreamMedia)
         ASSERT_EQ(testCase.expectedSecureAlternativePayloadType,
             video.secureAlternative ? video.secureAlternative->payloadType : 0);
     }
+}
+
+TEST(Sdp, SelectStreamMediaSessionLevelMikey)
+{
+    // Session-level key management applies to SRTP media only, not to its plain alternative.
+    QString text = makeSdpWithAlternativeVideo({{"RTP/AVP"}, {"RTP/SAVP", true, false}});
+    text.replace("t=0 0\r\n", "t=0 0\r\na=key-mgmt:mikey AQAFgM0XflABAAAAAAAAAAAAAA==\r\n");
+    nx::rtp::Sdp sdp;
+    sdp.parse(text);
+    const auto streams = selectStreamMedia(sdp, kRtspsTcp);
+
+    ASSERT_EQ(3, streams.size());
+    const auto& video = streams[1];
+    ASSERT_EQ(96, video.media.payloadType);
+    ASSERT_TRUE(video.secureAlternative);
+    ASSERT_EQ(97, video.secureAlternative->payloadType);
 }
 
 TEST(Sdp, SelectStreamMediaKeepsDistinctStreams)
@@ -228,13 +251,29 @@ TEST(Sdp, SelectStreamMediaKeepsDistinctStreams)
 
 TEST(Sdp, SelectStreamMediaDropsUnusableStream)
 {
-    // SRTP without key management can't be set up, even if there is no alternative.
-    nx::rtp::Sdp sdp;
-    sdp.parse(makeSdpWithAlternativeVideo({{"RTP/SAVP", true, false}}));
-    const auto streams = selectStreamMedia(sdp, kRtspsUdp);
-    ASSERT_EQ(2, streams.size());
-    ASSERT_EQ(nx::rtp::Sdp::MediaType::Audio, streams[0].media.mediaType);
-    ASSERT_EQ(nx::rtp::Sdp::MediaType::Metadata, streams[1].media.mediaType);
+    // SRTP without MIKEY is usable only inside direct TLS, and never with an SDES key.
+    struct TestCase
+    {
+        VideoAlternative video;
+        Session session;
+    };
+    const std::vector<TestCase> testCases{
+        {{"RTP/SAVP", true, false}, kRtsp},
+        {{"RTP/SAVP", true, false}, kRtspsUdp},
+        {{"RTP/SAVP", true, false}, kRtspsMulticast},
+        {{"RTP/SAVP", true, false}, kRtspsProxied},
+        {{"RTP/SAVP", true, false, true}, kRtspsTcp},
+    };
+    for (size_t i = 0; i < testCases.size(); ++i)
+    {
+        SCOPED_TRACE(::testing::Message() << "Test case " << i);
+        nx::rtp::Sdp sdp;
+        sdp.parse(makeSdpWithAlternativeVideo({testCases[i].video}));
+        const auto streams = selectStreamMedia(sdp, testCases[i].session);
+        ASSERT_EQ(2, streams.size());
+        ASSERT_EQ(nx::rtp::Sdp::MediaType::Audio, streams[0].media.mediaType);
+        ASSERT_EQ(nx::rtp::Sdp::MediaType::Metadata, streams[1].media.mediaType);
+    }
 }
 
 TEST(RtspClient, IsEncrypted)

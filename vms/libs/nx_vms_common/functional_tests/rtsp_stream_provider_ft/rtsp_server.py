@@ -5,7 +5,9 @@
 import argparse
 import base64
 import re
+import select
 import socket
+import ssl
 import struct
 import threading
 import time
@@ -235,6 +237,57 @@ def is_aes128_gcm_mikey(parsed):
         and policy.get(MIKEY_PARAM_AEAD_AUTHENTICATION_TAG_LENGTH) == 16
         and MIKEY_PARAM_AUTHENTICATION_TAG_LENGTH not in policy
     )
+
+
+class LockedSocket:
+    """The client socket of serve() and the RTP sender: an SSLSocket is not thread-safe."""
+
+    def __init__(self, sock):
+        sock.setblocking(False)
+        self._sock = sock
+        self._lock = threading.Lock()
+        self._timeout = None
+
+    def settimeout(self, timeout):
+        self._timeout = timeout
+
+    def _deadline(self):
+        return None if self._timeout is None else time.monotonic() + self._timeout
+
+    def _wait(self, deadline, writable):
+        remaining = None if deadline is None else deadline - time.monotonic()
+        if remaining is not None and remaining <= 0:
+            raise TimeoutError("The client socket is not ready")
+        sockets = [self._sock]
+        select.select([] if writable else sockets, sockets if writable else [], [], remaining)
+
+    def sendall(self, data):
+        deadline = self._deadline()
+        data = memoryview(data)
+        with self._lock:
+            while data:
+                try:
+                    data = data[self._sock.send(data):]
+                except (ssl.SSLWantWriteError, BlockingIOError):
+                    self._wait(deadline, writable=True)
+                except ssl.SSLWantReadError:
+                    self._wait(deadline, writable=False)
+
+    def recv(self, size):
+        deadline = self._deadline()
+        while True:
+            with self._lock:
+                try:
+                    return self._sock.recv(size)
+                except (ssl.SSLWantReadError, BlockingIOError):
+                    writable = False
+                except ssl.SSLWantWriteError:
+                    writable = True
+            # Without the lock, so that RTP is sent meanwhile.
+            self._wait(deadline, writable)
+
+    def __getattr__(self, name):
+        return getattr(self._sock, name)
 
 
 class GstreamerStream:
@@ -623,6 +676,7 @@ def serve(client, mode, video_file):
         server_mikey = AXIS_MIKEY
     server_context = parse_mikey_payload(server_mikey)
     setup_attempt = 0
+    video_setup_attempt = 0
     play_attempt = 0
     teardown_session = None
 
@@ -648,6 +702,14 @@ def serve(client, mode, video_file):
                 raise RuntimeError(
                     "Expected one accepted SETUP of the RTP/AVP alternative, received "
                     f"{setup_attempt} SETUP requests")
+        if mode in ("savp_keyless", "savp_keyless_savp_answer"):
+            if video_setup_attempt != 1 or stream is None:
+                raise RuntimeError(
+                    f"Expected one SETUP of the video, received {video_setup_attempt}")
+        if mode == "savp_keyless_rejected" and setup_attempt != 0:
+            raise RuntimeError(f"Expected no SETUP requests, received {setup_attempt}")
+        if mode == "savp_keyless_tcp_rejected" and setup_attempt != 1:
+            raise RuntimeError(f"Expected one SETUP, none over UDP, received {setup_attempt}")
         if mode == "avp_play_rejected":
             if setup_attempt != 1 or play_attempt != 1:
                 raise RuntimeError(
@@ -739,6 +801,28 @@ def serve(client, mode, video_file):
                     ).encode()
                     client.sendall(response(200, "OK", cseq, f"Content-Base: {uri}\r\n", body))
                     continue
+                if mode.startswith("savp_keyless"):
+                    # Some cameras over RTSPS: RTP/SAVP without a key (VMS-63816).
+                    body = (
+                        "v=0\r\n"
+                        "o=- 0 0 IN IP4 127.0.0.1\r\n"
+                        "s=Keyless SRTP functional test\r\n"
+                        "t=0 0\r\n"
+                        f"a=control:{uri}/\r\n"
+                        "m=video 0 RTP/SAVP 96\r\n"
+                        "c=IN IP4 0.0.0.0\r\n"
+                        "a=recvonly\r\n"
+                        "a=control:trackID=1\r\n"
+                        "a=rtpmap:96 H264/90000\r\n"
+                        f"{VIDEO_FMTP}"
+                        "m=application 0 RTP/AVP 107\r\n"
+                        "c=IN IP4 0.0.0.0\r\n"
+                        "a=recvonly\r\n"
+                        "a=control:trackID=2\r\n"
+                        "a=rtpmap:107 vnd.onvif.metadata/90000\r\n"
+                    ).encode()
+                    client.sendall(response(200, "OK", cseq, f"Content-Base: {uri}\r\n", body))
+                    continue
                 if mode == "savp_plain_rtcp":
                     # As in the camera SDP, the MIKEY is at the media level. The camera also
                     # offers the same track as RTP/AVP, but RTP/SAVP is selected only for rtsps.
@@ -794,6 +878,31 @@ def serve(client, mode, video_file):
                         cseq,
                         f"Session: {session};timeout=60\r\n"
                         "Transport: RTP/AVP/TCP;unicast;interleaved=0-1"))
+                    continue
+                if mode == "savp_keyless_tcp_rejected":
+                    setup_attempt += 1
+                    client.sendall(response(461, "Unsupported Transport", cseq))
+                    continue
+                if mode in ("savp_keyless", "savp_keyless_savp_answer", "savp_keyless_rejected"):
+                    setup_attempt += 1
+                    transport = header(request, "Transport")
+                    is_video = "trackID=1" in uri
+                    if is_video:
+                        video_setup_attempt += 1
+                        if not transport.startswith("RTP/SAVP/TCP") or header(request, "KeyMgmt"):
+                            raise RuntimeError(
+                                f"Expected RTP/SAVP/TCP SETUP without a key, received {transport}")
+                        stream = GstreamerStream(client, video_file)
+                        stream.start_args = (None, None, 0x12345678, False)
+                    # Newer firmware answers RTP/AVP, older RTP/SAVP; both send plain RTP.
+                    profile = "RTP/SAVP" if mode == "savp_keyless_savp_answer" else "RTP/AVP"
+                    client.sendall(response(
+                        200,
+                        "OK",
+                        cseq,
+                        f"Session: {session};timeout=60\r\n"
+                        f"Transport: {profile}/TCP;unicast;"
+                        f"interleaved={'0-1' if is_video else '2-3'}"))
                     continue
                 if mode in ("avp_savp_alternatives", "savp_avp_alternatives"):
                     setup_attempt += 1
@@ -1025,10 +1134,15 @@ def main():
             "avp_setup_service_unavailable",
             "avp_play_rejected",
             "avp_savp_alternatives",
-            "savp_avp_alternatives"),
+            "savp_avp_alternatives",
+            "savp_keyless",
+            "savp_keyless_savp_answer",
+            "savp_keyless_rejected",
+            "savp_keyless_tcp_rejected"),
         default="savp_axis")
     parser.add_argument("--rtp-transport", choices=("tcp", "udp"), required=True)
     parser.add_argument("--video-file", required=True)
+    parser.add_argument("--tls-cert", help="Serve RTSPS with this PEM certificate and key")
     args = parser.parse_args()
 
     udp_modes = ("savp", "savp_plain_rtcp")
@@ -1044,8 +1158,14 @@ def main():
     with open(args.ready_file, "w", encoding="ascii") as ready:
         ready.write("ready\n")
     client, _ = server.accept()
-    with client:
-        serve(client, args.mode, args.video_file)
+    if args.tls_cert:
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context.load_cert_chain(args.tls_cert)
+        client = context.wrap_socket(client, server_side=True)
+    try:
+        serve(LockedSocket(client), args.mode, args.video_file)
+    finally:
+        client.close()
     server.close()
 
 

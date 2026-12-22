@@ -13,6 +13,7 @@ extern "C" {
 #include <algorithm>
 #include <cstdint>
 #include <cstring>
+#include <ranges>
 #include <string_view>
 
 #include <network/tcp_connection_priv.h>
@@ -90,13 +91,25 @@ bool isAlternative(const nx::rtp::Sdp::Media& left, const nx::rtp::Sdp::Media& r
         && left.mediaType == right.mediaType && left.sendOnly == right.sendOnly;
 }
 
-// Media without a codec, or SRTP media without MIKEY key management, can't be set up.
-bool isUsableMedia(
+bool isKeylessSrtp(
     const nx::rtp::Sdp::Media& media, const std::vector<std::string>& sessionSdpAttributes)
 {
-    return !media.rtpmap.codecName.isEmpty()
-        && (!isSecureProfile(media.protocol)
-            || nx::streaming::rtsp::getMikeyPayload(media, sessionSdpAttributes));
+    return isSecureProfile(media.protocol)
+        && !nx::streaming::rtsp::getMikeyPayload(media, sessionSdpAttributes);
+}
+
+// SRTP without MIKEY is usable only as plain RTP inside TLS; SDES keys are not supported.
+bool isUsableMedia(const nx::rtp::Sdp::Media& media,
+    const std::vector<std::string>& sessionSdpAttributes,
+    bool isKeylessSrtpUsable)
+{
+    if (media.rtpmap.codecName.isEmpty())
+        return false;
+    if (!isKeylessSrtp(media, sessionSdpAttributes))
+        return true;
+    return isKeylessSrtpUsable
+        && std::ranges::none_of(media.sdpAttributes,
+            [](const QString& attribute) { return attribute.startsWith("a=crypto:"); });
 }
 
 bool isKeyManagementFailure(const QByteArray& response)
@@ -531,13 +544,14 @@ std::vector<QnRtspClient::StreamMedia> QnRtspClient::selectStreamMedia(const nx:
     const bool isInterleaved = transport == nx::vms::api::RtpTransportType::tcp
         || transport == nx::vms::api::RtpTransportType::automatic;
     const bool preferSecure = isSecureScheme && !(isDirectTlsConnection && isInterleaved);
+    const bool isKeylessSrtpUsable = isDirectTlsConnection && isInterleaved;
 
     // Usable media lines of each stream, in the SDP order.
     std::vector<std::vector<const nx::rtp::Sdp::Media*>> streams;
     size_t usableMediaCount = 0;
     for (const auto& media: sdp.media)
     {
-        if (!isUsableMedia(media, sdp.sdpAttributes))
+        if (!isUsableMedia(media, sdp.sdpAttributes, isKeylessSrtpUsable))
             continue;
 
         ++usableMediaCount;
@@ -567,12 +581,14 @@ std::vector<QnRtspClient::StreamMedia> QnRtspClient::selectStreamMedia(const nx:
                 media->control);
         }
 
-        std::optional<nx::rtp::Sdp::Media> secureAlternative;
-        if (isSecureScheme && !isSecureProfile(media->protocol))
+        const auto isKeyedSrtp = [&sdp](const nx::rtp::Sdp::Media* media)
         {
-            const auto secure = std::ranges::find_if(stream,
-                [](const nx::rtp::Sdp::Media* alternative)
-                { return isSecureProfile(alternative->protocol); });
+            return nx::streaming::rtsp::getMikeyPayload(*media, sdp.sdpAttributes).has_value();
+        };
+        std::optional<nx::rtp::Sdp::Media> secureAlternative;
+        if (isSecureScheme && !isKeyedSrtp(media))
+        {
+            const auto secure = std::ranges::find_if(stream | std::views::drop(1), isKeyedSrtp);
             if (secure != stream.end())
                 secureAlternative = **secure;
         }
@@ -1269,9 +1285,21 @@ CameraDiagnostics::Result QnRtspClient::sendSetup()
             return true;
         };
 
+        // SRTP without a key is plain RTP, protected only inside TLS.
+        const auto canSetupOver = [this, &track](nx::vms::api::RtpTransportType transport)
+        {
+            return transport == nx::vms::api::RtpTransportType::tcp
+                || !isKeylessSrtp(track.sdpMedia, m_sdp.sdpAttributes);
+        };
+
         // Plain RTP is used only if it is interleaved into the TLS connection.
         if (setupTransport != nx::vms::api::RtpTransportType::tcp)
             switchToSecureAlternative();
+        if (!canSetupOver(setupTransport))
+        {
+            return CameraDiagnostics::UnsupportedProtocolResult(
+                m_url, nx::format("RTP over %1 without SRTP", setupTransport).toQString());
+        }
         auto setupResult = sendSetupWithTransport(setupUrl, track, i, setupTransport);
 
         // The device may accept only SRTP.
@@ -1285,11 +1313,21 @@ CameraDiagnostics::Result QnRtspClient::sendSetup()
         {
             setupTransport = nx::vms::api::RtpTransportType::udp;
             switchToSecureAlternative();
-            setupResult = sendSetupWithTransport(setupUrl, track, i, setupTransport);
+            if (canSetupOver(setupTransport))
+                setupResult = sendSetupWithTransport(setupUrl, track, i, setupTransport);
         }
 
         if (!setupResult)
             return setupResult.error();
+
+        // Some answer RTP/AVP, others RTP/SAVP.
+        if (isKeylessSrtp(track.sdpMedia, m_sdp.sdpAttributes))
+        {
+            NX_DEBUG(this,
+                "SDP media %1 is SRTP without a key, receive plain RTP inside TLS: %2",
+                i,
+                extractRtspParam(setupResult->response, "Transport:"));
+        }
 
         track.srtpDecryptor = std::move(setupResult->srtpDecryptor);
         track.srtpEncryptor = std::move(setupResult->srtpEncryptor);
