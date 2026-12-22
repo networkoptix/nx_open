@@ -107,7 +107,7 @@
     </message>
     <message>
       <source>Logs Management</source>
-      <translation type="unfinished">Logs Management</translation>
+      <translation>إدارة السجلات</translation>
     </message>
     <message>
       <source>Download</source>
@@ -585,7 +585,7 @@
     <name>CameraHotspotsSettingsWidget</name>
     <message>
       <source>Hotspots</source>
-      <translation type="unfinished">Hotspots</translation>
+      <translation>النقاط الفعّالة</translation>
     </message>
     <message>
       <source>Add</source>
@@ -686,7 +686,7 @@
     <message>
       <source>in</source>
       <comment>e.g. &quot;in Primary Stream&quot;</comment>
-      <translation type="unfinished">in</translation>
+      <translation>في</translation>
     </message>
   </context>
   <context>
@@ -1687,7 +1687,7 @@
     </message>
     <message>
       <source>Download &amp;&amp; Install</source>
-      <translation type="unfinished">Download &amp;&amp; Install</translation>
+      <translation>تنزيل &amp;&amp; تثبيت</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -1726,7 +1726,7 @@
     <name>MultipleLayoutSelectionDialog</name>
     <message>
       <source>Select Layouts</source>
-      <translation type="unfinished">Select Layouts</translation>
+      <translation>اختر المخططات</translation>
     </message>
   </context>
   <context>

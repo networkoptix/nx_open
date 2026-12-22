@@ -623,7 +623,7 @@
     </message>
     <message>
       <source>Flip the timeline for left-handed use. Applies to phone-sized screens only</source>
-      <translation type="unfinished">Flip the timeline for left-handed use. Applies to phone-sized screens only</translation>
+      <translation>左利き用にタイムラインを反転表示します。スマートフォンサイズの画面でのみ適用されます。</translation>
     </message>
     <message>
       <source>Fixed Playback Marker</source>

@@ -623,7 +623,7 @@
     </message>
     <message>
       <source>Flip the timeline for left-handed use. Applies to phone-sized screens only</source>
-      <translation type="unfinished">Flip the timeline for left-handed use. Applies to phone-sized screens only</translation>
+      <translation>翻轉時間軸以方便左手使用，僅適用於手機尺寸的螢幕。</translation>
     </message>
     <message>
       <source>Fixed Playback Marker</source>
@@ -1138,11 +1138,11 @@
     </message>
     <message>
       <source>Hide Camera Names</source>
-      <translation type="unfinished">Hide Camera Names</translation>
+      <translation>隱藏攝影機名稱</translation>
     </message>
     <message>
       <source>Show Camera Names</source>
-      <translation type="unfinished">Show Camera Names</translation>
+      <translation>顯示攝影機名稱</translation>
     </message>
     <message>
       <source>Timeline</source>
