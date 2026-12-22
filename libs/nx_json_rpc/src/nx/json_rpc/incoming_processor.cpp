@@ -14,8 +14,7 @@ static bool isNotification(const ResponseId& responseId, const rapidjson::Value&
     if (!request.IsObject())
         return false;
 
-    auto id = request.FindMember("id");
-    return id == request.MemberEnd() || id->value.IsNull();
+    return !request.HasMember("id");
 }
 
 static std::variant<Request, Response> deserialize(
@@ -65,6 +64,7 @@ void IncomingProcessor::processRequest(
         if (isNotification(error.id, data))
         {
             ++m_messages.notifications;
+            handler(std::string{});
         }
         else
         {
