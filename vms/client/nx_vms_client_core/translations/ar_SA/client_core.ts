@@ -333,7 +333,7 @@
     </message>
     <message>
       <source>Any time</source>
-      <translation type="unfinished">Any time</translation>
+      <translation>في أي وقت</translation>
     </message>
     <message>
       <source>Any</source>
