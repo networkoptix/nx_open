@@ -6312,11 +6312,11 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message numerus="yes">
       <source>%n removed devices</source>
-      <translation type="unfinished">
+      <translation>
         <numerusform>%n الأجهزة التي تمت إزالتها</numerusform>
         <numerusform>%n الأجهزة التي تمت إزالتها</numerusform>
         <numerusform>%n الأجهزة التي تمت إزالتها</numerusform>
-        <numerusform>%n removed devices</numerusform>
+        <numerusform>%n الأجهزة التي تمت إزالتها</numerusform>
         <numerusform>%n الأجهزة التي تمت إزالتها</numerusform>
         <numerusform>%n الأجهزة التي تمت إزالتها</numerusform>
       </translation>
@@ -7000,105 +7000,105 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Transmit audio stream to</source>
-      <translation type="unfinished">Transmit audio stream to</translation>
+      <translation>إرسال تدفق الصوت إلى</translation>
     </message>
     <message>
       <source>This device does not have an audio input, or it is not configured correctly. Select another device as an audio source.</source>
-      <translation type="unfinished">This device does not have an audio input, or it is not configured correctly. Select another device as an audio source.</translation>
+      <translation>لا يحتوي هذا الجهاز على مدخل صوتي، أو أنه غير مُهيأ بشكل صحيح. اختر جهازًا آخر كمصدر للصوت.</translation>
     </message>
     <message>
       <source>This camera does not have an audio input, or it is not configured correctly. Select another camera as an audio source.</source>
-      <translation type="unfinished">This camera does not have an audio input, or it is not configured correctly. Select another camera as an audio source.</translation>
+      <translation>لا تحتوي هذه الكاميرا على مدخل صوتي، أو لم يتم إعدادها بشكل صحيح. حدد كاميرا أخرى كمصدر صوتي.</translation>
     </message>
     <message>
       <source>This device does not have an audio output, or it is not configured correctly. Select another device for audio playback.</source>
-      <translation type="unfinished">This device does not have an audio output, or it is not configured correctly. Select another device for audio playback.</translation>
+      <translation>لا يحتوي هذا الجهاز على مخرج صوت، أو أنه غير مُهيأ بشكل صحيح. حدد جهازًا آخر لتشغيل الصوت.</translation>
     </message>
     <message>
       <source>This camera does not have an audio output, or it is not configured correctly. Select another camera for audio playback.</source>
-      <translation type="unfinished">This camera does not have an audio output, or it is not configured correctly. Select another camera for audio playback.</translation>
+      <translation>لا يتوفر في هذه الكاميرا مخرج صوت، أو أنه غير مُعدّ بشكل صحيح. حدد كاميرا أخرى لتشغيل الصوت.</translation>
     </message>
     <message>
       <source>Use this device for audio output</source>
-      <translation type="unfinished">Use this device for audio output</translation>
+      <translation>استخدم هذا الجهاز لإخراج الصوت</translation>
     </message>
     <message>
       <source>Use this camera for audio output</source>
-      <translation type="unfinished">Use this camera for audio output</translation>
+      <translation>استخدم هذه الكاميرا لإخراج الصوت</translation>
     </message>
     <message>
       <source>Use audio stream from another device</source>
-      <translation type="unfinished">Use audio stream from another device</translation>
+      <translation>استخدم تدفق الصوت من جهاز آخر</translation>
     </message>
     <message>
       <source>Use audio stream from another camera</source>
-      <translation type="unfinished">Use audio stream from another camera</translation>
+      <translation>استخدم تدفق الصوت من كاميرا أخرى</translation>
     </message>
     <message>
       <source>Transmit audio stream to another device</source>
-      <translation type="unfinished">Transmit audio stream to another device</translation>
+      <translation>إرسال تدفق الصوت إلى جهاز آخر</translation>
     </message>
     <message>
       <source>Transmit audio stream to another camera</source>
-      <translation type="unfinished">Transmit audio stream to another camera</translation>
+      <translation>إرسال تدفق الصوت إلى كاميرا أخرى</translation>
     </message>
     <message>
       <source>Selected device doesn&apos;t have audio input or it&apos;s not configured. Audio stream is not available.</source>
-      <translation type="unfinished">Selected device doesn&apos;t have audio input or it&apos;s not configured. Audio stream is not available.</translation>
+      <translation>لا &apos; يحتوي الجهاز المحدد على مدخل صوتي أو &apos; لم يتم تهيئته. تدفق الصوت غير متاح.</translation>
     </message>
     <message>
       <source>Selected device doesn&apos;t have audio output or it&apos;s not configured. Audio stream is not available.</source>
-      <translation type="unfinished">Selected device doesn&apos;t have audio output or it&apos;s not configured. Audio stream is not available.</translation>
+      <translation>لا &apos; يحتوي الجهاز المحدد على مخرج صوتي أو &apos; لم يتم إعداده. تدفق الصوت غير متاح.</translation>
     </message>
     <message>
       <source>The selected device doesn&apos;t have an audio input, or it is not configured correctly. The audio stream is not available.</source>
-      <translation type="unfinished">The selected device doesn&apos;t have an audio input, or it is not configured correctly. The audio stream is not available.</translation>
+      <translation>الجهاز المحدد لا &apos; يحتوي على مدخل صوت، أو لم يتم تكوينه بشكل صحيح. تدفق الصوت غير متاح.</translation>
     </message>
     <message>
       <source>The selected camera doesn&apos;t have an audio input, or it is not configured correctly. The audio stream is not available.</source>
-      <translation type="unfinished">The selected camera doesn&apos;t have an audio input, or it is not configured correctly. The audio stream is not available.</translation>
+      <translation>لا &apos; تحتوي الكاميرا المحددة على مدخل صوت، أو لم يتم تكوينها بشكل صحيح. تدفق الصوت غير متاح.</translation>
     </message>
     <message>
       <source>The selected device does not have an audio output, or it is not configured correctly. 2-way audio is not available.</source>
-      <translation type="unfinished">The selected device does not have an audio output, or it is not configured correctly. 2-way audio is not available.</translation>
+      <translation>لا يحتوي الجهاز المحدد على مخرج صوت، أو لم يتم تكوينه بشكل صحيح. الصوت ثنائي الاتجاه غير متاح.</translation>
     </message>
     <message>
       <source>The selected camera does not have an audio output, or it is not configured correctly. 2-way audio is not available.</source>
-      <translation type="unfinished">The selected camera does not have an audio output, or it is not configured correctly. 2-way audio is not available.</translation>
+      <translation>لا تحتوي الكاميرا المحددة على مخرج صوت، أو أن مخرج الصوت غير مُعدّ بشكل صحيح. الصوت ثنائي الاتجاه غير متاح.</translation>
     </message>
     <message>
       <source>Use audio stream from this device</source>
-      <translation type="unfinished">Use audio stream from this device</translation>
+      <translation>استخدم تدفق الصوت من هذا الجهاز</translation>
     </message>
     <message>
       <source>Use audio stream from this camera</source>
-      <translation type="unfinished">Use audio stream from this camera</translation>
+      <translation>استخدم تدفق الصوت من هذه الكاميرا</translation>
     </message>
     <message>
       <source>%1 is connected to another server. Audio stream is not available</source>
-      <translation type="unfinished">%1 is connected to another server. Audio stream is not available</translation>
+      <translation>%1 متصل بخادم آخر. تدفق الصوت غير متاح</translation>
     </message>
     <message>
       <source>Selected device is connected to another server. Audio stream is not available.</source>
-      <translation type="unfinished">Selected device is connected to another server. Audio stream is not available.</translation>
+      <translation>الجهاز المحدد متصل بخادم آخر. تدفق الصوت غير متاح.</translation>
     </message>
     <message>
       <source>Selected camera is connected to another server. Audio stream is not available.</source>
-      <translation type="unfinished">Selected camera is connected to another server. Audio stream is not available.</translation>
+      <translation>الكاميرا المحددة متصلة بخادم آخر. تدفق الصوت غير متاح.</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::BackupBandwidthSettingsWidget</name>
     <message>
       <source>Select an area on the schedule to apply chosen settings.</source>
-      <translation type="unfinished">Select an area on the schedule to apply chosen settings.</translation>
+      <translation>حدد منطقة في الجدول لتطبيق الإعدادات المختارة.</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::BackupSettingsDecoratorModel</name>
     <message>
       <source>The camera has neither recorded footage nor recording scheduled</source>
-      <translation type="unfinished">The camera has neither recorded footage nor recording scheduled</translation>
+      <translation>لم تسجّل الكاميرا أي لقطات، ولا توجد تسجيلات مجدولة لها</translation>
     </message>
     <message>
       <source>Motion detection is disabled</source>
@@ -7106,7 +7106,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>No analytics plugins</source>
-      <translation type="unfinished">No analytics plugins</translation>
+      <translation>لا توجد مكونات إضافية للتحليلات</translation>
     </message>
     <message>
       <source>Cameras</source>
@@ -7114,7 +7114,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>What to backup</source>
-      <translation type="unfinished">What to backup</translation>
+      <translation>ما الذي سيتم نسخه احتياطيًا؟</translation>
     </message>
     <message>
       <source>Quality</source>
@@ -7122,15 +7122,15 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Cannot be modified for new added cameras</source>
-      <translation type="unfinished">Cannot be modified for new added cameras</translation>
+      <translation>لا يمكن تعديل هذا الإعداد للكاميرات المضافة حديثًا</translation>
     </message>
     <message>
       <source>This device provides only one data stream</source>
-      <translation type="unfinished">This device provides only one data stream</translation>
+      <translation>يوفّر هذا الجهاز تدفق بيانات واحدًا فقط</translation>
     </message>
     <message>
       <source>Stream setting is not applicable to this device type</source>
-      <translation type="unfinished">Stream setting is not applicable to this device type</translation>
+      <translation>إعداد البث غير قابل للتطبيق على هذا النوع من الأجهزة</translation>
     </message>
     <message>
       <source>Not supported</source>
@@ -7138,11 +7138,11 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Backup is not supported for this device</source>
-      <translation type="unfinished">Backup is not supported for this device</translation>
+      <translation>النسخ الاحتياطي غير مدعوم لهذا الجهاز</translation>
     </message>
     <message>
       <source>Nothing to backup</source>
-      <translation type="unfinished">Nothing to backup</translation>
+      <translation>لا توجد عناصر لنسخها احتياطيًا</translation>
     </message>
     <message>
       <source>Insufficient services</source>
@@ -7150,43 +7150,43 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message numerus="yes">
       <source>%n suitable cloud storage services are required</source>
-      <translation type="unfinished">
-        <numerusform>%n suitable cloud storage services are required</numerusform>
-        <numerusform>%n suitable cloud storage services are required</numerusform>
-        <numerusform>%n suitable cloud storage services are required</numerusform>
-        <numerusform>%n suitable cloud storage services are required</numerusform>
-        <numerusform>%n suitable cloud storage services are required</numerusform>
-        <numerusform>%n suitable cloud storage services are required</numerusform>
+      <translation>
+        <numerusform>يلزم توفير %n خدمة تخزين سحابي مناسبة</numerusform>
+        <numerusform>يلزم توفير %n خدمة تخزين سحابي مناسبة</numerusform>
+        <numerusform>يلزم توفير %n خدمة تخزين سحابي مناسبة</numerusform>
+        <numerusform>يلزم توفير %n خدمة تخزين سحابي مناسبة</numerusform>
+        <numerusform>يلزم توفير %n خدمة تخزين سحابي مناسبة</numerusform>
+        <numerusform>يلزم توفير %n خدمة تخزين سحابي مناسبة</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>%n Megapixels</source>
-      <translation type="unfinished">
-        <numerusform>%n Megapixels</numerusform>
-        <numerusform>%n Megapixels</numerusform>
-        <numerusform>%n Megapixels</numerusform>
-        <numerusform>%n Megapixels</numerusform>
-        <numerusform>%n Megapixels</numerusform>
-        <numerusform>%n Megapixels</numerusform>
+      <translation>
+        <numerusform>%n ميغابكسل</numerusform>
+        <numerusform>%n ميغابكسل</numerusform>
+        <numerusform>%n ميغابكسل</numerusform>
+        <numerusform>%n ميغابكسل</numerusform>
+        <numerusform>%n ميغابكسل</numerusform>
+        <numerusform>%n ميغابكسل</numerusform>
       </translation>
     </message>
     <message>
       <source>Unknown resolution</source>
-      <translation type="unfinished">Unknown resolution</translation>
+      <translation>الدقة غير معروفة</translation>
     </message>
     <message>
       <source>No suitable cloud storage services available</source>
-      <translation type="unfinished">No suitable cloud storage services available</translation>
+      <translation>لا تتوفر خدمات تخزين سحابي مناسبة</translation>
     </message>
     <message numerus="yes">
       <source>%n suitable cloud storage services available</source>
-      <translation type="unfinished">
-        <numerusform>%n suitable cloud storage services available</numerusform>
-        <numerusform>%n suitable cloud storage services available</numerusform>
-        <numerusform>%n suitable cloud storage services available</numerusform>
-        <numerusform>%n suitable cloud storage services available</numerusform>
-        <numerusform>%n suitable cloud storage services available</numerusform>
-        <numerusform>%n suitable cloud storage services available</numerusform>
+      <translation>
+        <numerusform>تتوفر %n خدمة تخزين سحابي مناسبة</numerusform>
+        <numerusform>تتوفر %n خدمة تخزين سحابي مناسبة</numerusform>
+        <numerusform>تتوفر %n خدمة تخزين سحابي مناسبة</numerusform>
+        <numerusform>تتوفر %n خدمة تخزين سحابي مناسبة</numerusform>
+        <numerusform>تتوفر %n خدمة تخزين سحابي مناسبة</numerusform>
+        <numerusform>تتوفر %n خدمة تخزين سحابي مناسبة</numerusform>
       </translation>
     </message>
     <message>
@@ -7195,26 +7195,26 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Setting was changed</source>
-      <translation type="unfinished">Setting was changed</translation>
+      <translation>تم تغيير الإعداد</translation>
     </message>
     <message>
       <source>&quot;All archive&quot; option was changed to &quot;Motion, Objects, Bookmarks&quot; due to cloud storage backup was enabled</source>
-      <translation type="unfinished">&quot;All archive&quot; option was changed to &quot;Motion, Objects, Bookmarks&quot; due to cloud storage backup was enabled</translation>
+      <translation>تم تغيير الخيار &quot;كل الأرشيف&quot; إلى &quot;الحركة والكائنات والإشارات المرجعية&quot; بسبب تمكين النسخ الاحتياطي للتخزين السحابي</translation>
     </message>
     <message>
       <source>Site is currently suspended</source>
-      <translation type="unfinished">Site is currently suspended</translation>
+      <translation>الموقع معلّق حاليًا</translation>
     </message>
     <message numerus="yes">
       <source>%n MP</source>
       <comment>Numerus: MP for Megapixels</comment>
-      <translation type="unfinished">
-        <numerusform>%n MP</numerusform>
-        <numerusform>%n MP</numerusform>
-        <numerusform>%n MP</numerusform>
-        <numerusform>%n MP</numerusform>
-        <numerusform>%n MP</numerusform>
-        <numerusform>%n MP</numerusform>
+      <translation>
+        <numerusform>%n ميغابكسل</numerusform>
+        <numerusform>%n ميغابكسل</numerusform>
+        <numerusform>%n ميغابكسل</numerusform>
+        <numerusform>%n ميغابكسل</numerusform>
+        <numerusform>%n ميغابكسل</numerusform>
+        <numerusform>%n ميغابكسل</numerusform>
       </translation>
     </message>
   </context>
@@ -7222,11 +7222,11 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::BackupSettingsPickerWidget</name>
     <message>
       <source>Use %1 or %2 to select multiple devices for batch edit. Use %3 to select all devices.</source>
-      <translation type="unfinished">Use %1 or %2 to select multiple devices for batch edit. Use %3 to select all devices.</translation>
+      <translation>استخدم %1 أو %2 لتحديد أجهزة متعددة لتحريرها دفعة واحدة. استخدم %3 لتحديد جميع الأجهزة.</translation>
     </message>
     <message>
       <source>What to backup</source>
-      <translation type="unfinished">What to backup</translation>
+      <translation>ما الذي سيتم نسخه احتياطيًا</translation>
     </message>
     <message>
       <source>Quality</source>
@@ -7234,13 +7234,13 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message numerus="yes">
       <source>Set for %n selected devices</source>
-      <translation type="unfinished">
-        <numerusform>Set for %n selected devices</numerusform>
-        <numerusform>Set for %n selected devices</numerusform>
-        <numerusform>Set for %n selected devices</numerusform>
-        <numerusform>Set for %n selected devices</numerusform>
-        <numerusform>Set for %n selected devices</numerusform>
-        <numerusform>Set for %n selected devices</numerusform>
+      <translation>
+        <numerusform>تم ضبطه لـ %n جهاز محدد</numerusform>
+        <numerusform>تم ضبطه لـ %n جهاز محدد</numerusform>
+        <numerusform>تم ضبطه لـ %n جهاز محدد</numerusform>
+        <numerusform>تم ضبطه لـ %n جهاز محدد</numerusform>
+        <numerusform>تم ضبطه لـ %n جهاز محدد</numerusform>
+        <numerusform>تم ضبطه لـ %n جهاز محدد</numerusform>
       </translation>
     </message>
   </context>
@@ -7248,20 +7248,20 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::BackupSettingsViewWidget</name>
     <message>
       <source>There are more cameras being backed up than available services. Please disable backup for some cameras or add more suitable services. Otherwise, it will be done automatically on %1</source>
-      <translation type="unfinished">There are more cameras being backed up than available services. Please disable backup for some cameras or add more suitable services. Otherwise, it will be done automatically on %1</translation>
+      <translation>عدد الكاميرات التي يجري نسخها احتياطيًا أكبر من عدد الخدمات المتاحة. يُرجى تعطيل النسخ الاحتياطي لبعض الكاميرات أو إضافة خدمات مناسبة أخرى. وإلا فسيتم ذلك تلقائيًا في %1</translation>
     </message>
     <message>
       <source>%1 more suitable cloud storage services are required to activate back up for all selected devices</source>
       <comment>%1 is the number of cameras for which there are not enough licenses in the cloud storage.</comment>
-      <translation type="unfinished">%1 more suitable cloud storage services are required to activate back up for all selected devices</translation>
+      <translation>يلزم توفير %1 خدمات تخزين سحابي إضافية مناسبة لتفعيل النسخ الاحتياطي لجميع الأجهزة المحددة</translation>
     </message>
     <message>
       <source>But you can still use a common switch to enable backups for those cameras for which this is possible</source>
-      <translation type="unfinished">But you can still use a common switch to enable backups for those cameras for which this is possible</translation>
+      <translation>ولكن لا يزال بإمكانك استخدام مفتاح تبديل مشترك لتمكين النسخ الاحتياطي للكاميرات التي يمكن ذلك لها.</translation>
     </message>
     <message>
       <source>Backup will be turned off for newly added cameras on all servers at the site</source>
-      <translation type="unfinished">Backup will be turned off for newly added cameras on all servers at the site</translation>
+      <translation>سيتم إيقاف النسخ الاحتياطي للكاميرات المضافة حديثًا على جميع الخوادم في الموقع</translation>
     </message>
     <message numerus="yes">
       <source>Backup will not be activated for %n devices:</source>
@@ -7294,11 +7294,11 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Bandwidth Limit</source>
-      <translation type="unfinished">Bandwidth Limit</translation>
+      <translation>حدّ عرض النطاق الترددي</translation>
     </message>
     <message>
       <source>New added cameras</source>
-      <translation type="unfinished">New added cameras</translation>
+      <translation>الكاميرات المُضافة حديثًا</translation>
     </message>
     <message>
       <source>Storage Management</source>
@@ -7307,12 +7307,12 @@ If you intended to move analytics data to another storage location, please conta
     <message>
       <source>To enable backup change &quot;Main&quot; to &quot;Backup&quot; from some of the storages in %1</source>
       <extracomment>&quot;Storage Management&quot; link will be substituted as %1.</extracomment>
-      <translation type="unfinished">To enable backup change &quot;Main&quot; to &quot;Backup&quot; from some of the storages in %1</translation>
+      <translation>لتفعيل النسخ الاحتياطي، غيّر &quot;الرئيسي&quot; إلى &quot;الاحتياطي&quot; في بعض وحدات التخزين في %1</translation>
     </message>
     <message>
       <source>To enable backup add more drives to use them as backup storage in %1</source>
       <extracomment>&quot;Storage Management&quot; link will be substituted as %1.</extracomment>
-      <translation type="unfinished">To enable backup add more drives to use them as backup storage in %1</translation>
+      <translation>لتمكين النسخ الاحتياطي، أضف المزيد من محركات الأقراص لاستخدامها كمساحة تخزين للنسخ الاحتياطية في %1</translation>
     </message>
     <message>
       <source>Server is offline</source>
@@ -7320,38 +7320,38 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Backup settings are not available</source>
-      <translation type="unfinished">Backup settings are not available</translation>
+      <translation>إعدادات النسخ الاحتياطي غير متاحة</translation>
     </message>
     <message>
       <source>Applies to all servers</source>
-      <translation type="unfinished">Applies to all servers</translation>
+      <translation>ينطبق على جميع الخوادم</translation>
     </message>
     <message>
       <source>Site shut down</source>
-      <translation type="unfinished">Site shut down</translation>
+      <translation>تم إيقاف تشغيل الموقع</translation>
     </message>
     <message>
       <source>To perform backup to a cloud storage, the site should be in active state. %1</source>
-      <translation type="unfinished">To perform backup to a cloud storage, the site should be in active state. %1</translation>
+      <translation>لإجراء النسخ الاحتياطي إلى التخزين السحابي، يجب أن يكون الموقع في حالة نشطة. %1</translation>
     </message>
     <message>
       <source>Cloud backup continues, but the site is currently suspended. It must be active to modify the &quot;What to backup&quot; and &quot;Quality&quot; settings for a device, or to enable cloud backup. You can also disable it. %1</source>
-      <translation type="unfinished">Cloud backup continues, but the site is currently suspended. It must be active to modify the &quot;What to backup&quot; and &quot;Quality&quot; settings for a device, or to enable cloud backup. You can also disable it. %1</translation>
+      <translation>يستمر النسخ الاحتياطي السحابي، لكن الموقع معلّق حاليًا. يجب أن يكون نشطًا لتعديل إعدادَي &quot;ما يجب نسخه احتياطيًا&quot; و&quot;الجودة&quot; لجهاز، أو لتمكين النسخ الاحتياطي السحابي. يمكنك أيضًا تعطيله. %1</translation>
     </message>
     <message>
       <source>The number of devices selected for backup exceeds available services. Add additional services or reduce the number of devices configured for backup. On %1 the site will automatically limit the number of backed-up devices to match the available services</source>
-      <translation type="unfinished">The number of devices selected for backup exceeds available services. Add additional services or reduce the number of devices configured for backup. On %1 the site will automatically limit the number of backed-up devices to match the available services</translation>
+      <translation>يتجاوز عدد الأجهزة المحددة للنسخ الاحتياطي عدد الخدمات المتاحة. أضف خدمات إضافية أو قلّل عدد الأجهزة المُعدّة للنسخ الاحتياطي. في %1، سيحدّ الموقع تلقائيًا من عدد الأجهزة التي يتم نسخها احتياطيًا ليتوافق مع عدد الخدمات المتاحة.</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::BackupStatusWidget</name>
     <message>
       <source>Backup process will ignore existing footage. Only further recording will be backed up.</source>
-      <translation type="unfinished">Backup process will ignore existing footage. Only further recording will be backed up.</translation>
+      <translation>ستتجاهل عملية النسخ الاحتياطي التسجيلات الموجودة. ولن يتم نسخ سوى التسجيلات اللاحقة احتياطيًا.</translation>
     </message>
     <message>
       <source>Skip backup for existing footage?</source>
-      <translation type="unfinished">Skip backup for existing footage?</translation>
+      <translation>تخطي النسخ الاحتياطي للتسجيلات الموجودة؟</translation>
     </message>
     <message>
       <source>This action cannot be undone.</source>
@@ -7359,38 +7359,38 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Applies only to the cameras connected to current server.</source>
-      <translation type="unfinished">Applies only to the cameras connected to current server.</translation>
+      <translation>ينطبق فقط على الكاميرات المتصلة بالخادم الحالي.</translation>
     </message>
     <message numerus="yes">
       <source>Backup is enabled for %n devices</source>
-      <translation type="unfinished">
-        <numerusform>Backup is enabled for %n devices</numerusform>
-        <numerusform>Backup is enabled for %n devices</numerusform>
-        <numerusform>Backup is enabled for %n devices</numerusform>
-        <numerusform>Backup is enabled for %n devices</numerusform>
-        <numerusform>Backup is enabled for %n devices</numerusform>
-        <numerusform>Backup is enabled for %n devices</numerusform>
+      <translation>
+        <numerusform>تم تفعيل النسخ الاحتياطي لـ %n جهاز</numerusform>
+        <numerusform>تم تفعيل النسخ الاحتياطي لـ %n جهاز</numerusform>
+        <numerusform>تم تفعيل النسخ الاحتياطي لـ %n جهاز</numerusform>
+        <numerusform>تم تفعيل النسخ الاحتياطي لـ %n جهاز</numerusform>
+        <numerusform>تم تفعيل النسخ الاحتياطي لـ %n جهاز</numerusform>
+        <numerusform>تم تفعيل النسخ الاحتياطي لـ %n جهاز</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Backup is enabled for %n cameras</source>
-      <translation type="unfinished">
-        <numerusform>Backup is enabled for %n cameras</numerusform>
-        <numerusform>Backup is enabled for %n cameras</numerusform>
-        <numerusform>Backup is enabled for %n cameras</numerusform>
-        <numerusform>Backup is enabled for %n cameras</numerusform>
-        <numerusform>Backup is enabled for %n cameras</numerusform>
-        <numerusform>Backup is enabled for %n cameras</numerusform>
+      <translation>
+        <numerusform>النسخ الاحتياطي مفعل لـ %n كاميرا</numerusform>
+        <numerusform>النسخ الاحتياطي مفعل لـ %n كاميرا</numerusform>
+        <numerusform>النسخ الاحتياطي مفعل لـ %n كاميرا</numerusform>
+        <numerusform>النسخ الاحتياطي مفعل لـ %n كاميرا</numerusform>
+        <numerusform>النسخ الاحتياطي مفعل لـ %n كاميرا</numerusform>
+        <numerusform>النسخ الاحتياطي مفعل لـ %n كاميرا</numerusform>
       </translation>
     </message>
     <message>
       <source>The progress will be displayed once the backup process starts</source>
-      <translation type="unfinished">The progress will be displayed once the backup process starts</translation>
+      <translation>سيُعرض التقدم بمجرد بدء عملية النسخ الاحتياطي</translation>
     </message>
     <message>
       <source>Footage from these cameras is backed up through to %1 %2</source>
       <comment>%1 and %2 will be replaced respectively by the date and time in the site format.</comment>
-      <translation type="unfinished">Footage from these cameras is backed up through to %1 %2</translation>
+      <translation>تُنسخ لقطات هذه الكاميرات احتياطيًا حتى %1 %2</translation>
     </message>
   </context>
   <context>
@@ -7401,13 +7401,13 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message numerus="yes">
       <source>%n bookmarks</source>
-      <translation type="unfinished">
-        <numerusform>%n bookmarks</numerusform>
-        <numerusform>%n bookmarks</numerusform>
-        <numerusform>%n bookmarks</numerusform>
-        <numerusform>%n bookmarks</numerusform>
-        <numerusform>%n bookmarks</numerusform>
-        <numerusform>%n bookmarks</numerusform>
+      <translation>
+        <numerusform>%n إشارة مرجعية</numerusform>
+        <numerusform>%n إشارة مرجعية</numerusform>
+        <numerusform>%n إشارة مرجعية</numerusform>
+        <numerusform>%n إشارة مرجعية</numerusform>
+        <numerusform>%n إشارة مرجعية</numerusform>
+        <numerusform>%n إشارة مرجعية</numerusform>
       </translation>
     </message>
     <message>
@@ -7419,7 +7419,7 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::CallNotificationsListModel::Private</name>
     <message>
       <source>Calling...</source>
-      <translation type="unfinished">Calling...</translation>
+      <translation>جارٍ الاتصال...</translation>
     </message>
     <message>
       <source>Open</source>
@@ -7427,19 +7427,19 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Missed call</source>
-      <translation type="unfinished">Missed call</translation>
+      <translation>مكالمة فائتة</translation>
     </message>
     <message>
       <source>Call Request</source>
-      <translation type="unfinished">Call Request</translation>
+      <translation>طلب اتصال</translation>
     </message>
     <message>
       <source>Call Request Missed</source>
-      <translation type="unfinished">Call Request Missed</translation>
+      <translation>طلب اتصال فائت</translation>
     </message>
     <message>
       <source>Source: %1</source>
-      <translation type="unfinished">Source: %1</translation>
+      <translation>المصدر: %1</translation>
     </message>
   </context>
   <context>
@@ -7454,7 +7454,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Force Motion Detection</source>
-      <translation type="unfinished">Force Motion Detection</translation>
+      <translation>فرض كشف الحركة</translation>
     </message>
   </context>
   <context>
@@ -7484,34 +7484,34 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Helps fix image quality issues on some cameras; for others will cause significant bitrate increase.</source>
-      <translation type="unfinished">Helps fix image quality issues on some cameras; for others will cause significant bitrate increase.</translation>
+      <translation>يساعد على إصلاح مشكلات جودة الصورة في بعض الكاميرات؛ وقد يؤدي في كاميرات أخرى إلى زيادة كبيرة في معدل البت.</translation>
     </message>
     <message>
       <source>Custom number that can be assigned to a camera for quick identification and access</source>
-      <translation type="unfinished">Custom number that can be assigned to a camera for quick identification and access</translation>
+      <translation>رقم مخصص يمكن تعيينه لكاميرا لتسهيل التعرف عليها والوصول إليها</translation>
     </message>
     <message numerus="yes">
       <source>This ID is already used on the following %n cameras:</source>
-      <translation type="unfinished">
-        <numerusform>This ID is already used on the following %n cameras:</numerusform>
-        <numerusform>This ID is already used on the following %n cameras:</numerusform>
-        <numerusform>This ID is already used on the following %n cameras:</numerusform>
-        <numerusform>This ID is already used on the following %n cameras:</numerusform>
-        <numerusform>This ID is already used on the following %n cameras:</numerusform>
-        <numerusform>This ID is already used on the following %n cameras:</numerusform>
+      <translation>
+        <numerusform>يُستخدم هذا المعرّف بالفعل في الكاميرات التالية  %n:</numerusform>
+        <numerusform>يُستخدم هذا المعرّف بالفعل في الكاميرات التالية  %n:</numerusform>
+        <numerusform>يُستخدم هذا المعرّف بالفعل في الكاميرات التالية  %n:</numerusform>
+        <numerusform>يُستخدم هذا المعرّف بالفعل في الكاميرات التالية  %n:</numerusform>
+        <numerusform>يُستخدم هذا المعرّف بالفعل في الكاميرات التالية  %n:</numerusform>
+        <numerusform>يُستخدم هذا المعرّف بالفعل في الكاميرات التالية  %n:</numerusform>
       </translation>
     </message>
     <message>
       <source>Server will not change any cameras settings, it will receive and use camera stream as-is.</source>
-      <translation type="unfinished">Server will not change any cameras settings, it will receive and use camera stream as-is.</translation>
+      <translation>لن يغيّر الخادم أيًّا من إعدادات الكاميرا، بل سيتلقى بث الكاميرا ويستخدمه كما هو.</translation>
     </message>
     <message>
       <source>Multicast</source>
-      <translation type="unfinished">Multicast</translation>
+      <translation>البث المتعدد</translation>
     </message>
     <message>
       <source>Use if supported</source>
-      <translation type="unfinished">Use if supported</translation>
+      <translation>استخدامه إذا كان مدعومًا</translation>
     </message>
     <message>
       <source>Never</source>
@@ -7519,19 +7519,19 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Force Motion Detection</source>
-      <translation type="unfinished">Force Motion Detection</translation>
+      <translation>فرض كشف الحركة</translation>
     </message>
     <message>
       <source>Pan</source>
-      <translation type="unfinished">Pan</translation>
+      <translation>التحريك الأفقي</translation>
     </message>
     <message>
       <source>Pan &amp; Tilt</source>
-      <translation type="unfinished">Pan &amp; Tilt</translation>
+      <translation>التحريك والإمالة</translation>
     </message>
     <message>
       <source>Server will not push time settings to the camera.</source>
-      <translation type="unfinished">Server will not push time settings to the camera.</translation>
+      <translation>لن يرسل الخادم إعدادات الوقت إلى الكاميرا.</translation>
     </message>
     <message>
       <source>default</source>
@@ -7552,38 +7552,38 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Do not change these settings unless you are absolutely sure of their potential impact on performance</source>
-      <translation type="unfinished">Do not change these settings unless you are absolutely sure of their potential impact on performance</translation>
+      <translation>لا تغيّر هذه الإعدادات ما لم تكن متأكدًا تمامًا من تأثيرها المحتمل على الأداء</translation>
     </message>
     <message>
       <source>To avoid irreversible changes in the archive, it is recommended to disable &quot;Keep camera time settings&quot; before enabling &quot;Import video automatically&quot;.</source>
-      <translation type="unfinished">To avoid irreversible changes in the archive, it is recommended to disable &quot;Keep camera time settings&quot; before enabling &quot;Import video automatically&quot;.</translation>
+      <translation>لتجنب إجراء تغييرات لا رجعة فيها على الأرشيف، يُوصى بتعطيل &quot;الاحتفاظ بإعدادات وقت الكاميرا&quot; قبل تفعيل &quot;استيراد الفيديو تلقائيًا&quot;.</translation>
     </message>
     <message>
       <source>Enabling this setting may lead to irreversible changes in the archive. It is not recommended to enable it while &quot;Import video automatically&quot; is active</source>
-      <translation type="unfinished">Enabling this setting may lead to irreversible changes in the archive. It is not recommended to enable it while &quot;Import video automatically&quot; is active</translation>
+      <translation>قد يؤدي تفعيل هذا الإعداد إلى تغييرات لا رجعة فيها في الأرشيف. لا يُوصى بتفعيله أثناء تفعيل &quot;استيراد الفيديو تلقائيًا&quot;</translation>
     </message>
     <message>
       <source>Only camera or server offline periods that occurred after enabling this option will be imported automatically. Please note: if you disable this option, any offline periods that have not yet been imported will be lost and cannot be recovered later.</source>
-      <translation type="unfinished">Only camera or server offline periods that occurred after enabling this option will be imported automatically. Please note: if you disable this option, any offline periods that have not yet been imported will be lost and cannot be recovered later.</translation>
+      <translation>سيتم استيراد فترات عدم اتصال الكاميرا أو الخادم التي حدثت بعد تمكين هذا الخيار فقط تلقائيًا. يُرجى ملاحظة أنه إذا عطّلت هذا الخيار، فستُفقد أي فترات عدم اتصال لم تُستورد بعد، ولن يمكن استعادتها لاحقًا.</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::CameraHotspotItem</name>
     <message>
       <source>Open Camera</source>
-      <translation type="unfinished">Open Camera</translation>
+      <translation>فتح الكاميرا</translation>
     </message>
     <message>
       <source>Open Camera in new Tab</source>
-      <translation type="unfinished">Open Camera in new Tab</translation>
+      <translation>فتح الكاميرا في علامة تبويب جديدة</translation>
     </message>
     <message>
       <source>Open Camera in place</source>
-      <translation type="unfinished">Open Camera in place</translation>
+      <translation>فتح الكاميرا في موضعها</translation>
     </message>
     <message>
       <source>Open Layout in new Tab</source>
-      <translation type="unfinished">Open Layout in new Tab</translation>
+      <translation>افتح التخطيط في علامة تبويب جديدة</translation>
     </message>
   </context>
   <context>
@@ -7594,11 +7594,11 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Pointed</source>
-      <translation type="unfinished">Pointed</translation>
+      <translation>مُدبَّب</translation>
     </message>
     <message>
       <source>Place Hotspot</source>
-      <translation type="unfinished">Place Hotspot</translation>
+      <translation>وضع نقطة ساخنة</translation>
     </message>
     <message>
       <source>NO DATA</source>
@@ -7610,7 +7610,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Select Target...</source>
-      <translation type="unfinished">Select Target...</translation>
+      <translation>اختر الهدف...</translation>
     </message>
   </context>
   <context>
@@ -7621,19 +7621,19 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Color</source>
-      <translation type="unfinished">Color</translation>
+      <translation>اللون</translation>
     </message>
     <message>
       <source>Pointed</source>
-      <translation type="unfinished">Pointed</translation>
+      <translation>مُشار إليه</translation>
     </message>
     <message>
       <source>Target resource does not exist</source>
-      <translation type="unfinished">Target resource does not exist</translation>
+      <translation>المورد المستهدف غير موجود</translation>
     </message>
     <message>
       <source>Select Camera or Layout...</source>
-      <translation type="unfinished">Select Camera or Layout...</translation>
+      <translation>تحديد كاميرا أو تخطيط...</translation>
     </message>
     <message>
       <source>Target</source>
@@ -7644,11 +7644,11 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::CameraHotspotsSettingsWidget</name>
     <message>
       <source>Select Hotspot Target</source>
-      <translation type="unfinished">Select Hotspot Target</translation>
+      <translation>حدد هدف النقطة الفعالة</translation>
     </message>
     <message>
       <source>Device detected with Pan, Tilt and/or Zoom capabilities. Any change to the field of view through the use of presets or movement may cause the hotspot to be no longer relevant.</source>
-      <translation type="unfinished">Device detected with Pan, Tilt and/or Zoom capabilities. Any change to the field of view through the use of presets or movement may cause the hotspot to be no longer relevant.</translation>
+      <translation>تم اكتشاف جهاز مزوّد بإمكانات التحريك الأفقي والإمالة و/أو التكبير. وقد يؤدي أي تغيير في مجال الرؤية باستخدام الإعدادات المسبقة أو الحركة إلى أن تصبح النقطة الفعالة غير ذات صلة.</translation>
     </message>
   </context>
   <context>
@@ -7667,15 +7667,15 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>More Info</source>
-      <translation type="unfinished">More Info</translation>
+      <translation>مزيد من المعلومات</translation>
     </message>
     <message>
       <source>Less Info</source>
-      <translation type="unfinished">Less Info</translation>
+      <translation>معلومات أقل</translation>
     </message>
     <message>
       <source>Use this link to add the camera to another site</source>
-      <translation type="unfinished">Use this link to add the camera to another site</translation>
+      <translation>استخدم هذا الرابط لإضافة الكاميرا إلى موقع آخر</translation>
     </message>
   </context>
   <context>
@@ -7713,15 +7713,15 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Maximum number of motion detection rectangles for current camera is reached</source>
-      <translation type="unfinished">Maximum number of motion detection rectangles for current camera is reached</translation>
+      <translation>تم بلوغ الحد الأقصى لعدد مستطيلات اكتشاف الحركة للكاميرا الحالية</translation>
     </message>
     <message>
       <source>Maximum number of ignore motion rectangles for current camera is reached</source>
-      <translation type="unfinished">Maximum number of ignore motion rectangles for current camera is reached</translation>
+      <translation>تم بلوغ الحد الأقصى لعدد مستطيلات تجاهل الحركة للكاميرا الحالية</translation>
     </message>
     <message>
       <source>Maximum number of detect motion rectangles for current camera is reached</source>
-      <translation type="unfinished">Maximum number of detect motion rectangles for current camera is reached</translation>
+      <translation>تم بلوغ الحد الأقصى لعدد مستطيلات كشف الحركة للكاميرا الحالية</translation>
     </message>
     <message>
       <source>Reset motion regions to default?</source>
@@ -7741,15 +7741,15 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Force Motion Detection</source>
-      <translation type="unfinished">Force Motion Detection</translation>
+      <translation>فرض كشف الحركة</translation>
     </message>
     <message>
       <source>Select areas on the preview to set chosen sensitivity for</source>
-      <translation type="unfinished">Select areas on the preview to set chosen sensitivity for</translation>
+      <translation>حدّد مناطق في المعاينة لتعيين الحساسية المحددة لها</translation>
     </message>
     <message>
       <source>Choose a motion detection sensitivity and select some areas on the preview to set it for</source>
-      <translation type="unfinished">Choose a motion detection sensitivity and select some areas on the preview to set it for</translation>
+      <translation>اختر مستوى حساسية اكتشاف الحركة، ثم حدّد بعض المناطق في المعاينة لتطبيقه عليها</translation>
     </message>
   </context>
   <context>
@@ -7760,15 +7760,15 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Abort camera replacement?</source>
-      <translation type="unfinished">Abort camera replacement?</translation>
+      <translation>إلغاء استبدال الكاميرا؟</translation>
     </message>
     <message>
       <source>Will be transferred partially:</source>
-      <translation type="unfinished">Will be transferred partially:</translation>
+      <translation>سيتم نقل ما يلي جزئيًا:</translation>
     </message>
     <message>
       <source>Will not be transferred:</source>
-      <translation type="unfinished">Will not be transferred:</translation>
+      <translation>لن يتم نقلها:</translation>
     </message>
     <message>
       <source>Next</source>
@@ -7780,32 +7780,32 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Camera for Replacement</source>
-      <translation type="unfinished">Camera for Replacement</translation>
+      <translation>الكاميرا البديلة</translation>
     </message>
     <message>
       <source>Data for Transfer</source>
-      <translation type="unfinished">Data for Transfer</translation>
+      <translation>البيانات المراد نقلها</translation>
     </message>
     <message>
       <source>Camera replaced!</source>
-      <translation type="unfinished">Camera replaced!</translation>
+      <translation>تم استبدال الكاميرا!</translation>
     </message>
     <message>
       <source>The Camera Replacement operation is not possible as the server is unavailable.</source>
-      <translation type="unfinished">The Camera Replacement operation is not possible as the server is unavailable.</translation>
+      <translation>عملية استبدال الكاميرا غير ممكنة لأن الخادم غير متاح.</translation>
     </message>
     <message>
       <source>%1 will be removed from the site and replaced by the selected camera</source>
       <extracomment>%1 will be substituted with the camera&apos;s name.</extracomment>
-      <translation type="unfinished">%1 will be removed from the site and replaced by the selected camera</translation>
+      <translation>ستتم إزالة %1 من الموقع واستبدالها بالكاميرا المحددة</translation>
     </message>
     <message>
       <source>Checking if the data from the camera can be transferred to the new one.</source>
-      <translation type="unfinished">Checking if the data from the camera can be transferred to the new one.</translation>
+      <translation>جارٍ التحقق مما إذا كان من الممكن نقل البيانات من الكاميرا إلى الكاميرا الجديدة.</translation>
     </message>
     <message>
       <source>Some data and settings may not be supported for the new camera</source>
-      <translation type="unfinished">Some data and settings may not be supported for the new camera</translation>
+      <translation>قد لا تكون بعض البيانات والإعدادات مدعومة في الكاميرا الجديدة</translation>
     </message>
   </context>
   <context>
@@ -7820,7 +7820,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>High pre-recording time will increase RAM utilization on the server</source>
-      <translation type="unfinished">High pre-recording time will increase RAM utilization on the server</translation>
+      <translation>ستؤدي زيادة مدة التسجيل المسبق إلى زيادة استهلاك ذاكرة الوصول العشوائي على الخادم</translation>
     </message>
     <message>
       <source>Select areas on the schedule to apply chosen parameters to</source>
@@ -7832,26 +7832,26 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>High minimum value can lead to archive length decrease on other devices</source>
-      <translation type="unfinished">High minimum value can lead to archive length decrease on other devices</translation>
+      <translation>قد تؤدي القيمة الدنيا المرتفعة إلى تقليل مدة الأرشيف على الأجهزة الأخرى</translation>
     </message>
     <message>
       <source>High minimum value can lead to archive length decrease on other cameras</source>
-      <translation type="unfinished">High minimum value can lead to archive length decrease on other cameras</translation>
+      <translation>قد تؤدي القيمة الدنيا المرتفعة إلى تقليل طول الأرشيف في الكاميرات الأخرى</translation>
     </message>
     <message>
       <source>Recording continues, but the site is currently suspended. It must be active to change the recording settings for a device or to enable recording. Contact your channel partner for assistance.</source>
-      <translation type="unfinished">Recording continues, but the site is currently suspended. It must be active to change the recording settings for a device or to enable recording. Contact your channel partner for assistance.</translation>
+      <translation>يستمر التسجيل، لكن الموقع معلّق حاليًا. يجب أن يكون نشطًا لتغيير إعدادات التسجيل لجهاز أو لتمكين التسجيل. تواصل مع شريك القناة للحصول على المساعدة.</translation>
     </message>
     <message>
       <source>Recording has been stopped because the site has been shut down. It must be active to enable recording for a device. Contact your channel partner for assistance.</source>
-      <translation type="unfinished">Recording has been stopped because the site has been shut down. It must be active to enable recording for a device. Contact your channel partner for assistance.</translation>
+      <translation>تم إيقاف التسجيل لأن الموقع قد تم إيقاف تشغيله. يجب أن يكون نشطًا لتمكين التسجيل لجهاز. اتصل بشريك القناة للحصول على المساعدة.</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::CameraSelectionDialog</name>
     <message>
       <source>Show all devices</source>
-      <translation type="unfinished">Show all devices</translation>
+      <translation>إظهار جميع الأجهزة</translation>
     </message>
     <message>
       <source>Show all cameras</source>
@@ -7867,7 +7867,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Select Device</source>
-      <translation type="unfinished">Select Device</translation>
+      <translation>اختر جهازًا</translation>
     </message>
     <message>
       <source>Select Camera</source>
@@ -7875,7 +7875,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>No cameras available</source>
-      <translation type="unfinished">No cameras available</translation>
+      <translation>لا توجد كاميرات متاحة</translation>
     </message>
     <message>
       <source>Source camera</source>
@@ -7894,7 +7894,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>I/O Ports</source>
-      <translation type="unfinished">I/O Ports</translation>
+      <translation>منافذ الإدخال/الإخراج</translation>
     </message>
     <message>
       <source>Motion</source>
@@ -7979,11 +7979,11 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Change invalid schedule to &quot;Record Always&quot;</source>
-      <translation type="unfinished">Change invalid schedule to &quot;Record Always&quot;</translation>
+      <translation>تغيير الجدول غير الصالح إلى &quot;التسجيل دائمًا&quot;</translation>
     </message>
     <message>
       <source>Some cells of the recording schedule are set to an invalid recording mode: %1. During the hours set to an invalid recording mode camera will record in &quot;Record Always&quot; mode.</source>
-      <translation type="unfinished">Some cells of the recording schedule are set to an invalid recording mode: %1. During the hours set to an invalid recording mode camera will record in &quot;Record Always&quot; mode.</translation>
+      <translation>بعض خلايا جدول التسجيل مضبوطة على وضع تسجيل غير صالح: %1. خلال الساعات المحددة لوضع تسجيل غير صالح، ستسجل الكاميرا في وضع &quot;التسجيل دائمًا&quot;.</translation>
     </message>
     <message>
       <source>Motion Only</source>
@@ -7991,11 +7991,11 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Objects Only</source>
-      <translation type="unfinished">Objects Only</translation>
+      <translation>الكائنات فقط</translation>
     </message>
     <message>
       <source>Motion &amp; Objects Only</source>
-      <translation type="unfinished">Motion &amp; Objects Only</translation>
+      <translation>الحركة والأجسام فقط</translation>
     </message>
     <message>
       <source>Motion + Lo-Res</source>
@@ -8007,7 +8007,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Motion &amp; Objects + Lo-Res</source>
-      <translation type="unfinished">Motion &amp; Objects + Lo-Res</translation>
+      <translation>الحركة والأجسام + دقة منخفضة</translation>
     </message>
     <message>
       <source>Plugins</source>
@@ -8015,7 +8015,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Hotspots</source>
-      <translation type="unfinished">Hotspots</translation>
+      <translation>النقاط الفعّالة</translation>
     </message>
     <message>
       <source>Integrations</source>
@@ -8026,64 +8026,64 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::CameraSettingsDialogStateConversionFunctions</name>
     <message numerus="yes">
       <source>Failed to enable audio on %n devices</source>
-      <translation type="unfinished">
-        <numerusform>Failed to enable audio on %n devices</numerusform>
-        <numerusform>Failed to enable audio on %n devices</numerusform>
-        <numerusform>Failed to enable audio on %n devices</numerusform>
-        <numerusform>Failed to enable audio on %n devices</numerusform>
-        <numerusform>Failed to enable audio on %n devices</numerusform>
-        <numerusform>Failed to enable audio on %n devices</numerusform>
+      <translation>
+        <numerusform>عذّر تفعيل الصوت على %n من الأجهزة</numerusform>
+        <numerusform>تعذّر تفعيل الصوت على %n من الأجهزة</numerusform>
+        <numerusform>عذّر تفعيل الصوت على %n من الأجهزة</numerusform>
+        <numerusform>عذّر تفعيل الصوت على %n من الأجهزة</numerusform>
+        <numerusform>عذّر تفعيل الصوت على %n من الأجهزة</numerusform>
+        <numerusform>عذّر تفعيل الصوت على %n من الأجهزة</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Failed to enable 2-way audio on %n devices</source>
-      <translation type="unfinished">
-        <numerusform>Failed to enable 2-way audio on %n devices</numerusform>
-        <numerusform>Failed to enable 2-way audio on %n devices</numerusform>
-        <numerusform>Failed to enable 2-way audio on %n devices</numerusform>
-        <numerusform>Failed to enable 2-way audio on %n devices</numerusform>
-        <numerusform>Failed to enable 2-way audio on %n devices</numerusform>
-        <numerusform>Failed to enable 2-way audio on %n devices</numerusform>
+      <translation>
+        <numerusform>فشل تفعيل الصوت ثنائي الاتجاه على الأجهزة %n</numerusform>
+        <numerusform>فشل تفعيل الصوت ثنائي الاتجاه على الأجهزة %n</numerusform>
+        <numerusform>فشل تفعيل الصوت ثنائي الاتجاه على الأجهزة %n</numerusform>
+        <numerusform>فشل تفعيل الصوت ثنائي الاتجاه على الأجهزة %n</numerusform>
+        <numerusform>فشل تفعيل الصوت ثنائي الاتجاه على الأجهزة %n</numerusform>
+        <numerusform>فشل تفعيل الصوت ثنائي الاتجاه على الأجهزة %n</numerusform>
       </translation>
     </message>
     <message>
       <source>Audio will be disabled</source>
-      <translation type="unfinished">Audio will be disabled</translation>
+      <translation>سيتم تعطيل الصوت</translation>
     </message>
     <message>
       <source>You need to select a device that will provide audio.</source>
-      <translation type="unfinished">You need to select a device that will provide audio.</translation>
+      <translation>يجب تحديد جهاز لتوفير الصوت.</translation>
     </message>
     <message>
       <source>2-way audio will be disabled</source>
-      <translation type="unfinished">2-way audio will be disabled</translation>
+      <translation>سيتم تعطيل الصوت ثنائي الاتجاه</translation>
     </message>
     <message>
       <source>You need to select a device to transmit the audio stream to and use for audio playback.</source>
-      <translation type="unfinished">You need to select a device to transmit the audio stream to and use for audio playback.</translation>
+      <translation>يجب تحديد جهاز لإرسال دفق الصوت إليه واستخدامه لتشغيل الصوت.</translation>
     </message>
     <message numerus="yes">
       <source>These devices do not have audio outputs or are not configured correctly.</source>
       <comment>Numerus form depends on the total number of devices</comment>
-      <translation type="unfinished">
-        <numerusform>These devices do not have audio outputs or are not configured correctly.</numerusform>
-        <numerusform>These devices do not have audio outputs or are not configured correctly.</numerusform>
-        <numerusform>These devices do not have audio outputs or are not configured correctly.</numerusform>
-        <numerusform>These devices do not have audio outputs or are not configured correctly.</numerusform>
-        <numerusform>These devices do not have audio outputs or are not configured correctly.</numerusform>
-        <numerusform>These devices do not have audio outputs or are not configured correctly.</numerusform>
+      <translation>
+        <numerusform>لا يحتوي هذا الجهاز على مخارج صوتية أو لم تتم تهيئته بشكل صحيح.</numerusform>
+        <numerusform>لا يحتوي هذا الجهاز على مخارج صوتية أو لم تتم تهيئته بشكل صحيح.</numerusform>
+        <numerusform>لا يحتوي هذا الجهاز على مخارج صوتية أو لم تتم تهيئته بشكل صحيح.</numerusform>
+        <numerusform>لا يحتوي هذا الجهاز على مخارج صوتية أو لم تتم تهيئته بشكل صحيح.</numerusform>
+        <numerusform>لا يحتوي هذا الجهاز على مخارج صوتية أو لم تتم تهيئته بشكل صحيح.</numerusform>
+        <numerusform>لا يحتوي هذا الجهاز على مخارج صوتية أو لم تتم تهيئته بشكل صحيح.</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>These devices do not have audio inputs or are not configured correctly.</source>
       <comment>Numerus form depends on the total number of devices</comment>
-      <translation type="unfinished">
-        <numerusform>These devices do not have audio inputs or are not configured correctly.</numerusform>
-        <numerusform>These devices do not have audio inputs or are not configured correctly.</numerusform>
-        <numerusform>These devices do not have audio inputs or are not configured correctly.</numerusform>
-        <numerusform>These devices do not have audio inputs or are not configured correctly.</numerusform>
-        <numerusform>These devices do not have audio inputs or are not configured correctly.</numerusform>
-        <numerusform>These devices do not have audio inputs or are not configured correctly.</numerusform>
+      <translation>
+        <numerusform>هذه الأجهزة لا تحتوي على مداخل صوتية أو لم يتم تكوينها بشكل صحيح.</numerusform>
+        <numerusform>هذه الأجهزة لا تحتوي على مداخل صوتية أو لم يتم تكوينها بشكل صحيح.</numerusform>
+        <numerusform>هذه الأجهزة لا تحتوي على مداخل صوتية أو لم يتم تكوينها بشكل صحيح.</numerusform>
+        <numerusform>هذه الأجهزة لا تحتوي على مداخل صوتية أو لم يتم تكوينها بشكل صحيح.</numerusform>
+        <numerusform>هذه الأجهزة لا تحتوي على مداخل صوتية أو لم يتم تكوينها بشكل صحيح.</numerusform>
+        <numerusform>هذه الأجهزة لا تحتوي على مداخل صوتية أو لم يتم تكوينها بشكل صحيح.</numerusform>
       </translation>
     </message>
   </context>
@@ -8099,15 +8099,15 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>No secondary stream</source>
-      <translation type="unfinished">No secondary stream</translation>
+      <translation>لا يوجد بث ثانوي</translation>
     </message>
     <message>
       <source>Invalid stream address</source>
-      <translation type="unfinished">Invalid stream address</translation>
+      <translation>عنوان البث غير صالح</translation>
     </message>
     <message>
       <source>Streaming protocol mismatch</source>
-      <translation type="unfinished">Streaming protocol mismatch</translation>
+      <translation>عدم تطابق بروتوكول البث</translation>
     </message>
   </context>
   <context>
@@ -8115,7 +8115,7 @@ If you intended to move analytics data to another storage location, please conta
     <message>
       <source>Select a certificate to authenticate yourself to %1:</source>
       <extracomment>%1 here is a host name for which you provide a certificate.</extracomment>
-      <translation type="unfinished">Select a certificate to authenticate yourself to %1:</translation>
+      <translation>اختر شهادة لمصادقة هويتك لدى %1:</translation>
     </message>
     <message>
       <source>Select</source>
@@ -8126,7 +8126,7 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::ChannelPartnerUserNotificationManager</name>
     <message>
       <source>Channel Partner users have access to this site</source>
-      <translation type="unfinished">Channel Partner users have access to this site</translation>
+      <translation>يتمتع مستخدمو شركاء القنوات بصلاحية الوصول إلى هذا الموقع</translation>
     </message>
     <message>
       <source>Channel Partner users&apos; access is managed at the Organization level, and they are not visible in site user management.</source>
@@ -8142,34 +8142,34 @@ If you intended to move analytics data to another storage location, please conta
     <message>
       <source>Your confirmation is required to provide a token to</source>
       <comment>... a web page (below there is a web page name with an icon)</comment>
-      <translation type="unfinished">Your confirmation is required to provide a token to</translation>
+      <translation>يلزم تأكيدك لتقديم رمز إلى</translation>
     </message>
     <message>
       <source>Allow</source>
-      <translation type="unfinished">Allow</translation>
+      <translation>السماح</translation>
     </message>
     <message>
       <source>This web page is requesting access to your account for authorization</source>
-      <translation type="unfinished">This web page is requesting access to your account for authorization</translation>
+      <translation>تطلب صفحة الويب هذه الوصول إلى حسابك لإجراء التفويض</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::ClientUpdateTool</name>
     <message>
       <source>This update is already installed.</source>
-      <translation type="unfinished">This update is already installed.</translation>
+      <translation>تم بالفعل تثبيت هذا التحديث.</translation>
     </message>
     <message>
       <source>This version is not installed.</source>
-      <translation type="unfinished">This version is not installed.</translation>
+      <translation>هذا الإصدار غير مثبّت.</translation>
     </message>
     <message>
       <source>Invalid version format.</source>
-      <translation type="unfinished">Invalid version format.</translation>
+      <translation>تنسيق الإصدار غير صالح.</translation>
     </message>
     <message>
       <source>Broken update package.</source>
-      <translation type="unfinished">Broken update package.</translation>
+      <translation>حزمة التحديث تالفة.</translation>
     </message>
     <message>
       <source>Internal error.</source>
@@ -8177,27 +8177,27 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Not enough space on disk to install the client update.</source>
-      <translation type="unfinished">Not enough space on disk to install the client update.</translation>
+      <translation>لا توجد مساحة كافية على القرص لتثبيت تحديث العميل.</translation>
     </message>
     <message>
       <source>Installation package has been lost.</source>
-      <translation type="unfinished">Installation package has been lost.</translation>
+      <translation>فُقدت حزمة التثبيت.</translation>
     </message>
     <message>
       <source>File %1 does not exist</source>
-      <translation type="unfinished">File %1 does not exist</translation>
+      <translation>الملف %1 غير موجود</translation>
     </message>
     <message>
       <source>There is no valid client package to download</source>
-      <translation type="unfinished">There is no valid client package to download</translation>
+      <translation>لا توجد حزمة عميل صالحة للتنزيل</translation>
     </message>
     <message>
       <source>Cannot download update file</source>
-      <translation type="unfinished">Cannot download update file</translation>
+      <translation>يتعذّر تنزيل ملف التحديث</translation>
     </message>
     <message>
       <source>There is no enough space to download update file</source>
-      <translation type="unfinished">There is no enough space to download update file</translation>
+      <translation>لا توجد مساحة كافية لتنزيل ملف التحديث</translation>
     </message>
   </context>
   <context>
@@ -8236,7 +8236,7 @@ If you intended to move analytics data to another storage location, please conta
     <message>
       <source>Login to %1</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">Login to %1</translation>
+      <translation>تسجيل الدخول إلى %1</translation>
     </message>
   </context>
   <context>
@@ -8250,7 +8250,7 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::ConnectActionsHandler</name>
     <message>
       <source>Video Wall is removed on the server and will be closed.</source>
-      <translation type="unfinished">Video Wall is removed on the server and will be closed.</translation>
+      <translation>تمت إزالة جدار الفيديو من الخادم وسيتم إغلاقه.</translation>
     </message>
     <message>
       <source>Could not connect to server. Video Wall will be closed.</source>
@@ -8258,7 +8258,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Could not connect to server. Application will be closed.</source>
-      <translation type="unfinished">Could not connect to server. Application will be closed.</translation>
+      <translation>تعذر الاتصال بالخادم. سيتم إغلاق التطبيق.</translation>
     </message>
     <message>
       <source>Failed to connect to the selected server</source>
@@ -8266,15 +8266,15 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Re-authentication required</source>
-      <translation type="unfinished">Re-authentication required</translation>
+      <translation>يلزم إعادة التحقق من الهوية</translation>
     </message>
     <message>
       <source>Enter password to continue your session</source>
-      <translation type="unfinished">Enter password to continue your session</translation>
+      <translation>أدخل كلمة المرور لمتابعة جلستك</translation>
     </message>
     <message>
       <source>Your session has expired. Please sign in again to continue.</source>
-      <translation type="unfinished">Your session has expired. Please sign in again to continue.</translation>
+      <translation>انتهت صلاحية جلستك. يُرجى تسجيل الدخول مرة أخرى للمتابعة.</translation>
     </message>
     <message>
       <source>OK</source>
@@ -8283,24 +8283,24 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Enter access link to continue your session</source>
-      <translation type="unfinished">Enter access link to continue your session</translation>
+      <translation>أدخل رابط الوصول لمتابعة جلستك</translation>
     </message>
     <message>
       <source>Your session has expired. Please sign in again with your link to continue.</source>
-      <translation type="unfinished">Your session has expired. Please sign in again with your link to continue.</translation>
+      <translation>انتهت صلاحية جلستك. يرجى تسجيل الدخول مجددًا باستخدام رابطك للمتابعة.</translation>
     </message>
     <message>
       <source>Authentication details are incorrect</source>
-      <translation type="unfinished">Authentication details are incorrect</translation>
+      <translation>بيانات المصادقة غير صحيحة</translation>
     </message>
     <message>
       <source>Login to %1</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">Login to %1</translation>
+      <translation>تسجيل الدخول إلى %1</translation>
     </message>
     <message>
       <source>Are you sure you want to disconnect?</source>
-      <translation type="unfinished">Are you sure you want to disconnect?</translation>
+      <translation>هل أنت متأكد من رغبتك في قطع الاتصال؟</translation>
     </message>
     <message>
       <source>Disconnect</source>
@@ -8316,16 +8316,16 @@ If you intended to move analytics data to another storage location, please conta
     <message>
       <source>None of your Servers has connection to %1.</source>
       <comment>%1 is the short cloud name (like Cloud)</comment>
-      <translation type="unfinished">None of your Servers has connection to %1.</translation>
+      <translation>لا يوجد أيٌّ من خوادمك متصلًا بـ %1.</translation>
     </message>
     <message>
       <source>Local Site owner is absent or disabled.</source>
-      <translation type="unfinished">Local Site owner is absent or disabled.</translation>
+      <translation>مالك الموقع المحلي غير موجود أو معطّل.</translation>
     </message>
     <message>
       <source>Site connected to %1</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">Site connected to %1</translation>
+      <translation>الموقع متصل بـ %1</translation>
     </message>
     <message>
       <source>Failed to connect Site to %1</source>
@@ -8335,12 +8335,12 @@ If you intended to move analytics data to another storage location, please conta
     <message>
       <source>Connect Site to %1</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">Connect Site to %1</translation>
+      <translation>توصيل الموقع بـ %1</translation>
     </message>
     <message>
       <source>Connect Site to %1?</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">Connect Site to %1?</translation>
+      <translation>توصيل الموقع بـ %1?</translation>
     </message>
     <message>
       <source>Enter your account password to connect Site to %1</source>
@@ -8383,7 +8383,7 @@ If you intended to move analytics data to another storage location, please conta
     <message>
       <source>Merge</source>
       <comment>Merge Server to the current Site (dialog button text)</comment>
-      <translation type="unfinished">Merge</translation>
+      <translation>دمج</translation>
     </message>
   </context>
   <context>
@@ -8618,7 +8618,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Invalid password</source>
-      <translation type="unfinished">Invalid password</translation>
+      <translation>كلمة مرور غير صحيحة</translation>
     </message>
   </context>
   <context>
@@ -8786,7 +8786,7 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::EventRibbon::Private</name>
     <message>
       <source>INFORMATION REQUIRED</source>
-      <translation type="unfinished">INFORMATION REQUIRED</translation>
+      <translation>يلزم تقديم معلومات</translation>
     </message>
   </context>
   <context>
@@ -9051,7 +9051,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Select Folder...</source>
-      <translation type="unfinished">Select Folder...</translation>
+      <translation>اختيار مجلد...</translation>
     </message>
   </context>
   <context>
@@ -9129,7 +9129,7 @@ If you intended to move analytics data to another storage location, please conta
     <message>
       <source>Inherits %1 permission from</source>
       <comment>%1 will be substituted with a permission name</comment>
-      <translation type="unfinished">Inherits %1 permission from</translation>
+      <translation>يرث إذن %1 من</translation>
     </message>
     <message>
       <source>View video without redaction</source>
@@ -9370,7 +9370,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>This ID is already in use. Use Generate button to find a free ID.</source>
-      <translation type="unfinished">This ID is already in use. Use Generate button to find a free ID.</translation>
+      <translation>هذا المعرّف مستخدم بالفعل. استخدم زر «إنشاء» للعثور على معرّف متاح.</translation>
     </message>
   </context>
   <context>
@@ -9740,7 +9740,7 @@ Site performance is degraded.</translation>
     <name>nx::vms::client::desktop::LogsManagementWidget</name>
     <message>
       <source>Select Folder...</source>
-      <translation type="unfinished">Select Folder...</translation>
+      <translation>اختيار مجلد...</translation>
     </message>
     <message>
       <source>Downloading...</source>
@@ -9957,7 +9957,7 @@ Site performance is degraded.</translation>
     <message>
       <source>Merge</source>
       <comment>Merge two Sites together (dialog button text)</comment>
-      <translation type="unfinished">Merge</translation>
+      <translation>دمج</translation>
     </message>
     <message>
       <source>Merging Sites...</source>
@@ -10306,7 +10306,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Download &amp;&amp; Install</source>
-      <translation type="unfinished">Download &amp;&amp; Install</translation>
+      <translation>تنزيل &amp;&amp; تثبيت</translation>
     </message>
     <message>
       <source>Browse for Another File...</source>
@@ -10690,7 +10690,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Installed</source>
-      <translation type="unfinished">Installed</translation>
+      <translation>تم التثبيت</translation>
     </message>
     <message>
       <source>Waiting for peer data</source>
@@ -10750,7 +10750,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>This OS version is no longer supported.</source>
-      <translation type="unfinished">This OS version is no longer supported.</translation>
+      <translation>لم تعد هذه النسخة من نظام التشغيل مدعومة.</translation>
     </message>
     <message>
       <source>Update installation failed.</source>
@@ -10860,7 +10860,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Proxying all contents exposes any service or device on the server&apos;s network to the users of this webpage</source>
-      <translation type="unfinished">Proxying all contents exposes any service or device on the server&apos;s network to the users of this webpage</translation>
+      <translation>يؤدي توجيه جميع المحتويات إلى كشف أي خدمة أو جهاز على شبكة الخادم&apos;لمستخدمي صفحة الويب هذه</translation>
     </message>
     <message>
       <source>The web page can interact with the Desktop Client and request access to the user session</source>
@@ -10988,7 +10988,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Select Folder...</source>
-      <translation type="unfinished">Select Folder...</translation>
+      <translation>اختيار مجلد...</translation>
     </message>
   </context>
   <context>
@@ -11119,13 +11119,13 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message numerus="yes">
       <source>%n objects</source>
-      <translation type="unfinished">
-        <numerusform>%n objects</numerusform>
-        <numerusform>%n objects</numerusform>
-        <numerusform>%n objects</numerusform>
-        <numerusform>%n objects</numerusform>
-        <numerusform>%n objects</numerusform>
-        <numerusform>%n objects</numerusform>
+      <translation>
+        <numerusform>%n عناصر</numerusform>
+        <numerusform>%n عناصر</numerusform>
+        <numerusform>%n عناصر</numerusform>
+        <numerusform>%n عناصر</numerusform>
+        <numerusform>%n عناصر</numerusform>
+        <numerusform>%n عناصر</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -11723,7 +11723,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>Access Link</source>
-      <translation type="unfinished">Access Link</translation>
+      <translation>رابط الوصول</translation>
     </message>
     <message>
       <source>Invalid Link</source>
@@ -12072,7 +12072,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     <name>nx::vms::client::desktop::TimestampOverlaySettingsWidget</name>
     <message>
       <source>Long</source>
-      <translation type="unfinished">Long</translation>
+      <translation>طويل</translation>
     </message>
     <message>
       <source>Short</source>
@@ -12371,7 +12371,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>Terminate</source>
-      <translation type="unfinished">Terminate</translation>
+      <translation>إنهاء</translation>
     </message>
     <message>
       <source>Terminate access link</source>
@@ -12408,7 +12408,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>New User</source>
-      <translation type="unfinished">New User</translation>
+      <translation>مستخدم جديد</translation>
     </message>
     <message>
       <source>User %1 has been successfully created!</source>
@@ -12416,12 +12416,12 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>Obtaining Link...</source>
-      <translation type="unfinished">Obtaining Link...</translation>
+      <translation>جارٍ الحصول على الرابط...</translation>
     </message>
     <message>
       <source>Ensure that this computer is able to connect to the %1</source>
       <comment>%1 is the cloud name</comment>
-      <translation type="unfinished">Ensure that this computer is able to connect to the %1</translation>
+      <translation>تأكد من أن هذا الكمبيوتر قادر على الاتصال بـ %1</translation>
     </message>
     <message>
       <source>in %1</source>
@@ -12480,7 +12480,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>Stop uploading?</source>
-      <translation type="unfinished">Stop uploading?</translation>
+      <translation>هل تريد إيقاف التحميل؟</translation>
     </message>
     <message>
       <source>Already uploaded files will be kept.</source>
@@ -13035,11 +13035,11 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Health Monitors</source>
-      <translation type="unfinished">Health Monitors</translation>
+      <translation>مراقبات الحالة الصحية</translation>
     </message>
     <message>
       <source>Video Walls</source>
-      <translation type="unfinished">Video Walls</translation>
+      <translation>جدران الفيديو</translation>
     </message>
     <message>
       <source>Integrations</source>
@@ -13047,7 +13047,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Web Pages &amp; Integrations</source>
-      <translation type="unfinished">Web Pages &amp; Integrations</translation>
+      <translation>صفحات الويب والتكاملات</translation>
     </message>
     <message>
       <source>Other Sites</source>
@@ -13184,15 +13184,15 @@ We recommend you not to open this web page. If you understand the risks, you can
     <name>nx::vms::client::desktop::jsapi::detail::ResourcesApiBackend</name>
     <message>
       <source>Resource is not available for the usage with JS API</source>
-      <translation type="unfinished">Resource is not available for the usage with JS API</translation>
+      <translation>المورد غير متاح للاستخدام مع واجهة برمجة تطبيقات جافا سكريبت</translation>
     </message>
     <message>
       <source>Resource not found</source>
-      <translation type="unfinished">Resource not found</translation>
+      <translation>لم يتم العثور على المورد</translation>
     </message>
     <message>
       <source>Parameter not found</source>
-      <translation type="unfinished">Parameter not found</translation>
+      <translation>لم يتم العثور على المعلمة</translation>
     </message>
   </context>
   <context>
@@ -13285,7 +13285,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Hotspots</source>
-      <translation type="unfinished">Hotspots</translation>
+      <translation>النقاط الفعّالة</translation>
     </message>
     <message>
       <source>Toolbar</source>
@@ -13531,13 +13531,13 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message numerus="yes">
       <source>%n layouts</source>
-      <translation type="unfinished">
-        <numerusform>%n layouts</numerusform>
-        <numerusform>%n layouts</numerusform>
-        <numerusform>%n layouts</numerusform>
-        <numerusform>%n layouts</numerusform>
-        <numerusform>%n layouts</numerusform>
-        <numerusform>%n layouts</numerusform>
+      <translation>
+        <numerusform>%n تخطيطات</numerusform>
+        <numerusform>%n تخطيطات</numerusform>
+        <numerusform>%n تخطيطات</numerusform>
+        <numerusform>%n تخطيطات</numerusform>
+        <numerusform>%n تخطيطات</numerusform>
+        <numerusform>%n تخطيطات</numerusform>
       </translation>
     </message>
     <message>
@@ -13575,13 +13575,13 @@ We recommend you not to open this web page. If you understand the risks, you can
     <message numerus="yes">
       <source>Source and %n more Cameras</source>
       <comment>Numerus: placeholder for more items</comment>
-      <translation type="unfinished">
-        <numerusform>Source and %n more Cameras</numerusform>
-        <numerusform>Source and %n more Cameras</numerusform>
-        <numerusform>Source and %n more Cameras</numerusform>
-        <numerusform>Source and %n more Cameras</numerusform>
-        <numerusform>Source and %n more Cameras</numerusform>
-        <numerusform>Source and %n more Cameras</numerusform>
+      <translation>
+        <numerusform>المصدر و%n كاميرات إضافية</numerusform>
+        <numerusform>المصدر و%n كاميرات إضافية</numerusform>
+        <numerusform>المصدر و%n كاميرات إضافية</numerusform>
+        <numerusform>المصدر و%n كاميرات إضافية</numerusform>
+        <numerusform>المصدر و%n كاميرات إضافية</numerusform>
+        <numerusform>المصدر و%n كاميرات إضافية</numerusform>
       </translation>
     </message>
   </context>
@@ -14059,7 +14059,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Select Folder...</source>
-      <translation type="unfinished">Select Folder...</translation>
+      <translation>اختيار مجلد...</translation>
     </message>
     <message>
       <source>There are no suitable cameras for replacement on the Server &quot;%1&quot;</source>

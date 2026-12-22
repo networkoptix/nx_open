@@ -1769,13 +1769,13 @@ Select an Integration to begin configuring its parameters.</source>
     <message numerus="yes">
       <source>%n more</source>
       <comment>Numerus: %n is the number of remaining groups</comment>
-      <translation type="unfinished">
-        <numerusform>%n more</numerusform>
-        <numerusform>%n more</numerusform>
-        <numerusform>%n more</numerusform>
-        <numerusform>%n more</numerusform>
-        <numerusform>%n more</numerusform>
-        <numerusform>%n more</numerusform>
+      <translation>
+        <numerusform>%n المزيد</numerusform>
+        <numerusform>%n المزيد</numerusform>
+        <numerusform>%n المزيد</numerusform>
+        <numerusform>%n المزيد</numerusform>
+        <numerusform>%n المزيد</numerusform>
+        <numerusform>%n المزيد</numerusform>
       </translation>
     </message>
   </context>
