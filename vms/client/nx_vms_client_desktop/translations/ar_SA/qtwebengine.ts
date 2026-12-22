@@ -263,7 +263,7 @@
     </message>
     <message>
       <source>Are you sure you want to leave this page? Changes that you made may not be saved.</source>
-      <translation type="unfinished">Are you sure you want to leave this page? Changes that you made may not be saved.</translation>
+      <translation>هل أنت متأكد من أنك تريد مغادرة هذه الصفحة؟ قد لا يتم حفظ التغييرات التي أجريتها.</translation>
     </message>
     <message>
       <source>&amp;Back</source>
