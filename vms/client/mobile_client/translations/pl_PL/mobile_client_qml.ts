@@ -618,7 +618,7 @@
     </message>
     <message>
       <source>Flip the timeline for left-handed use. Applies to phone-sized screens only</source>
-      <translation type="unfinished">Flip the timeline for left-handed use. Applies to phone-sized screens only</translation>
+      <translation>Odwróć oś czasu, aby ułatwić korzystanie z aplikacji osobom leworęcznym. Dotyczy tylko ekranów o rozmiarze telefonu</translation>
     </message>
     <message>
       <source>Fixed Playback Marker</source>

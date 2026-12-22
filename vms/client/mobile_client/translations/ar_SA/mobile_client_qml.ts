@@ -713,7 +713,7 @@
     <message>
       <source>Logged in as %1</source>
       <comment>%1 is a user name</comment>
-      <translation type="unfinished">Logged in as %1</translation>
+      <translation>تم تسجيل الدخول باسم %1</translation>
     </message>
     <message>
       <source>Add Server</source>
@@ -974,7 +974,7 @@
     </message>
     <message>
       <source>All Sites</source>
-      <translation type="unfinished">All Sites</translation>
+      <translation>جميع المواقع</translation>
     </message>
     <message>
       <source>Selected Sites</source>
@@ -1173,7 +1173,7 @@
     </message>
     <message>
       <source>Strict</source>
-      <translation type="unfinished">Strict</translation>
+      <translation>صارم</translation>
     </message>
     <message>
       <source>Connect only servers with public certificates</source>
