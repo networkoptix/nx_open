@@ -2402,24 +2402,20 @@ static void registerDeviceHandlers(
 
     /**%apidoc GET /rest/v{3-}/devices/{id}/webrtc
      * Opens a WebRTC Tracker WebSocket connection. This is an implementation of the offer/answer
-     * model from https://datatracker.ietf.org/doc/html/rfc3264 via websockets as the transport
-     * layer. This protocol is supported by the most of modern browsers based on Chromium or Gecko
+     * model from https://datatracker.ietf.org/doc/html/rfc3264 via WebSockets as the transport
+     * layer. This protocol is supported by most modern browsers based on Chromium or Gecko
      * engines. If required and possible, media stream transcoding is performed on-the-fly.
      * <br/>
      * Example:
-     * <br/>
-     * <code>wss://&lt;server_ip&gt;:&lt;port&gt;/rest/v{3-}/devices/12AB42FD5912/webrtc</code>
-     * <br/>
+     * <pre><code>wss://server_ip:port/rest/v{3-}/devices/12AB42FD5912/webrtc</code></pre>
+     * Or, with parameters:
+     * <pre><code>wss://server_ip:port/rest/v{3-}/devices/12AB42FD5912/webrtc?positionMs=1674240507000&stream=0&resolution=240p&speed=1.0</code></pre>
      * There is also an endpoint to a WebRTC web player provided by the Server. The endpoint can
-     * be opened in a browser and can be used for embedding video steam playback into a web page.
+     * be opened in a browser and can be used for embedding video stream playback into a web page.
      * The player uses the WebRTC Tracker endpoint under the hood.
+     * <pre><code>https://server_ip:port/webrtc/?deviceId=12AB42FD5912&positionMs=1674240507000</code></pre>
      * <br/>
-     * <code>https://&lt;server_ip&gt;:&lt;port&gt;/webrtc/?camera_id=12AB42FD5912&position=1674240507000000</code>
-     * <br/>
-     * Web player also supports all Tracker parameters:
-     * <br/>
-     * <code>https://&lt;server_ip&gt;:&lt;port&gt;/webrtc/?camera_id=12AB42FD5912&position=1674240507000000&stream=0&resolutionWhenTranscoding=320x240&resolution=240p&rotation=auto&speed=1.0&deliveryMethod=srtp</code>
-     * <br/>
+     * <b>Signaling:</b><br/>
      * WebRTC signaling messages are sent as JSON objects over the WebSocket. SDP offers and
      * answers are sent in the following form. The SDP value follows the offer/answer model from
      * https://datatracker.ietf.org/doc/html/rfc3264.
@@ -2436,36 +2432,27 @@ static void registerDeviceHandlers(
      * not accept stops the Device instead, see status <code>415</code> below.
      * <br/>
      * ICE candidates are sent in the following form. The candidate value follows the ICE
-     * candidate format from https://datatracker.ietf.org/doc/html/rfc8445.
+     * candidate format from https://datatracker.ietf.org/doc/html/rfc8445. Every candidate names
+     * the data channel, which is the first m= line of the offer.
      * <pre><code>{
      *   "ice": {
      *     "candidate": "candidate:...",
-     *     "sdpMid": 0,
+     *     "sdpMid": 128,
      *     "sdpMLineIndex": 0,
      *     "usernameFragment": "..."
      *   }
      * }</code></pre>
-     * <br/>
-     * WebRTC data channel supports JSON control messages. Both string and binary data channel
-     * messages are parsed as UTF-8 JSON objects.
-     * <br/>
-     * Common field:
+     * <b>Data channel commands:</b><br/>
+     * The client controls playback with JSON objects sent through the WebRTC data channel. Both
+     * string and binary messages are parsed as UTF-8 JSON objects. A command applies to the
+     * Device of the connection; a <code>deviceId</code> field in it is ignored.
      * <pre><code>{
-     *   "deviceId": "550e8400-e29b-41d4-a716-446655440000"
-     * }</code></pre>
-     * The <code>deviceId</code> field is the UUID of the target stream/provider device. For some
-     * commands, the device UUID may also be passed as the command value.
-     * <br/>
-     * Supported data channel messages:
-     * <pre><code>{
-     *   "deviceId": "550e8400-e29b-41d4-a716-446655440000",
      *   "seek": 1674240507000
      * }</code></pre>
      * Seeks the stream to the specified timestamp, in milliseconds since Unix epoch. Negative
      * values switch playback to the current/live position. The value may be a JSON number or a
      * string containing an integer.
      * <pre><code>{
-     *   "deviceId": "550e8400-e29b-41d4-a716-446655440000",
      *   "stream": 1
      * }</code></pre>
      * Changes stream quality. <code>1</code> or <code>"1"</code> selects the secondary stream.
@@ -2475,50 +2462,71 @@ static void registerDeviceHandlers(
      * type of its own is needed only when the two streams are encoded with different codecs,
      * which is the codec switch described above.
      * <pre><code>{
-     *   "pause": "550e8400-e29b-41d4-a716-446655440000"
+     *   "pause": ""
      * }</code></pre>
-     * Pauses playback for the target stream.
+     * Pauses playback.
      * <pre><code>{
-     *   "resume": "550e8400-e29b-41d4-a716-446655440000"
+     *   "resume": ""
      * }</code></pre>
-     * Resumes playback for the target stream.
+     * Resumes paused playback.
      * <pre><code>{
-     *   "nextFrame": "550e8400-e29b-41d4-a716-446655440000"
+     *   "nextFrame": ""
      * }</code></pre>
      * Advances paused playback by one frame.
      * <br/>
-     * Equivalent form for <code>pause</code>, <code>resume</code>, and <code>nextFrame</code>:
+     * The value of <code>pause</code>, <code>resume</code> and <code>nextFrame</code> is ignored.
+     * <br/>
+     * <b>Command answers:</b><br/>
+     * The Server answers each command through the same data channel:
      * <pre><code>{
-     *   "deviceId": "550e8400-e29b-41d4-a716-446655440000",
-     *   "pause": ""
-     * }</code></pre>
-     * Response messages are sent back through the same data channel:
-     * <pre><code>{
+     *   "streamId": "7f3c2a1e-5b4d-4e8f-9a6b-1c2d3e4f5a6b",
      *   "deviceId": "550e8400-e29b-41d4-a716-446655440000",
      *   "timestampMs": 1674240507000,
      *   "status": 200
      * }</code></pre>
-     * The <code>status</code> field carries an HTTP status code:
-     * <br/>
-     * <code>100</code> - the result is not known yet.
-     * <br/>
-     * <code>200</code> - the command succeeded.
-     * <br/>
-     * <code>301</code> - the stream can only be resumed by opening a new connection, at the
-     * position given by <code>timestampMs</code>.
-     * <br/>
-     * <code>403</code> - the user has no permission to view the Device at the position of
-     * <code>seek</code>: live or Archive. The stream stays where it is.
-     * <br/>
-     * <code>404</code> - the Device has no Archive at the requested position.
-     * <br/>
-     * <code>415</code> - the Device changed to a codec the client took no payload type for in
-     * its answer. Its stream is over: no offer can add a codec the client cannot decode.
+     * The <code>streamId</code> field is the id of the stream, the same as the id of the
+     * MediaStream in the <code>a=msid</code> lines of the offer. The <code>timestampMs</code>
+     * field is the position the playback was started or last sought at, in milliseconds since
+     * Unix epoch, or <code>-1</code> for live. The <code>status</code> field carries an HTTP
+     * status code:
+     * <ul>
+     *   <li><code>200</code> - The command succeeded.</li>
+     *   <li>
+     *     <code>403</code> - The user has no permission to view the Device at the position of
+     *     <code>seek</code>: live or Archive. The stream stays where it is.
+     *   </li>
+     *   <li>
+     *     <code>404</code> - The command cannot be applied: there is no live stream or Archive to
+     *     <code>seek</code> to, no live stream to switch to with <code>stream</code>,
+     *     <code>pause</code> is sent to paused playback, or <code>resume</code> or
+     *     <code>nextFrame</code> to playing one.
+     *   </li>
+     *   <li>
+     *     <code>415</code> - Sent with no command: the Device changed to a codec the client took
+     *     no payload type for in its answer. Its stream is over: no offer can add a codec the
+     *     client cannot decode.
+     *   </li>
+     * </ul>
+     * <b>Messages from the Server:</b><br/>
+     * The Server sends the position of the stream every <code>sendTimestampIntervalMs</code>,
+     * with the RTP timestamp of the video frame at it, or of the audio when there is no video:
+     * <pre><code>{
+     *   "streamId": "7f3c2a1e-5b4d-4e8f-9a6b-1c2d3e4f5a6b",
+     *   "deviceId": "550e8400-e29b-41d4-a716-446655440000",
+     *   "timestampMs": 1674240507000,
+     *   "rtpTimestamp": 3735928559
+     * }</code></pre>
+     * With <code>enableMetadata</code>, the object metadata of the stream is sent as well:
+     * <pre><code>{
+     *   "streamId": "7f3c2a1e-5b4d-4e8f-9a6b-1c2d3e4f5a6b",
+     *   "metadata": {...}
+     * }</code></pre>
      * When the Archive at the playback position is encrypted with an unknown password, the
      * stream stops and the following message is sent once for the position, and again after a
      * seek:
      * <pre><code>{
      *   "cannotDecryptMedia": {
+     *     "streamId": "7f3c2a1e-5b4d-4e8f-9a6b-1c2d3e4f5a6b",
      *     "deviceId": "550e8400-e29b-41d4-a716-446655440000",
      *     "timestampMs": 1674240507000
      *   }
