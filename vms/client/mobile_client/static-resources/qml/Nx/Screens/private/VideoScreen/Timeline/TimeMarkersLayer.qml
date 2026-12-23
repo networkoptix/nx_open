@@ -33,7 +33,7 @@ Item
 
     property alias preciseExternalMarker: externalTimeMarker.precise
 
-    readonly property alias markerHeight: timeMarker.height
+    readonly property alias markerHeight: timeMarker.implicitHeight
 
     readonly property alias isAhead: controller.isAhead
     readonly property alias isBehind: controller.isBehind
@@ -143,6 +143,9 @@ Item
         labelFormatter: layer.timeScale.labelFormatter
         timeZone: layer.timeScale.timeZone
         positionMs: layer.positionMs
+        live: controller.draggedAtLive
+        liveHeight: externalTimeMarker.height //< As the Live marker: lower if precise.
+        liveFont: externalTimeMarker.font
     }
 
     // Header or footer time marker to display position outside of the current timeline window.
@@ -163,7 +166,7 @@ Item
         atTop: layer.isAhead
 
         // Unless precise, the marker ("Back" or "Live") is as high as the time marker.
-        height: precise ? layer.externalMarkerHeight : timeMarker.height
+        height: precise ? layer.externalMarkerHeight : timeMarker.implicitHeight
         topRoundingRadius: underCeiling ? 0 : timeMarker.roundingRadius
         bottomRoundingRadius: underCeiling ? timeMarker.roundingRadius : 0
 
@@ -198,6 +201,8 @@ Item
         {
             if (positioning)
                 controller.startPositioning(pressPosition)
+            else
+                controller.finishPositioning()
         }
 
         onDragged: (position) =>

@@ -3,6 +3,7 @@
 import QtQuick
 
 import Nx.Core
+import Nx.Core.Controls
 
 import nx.vms.client.core.timeline
 
@@ -13,6 +14,12 @@ Rectangle
 
     property bool relevant: true //< Should be set instead of `visible`. Safe to bind to.
     property real positionMs: 0
+
+    // Whether "Live" is displayed instead of the time, in a single line. The marker is
+    // `liveHeight` high then.
+    property bool live: false
+    property real liveHeight: implicitHeight
+    property alias liveFont: liveText.font
 
     required property LabelFormatter labelFormatter
     required property TimeZone timeZone
@@ -27,7 +34,8 @@ Rectangle
     color: ColorTheme.colors.mobileTimeline.timeMarker.background
 
     width: 80
-    height: labelFormatter.amPm ? 46 : 38
+    implicitHeight: labelFormatter.amPm ? 46 : 38
+    height: live ? liveHeight : implicitHeight
 
     topLeftRadius: LayoutMirroring.enabled ? 0 : topRoundingRadius
     topRightRadius: LayoutMirroring.enabled ? topRoundingRadius : 0
@@ -38,6 +46,8 @@ Rectangle
     {
         id: textLines
 
+        visible: !timeMarker.live
+
         anchors.left: timeMarker.left
         anchors.leftMargin: timeMarker.margin
         anchors.right: timeMarker.right
@@ -47,7 +57,7 @@ Rectangle
 
         readonly property var lines:
         {
-            if (!timeMarker.relevant) //< Don't format lines when not needed.
+            if (!timeMarker.relevant || timeMarker.live) //< Don't format lines when not needed.
                 return []
 
             return timeMarker.labelFormatter.timeMarkerLines(timeMarker.positionMs,
@@ -101,6 +111,39 @@ Rectangle
                 font.weight: Font.Normal
                 font.letterSpacing: timeMarker.labelFormatter.amPm ? -0.25 : 0
             }
+        }
+    }
+
+    Row
+    {
+        id: liveLabel
+
+        visible: timeMarker.live
+
+        anchors.right: timeMarker.right
+        anchors.rightMargin: timeMarker.margin
+        anchors.verticalCenter: timeMarker.verticalCenter
+        spacing: 2
+
+        ColoredImage
+        {
+            anchors.verticalCenter: liveLabel.verticalCenter
+
+            sourcePath: "image://skin/16x16/Solid/play_arrow.svg"
+            sourceSize: Qt.size(16, 16)
+            primaryColor: liveText.color
+        }
+
+        Text
+        {
+            id: liveText
+
+            anchors.verticalCenter: liveLabel.verticalCenter
+
+            text: "Live"
+            font.pixelSize: 12
+            font.weight: Font.Medium
+            color: ColorTheme.colors.mobileTimeline.timeMarker.text
         }
     }
 }

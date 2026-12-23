@@ -33,6 +33,8 @@ Rectangle
     property real topRoundingRadius: 6
     property real bottomRoundingRadius: 0
 
+    readonly property alias font: textItem.font
+
     visible: relevant
     color: ColorTheme.colors.mobileTimeline.timeMarker.background
 
