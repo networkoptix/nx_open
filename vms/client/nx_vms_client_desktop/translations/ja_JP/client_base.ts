@@ -8993,7 +8993,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>You do not have a valid license installed. Please activate your commercial or trial license.</source>
-      <translation>有効なライセンスがインストールされていません。商用または試用版のライセンスを有効化してください。</translation>
+      <translation>有効なライセンスがインストールされていません。有償または試用版のライセンスを有効化してください。</translation>
     </message>
     <message>
       <source>Export</source>

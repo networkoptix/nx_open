@@ -437,6 +437,66 @@
   <context>
     <name>Feed</name>
     <message>
+      <source>Feed</source>
+      <translation>Flöde</translation>
+    </message>
+  </context>
+  <context>
+    <name>FeedFilters</name>
+    <message>
+      <source>Filters</source>
+      <translation type="unfinished">Filters</translation>
+    </message>
+    <message>
+      <source>Reset</source>
+      <translation type="unfinished">Reset</translation>
+    </message>
+    <message>
+      <source>Reset All</source>
+      <translation type="unfinished">Reset All</translation>
+    </message>
+  </context>
+  <context>
+    <name>FeedSitesSelector</name>
+    <message>
+      <source>Sites</source>
+      <translation type="unfinished">Sites</translation>
+    </message>
+    <message>
+      <source>Any Site</source>
+      <translation type="unfinished">Any Site</translation>
+    </message>
+    <message numerus="yes">
+      <source>%n sites</source>
+      <comment>Number of selected sites</comment>
+      <translation type="unfinished">
+        <numerusform>%n sites</numerusform>
+        <numerusform>%n sites</numerusform>
+      </translation>
+    </message>
+  </context>
+  <context>
+    <name>FeedStatusSelector</name>
+    <message>
+      <source>Status</source>
+      <translation type="unfinished">Status</translation>
+    </message>
+    <message>
+      <source>Any Status</source>
+      <translation type="unfinished">Any Status</translation>
+    </message>
+    <message>
+      <source>Unviewed</source>
+      <translation>Osedd</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Alla</translation>
+    </message>
+  </context>
+  <context>
+    <name>FeedView</name>
+    <message>
       <source>Notifications Off</source>
       <translation>Aviseringar av</translation>
     </message>
@@ -450,7 +510,7 @@
     </message>
     <message>
       <source>Settings</source>
-      <translation>Inställningar</translation>
+      <translation type="unfinished">Settings</translation>
     </message>
     <message>
       <source>No Notifications</source>
@@ -462,11 +522,11 @@
     </message>
     <message>
       <source>Nothing found</source>
-      <translation>Ingenting hittades</translation>
+      <translation type="unfinished">Nothing found</translation>
     </message>
     <message>
       <source>Try changing the search parameters</source>
-      <translation>Försök att ändra sökparametrar</translation>
+      <translation type="unfinished">Try changing the search parameters</translation>
     </message>
     <message>
       <source>No New Notifications</source>
@@ -487,29 +547,6 @@
     <message>
       <source>Viewed</source>
       <translation>Visad</translation>
-    </message>
-    <message>
-      <source>All</source>
-      <translation>Alla</translation>
-    </message>
-    <message>
-      <source>Feed</source>
-      <translation>Flöde</translation>
-    </message>
-  </context>
-  <context>
-    <name>FeedScreen</name>
-    <message>
-      <source>Unviewed</source>
-      <translation>Osedd</translation>
-    </message>
-    <message>
-      <source>All</source>
-      <translation>Alla</translation>
-    </message>
-    <message>
-      <source>Period</source>
-      <translation>Period</translation>
     </message>
   </context>
   <context>
@@ -628,11 +665,11 @@
     </message>
     <message>
       <source>Fixed Playback Marker</source>
-      <translation type="unfinished">Fixed Playback Marker</translation>
+      <translation>Fast uppspelningsmarkör</translation>
     </message>
     <message>
       <source>Keep the marker in the center and scroll the timeline</source>
-      <translation type="unfinished">Keep the marker in the center and scroll the timeline</translation>
+      <translation>Håll markören i mitten och skrolla i tidslinjen</translation>
     </message>
     <message>
       <source>Tutorials</source>
