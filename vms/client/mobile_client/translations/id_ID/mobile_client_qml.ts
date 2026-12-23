@@ -453,7 +453,7 @@
     </message>
     <message>
       <source>Nothing found</source>
-      <translation>Nothing found</translation>
+      <translation>Tidak ada yang ditemukan</translation>
     </message>
     <message>
       <source>Try changing the search parameters</source>
@@ -481,7 +481,7 @@
     </message>
     <message>
       <source>All</source>
-      <translation>Semua</translation>
+      <translation>All</translation>
     </message>
     <message>
       <source>Feed</source>

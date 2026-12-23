@@ -484,7 +484,7 @@
     </message>
     <message>
       <source>All</source>
-      <translation>Всі</translation>
+      <translation>Усі</translation>
     </message>
     <message>
       <source>Feed</source>

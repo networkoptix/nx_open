@@ -620,11 +620,11 @@
     </message>
     <message>
       <source>Fixed Playback Marker</source>
-      <translation type="unfinished">Fixed Playback Marker</translation>
+      <translation>Fast uppspelningsmarkör</translation>
     </message>
     <message>
       <source>Keep the marker in the center and scroll the timeline</source>
-      <translation type="unfinished">Keep the marker in the center and scroll the timeline</translation>
+      <translation>Håll markören i mitten och skrolla i tidslinjen</translation>
     </message>
     <message>
       <source>Tutorials</source>

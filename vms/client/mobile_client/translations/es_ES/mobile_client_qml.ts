@@ -442,7 +442,7 @@
     </message>
     <message>
       <source>Settings</source>
-      <translation>Configuraciones</translation>
+      <translation>Configuración</translation>
     </message>
     <message>
       <source>No Notifications</source>

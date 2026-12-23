@@ -481,7 +481,7 @@
     </message>
     <message>
       <source>All</source>
-      <translation>全部</translation>
+      <translation>所有</translation>
     </message>
     <message>
       <source>Feed</source>
