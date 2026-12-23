@@ -285,6 +285,9 @@ public:
         nx::vms::api::RtpTransportType transport,
         bool isDirectTlsConnection);
 
+    /** Whether the opened stream carries only encrypted media. */
+    bool isMediaEncrypted() const;
+
     QString getTrackCodec(int rtpChannelNum);
     int getTrackNum(int rtpChannelNum);
     bool isRtcp(int rtpChannelNum);

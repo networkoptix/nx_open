@@ -2498,6 +2498,19 @@ bool QnRtspClient::isEncrypted(const SDPTrackInfo& track,
         || (isDirectTlsConnection && transport == nx::vms::api::RtpTransportType::tcp);
 }
 
+bool QnRtspClient::isMediaEncrypted() const
+{
+    if (!m_actualTransport || !nx::vms::api::streaming_protocol::isSecureUrl(m_url))
+        return false;
+
+    return std::ranges::all_of(m_sdpTracks,
+        [this](const SDPTrackInfo& track)
+        {
+            return !track.setupSuccess
+                || isEncrypted(track, *m_actualTransport, m_isDirectTlsConnection);
+        });
+}
+
 nx::network::AbstractStreamSocket* QnRtspClient::tcpSock()
 {
     NX_MUTEX_LOCKER lock(&m_socketMutex);
