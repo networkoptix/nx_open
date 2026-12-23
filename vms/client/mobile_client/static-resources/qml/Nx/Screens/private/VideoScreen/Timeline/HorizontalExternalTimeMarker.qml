@@ -18,6 +18,8 @@ Rectangle
     // arrow displayed with "Back" points to this edge.
     property bool atRight: true
 
+    readonly property alias font: textItem.font
+
     visible: relevant
     color: ColorTheme.colors.mobileTimeline.timeMarker.background
 

@@ -27,7 +27,7 @@ Item
     property real markerWidth: 80
     property real externalMarkerHeight: markerHeight
 
-    readonly property alias markerHeight: timeMarker.height
+    readonly property alias markerHeight: timeMarker.implicitHeight
 
     readonly property alias isAhead: controller.isAhead
     readonly property alias isBehind: controller.isBehind
@@ -120,6 +120,9 @@ Item
         labelFormatter: layer.timeScale.labelFormatter
         timeZone: layer.timeScale.timeZone
         positionMs: layer.positionMs
+        live: controller.draggedAtLive
+        liveHeight: externalTimeMarker.height //< As the Live marker.
+        liveFont: externalTimeMarker.font
     }
 
     // Left or right time marker to display position outside of the current timeline window.
@@ -167,6 +170,8 @@ Item
         {
             if (positioning)
                 controller.startPositioning(pressPosition)
+            else
+                controller.finishPositioning()
         }
 
         onDragged: (position) =>
