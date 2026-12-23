@@ -8343,7 +8343,7 @@ If you intended to move analytics data to another storage location, please conta
     <message>
       <source>Failed to connect Site to %1</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">Failed to connect Site to %1</translation>
+      <translation>فشل في توصيل الموقع إلى %1</translation>
     </message>
     <message>
       <source>Connect Site to %1</source>
@@ -8358,7 +8358,7 @@ If you intended to move analytics data to another storage location, please conta
     <message>
       <source>Enter your account password to connect Site to %1</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">Enter your account password to connect Site to %1</translation>
+      <translation>أدخل كلمة مرور حسابك لتوصيل الموقع بـ %1</translation>
     </message>
     <message>
       <source>Connect</source>
@@ -8387,11 +8387,11 @@ If you intended to move analytics data to another storage location, please conta
     <message>
       <source>Merge Server to the Site</source>
       <comment>Dialog title</comment>
-      <translation type="unfinished">Merge Server to the Site</translation>
+      <translation>دمج الخادم في الموقع</translation>
     </message>
     <message>
       <source>Enter your account password to merge Server to the Site</source>
-      <translation type="unfinished">Enter your account password to merge Server to the Site</translation>
+      <translation>أدخل كلمة مرور حسابك لدمج الخادم بالموقع</translation>
     </message>
     <message>
       <source>Merge</source>
@@ -8442,11 +8442,11 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Recording Schedule contains recording modes that are not supported by the selected cameras. Unsupported recording modes will be changed to &quot;Record Always&quot;.</source>
-      <translation type="unfinished">Recording Schedule contains recording modes that are not supported by the selected cameras. Unsupported recording modes will be changed to &quot;Record Always&quot;.</translation>
+      <translation>يتضمن جدول التسجيل أوضاع تسجيل لا تدعمها الكاميرات المحددة. سيتم تغيير أوضاع التسجيل غير المدعومة إلى &quot;التسجيل دائمًا&quot;.</translation>
     </message>
     <message>
       <source>Recording will not be enabled on some cameras.</source>
-      <translation type="unfinished">Recording will not be enabled on some cameras.</translation>
+      <translation>لن يتم تمكين التسجيل على بعض الكاميرات.</translation>
     </message>
   </context>
   <context>
@@ -8457,26 +8457,26 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>This camera requires password to be set up</source>
-      <translation type="unfinished">This camera requires password to be set up</translation>
+      <translation>تتطلب هذه الكاميرا تعيين كلمة مرور</translation>
     </message>
     <message>
       <source>Some of selected cameras require password to be set up</source>
-      <translation type="unfinished">Some of selected cameras require password to be set up</translation>
+      <translation>تتطلب بعض الكاميرات المحددة تعيين كلمات مرور</translation>
     </message>
     <message>
       <source>This camera requires password to be set up. Ask your site administrator to do it.</source>
-      <translation type="unfinished">This camera requires password to be set up. Ask your site administrator to do it.</translation>
+      <translation>تتطلب هذه الكاميرا تعيين كلمة مرور لإعدادها. اطلب من مسؤول الموقع القيام بذلك.</translation>
     </message>
     <message>
       <source>Some of selected cameras require password to be set up. Ask your site administrator to do it.</source>
-      <translation type="unfinished">Some of selected cameras require password to be set up. Ask your site administrator to do it.</translation>
+      <translation>تتطلب بعض الكاميرات المحددة تعيين كلمة مرور. اطلب من مسؤول موقعك القيام بذلك.</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::DesktopDataProvider</name>
     <message>
       <source>Could not detect capturing resolution</source>
-      <translation type="unfinished">Could not detect capturing resolution</translation>
+      <translation>تعذّر اكتشاف دقة الالتقاط</translation>
     </message>
     <message>
       <source>Could not find video encoder %1.</source>
@@ -8507,15 +8507,15 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::DeviceAdditionDialog</name>
     <message>
       <source>Start address</source>
-      <translation type="unfinished">Start address</translation>
+      <translation>عنوان البداية</translation>
     </message>
     <message>
       <source>End address</source>
-      <translation type="unfinished">End address</translation>
+      <translation>عنوان النهاية</translation>
     </message>
     <message>
       <source>IP / Hostname / RTSP link / UDP link</source>
-      <translation type="unfinished">IP / Hostname / RTSP link / UDP link</translation>
+      <translation>عنوان IP / اسم المضيف / رابط RTSP / رابط UDP</translation>
     </message>
     <message>
       <source>Examples:</source>
@@ -8558,7 +8558,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Checking host...</source>
-      <translation type="unfinished">Checking host...</translation>
+      <translation>جارٍ التحقق من المضيف...</translation>
     </message>
     <message>
       <source>Finished</source>
@@ -8566,11 +8566,11 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Aborted</source>
-      <translation type="unfinished">Aborted</translation>
+      <translation>تم الإلغاء</translation>
     </message>
     <message>
       <source>Searching...</source>
-      <translation type="unfinished">Searching...</translation>
+      <translation>جارٍ البحث...</translation>
     </message>
     <message>
       <source>No devices found</source>
@@ -8578,17 +8578,17 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>All devices are already added</source>
-      <translation type="unfinished">All devices are already added</translation>
+      <translation>تمت إضافة جميع الأجهزة بالفعل</translation>
     </message>
     <message numerus="yes">
       <source>%n devices are being added. You can close this dialog or start a new search</source>
-      <translation type="unfinished">
-        <numerusform>%n devices are being added. You can close this dialog or start a new search</numerusform>
-        <numerusform>%n devices are being added. You can close this dialog or start a new search</numerusform>
-        <numerusform>%n devices are being added. You can close this dialog or start a new search</numerusform>
-        <numerusform>%n devices are being added. You can close this dialog or start a new search</numerusform>
-        <numerusform>%n devices are being added. You can close this dialog or start a new search</numerusform>
-        <numerusform>%n devices are being added. You can close this dialog or start a new search</numerusform>
+      <translation>
+        <numerusform>تجري إضافة %n من الأجهزة. يمكنك إغلاق مربع الحوار هذا أو بدء بحث جديد</numerusform>
+        <numerusform>تجري إضافة %n من الأجهزة. يمكنك إغلاق مربع الحوار هذا أو بدء بحث جديد</numerusform>
+        <numerusform>تجري إضافة %n من الأجهزة. يمكنك إغلاق مربع الحوار هذا أو بدء بحث جديد</numerusform>
+        <numerusform>تجري إضافة %n من الأجهزة. يمكنك إغلاق مربع الحوار هذا أو بدء بحث جديد</numerusform>
+        <numerusform>تجري إضافة %n من الأجهزة. يمكنك إغلاق مربع الحوار هذا أو بدء بحث جديد</numerusform>
+        <numerusform>تجري إضافة %n من الأجهزة. يمكنك إغلاق مربع الحوار هذا أو بدء بحث جديد</numerusform>
       </translation>
     </message>
     <message>
@@ -8597,22 +8597,22 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message numerus="yes">
       <source>Add %n Devices</source>
-      <translation type="unfinished">
-        <numerusform>Add %n Devices</numerusform>
-        <numerusform>Add %n Devices</numerusform>
-        <numerusform>Add %n Devices</numerusform>
-        <numerusform>Add %n Devices</numerusform>
-        <numerusform>Add %n Devices</numerusform>
-        <numerusform>Add %n Devices</numerusform>
+      <translation>
+        <numerusform>إضافة %n جهاز</numerusform>
+        <numerusform>إضافة %n جهاز</numerusform>
+        <numerusform>إضافة %n جهاز</numerusform>
+        <numerusform>إضافة %n جهاز</numerusform>
+        <numerusform>إضافة %n جهاز</numerusform>
+        <numerusform>إضافة %n جهاز</numerusform>
       </translation>
     </message>
     <message>
       <source>Address field cannot be empty</source>
-      <translation type="unfinished">Address field cannot be empty</translation>
+      <translation>لا يمكن أن يكون حقل العنوان فارغًا</translation>
     </message>
     <message>
       <source>Searching for devices on the network is restricted to cameras that support HTTPS connections. This can be changed in %1 settings.</source>
-      <translation type="unfinished">Searching for devices on the network is restricted to cameras that support HTTPS connections. This can be changed in %1 settings.</translation>
+      <translation>يقتصر البحث عن الأجهزة على الشبكة على الكاميرات التي تدعم اتصالات HTTPS. ويمكن تغيير ذلك في إعدادات %1.</translation>
     </message>
     <message>
       <source>Site Administration</source>
@@ -8620,14 +8620,14 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Maximum number of Devices for the Site is reached</source>
-      <translation type="unfinished">Maximum number of Devices for the Site is reached</translation>
+      <translation>تم بلوغ الحد الأقصى لعدد الأجهزة للموقع</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::EncryptedArchivePasswordDialog</name>
     <message>
       <source>Decrypt</source>
-      <translation type="unfinished">Decrypt</translation>
+      <translation>فك التشفير</translation>
     </message>
     <message>
       <source>Invalid password</source>
@@ -8638,11 +8638,11 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::EulaDialog</name>
     <message>
       <source>Please review and agree to the %1 in order to proceed</source>
-      <translation type="unfinished">Please review and agree to the %1 in order to proceed</translation>
+      <translation>يرجى مراجعة %1 والموافقة عليها للمتابعة</translation>
     </message>
     <message>
       <source>To use the software you must agree with the end user license agreement</source>
-      <translation type="unfinished">To use the software you must agree with the end user license agreement</translation>
+      <translation>لاستخدام البرنامج، يجب عليك الموافقة على اتفاقية ترخيص المستخدم النهائي.</translation>
     </message>
   </context>
   <context>
@@ -8678,25 +8678,25 @@ If you intended to move analytics data to another storage location, please conta
     <message numerus="yes">
       <source>Event log for period from %1 to %2 - %n events found</source>
       <comment>Dates are substituted</comment>
-      <translation type="unfinished">
-        <numerusform>Event log for period from %1 to %2 - %n events found</numerusform>
-        <numerusform>Event log for period from %1 to %2 - %n events found</numerusform>
-        <numerusform>Event log for period from %1 to %2 - %n events found</numerusform>
-        <numerusform>Event log for period from %1 to %2 - %n events found</numerusform>
-        <numerusform>Event log for period from %1 to %2 - %n events found</numerusform>
-        <numerusform>Event log for period from %1 to %2 - %n events found</numerusform>
+      <translation>
+        <numerusform>سجل الأحداث للفترة من %1 إلى %2 - تم العثور على %n حدث</numerusform>
+        <numerusform>سجل الأحداث للفترة من %1 إلى %2 - تم العثور على %n حدث</numerusform>
+        <numerusform>سجل الأحداث للفترة من %1 إلى %2 - تم العثور على %n حدث</numerusform>
+        <numerusform>سجل الأحداث للفترة من %1 إلى %2 - تم العثور على %n حدث</numerusform>
+        <numerusform>سجل الأحداث للفترة من %1 إلى %2 - تم العثور على %n حدث</numerusform>
+        <numerusform>سجل الأحداث للفترة من %1 إلى %2 - تم العثور على %n حدث</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Event log for %1 - %n events found</source>
       <comment>Date is substituted</comment>
-      <translation type="unfinished">
-        <numerusform>Event log for %1 - %n events found</numerusform>
-        <numerusform>Event log for %1 - %n events found</numerusform>
-        <numerusform>Event log for %1 - %n events found</numerusform>
-        <numerusform>Event log for %1 - %n events found</numerusform>
-        <numerusform>Event log for %1 - %n events found</numerusform>
-        <numerusform>Event log for %1 - %n events found</numerusform>
+      <translation>
+        <numerusform>سجل الأحداث لـ %1 - تم العثور على %n حدث</numerusform>
+        <numerusform>سجل الأحداث لـ %1 - تم العثور على %n حدث</numerusform>
+        <numerusform>سجل الأحداث لـ %1 - تم العثور على %n حدث</numerusform>
+        <numerusform>سجل الأحداث لـ %1 - تم العثور على %n حدث</numerusform>
+        <numerusform>سجل الأحداث لـ %1 - تم العثور على %n حدث</numerusform>
+        <numerusform>سجل الأحداث لـ %1 - تم العثور على %n حدث</numerusform>
       </translation>
     </message>
     <message>
@@ -8705,7 +8705,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Server cannot answer in reasonable time. Consider narrowing period or filter.</source>
-      <translation type="unfinished">Server cannot answer in reasonable time. Consider narrowing period or filter.</translation>
+      <translation>لا يستطيع الخادم الاستجابة خلال وقت معقول. يُرجى تضييق الفترة أو نطاق التصفية.</translation>
     </message>
     <message>
       <source>All Servers are offline. Logs are not available.</source>
@@ -8714,25 +8714,25 @@ If you intended to move analytics data to another storage location, please conta
     <message numerus="yes">
       <source>Event log for period from %1 to %2 - Showing first %n events. To find specific events, please adjust the date range or apply additional filters</source>
       <comment>Dates are substituted</comment>
-      <translation type="unfinished">
-        <numerusform>Event log for period from %1 to %2 - Showing first %n events. To find specific events, please adjust the date range or apply additional filters</numerusform>
-        <numerusform>Event log for period from %1 to %2 - Showing first %n events. To find specific events, please adjust the date range or apply additional filters</numerusform>
-        <numerusform>Event log for period from %1 to %2 - Showing first %n events. To find specific events, please adjust the date range or apply additional filters</numerusform>
-        <numerusform>Event log for period from %1 to %2 - Showing first %n events. To find specific events, please adjust the date range or apply additional filters</numerusform>
-        <numerusform>Event log for period from %1 to %2 - Showing first %n events. To find specific events, please adjust the date range or apply additional filters</numerusform>
-        <numerusform>Event log for period from %1 to %2 - Showing first %n events. To find specific events, please adjust the date range or apply additional filters</numerusform>
+      <translation>
+        <numerusform>سجل الأحداث للفترة من %1 إلى %2 - يتم عرض أول %n من الأحداث. للعثور على أحداث محددة، يُرجى ضبط النطاق الزمني أو تطبيق عوامل تصفية إضافية</numerusform>
+        <numerusform>سجل الأحداث للفترة من %1 إلى %2 - يتم عرض أول %n من الأحداث. للعثور على أحداث محددة، يُرجى ضبط النطاق الزمني أو تطبيق عوامل تصفية إضافية</numerusform>
+        <numerusform>سجل الأحداث للفترة من %1 إلى %2 - يتم عرض أول %n من الأحداث. للعثور على أحداث محددة، يُرجى ضبط النطاق الزمني أو تطبيق عوامل تصفية إضافية</numerusform>
+        <numerusform>سجل الأحداث للفترة من %1 إلى %2 - يتم عرض أول %n من الأحداث. للعثور على أحداث محددة، يُرجى ضبط النطاق الزمني أو تطبيق عوامل تصفية إضافية</numerusform>
+        <numerusform>سجل الأحداث للفترة من %1 إلى %2 - يتم عرض أول %n من الأحداث. للعثور على أحداث محددة، يُرجى ضبط النطاق الزمني أو تطبيق عوامل تصفية إضافية</numerusform>
+        <numerusform>سجل الأحداث للفترة من %1 إلى %2 - يتم عرض أول %n من الأحداث. للعثور على أحداث محددة، يُرجى ضبط النطاق الزمني أو تطبيق عوامل تصفية إضافية</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Event log for %1 - Showing first %n events. To find specific events, please adjust the date range or apply additional filters</source>
       <comment>Date is substituted</comment>
-      <translation type="unfinished">
-        <numerusform>Event log for %1 - Showing first %n events. To find specific events, please adjust the date range or apply additional filters</numerusform>
-        <numerusform>Event log for %1 - Showing first %n events. To find specific events, please adjust the date range or apply additional filters</numerusform>
-        <numerusform>Event log for %1 - Showing first %n events. To find specific events, please adjust the date range or apply additional filters</numerusform>
-        <numerusform>Event log for %1 - Showing first %n events. To find specific events, please adjust the date range or apply additional filters</numerusform>
-        <numerusform>Event log for %1 - Showing first %n events. To find specific events, please adjust the date range or apply additional filters</numerusform>
-        <numerusform>Event log for %1 - Showing first %n events. To find specific events, please adjust the date range or apply additional filters</numerusform>
+      <translation>
+        <numerusform>سجل الأحداث لـ %1 - يتم عرض أول %n من الأحداث. للعثور على أحداث محددة، يُرجى ضبط النطاق الزمني أو تطبيق عوامل تصفية إضافية</numerusform>
+        <numerusform>سجل الأحداث لـ %1 - يتم عرض أول %n من الأحداث. للعثور على أحداث محددة، يُرجى ضبط النطاق الزمني أو تطبيق عوامل تصفية إضافية</numerusform>
+        <numerusform>سجل الأحداث لـ %1 - يتم عرض أول %n من الأحداث. للعثور على أحداث محددة، يُرجى ضبط النطاق الزمني أو تطبيق عوامل تصفية إضافية</numerusform>
+        <numerusform>سجل الأحداث لـ %1 - يتم عرض أول %n من الأحداث. للعثور على أحداث محددة، يُرجى ضبط النطاق الزمني أو تطبيق عوامل تصفية إضافية</numerusform>
+        <numerusform>سجل الأحداث لـ %1 - يتم عرض أول %n من الأحداث. للعثور على أحداث محددة، يُرجى ضبط النطاق الزمني أو تطبيق عوامل تصفية إضافية</numerusform>
+        <numerusform>سجل الأحداث لـ %1 - يتم عرض أول %n من الأحداث. للعثور على أحداث محددة، يُرجى ضبط النطاق الزمني أو تطبيق عوامل تصفية إضافية</numerusform>
       </translation>
     </message>
   </context>
@@ -8756,15 +8756,15 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Open event video</source>
-      <translation type="unfinished">Open event video</translation>
+      <translation>فتح فيديو الحدث</translation>
     </message>
     <message>
       <source>Open event device</source>
-      <translation type="unfinished">Open event device</translation>
+      <translation>فتح جهاز الحدث</translation>
     </message>
     <message>
       <source>Open event camera</source>
-      <translation type="unfinished">Open event camera</translation>
+      <translation>فتح كاميرا الحدث</translation>
     </message>
   </context>
   <context>
@@ -8806,33 +8806,33 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::EventTile</name>
     <message>
       <source>UNKNOWN</source>
-      <translation type="unfinished">UNKNOWN</translation>
+      <translation>غير معروف</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::ExportPasswordWidget</name>
     <message>
       <source>Please enter the password.</source>
-      <translation type="unfinished">Please enter the password.</translation>
+      <translation>يرجى إدخال كلمة المرور.</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::ExportProcess</name>
     <message>
       <source>Unsupported media for data export.</source>
-      <translation type="unfinished">Unsupported media for data export.</translation>
+      <translation>الوسائط غير مدعومة لتصدير البيانات.</translation>
     </message>
     <message>
       <source>Selected format is not supported by FFMPEG library.</source>
-      <translation type="unfinished">Selected format is not supported by FFMPEG library.</translation>
+      <translation>التنسيق المحدد غير مدعوم من مكتبة FFMPEG.</translation>
     </message>
     <message>
       <source>FFMPEG library error.</source>
-      <translation type="unfinished">FFMPEG library error.</translation>
+      <translation>خطأ في مكتبة FFMPEG.</translation>
     </message>
     <message>
       <source>Video or audio codec is incompatible with selected format.</source>
-      <translation type="unfinished">Video or audio codec is incompatible with selected format.</translation>
+      <translation>برنامج ترميز الفيديو أو الصوت غير متوافق مع التنسيق المحدد.</translation>
     </message>
     <message>
       <source>File write error.</source>
@@ -8871,19 +8871,19 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Rapid Review</source>
-      <translation type="unfinished">Rapid Review</translation>
+      <translation>مراجعة سريعة</translation>
     </message>
     <message>
       <source>Export Settings</source>
-      <translation type="unfinished">Export Settings</translation>
+      <translation>إعدادات التصدير</translation>
     </message>
     <message>
       <source>Add Timestamp</source>
-      <translation type="unfinished">Add Timestamp</translation>
+      <translation>إضافة طابع زمني</translation>
     </message>
     <message>
       <source>Delete Timestamp</source>
-      <translation type="unfinished">Delete Timestamp</translation>
+      <translation>حذف الطابع الزمني</translation>
     </message>
     <message>
       <source>Timestamp</source>
@@ -8891,11 +8891,11 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Add Image</source>
-      <translation type="unfinished">Add Image</translation>
+      <translation>إضافة صورة</translation>
     </message>
     <message>
       <source>Delete Image</source>
-      <translation type="unfinished">Delete Image</translation>
+      <translation>حذف الصورة</translation>
     </message>
     <message>
       <source>Image</source>
@@ -8903,11 +8903,11 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Add Text</source>
-      <translation type="unfinished">Add Text</translation>
+      <translation>أضف نصًا</translation>
     </message>
     <message>
       <source>Delete Text</source>
-      <translation type="unfinished">Delete Text</translation>
+      <translation>حذف النص</translation>
     </message>
     <message>
       <source>Text</source>
@@ -8915,15 +8915,15 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Reset Speed</source>
-      <translation type="unfinished">Reset Speed</translation>
+      <translation>إعادة ضبط السرعة</translation>
     </message>
     <message>
       <source>Add Bookmark Info</source>
-      <translation type="unfinished">Add Bookmark Info</translation>
+      <translation>إضافة معلومات العلامة المرجعية</translation>
     </message>
     <message>
       <source>Delete Bookmark Info</source>
-      <translation type="unfinished">Delete Bookmark Info</translation>
+      <translation>حذف معلومات الإشارة المرجعية</translation>
     </message>
     <message>
       <source>Bookmark Info</source>
@@ -8935,35 +8935,35 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Chosen settings require transcoding. It will increase CPU usage and may take significant time.</source>
-      <translation type="unfinished">Chosen settings require transcoding. It will increase CPU usage and may take significant time.</translation>
+      <translation>تتطلب الإعدادات المختارة تحويل الترميز. سيؤدي ذلك إلى زيادة استخدام وحدة المعالجة المركزية وقد يستغرق وقتًا طويلًا.</translation>
     </message>
     <message>
       <source>We recommend to export video from this camera as &quot;Multi Video&quot; to avoid downscaling.</source>
-      <translation type="unfinished">We recommend to export video from this camera as &quot;Multi Video&quot; to avoid downscaling.</translation>
+      <translation>نوصي بتصدير الفيديو من هذه الكاميرا كـ &quot;فيديو متعدد&quot; لتجنب تقليل الدقة.</translation>
     </message>
     <message>
       <source>Exported .EXE file will have size over 4 GB and cannot be opened by double-click in Windows. It can be played only in %1 Client.</source>
-      <translation type="unfinished">Exported .EXE file will have size over 4 GB and cannot be opened by double-click in Windows. It can be played only in %1 Client.</translation>
+      <translation>سيزيد حجم ملف ‎.EXE‎ المُصدَّر عن 4 غيغابايت، ولا يمكن فتحه بالنقر المزدوج في Windows. ويمكن تشغيله فقط في عميل %1.</translation>
     </message>
     <message>
       <source>Settings are not available for .NOV and .EXE files.</source>
-      <translation type="unfinished">Settings are not available for .NOV and .EXE files.</translation>
+      <translation>الإعدادات غير متاحة لملفات .NOV و.EXE.</translation>
     </message>
     <message>
       <source>Local files, server monitor widgets and webpages will not be exported.</source>
-      <translation type="unfinished">Local files, server monitor widgets and webpages will not be exported.</translation>
+      <translation>لن يتم تصدير الملفات المحلية وعناصر واجهة مراقبة الخادم وصفحات الويب.</translation>
     </message>
     <message>
       <source>You are about to export a long video. It may require a lot of storage space and take significant time.</source>
-      <translation type="unfinished">You are about to export a long video. It may require a lot of storage space and take significant time.</translation>
+      <translation>أنت على وشك تصدير فيديو طويل. قد يتطلب ذلك مساحة تخزين كبيرة ويستغرق وقتًا طويلًا.</translation>
     </message>
     <message>
       <source>Add Info</source>
-      <translation type="unfinished">Add Info</translation>
+      <translation>إضافة معلومات</translation>
     </message>
     <message>
       <source>Delete Info</source>
-      <translation type="unfinished">Delete Info</translation>
+      <translation>حذف المعلومات</translation>
     </message>
     <message>
       <source>Info</source>
@@ -8971,15 +8971,15 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>AVI format is not recommended to export a recording with audio track.</source>
-      <translation type="unfinished">AVI format is not recommended to export a recording with audio track.</translation>
+      <translation>لا يُنصح باستخدام تنسيق AVI لتصدير تسجيل يتضمن مسارًا صوتيًا.</translation>
     </message>
     <message>
       <source>Export is not available: This camera does not have a video archive for the selected time period.</source>
-      <translation type="unfinished">Export is not available: This camera does not have a video archive for the selected time period.</translation>
+      <translation>التصدير غير متاح: لا تحتوي هذه الكاميرا على أرشيف فيديو للفترة الزمنية المحددة.</translation>
     </message>
     <message>
       <source>You do not have a permission to export archive for some of the selected cameras. Video from those cameras will not be exported to the resulting file.</source>
-      <translation type="unfinished">You do not have a permission to export archive for some of the selected cameras. Video from those cameras will not be exported to the resulting file.</translation>
+      <translation>ليس لديك إذن بتصدير الأرشيف لبعض الكاميرات المحددة. لن يتم تصدير الفيديو من تلك الكاميرات إلى الملف الناتج.</translation>
     </message>
   </context>
   <context>
@@ -8987,7 +8987,7 @@ If you intended to move analytics data to another storage location, please conta
     <message>
       <source>Exported: %1</source>
       <comment>Duration will be substituted</comment>
-      <translation type="unfinished">Exported: %1</translation>
+      <translation>تم التصدير: %1</translation>
     </message>
   </context>
   <context>
@@ -9006,14 +9006,14 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>No Failover</source>
-      <translation type="unfinished">No Failover</translation>
+      <translation>عدم التحويل عند التعطل</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::FailoverWidget</name>
     <message>
       <source>Servers with failover enabled will automatically take cameras from offline Servers with the same Location ID.</source>
-      <translation type="unfinished">Servers with failover enabled will automatically take cameras from offline Servers with the same Location ID.</translation>
+      <translation>ستتولى الخوادم التي تم تمكين تجاوز الفشل عليها تلقائيًا إدارة الكاميرات من الخوادم غير المتصلة التي لها معرّف الموقع نفسه.</translation>
     </message>
     <message>
       <source>Failover</source>
@@ -9071,11 +9071,11 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::ForceSecureAuthDialog</name>
     <message>
       <source>Force secure authentication?</source>
-      <translation type="unfinished">Force secure authentication?</translation>
+      <translation>هل تريد فرض المصادقة الآمنة؟</translation>
     </message>
     <message>
       <source>To revert this change user password reset will be required.</source>
-      <translation type="unfinished">To revert this change user password reset will be required.</translation>
+      <translation>للتراجع عن هذا التغيير، سيلزم إعادة تعيين كلمة مرور المستخدم.</translation>
     </message>
     <message>
       <source>Do not show this message again</source>
@@ -9102,25 +9102,25 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message numerus="yes">
       <source>%n devices total</source>
-      <translation type="unfinished">
-        <numerusform>%n devices total</numerusform>
-        <numerusform>%n devices total</numerusform>
-        <numerusform>%n devices total</numerusform>
-        <numerusform>%n devices total</numerusform>
-        <numerusform>%n devices total</numerusform>
-        <numerusform>%n devices total</numerusform>
+      <translation>
+        <numerusform>إجمالي عدد الأجهزة: %n</numerusform>
+        <numerusform>إجمالي عدد الأجهزة: %n</numerusform>
+        <numerusform>إجمالي عدد الأجهزة: %n</numerusform>
+        <numerusform>إجمالي عدد الأجهزة: %n</numerusform>
+        <numerusform>إجمالي عدد الأجهزة: %n</numerusform>
+        <numerusform>إجمالي عدد الأجهزة: %n</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>%n new</source>
       <comment>Numerus: %n is the count of new devices</comment>
-      <translation type="unfinished">
-        <numerusform>%n new</numerusform>
-        <numerusform>%n new</numerusform>
-        <numerusform>%n new</numerusform>
-        <numerusform>%n new</numerusform>
-        <numerusform>%n new</numerusform>
-        <numerusform>%n new</numerusform>
+      <translation>
+        <numerusform>%n جديد</numerusform>
+        <numerusform>%n جديد</numerusform>
+        <numerusform>%n جديد</numerusform>
+        <numerusform>%n جديد</numerusform>
+        <numerusform>%n جديد</numerusform>
+        <numerusform>%n جديد</numerusform>
       </translation>
     </message>
   </context>
@@ -9132,12 +9132,12 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Generate events</source>
-      <translation type="unfinished">Generate events</translation>
+      <translation>إنشاء الأحداث</translation>
     </message>
     <message>
       <source>%1 group</source>
       <comment>%1 will be substituted with a user group name</comment>
-      <translation type="unfinished">%1 group</translation>
+      <translation>المجموعة %1</translation>
     </message>
     <message>
       <source>Inherits %1 permission from</source>
@@ -9146,18 +9146,18 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>View video without redaction</source>
-      <translation type="unfinished">View video without redaction</translation>
+      <translation>عرض الفيديو دون طمس</translation>
     </message>
     <message numerus="yes">
       <source>%1 and %n more groups</source>
       <comment>Numerus: %1 will be substituted with a user group name</comment>
-      <translation type="unfinished">
-        <numerusform>%1 and %n more groups</numerusform>
-        <numerusform>%1 and %n more groups</numerusform>
-        <numerusform>%1 and %n more groups</numerusform>
-        <numerusform>%1 and %n more groups</numerusform>
-        <numerusform>%1 and %n more groups</numerusform>
-        <numerusform>%1 and %n more groups</numerusform>
+      <translation>
+        <numerusform>%1 و%n مجموعة أخرى</numerusform>
+        <numerusform>%1 و%n مجموعة أخرى</numerusform>
+        <numerusform>%1 و%n مجموعة أخرى</numerusform>
+        <numerusform>%1 و%n مجموعة أخرى</numerusform>
+        <numerusform>%1 و%n مجموعة أخرى</numerusform>
+        <numerusform>%1 و%n مجموعة أخرى</numerusform>
       </translation>
     </message>
   </context>
@@ -9165,7 +9165,7 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::GroupSettingsDialog</name>
     <message>
       <source>Delete failed</source>
-      <translation type="unfinished">Delete failed</translation>
+      <translation>فشل الحذف.</translation>
     </message>
     <message>
       <source>Apply changes?</source>
@@ -9185,11 +9185,11 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Save changes</source>
-      <translation type="unfinished">Save changes</translation>
+      <translation>حفظ التغييرات</translation>
     </message>
     <message>
       <source>Enter your account password</source>
-      <translation type="unfinished">Enter your account password</translation>
+      <translation>أدخل كلمة مرور حسابك</translation>
     </message>
     <message>
       <source>Save</source>
@@ -9201,7 +9201,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Delete groups</source>
-      <translation type="unfinished">Delete groups</translation>
+      <translation>حذف المجموعات</translation>
     </message>
     <message>
       <source>Delete</source>
@@ -9209,23 +9209,23 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Group name cannot be empty</source>
-      <translation type="unfinished">Group name cannot be empty</translation>
+      <translation>لا يمكن أن يكون اسم المجموعة فارغًا</translation>
     </message>
     <message>
       <source>Group with the same name already exists</source>
-      <translation type="unfinished">Group with the same name already exists</translation>
+      <translation>توجد مجموعة بالاسم نفسه بالفعل</translation>
     </message>
     <message>
       <source>Failed to apply changes to %1 group</source>
-      <translation type="unfinished">Failed to apply changes to %1 group</translation>
+      <translation>تعذّر تطبيق التغييرات على المجموعة %1</translation>
     </message>
     <message>
       <source>Current group is a member of all groups selected on this tab and inherits permissions from each of them.</source>
-      <translation type="unfinished">Current group is a member of all groups selected on this tab and inherits permissions from each of them.</translation>
+      <translation>المجموعة الحالية عضو في جميع المجموعات المحددة في علامة التبويب هذه، وترث الصلاحيات من كل منها.</translation>
     </message>
     <message>
       <source>Select one or multiple groups from which the current group will inherit permissions</source>
-      <translation type="unfinished">Select one or multiple groups from which the current group will inherit permissions</translation>
+      <translation>حدد مجموعة واحدة أو أكثر لترث منها المجموعة الحالية الأذونات</translation>
     </message>
   </context>
   <context>
@@ -9258,7 +9258,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Image cannot be loaded.</source>
-      <translation type="unfinished">Image cannot be loaded.</translation>
+      <translation>لا يمكن تحميل الصورة.</translation>
     </message>
   </context>
   <context>
@@ -9269,34 +9269,34 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Sites will be merged shortly</source>
-      <translation type="unfinished">Sites will be merged shortly</translation>
+      <translation>سيتم دمج المواقع قريبًا</translation>
     </message>
     <message>
       <source>Servers from the other Site will appear in the resource tree.</source>
-      <translation type="unfinished">Servers from the other Site will appear in the resource tree.</translation>
+      <translation>ستظهر الخوادم من الموقع الآخر في شجرة الموارد.</translation>
     </message>
     <message>
       <source>Connecting to the current Site...</source>
-      <translation type="unfinished">Connecting to the current Site...</translation>
+      <translation>جارٍ الاتصال بالموقع الحالي...</translation>
     </message>
     <message>
       <source>Server will be connected to Site shortly</source>
-      <translation type="unfinished">Server will be connected to Site shortly</translation>
+      <translation>سيتم ربط الخادم بالموقع قريبًا</translation>
     </message>
     <message>
       <source>Failed to merge %1 to our site.</source>
-      <translation type="unfinished">Failed to merge %1 to our site.</translation>
+      <translation>تعذّر دمج %1 في موقعنا.</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::IntegrationSettingsWatcher</name>
     <message>
       <source>API Integrations approval requests are permitted</source>
-      <translation type="unfinished">API Integrations approval requests are permitted</translation>
+      <translation>يُسمح بطلبات الموافقة على تكاملات API</translation>
     </message>
     <message>
       <source>API Integrations registration requests are enabled. While safeguards exist, prolonged usage is not recommended. Consider disabling this option after all necessary Integrations are installed.</source>
-      <translation type="unfinished">API Integrations registration requests are enabled. While safeguards exist, prolonged usage is not recommended. Consider disabling this option after all necessary Integrations are installed.</translation>
+      <translation>طلبات تسجيل تكاملات API مُفعلة. رغم وجود إجراءات حماية، لا يُوصى باستخدامها لفترة طويلة. يُنصح بتعطيل هذا الخيار بعد تثبيت جميع التكاملات اللازمة.</translation>
     </message>
   </context>
   <context>
@@ -9314,7 +9314,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Copy Link Location</source>
-      <translation type="unfinished">Copy Link Location</translation>
+      <translation>نسخ موقع الرابط</translation>
     </message>
   </context>
   <context>
@@ -9412,7 +9412,7 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::LdapSettingsWidget</name>
     <message>
       <source>Disconnect LDAP server?</source>
-      <translation type="unfinished">Disconnect LDAP server?</translation>
+      <translation>هل تريد قطع الاتصال بخادم LDAP؟</translation>
     </message>
     <message>
       <source>Disconnect</source>
@@ -9420,11 +9420,11 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Reset Settings</source>
-      <translation type="unfinished">Reset Settings</translation>
+      <translation>إعادة ضبط الإعدادات</translation>
     </message>
     <message>
       <source>Enter your account password</source>
-      <translation type="unfinished">Enter your account password</translation>
+      <translation>أدخل كلمة مرور حسابك</translation>
     </message>
     <message>
       <source>Reset</source>
@@ -9436,11 +9436,11 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Remove existing LDAP users and groups?</source>
-      <translation type="unfinished">Remove existing LDAP users and groups?</translation>
+      <translation>هل تريد إزالة مستخدمي LDAP ومجموعاته الحاليين؟</translation>
     </message>
     <message>
       <source>Looks like you have changed LDAP server. It is recommended to remove all existing LDAP users and groups before importing users and groups from a new LDAP server.</source>
-      <translation type="unfinished">Looks like you have changed LDAP server. It is recommended to remove all existing LDAP users and groups before importing users and groups from a new LDAP server.</translation>
+      <translation>يبدو أنك غيّرت خادم LDAP. يُوصى بإزالة جميع مستخدمي ومجموعات LDAP الحاليين قبل استيراد المستخدمين والمجموعات من خادم LDAP جديد.</translation>
     </message>
     <message>
       <source>Yes</source>
@@ -9448,7 +9448,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Apply Settings</source>
-      <translation type="unfinished">Apply Settings</translation>
+      <translation>تطبيق الإعدادات</translation>
     </message>
     <message>
       <source>Apply</source>
@@ -9456,15 +9456,15 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Synchronize LDAP Users and Groups</source>
-      <translation type="unfinished">Synchronize LDAP Users and Groups</translation>
+      <translation>مزامنة مستخدمي LDAP ومجموعاته</translation>
     </message>
     <message>
       <source>Synchronize</source>
-      <translation type="unfinished">Synchronize</translation>
+      <translation>مزامنة</translation>
     </message>
     <message>
       <source>Connection OK</source>
-      <translation type="unfinished">Connection OK</translation>
+      <translation>الاتصال سليم</translation>
     </message>
     <message>
       <source>Failed to apply changes</source>
@@ -9480,7 +9480,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>All LDAP users and groups will be deleted.&lt;br&gt;&lt;br&gt;LDAP settings will be also deleted.</source>
-      <translation type="unfinished">All LDAP users and groups will be deleted.&lt;br&gt;&lt;br&gt;LDAP settings will be also deleted.</translation>
+      <translation>سيتم حذف جميع مستخدمي ومجموعات LDAP.&lt;br&gt;&lt;br&gt;كما سيتم حذف إعدادات LDAP.</translation>
     </message>
   </context>
   <context>
@@ -9498,7 +9498,7 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>You do not have a valid license installed. Please activate your commercial or trial license.</source>
-      <translation type="unfinished">You do not have a valid license installed. Please activate your commercial or trial license.</translation>
+      <translation>ليس لديك ترخيص صالح مثبت. يُرجى تفعيل الترخيص التجاري أو التجريبي.</translation>
     </message>
     <message>
       <source>Export</source>
@@ -9506,13 +9506,13 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message numerus="yes">
       <source>%n deactivations remaining.</source>
-      <translation type="unfinished">
-        <numerusform>%n deactivations remaining.</numerusform>
-        <numerusform>%n deactivations remaining.</numerusform>
-        <numerusform>%n deactivations remaining.</numerusform>
-        <numerusform>%n deactivations remaining.</numerusform>
-        <numerusform>%n deactivations remaining.</numerusform>
-        <numerusform>%n deactivations remaining.</numerusform>
+      <translation>
+        <numerusform>تبقّى %n من عمليات إلغاء التفعيل.</numerusform>
+        <numerusform>تبقّى %n من عمليات إلغاء التفعيل.</numerusform>
+        <numerusform>تبقّى %n من عمليات إلغاء التفعيل.</numerusform>
+        <numerusform>تبقّى %n من عمليات إلغاء التفعيل.</numerusform>
+        <numerusform>تبقّى %n من عمليات إلغاء التفعيل.</numerusform>
+        <numerusform>تبقّى %n من عمليات إلغاء التفعيل.</numerusform>
       </translation>
     </message>
     <message>
@@ -9530,25 +9530,25 @@ If you intended to move analytics data to another storage location, please conta
     <message numerus="yes">
       <source>%1 are currently in use</source>
       <comment>Numerus: text like &apos;6 Professional Licenses&apos; will be substituted</comment>
-      <translation type="unfinished">
-        <numerusform>%1 are currently in use</numerusform>
-        <numerusform>%1 are currently in use</numerusform>
-        <numerusform>%1 are currently in use</numerusform>
-        <numerusform>%1 are currently in use</numerusform>
-        <numerusform>%1 are currently in use</numerusform>
-        <numerusform>%1 are currently in use</numerusform>
+      <translation>
+        <numerusform>%1 قيد الاستخدام حاليًا</numerusform>
+        <numerusform>%1 قيد الاستخدام حاليًا</numerusform>
+        <numerusform>%1 قيد الاستخدام حاليًا</numerusform>
+        <numerusform>%1 قيد الاستخدام حاليًا</numerusform>
+        <numerusform>%1 قيد الاستخدام حاليًا</numerusform>
+        <numerusform>%1 قيد الاستخدام حاليًا</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>At least %1 are required</source>
       <comment>Numerus: text like &apos;6 Professional Licenses&apos; will be substituted</comment>
-      <translation type="unfinished">
-        <numerusform>At least %1 are required</numerusform>
-        <numerusform>At least %1 are required</numerusform>
-        <numerusform>At least %1 are required</numerusform>
-        <numerusform>At least %1 are required</numerusform>
-        <numerusform>At least %1 are required</numerusform>
-        <numerusform>At least %1 are required</numerusform>
+      <translation>
+        <numerusform>يجب توفر %1 على الأقل</numerusform>
+        <numerusform>يجب توفر %1 على الأقل</numerusform>
+        <numerusform>يجب توفر %1 على الأقل</numerusform>
+        <numerusform>يجب توفر %1 على الأقل</numerusform>
+        <numerusform>يجب توفر %1 على الأقل</numerusform>
+        <numerusform>يجب توفر %1 على الأقل</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -9568,25 +9568,25 @@ If you intended to move analytics data to another storage location, please conta
     <name>nx::vms::client::desktop::LocalSessionTokenExpirationWatcher</name>
     <message>
       <source>Your session expires soon</source>
-      <translation type="unfinished">Your session expires soon</translation>
+      <translation>ستنتهي صلاحية جلستك قريبًا</translation>
     </message>
     <message>
       <source>Re-Authenticate Now</source>
-      <translation type="unfinished">Re-Authenticate Now</translation>
+      <translation>أعِد المصادقة الآن</translation>
     </message>
     <message>
       <source>Less than a minute left</source>
-      <translation type="unfinished">Less than a minute left</translation>
+      <translation>بقي أقل من دقيقة</translation>
     </message>
     <message numerus="yes">
       <source>%n minutes left</source>
-      <translation type="unfinished">
-        <numerusform>%n minutes left</numerusform>
-        <numerusform>%n minutes left</numerusform>
-        <numerusform>%n minutes left</numerusform>
-        <numerusform>%n minutes left</numerusform>
-        <numerusform>%n minutes left</numerusform>
-        <numerusform>%n minutes left</numerusform>
+      <translation>
+        <numerusform>تبقّت %n دقيقة</numerusform>
+        <numerusform>تبقّت %n دقيقة</numerusform>
+        <numerusform>تبقّت %n دقيقة</numerusform>
+        <numerusform>تبقّت %n دقيقة</numerusform>
+        <numerusform>تبقّت %n دقيقة</numerusform>
+        <numerusform>تبقّت %n دقيقة</numerusform>
       </translation>
     </message>
   </context>
@@ -9598,27 +9598,27 @@ If you intended to move analytics data to another storage location, please conta
     </message>
     <message>
       <source>Must be greater than or equal to the value set for Split File by Size</source>
-      <translation type="unfinished">Must be greater than or equal to the value set for Split File by Size</translation>
+      <translation>يجب أن تكون القيمة أكبر من أو تساوي القيمة المحددة لـ تقسيم الملف حسب الحجم</translation>
     </message>
     <message>
       <source>Must be less than or equal to the value set for Limit Max Volume</source>
-      <translation type="unfinished">Must be less than or equal to the value set for Limit Max Volume</translation>
+      <translation>يجب أن تكون القيمة أقل من أو مساوية للقيمة المحددة للحد الأقصى للحجم</translation>
     </message>
     <message>
       <source>The selected Logging Level may not be collecting enough information.
 The Logging Level &quot;%1&quot; will provide you with more granular information.</source>
-      <translation type="unfinished">The selected Logging Level may not be collecting enough information.
-The Logging Level &quot;%1&quot; will provide you with more granular information.</translation>
+      <translation>قد لا يجمع مستوى التسجيل المحدد معلومات كافية.
+سيوفر لك مستوى التسجيل &quot;%1&quot; معلومات أكثر تفصيلاً.</translation>
     </message>
     <message>
       <source>The selected Logging Level may degrade performance.
 Remember to return the Logging Level to its default setting after you have collected enough logs.</source>
-      <translation type="unfinished">The selected Logging Level may degrade performance.
-Remember to return the Logging Level to its default setting after you have collected enough logs.</translation>
+      <translation>قد يؤدي مستوى التسجيل المحدد إلى تراجع الأداء.
+تذكّر إعادة مستوى التسجيل إلى الإعداد الافتراضي بعد جمع عدد كافٍ من السجلات.</translation>
     </message>
     <message>
       <source>Split File by Size must be greater then 10 MB and less than or equal to the half of a value set for Limit Max Volume</source>
-      <translation type="unfinished">Split File by Size must be greater then 10 MB and less than or equal to the half of a value set for Limit Max Volume</translation>
+      <translation>يجب أن يكون حجم الملف عند تقسيمه أكبر من 10 ميغابايت وأقل من أو يساوي نصف القيمة المحددة لـ«الحد الأقصى لحجم وحدة التخزين».</translation>
     </message>
   </context>
   <context>
@@ -9633,18 +9633,18 @@ Remember to return the Logging Level to its default setting after you have colle
     </message>
     <message>
       <source>The provided link is not valid or has expired</source>
-      <translation type="unfinished">The provided link is not valid or has expired</translation>
+      <translation>الرابط المُقدَّم غير صالح أو انتهت صلاحيته</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::LogsManagementModel</name>
     <message>
       <source>Unit</source>
-      <translation type="unfinished">Unit</translation>
+      <translation>الوحدة</translation>
     </message>
     <message>
       <source>Current Level</source>
-      <translation type="unfinished">Current Level</translation>
+      <translation>المستوى الحالي</translation>
     </message>
     <message>
       <source>Client</source>
@@ -9672,15 +9672,15 @@ Remember to return the Logging Level to its default setting after you have colle
     </message>
     <message>
       <source>Default Logging level</source>
-      <translation type="unfinished">Default Logging level</translation>
+      <translation>مستوى التسجيل الافتراضي</translation>
     </message>
     <message>
       <source>Non-default Logging level. We recommend setting it to &quot;info&quot;</source>
-      <translation type="unfinished">Non-default Logging level. We recommend setting it to &quot;info&quot;</translation>
+      <translation>مستوى التسجيل غير الافتراضي. نوصي بضبطه إلى &quot;معلومات&quot;</translation>
     </message>
     <message>
       <source>Logging level degrades performance</source>
-      <translation type="unfinished">Logging level degrades performance</translation>
+      <translation>يؤدي مستوى التسجيل إلى تدهور الأداء</translation>
     </message>
     <message>
       <source>None</source>
@@ -9691,26 +9691,26 @@ Remember to return the Logging Level to its default setting after you have colle
     <name>nx::vms::client::desktop::LogsManagementWatcher</name>
     <message>
       <source>Logs downloaded</source>
-      <translation type="unfinished">Logs downloaded</translation>
+      <translation>تم تنزيل السجلات</translation>
     </message>
     <message numerus="yes">
       <source>Debug logging is enabled on %n Servers</source>
-      <translation type="unfinished">
-        <numerusform>Debug logging is enabled on %n Servers</numerusform>
-        <numerusform>Debug logging is enabled on %n Servers</numerusform>
-        <numerusform>Debug logging is enabled on %n Servers</numerusform>
-        <numerusform>Debug logging is enabled on %n Servers</numerusform>
-        <numerusform>Debug logging is enabled on %n Servers</numerusform>
-        <numerusform>Debug logging is enabled on %n Servers</numerusform>
+      <translation>
+        <numerusform>تم تفعيل تسجيل التصحيح على %n خوادم</numerusform>
+        <numerusform>تم تفعيل تسجيل التصحيح على %n خوادم</numerusform>
+        <numerusform>تم تفعيل تسجيل التصحيح على %n خوادم</numerusform>
+        <numerusform>تم تفعيل تسجيل التصحيح على %n خوادم</numerusform>
+        <numerusform>تم تفعيل تسجيل التصحيح على %n خوادم</numerusform>
+        <numerusform>تم تفعيل تسجيل التصحيح على %n خوادم</numerusform>
       </translation>
     </message>
     <message>
       <source>Apply Settings</source>
-      <translation type="unfinished">Apply Settings</translation>
+      <translation>تطبيق الإعدادات</translation>
     </message>
     <message>
       <source>Enter your account password</source>
-      <translation type="unfinished">Enter your account password</translation>
+      <translation>أدخل كلمة مرور حسابك</translation>
     </message>
     <message>
       <source>Apply</source>
@@ -9718,35 +9718,35 @@ Remember to return the Logging Level to its default setting after you have colle
     </message>
     <message>
       <source>Debug logging is enabled on the client</source>
-      <translation type="unfinished">Debug logging is enabled on the client</translation>
+      <translation>تم تفعيل تسجيل السجلات لأغراض تصحيح الأخطاء على العميل</translation>
     </message>
     <message>
       <source>Debug logging is enabled.
 Client performance is degraded.</source>
-      <translation type="unfinished">Debug logging is enabled.
-Client performance is degraded.</translation>
+      <translation>تم تفعيل تسجيل التصحيح.
+تراجع أداء العميل.</translation>
     </message>
     <message>
       <source>Debug logging is enabled</source>
-      <translation type="unfinished">Debug logging is enabled</translation>
+      <translation>تم تفعيل تسجيل السجلات لأغراض التصحيح</translation>
     </message>
     <message>
       <source>Debug logging is enabled.
 Site performance is degraded.</source>
-      <translation type="unfinished">Debug logging is enabled.
-Site performance is degraded.</translation>
+      <translation>تم تفعيل تسجيل السجلات لأغراض التصحيح.
+تراجع أداء الموقع.</translation>
     </message>
     <message>
       <source>Logs download canceled</source>
-      <translation type="unfinished">Logs download canceled</translation>
+      <translation>تم إلغاء تنزيل السجلات</translation>
     </message>
     <message>
       <source>Downloading logs...</source>
-      <translation type="unfinished">Downloading logs...</translation>
+      <translation>جارٍ تنزيل السجلات...</translation>
     </message>
     <message>
       <source>Logs download failed</source>
-      <translation type="unfinished">Logs download failed</translation>
+      <translation>فشل تنزيل السجلات</translation>
     </message>
   </context>
   <context>
@@ -9757,19 +9757,19 @@ Site performance is degraded.</translation>
     </message>
     <message>
       <source>Downloading...</source>
-      <translation type="unfinished">Downloading...</translation>
+      <translation>جارٍ التنزيل...</translation>
     </message>
     <message>
       <source>Download completed with errors</source>
-      <translation type="unfinished">Download completed with errors</translation>
+      <translation>اكتمل التنزيل مع وجود أخطاء</translation>
     </message>
     <message>
       <source>Download success</source>
-      <translation type="unfinished">Download success</translation>
+      <translation>تم التنزيل بنجاح</translation>
     </message>
     <message>
       <source>Retry (%1)</source>
-      <translation type="unfinished">Retry (%1)</translation>
+      <translation>إعادة المحاولة (%1)</translation>
     </message>
     <message>
       <source>Retry</source>
@@ -9789,34 +9789,34 @@ Site performance is degraded.</translation>
     </message>
     <message>
       <source>Save Report</source>
-      <translation type="unfinished">Save Report</translation>
+      <translation>حفظ التقرير</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::LookupListActionHandler</name>
     <message>
       <source>Network request failed</source>
-      <translation type="unfinished">Network request failed</translation>
+      <translation>فشل طلب الشبكة</translation>
     </message>
     <message>
       <source>Lookup List remove request failed</source>
-      <translation type="unfinished">Lookup List remove request failed</translation>
+      <translation>فشل طلب إزالة قائمة البحث</translation>
     </message>
     <message>
       <source>Could not add object to the List</source>
-      <translation type="unfinished">Could not add object to the List</translation>
+      <translation>تعذرت إضافة الكائن إلى القائمة</translation>
     </message>
     <message>
       <source>An object doesn&apos;t have attributes that matches selected list</source>
-      <translation type="unfinished">An object doesn&apos;t have attributes that matches selected list</translation>
+      <translation>لا يمتلك الكائن&apos;سمات تطابق القائمة المحددة</translation>
     </message>
     <message>
       <source>Object was added to the List</source>
-      <translation type="unfinished">Object was added to the List</translation>
+      <translation>تمت إضافة الكائن إلى القائمة</translation>
     </message>
     <message>
       <source>An object has been added to the &quot;%1&quot; successfully</source>
-      <translation type="unfinished">An object has been added to the &quot;%1&quot; successfully</translation>
+      <translation>تمت إضافة كائن إلى &quot;%1&quot; بنجاح</translation>
     </message>
   </context>
   <context>
@@ -9846,7 +9846,7 @@ Site performance is degraded.</translation>
     <name>nx::vms::client::desktop::LookupListExportProcessor</name>
     <message>
       <source>Text files</source>
-      <translation type="unfinished">Text files</translation>
+      <translation>ملفات نصية</translation>
     </message>
     <message>
       <source>All</source>
@@ -9854,7 +9854,7 @@ Site performance is degraded.</translation>
     </message>
     <message>
       <source>Export List</source>
-      <translation type="unfinished">Export List</translation>
+      <translation>قائمة التصدير</translation>
     </message>
   </context>
   <context>
@@ -9869,22 +9869,22 @@ Site performance is degraded.</translation>
     <name>nx::vms::client::desktop::LookupListPreviewHelper</name>
     <message>
       <source>Import Lookup List</source>
-      <translation type="unfinished">Import Lookup List</translation>
+      <translation>استيراد قائمة البحث</translation>
     </message>
     <message>
       <source>Text files</source>
-      <translation type="unfinished">Text files</translation>
+      <translation>ملفات نصية</translation>
     </message>
     <message>
       <source>All other text files</source>
-      <translation type="unfinished">All other text files</translation>
+      <translation>جميع ملفات النصوص الأخرى</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::ManualDeviceSearcher</name>
     <message>
       <source>Server is not specified</source>
-      <translation type="unfinished">Server is not specified</translation>
+      <translation>لم يتم تحديد الخادم</translation>
     </message>
     <message>
       <source>Server offline</source>
@@ -9904,7 +9904,7 @@ Site performance is degraded.</translation>
     </message>
     <message>
       <source>Can not start the search process</source>
-      <translation type="unfinished">Can not start the search process</translation>
+      <translation>تعذّر بدء عملية البحث</translation>
     </message>
   </context>
   <context>
@@ -9918,11 +9918,11 @@ Site performance is degraded.</translation>
     <name>nx::vms::client::desktop::MembersModel</name>
     <message>
       <source>This group has been assigned at organization level and can be managed only at organization level</source>
-      <translation type="unfinished">This group has been assigned at organization level and can be managed only at organization level</translation>
+      <translation>تم تعيين هذه المجموعة على مستوى المؤسسة، ولا يمكن إدارتها إلا على مستوى المؤسسة</translation>
     </message>
     <message>
       <source>The user has been assigned to this group at organization level and can be unassigned only at organization level</source>
-      <translation type="unfinished">The user has been assigned to this group at organization level and can be unassigned only at organization level</translation>
+      <translation>تم تعيين المستخدم لهذه المجموعة على مستوى المؤسسة، ولا يمكن إلغاء تعيينه إلا على مستوى المؤسسة</translation>
     </message>
   </context>
   <context>
@@ -9957,7 +9957,7 @@ Site performance is degraded.</translation>
     </message>
     <message>
       <source>It is recommended to contact %1 before proceeding.</source>
-      <translation type="unfinished">It is recommended to contact %1 before proceeding.</translation>
+      <translation>يُنصح بالاتصال بـ %1 قبل المتابعة.</translation>
     </message>
     <message>
       <source>Merge Sites</source>
@@ -9965,7 +9965,7 @@ Site performance is degraded.</translation>
     </message>
     <message>
       <source>Enter your account password to merge Sites</source>
-      <translation type="unfinished">Enter your account password to merge Sites</translation>
+      <translation>أدخل كلمة مرور حسابك لدمج المواقع</translation>
     </message>
     <message>
       <source>Merge</source>
@@ -9978,31 +9978,31 @@ Site performance is degraded.</translation>
     </message>
     <message>
       <source>This is the current Site URL.</source>
-      <translation type="unfinished">This is the current Site URL.</translation>
+      <translation>عنوان URL الحالي للموقع.</translation>
     </message>
     <message>
       <source>Servers from the other Site will appear in the resource tree when the database synchronization is finished.</source>
-      <translation type="unfinished">Servers from the other Site will appear in the resource tree when the database synchronization is finished.</translation>
+      <translation>ستظهر الخوادم التابعة للموقع الآخر في شجرة الموارد عند اكتمال مزامنة قاعدة البيانات.</translation>
     </message>
     <message>
       <source>Sites will be merged shortly</source>
-      <translation type="unfinished">Sites will be merged shortly</translation>
+      <translation>سيتم دمج المواقع قريبًا</translation>
     </message>
     <message>
       <source>Failed to merge Sites</source>
-      <translation type="unfinished">Failed to merge Sites</translation>
+      <translation>تعذّر دمج المواقع</translation>
     </message>
     <message>
       <source>Remote</source>
-      <translation type="unfinished">Remote</translation>
+      <translation>النظام البعيد</translation>
     </message>
     <message>
       <source>Current (%1)</source>
-      <translation type="unfinished">Current (%1)</translation>
+      <translation>الحالي (%1)</translation>
     </message>
     <message>
       <source>Remote (%1)</source>
-      <translation type="unfinished">Remote (%1)</translation>
+      <translation>البعيد (%1)</translation>
     </message>
     <message>
       <source>Success</source>
@@ -10025,15 +10025,15 @@ Site performance is degraded.</translation>
     </message>
     <message>
       <source>Merge anyway?</source>
-      <translation type="unfinished">Merge anyway?</translation>
+      <translation>هل تريد الدمج على أي حال؟</translation>
     </message>
     <message>
       <source>Connection to Server could not be established. The Server&apos;s certificate is invalid.</source>
-      <translation type="unfinished">Connection to Server could not be established. The Server&apos;s certificate is invalid.</translation>
+      <translation>تعذر الاتصال بالخادم. شهادة الخادم&apos;غير صالحة.</translation>
     </message>
     <message>
       <source>Connection to Server could not be established. The Server&apos;s certificate was rejected.</source>
-      <translation type="unfinished">Connection to Server could not be established. The Server&apos;s certificate was rejected.</translation>
+      <translation>تعذر الاتصال بالخادم. تم رفض شهادة الخادم&apos;.</translation>
     </message>
     <message>
       <source>Unknown error.</source>
@@ -10045,7 +10045,7 @@ Site performance is degraded.</translation>
     </message>
     <message>
       <source>Site was not found.</source>
-      <translation type="unfinished">Site was not found.</translation>
+      <translation>لم يتم العثور على الموقع.</translation>
     </message>
     <message>
       <source>The discovered Site %1 has an incompatible version %2.</source>
@@ -10058,82 +10058,82 @@ Site performance is degraded.</translation>
     </message>
     <message>
       <source>You are about to merge Sites with Starter licenses.</source>
-      <translation type="unfinished">You are about to merge Sites with Starter licenses.</translation>
+      <translation>أنت على وشك دمج المواقع مع تراخيص البدء.</translation>
     </message>
     <message>
       <source>Only one Starter license is allowed per Site, so the second license will be deactivated.</source>
-      <translation type="unfinished">Only one Starter license is allowed per Site, so the second license will be deactivated.</translation>
+      <translation>يُسمح برخصة بدء تشغيل واحدة فقط لكل موقع، لذلك سيتم إلغاء تنشيط الرخصة الثانية.</translation>
     </message>
     <message>
       <source>You are about to merge Sites with NVR licenses.</source>
-      <translation type="unfinished">You are about to merge Sites with NVR licenses.</translation>
+      <translation>أنت على وشك دمج المواقع مع تراخيص NVR.</translation>
     </message>
     <message>
       <source>Only one NVR license is allowed per Site, so the second license will be deactivated.</source>
-      <translation type="unfinished">Only one NVR license is allowed per Site, so the second license will be deactivated.</translation>
+      <translation>لا يُسمح إلا بترخيص واحد لـ NVR لكل موقع، لذا سيتم إلغاء تنشيط الترخيص الثاني.</translation>
     </message>
     <message>
       <source>Could not configure the remote Site %1.</source>
       <comment>%1 is name of the Site</comment>
-      <translation type="unfinished">Could not configure the remote Site %1.</translation>
+      <translation>تعذّر تكوين الموقع البعيد %1.</translation>
     </message>
     <message>
       <source>%1 Site can only be merged with non-%1. Site name and password are taken from %1 Site.</source>
       <comment>%1 is the short cloud name (like Cloud)</comment>
-      <translation type="unfinished">%1 Site can only be merged with non-%1. Site name and password are taken from %1 Site.</translation>
+      <translation>لا يمكن دمج موقع %1 إلا مع موقع غير تابع إلى %1. يُؤخذ اسم الموقع وكلمة المرور من موقع %1.</translation>
     </message>
     <message>
       <source>Both Sites are connected to %1. Merge is not allowed.</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">Both Sites are connected to %1. Merge is not allowed.</translation>
+      <translation>كلا الموقعين متصلان بـ %1. لا يُسمح بالدمج.</translation>
     </message>
     <message>
       <source>%1 sites have different owners. Merge is not allowed.</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">%1 sites have different owners. Merge is not allowed.</translation>
+      <translation>المواقع %1 له مالكون مختلفون. لا يُسمح بالدمج.</translation>
     </message>
     <message>
       <source>Cannot merge Sites because they have at least one server with the same ID. Please remove this server and try again.</source>
-      <translation type="unfinished">Cannot merge Sites because they have at least one server with the same ID. Please remove this server and try again.</translation>
+      <translation>لا يمكن دمج المواقع لأنها تحتوي على خادم واحد على الأقل يحمل المعرّف نفسه. يُرجى إزالة هذا الخادم والمحاولة مرة أخرى.</translation>
     </message>
     <message>
       <source>Site name is not configured yet.</source>
-      <translation type="unfinished">Site name is not configured yet.</translation>
+      <translation>لم يتم تكوين اسم الموقع بعد.</translation>
     </message>
     <message>
       <source>Maximum number of Servers for the Site is reached.</source>
-      <translation type="unfinished">Maximum number of Servers for the Site is reached.</translation>
+      <translation>تم بلوغ الحد الأقصى لعدد الخوادم للموقع.</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::MotionStreamAlerts</name>
     <message>
       <source>Current stream has high resolution. Analyzing it for motion increases CPU load.</source>
-      <translation type="unfinished">Current stream has high resolution. Analyzing it for motion increases CPU load.</translation>
+      <translation> البث الحالي له دقة عالية. يؤدي تحليله لاكتشاف الحركة إلى زيادة حمل وحدة المعالجة المركزية.</translation>
     </message>
     <message>
       <source>Motion detection for some cameras will not be working because the remaining stream has too high resolution.
 You can force it, but it may significantly increase CPU load.</source>
       <comment>&quot;
 &quot; is a line break, don&apos;t change it.</comment>
-      <translation type="unfinished">Motion detection for some cameras will not be working because the remaining stream has too high resolution.
-You can force it, but it may significantly increase CPU load.</translation>
+      <translation>لن يعمل اكتشاف الحركة لبعض الكاميرات لأن دقة الدفق المتبقي عالية جدًا.
+يمكنك فرض ذلك، لكن قد يؤدي إلى زيادة كبيرة في حمل وحدة المعالجة المركزية.</translation>
     </message>
     <message>
       <source>Motion detection for this camera will not be working because the remaining stream has too high resolution.
 You can force it, but it may significantly increase CPU load.</source>
       <comment>&quot;
 &quot; is a line break, don&apos;t change it.</comment>
-      <translation type="unfinished">Motion detection for this camera will not be working because the remaining stream has too high resolution.
-You can force it, but it may significantly increase CPU load.</translation>
+      <translation>لن يعمل اكتشاف الحركة لهذه الكاميرا لأن دقة دفق الفيديو المتبقي مرتفعة جدًا.
+يمكنك فرض تشغيله، لكن قد يؤدي ذلك إلى زيادة كبيرة في حمل وحدة المعالجة المركزية.</translation>
     </message>
     <message>
       <source>Motion detection is currently disabled for this camera because the video stream exceed the %1 * %2 resolution.
 You can force motion detection, but it may lead to a substantial increase in CPU load.</source>
       <comment>&quot;
 &quot; is a line break, don&apos;t change it.</comment>
-      <translation type="unfinished">Motion detection is currently disabled for this camera because the video stream exceed the %1 * %2 resolution.
-You can force motion detection, but it may lead to a substantial increase in CPU load.</translation>
+      <translation>تم تعطيل كشف الحركة حاليًا لهذه الكاميرا لأن دقة بث الفيديو تتجاوز %1 * %2.
+يمكنك فرض تفعيل كشف الحركة، لكن قد يؤدي ذلك إلى زيادة كبيرة في حمل وحدة المعالجة المركزية.</translation>
     </message>
   </context>
   <context>
@@ -10152,39 +10152,39 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>You have already installed this version.</source>
-      <translation type="unfinished">You have already installed this version.</translation>
+      <translation>لقد قمت بتثبيت هذا الإصدار بالفعل.</translation>
     </message>
     <message>
       <source>Build not found</source>
-      <translation type="unfinished">Build not found</translation>
+      <translation>لم يتم العثور على الإصدار</translation>
     </message>
     <message>
       <source>Cannot update from the selected file</source>
-      <translation type="unfinished">Cannot update from the selected file</translation>
+      <translation>تعذّر التحديث من الملف المحدد</translation>
     </message>
     <message>
       <source>Invalid update information</source>
-      <translation type="unfinished">Invalid update information</translation>
+      <translation>معلومات التحديث المثبت</translation>
     </message>
     <message>
       <source>Downgrade to earlier versions is not possible</source>
-      <translation type="unfinished">Downgrade to earlier versions is not possible</translation>
+      <translation>لا يمكن الرجوع إلى إصدارات أقدم</translation>
     </message>
     <message>
       <source>Update file is not found</source>
-      <translation type="unfinished">Update file is not found</translation>
+      <translation>ملف التحديث غير موجود</translation>
     </message>
     <message>
       <source>Upgrade package is broken</source>
-      <translation type="unfinished">Upgrade package is broken</translation>
+      <translation>حزمة الترقية تالفة</translation>
     </message>
     <message>
       <source>Missing update package for some servers</source>
-      <translation type="unfinished">Missing update package for some servers</translation>
+      <translation>حزمة التحديث مفقودة لبعض الخوادم</translation>
     </message>
     <message>
       <source>No update package available</source>
-      <translation type="unfinished">No update package available</translation>
+      <translation>لا تتوفر حزمة تحديث</translation>
     </message>
     <message>
       <source>Select Update File...</source>
@@ -10192,50 +10192,50 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Update Files</source>
-      <translation type="unfinished">Update Files</translation>
+      <translation>ملفات التحديث</translation>
     </message>
     <message>
       <source>Some servers are offline and will not be updated. Skip them?</source>
-      <translation type="unfinished">Some servers are offline and will not be updated. Skip them?</translation>
+      <translation>بعض الخوادم غير متصلة ولن يتم تحديثها. هل تريد تخطيها؟</translation>
     </message>
     <message numerus="yes">
       <source>Missing update package for the client and %n servers</source>
-      <translation type="unfinished">
-        <numerusform>Missing update package for the client and %n servers</numerusform>
-        <numerusform>Missing update package for the client and %n servers</numerusform>
-        <numerusform>Missing update package for the client and %n servers</numerusform>
-        <numerusform>Missing update package for the client and %n servers</numerusform>
-        <numerusform>Missing update package for the client and %n servers</numerusform>
-        <numerusform>Missing update package for the client and %n servers</numerusform>
+      <translation>
+        <numerusform>حزمة التحديث مفقودة للعميل و% n خادم</numerusform>
+        <numerusform>حزمة التحديث مفقودة للعميل و% n خادم</numerusform>
+        <numerusform>حزمة التحديث مفقودة للعميل و% n خادم</numerusform>
+        <numerusform>حزمة التحديث مفقودة للعميل و% n خادم</numerusform>
+        <numerusform>حزمة التحديث مفقودة للعميل و% n خادم</numerusform>
+        <numerusform>حزمة التحديث مفقودة للعميل و% n خادم</numerusform>
       </translation>
     </message>
     <message>
       <source>Missing update package for the client</source>
-      <translation type="unfinished">Missing update package for the client</translation>
+      <translation>حزمة التحديث الخاصة بالعميل مفقودة</translation>
     </message>
     <message>
       <source>There are no online servers to update.</source>
-      <translation type="unfinished">There are no online servers to update.</translation>
+      <translation>لا توجد خوادم متصلة بالإنترنت لتحديثها.</translation>
     </message>
     <message>
       <source>Cancel update and delete all downloaded data?</source>
-      <translation type="unfinished">Cancel update and delete all downloaded data?</translation>
+      <translation>هل تريد إلغاء التحديث وحذف جميع البيانات التي تم تنزيلها؟</translation>
     </message>
     <message>
       <source>OS version of the client is no longer supported. Please update its OS to a supported version.</source>
-      <translation type="unfinished">OS version of the client is no longer supported. Please update its OS to a supported version.</translation>
+      <translation>لم يعد إصدار نظام التشغيل للعميل مدعومًا. يُرجى تحديث نظام التشغيل إلى إصدار مدعوم.</translation>
     </message>
     <message>
       <source>Failed to start update</source>
-      <translation type="unfinished">Failed to start update</translation>
+      <translation>فشل بدء التحديث</translation>
     </message>
     <message>
       <source>Failed to cancel update</source>
-      <translation type="unfinished">Failed to cancel update</translation>
+      <translation>تعذّر إلغاء التحديث</translation>
     </message>
     <message>
       <source>Failed to start installation</source>
-      <translation type="unfinished">Failed to start installation</translation>
+      <translation>تعذّر بدء التثبيت</translation>
     </message>
     <message>
       <source>Some servers have not completed the update process. Finish it anyway?</source>
@@ -11110,13 +11110,13 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message numerus="yes">
       <source>%n bookmarks</source>
-      <translation type="unfinished">
-        <numerusform>%n bookmarks</numerusform>
-        <numerusform>%n bookmarks</numerusform>
-        <numerusform>%n bookmarks</numerusform>
-        <numerusform>%n bookmarks</numerusform>
-        <numerusform>%n bookmarks</numerusform>
-        <numerusform>%n bookmarks</numerusform>
+      <translation>
+        <numerusform>%n إشارة مرجعية</numerusform>
+        <numerusform>%n إشارة مرجعية</numerusform>
+        <numerusform>%n إشارة مرجعية</numerusform>
+        <numerusform>%n إشارة مرجعية</numerusform>
+        <numerusform>%n إشارة مرجعية</numerusform>
+        <numerusform>%n إشارة مرجعية</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -11213,7 +11213,7 @@ You can still change quality and FPS directly on the camera.</translation>
     </message>
     <message>
       <source>Objects Only</source>
-      <translation type="unfinished">Objects Only</translation>
+      <translation>الكائنات فقط</translation>
     </message>
     <message>
       <source>Motion Only</source>
@@ -11844,7 +11844,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     <message>
       <source>Login to %1</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">Login to %1</translation>
+      <translation>تسجيل الدخول إلى %1</translation>
     </message>
   </context>
   <context>
@@ -12907,13 +12907,13 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message numerus="yes">
       <source>%n bookmarks</source>
-      <translation type="unfinished">
-        <numerusform>%n bookmarks</numerusform>
-        <numerusform>%n bookmarks</numerusform>
-        <numerusform>%n bookmarks</numerusform>
-        <numerusform>%n bookmarks</numerusform>
-        <numerusform>%n bookmarks</numerusform>
-        <numerusform>%n bookmarks</numerusform>
+      <translation>
+        <numerusform>%n إشارة مرجعية</numerusform>
+        <numerusform>%n إشارة مرجعية</numerusform>
+        <numerusform>%n إشارة مرجعية</numerusform>
+        <numerusform>%n إشارة مرجعية</numerusform>
+        <numerusform>%n إشارة مرجعية</numerusform>
+        <numerusform>%n إشارة مرجعية</numerusform>
       </translation>
     </message>
   </context>
