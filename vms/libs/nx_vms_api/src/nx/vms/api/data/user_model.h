@@ -57,7 +57,9 @@ struct NX_VMS_API UserModelBase
      */
     std::optional<bool> isHttpDigestEnabled;
 
-    /**%apidoc The password for authorization. It's used only for `local` users. */
+    /**%apidoc
+     * The password for authorization, 255 characters at most. It's used only for `local` users.
+     */
     std::optional<QString> password;
 
     /**%apidoc[proprietary] External identification data (currently used for LDAP only). */

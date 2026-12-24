@@ -5,6 +5,7 @@
 #include <api/model/password_data.h>
 #include <nx/fusion/serialization/json.h>
 #include <nx/utils/crypt/symmetrical.h>
+#include <nx/utils/password_analyzer.h>
 #include <nx/utils/url.h>
 #include <nx/vms/api/data/event_rule_data.h>
 #include <nx/vms/api/data/layout_data.h>
@@ -26,6 +27,14 @@ Result fixRequestDataIfNeeded(nx::vms::api::UserDataEx* userDataEx)
 
     if (!userDataEx->password.isEmpty())
     {
+        using nx::utils::PasswordLimitations;
+        if (userDataEx->password.size() > PasswordLimitations::kMaximumLength)
+        {
+            return Result(ErrorCode::badRequest,
+                NX_FMT("`password` must not be longer than %1 characters",
+                    PasswordLimitations::kMaximumLength));
+        }
+
         const auto hashes = PasswordData::calculateHashes(
             userDataEx->name, userDataEx->password,
             userDataEx->type == nx::vms::api::UserType::ldap);
