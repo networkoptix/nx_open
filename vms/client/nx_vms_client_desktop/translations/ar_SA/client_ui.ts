@@ -958,7 +958,7 @@
     <name>ExportLayoutSettingsWidget</name>
     <message>
       <source>Export Settings</source>
-      <translation type="unfinished">Export Settings</translation>
+      <translation>إعدادات التصدير</translation>
     </message>
     <message>
       <source>Make read-only</source>
@@ -969,7 +969,7 @@
     <name>ExportMediaSettingsWidget</name>
     <message>
       <source>Export Settings</source>
-      <translation type="unfinished">Export Settings</translation>
+      <translation>إعدادات التصدير</translation>
     </message>
     <message>
       <source>Apply Filters</source>
@@ -1007,7 +1007,7 @@
     </message>
     <message>
       <source>Export Settings</source>
-      <translation type="unfinished">Export Settings</translation>
+      <translation>إعدادات التصدير</translation>
     </message>
     <message>
       <source>Multi Video</source>
@@ -1045,7 +1045,7 @@
     </message>
     <message>
       <source>No Failover</source>
-      <translation type="unfinished">No Failover</translation>
+      <translation>عدم التحويل عند التعطل</translation>
     </message>
   </context>
   <context>
@@ -1958,7 +1958,7 @@ and click on the &quot;Search&quot; button</translation>
     <name>RapidReviewSettingsWidget</name>
     <message>
       <source>Rapid Review</source>
-      <translation type="unfinished">Rapid Review</translation>
+      <translation>مراجعة سريعة</translation>
     </message>
     <message>
       <source>Initial video length</source>
@@ -1978,7 +1978,7 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Reset Speed</source>
-      <translation type="unfinished">Reset Speed</translation>
+      <translation>إعادة ضبط السرعة</translation>
     </message>
   </context>
   <context>
