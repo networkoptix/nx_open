@@ -10450,7 +10450,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Searching for devices on the network is restricted to cameras that support HTTPS connections. This can be changed in %1 settings.</source>
-      <translation type="unfinished">Searching for devices on the network is restricted to cameras that support HTTPS connections. This can be changed in %1 settings.</translation>
+      <translation>يقتصر البحث عن الأجهزة على الشبكة على الكاميرات التي تدعم اتصالات HTTPS. ويمكن تغيير ذلك في إعدادات %1.</translation>
     </message>
     <message>
       <source>System Administration</source>
@@ -10481,7 +10481,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Checking host...</source>
-      <translation type="unfinished">Checking host...</translation>
+      <translation>جارٍ التحقق من المضيف...</translation>
     </message>
     <message>
       <source>Finished</source>
@@ -10489,11 +10489,11 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Aborted</source>
-      <translation type="unfinished">Aborted</translation>
+      <translation>تم الإلغاء</translation>
     </message>
     <message>
       <source>Searching...</source>
-      <translation type="unfinished">Searching...</translation>
+      <translation>جارٍ البحث...</translation>
     </message>
     <message>
       <source>No devices found</source>
@@ -10501,17 +10501,17 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>All devices are already added</source>
-      <translation type="unfinished">All devices are already added</translation>
+      <translation>تمت إضافة جميع الأجهزة بالفعل</translation>
     </message>
     <message numerus="yes">
       <source>%n devices are being added. You can close this dialog or start a new search</source>
-      <translation type="unfinished">
-        <numerusform>%n devices are being added. You can close this dialog or start a new search</numerusform>
-        <numerusform>%n devices are being added. You can close this dialog or start a new search</numerusform>
-        <numerusform>%n devices are being added. You can close this dialog or start a new search</numerusform>
-        <numerusform>%n devices are being added. You can close this dialog or start a new search</numerusform>
-        <numerusform>%n devices are being added. You can close this dialog or start a new search</numerusform>
-        <numerusform>%n devices are being added. You can close this dialog or start a new search</numerusform>
+      <translation>
+        <numerusform>تجري إضافة %n من الأجهزة. يمكنك إغلاق مربع الحوار هذا أو بدء بحث جديد</numerusform>
+        <numerusform>تجري إضافة %n من الأجهزة. يمكنك إغلاق مربع الحوار هذا أو بدء بحث جديد</numerusform>
+        <numerusform>تجري إضافة %n من الأجهزة. يمكنك إغلاق مربع الحوار هذا أو بدء بحث جديد</numerusform>
+        <numerusform>تجري إضافة %n من الأجهزة. يمكنك إغلاق مربع الحوار هذا أو بدء بحث جديد</numerusform>
+        <numerusform>تجري إضافة %n من الأجهزة. يمكنك إغلاق مربع الحوار هذا أو بدء بحث جديد</numerusform>
+        <numerusform>تجري إضافة %n من الأجهزة. يمكنك إغلاق مربع الحوار هذا أو بدء بحث جديد</numerusform>
       </translation>
     </message>
     <message>
@@ -10520,13 +10520,13 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message numerus="yes">
       <source>Add %n Devices</source>
-      <translation type="unfinished">
-        <numerusform>Add %n Devices</numerusform>
-        <numerusform>Add %n Devices</numerusform>
-        <numerusform>Add %n Devices</numerusform>
-        <numerusform>Add %n Devices</numerusform>
-        <numerusform>Add %n Devices</numerusform>
-        <numerusform>Add %n Devices</numerusform>
+      <translation>
+        <numerusform>إضافة %n جهاز</numerusform>
+        <numerusform>إضافة %n جهاز</numerusform>
+        <numerusform>إضافة %n جهاز</numerusform>
+        <numerusform>إضافة %n جهاز</numerusform>
+        <numerusform>إضافة %n جهاز</numerusform>
+        <numerusform>إضافة %n جهاز</numerusform>
       </translation>
     </message>
   </context>
@@ -11019,7 +11019,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     <message>
       <source>%1 group</source>
       <comment>%1 will be substituted with a user group name</comment>
-      <translation type="unfinished">%1 group</translation>
+      <translation>المجموعة %1</translation>
     </message>
     <message numerus="yes">
       <source>%1 and %n more layouts</source>
@@ -11048,13 +11048,13 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     <message numerus="yes">
       <source>%1 and %n more groups</source>
       <comment>Numerus: %1 will be substituted with a user group name</comment>
-      <translation type="unfinished">
-        <numerusform>%1 and %n more groups</numerusform>
-        <numerusform>%1 and %n more groups</numerusform>
-        <numerusform>%1 and %n more groups</numerusform>
-        <numerusform>%1 and %n more groups</numerusform>
-        <numerusform>%1 and %n more groups</numerusform>
-        <numerusform>%1 and %n more groups</numerusform>
+      <translation>
+        <numerusform>%1 و%n مجموعة أخرى</numerusform>
+        <numerusform>%1 و%n مجموعة أخرى</numerusform>
+        <numerusform>%1 و%n مجموعة أخرى</numerusform>
+        <numerusform>%1 و%n مجموعة أخرى</numerusform>
+        <numerusform>%1 و%n مجموعة أخرى</numerusform>
+        <numerusform>%1 و%n مجموعة أخرى</numerusform>
       </translation>
     </message>
   </context>
@@ -12344,7 +12344,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>Enter your account password</source>
-      <translation type="unfinished">Enter your account password</translation>
+      <translation>أدخل كلمة مرور حسابك</translation>
     </message>
     <message>
       <source>Save</source>
