@@ -28,7 +28,9 @@ public:
     // Call on `flush` status.
     bool getNextPacket(nx::utils::ByteArray& outputPacket);
     // Call on `wait` status.
-    std::optional<RtcpNackReport> getNextNackPacket(uint16_t sourceSsrc, uint16_t senderSsrc) const;
+    std::optional<RtcpNackReport> getNextNackPacket(
+        uint32_t sourceSsrc, uint32_t senderSsrc) const;
+
 private:
     using Packet = std::pair<nx::utils::ByteArray, int64_t>;
 private:

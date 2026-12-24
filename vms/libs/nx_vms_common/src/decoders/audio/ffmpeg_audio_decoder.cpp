@@ -32,6 +32,11 @@ QnFfmpegAudioDecoder::QnFfmpegAudioDecoder(const QnCompressedAudioDataPtr& data)
     else
         NX_ASSERT(false, "Audio packets without codec is deprecated!");
 
+    // The output is played in the format of the codec parameters, while a decoder may have one of
+    // its own: libopus gives s16 unless it is asked for flt.
+    m_audioDecoderCtx->request_sample_fmt =
+        av_get_packed_sample_fmt(m_audioDecoderCtx->sample_fmt);
+
     m_initialized = avcodec_open2(m_audioDecoderCtx, codec, nullptr) >= 0;
 
     if (m_audioDecoderCtx && !m_initialized)

@@ -158,7 +158,7 @@ bool ReorderingCache::getNextPacket(nx::utils::ByteArray& outputPacket)
 }
 
 std::optional<RtcpNackReport> ReorderingCache::getNextNackPacket(
-    uint16_t sourceSsrc, uint16_t senderSsrc) const
+    uint32_t sourceSsrc, uint32_t senderSsrc) const
 {
     if (m_lostSequences.empty())
         return std::nullopt;

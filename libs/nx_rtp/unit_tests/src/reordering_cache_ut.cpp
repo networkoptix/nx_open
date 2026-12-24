@@ -148,3 +148,18 @@ TEST(RtpReorderingCache, readWrite)
         ASSERT_EQ(flushToString(cache), "$65535$0$1");
     }
 }
+
+TEST(RtpReorderingCache, nackKeepsFullSsrc)
+{
+    constexpr uint32_t kSourceSsrc = 0x12345678;
+    constexpr uint32_t kSenderSsrc = 0x9ABCDEF0;
+
+    ReorderingCache cache;
+    ASSERT_EQ(pushFakePacket(cache, 1), ReorderingCache::Status::pass);
+    ASSERT_EQ(pushFakePacket(cache, 3), ReorderingCache::Status::wait);
+
+    const auto nack = cache.getNextNackPacket(kSourceSsrc, kSenderSsrc);
+    ASSERT_TRUE(nack);
+    ASSERT_EQ(nack->header.sourceSsrc, kSourceSsrc);
+    ASSERT_EQ(nack->header.senderSsrc, kSenderSsrc);
+}
