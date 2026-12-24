@@ -11,7 +11,7 @@
 #include <nx/network/rest/result.h>
 #include <nx/utils/lockable.h>
 #include <nx/utils/log/log.h>
-#include <nx/utils/test_support/sync_queue.h>
+#include <nx/utils/thread/wait_condition.h>
 #include <nx/vms/discovery/module_connector.h>
 
 namespace nx::vms::discovery::test {
@@ -175,6 +175,11 @@ public:
         NX_INFO(this, "Server on %1 is a new cloud system %2", endpoint, id);
     }
 
+    void setName(const nx::network::SocketAddress& endpoint, const QString& name)
+    {
+        m_mediaservers[endpoint]->info.lock()->name = name;
+    }
+
 private:
     bool waitCondition(std::chrono::steady_clock::time_point start)
     {
@@ -247,6 +252,27 @@ TEST_F(DiscoveryModuleConnector, AddEndpoints)
 
     removeMediaserver(endpoint2);
     expectDisconnect(id2);
+}
+
+TEST_F(DiscoveryModuleConnector, ModuleInformationLargerThanReadBuffer)
+{
+    const auto id = nx::Uuid::createUuid();
+    const auto endpoint = addMediaserver(id);
+    setName(endpoint, QString(100'000, 'n'));
+    connector->newEndpoints({endpoint}, id);
+    expectConnect(id, endpoint);
+}
+
+TEST_F(DiscoveryModuleConnector, ModuleInformationSizeLimit)
+{
+    const auto id = nx::Uuid::createUuid();
+    const auto endpoint = addMediaserver(id);
+    setName(endpoint, QString(300'000, 'n'));
+    connector->newEndpoints({endpoint}, id);
+    expectNoChanges();
+
+    setName(endpoint, "n");
+    expectConnect(id, endpoint);
 }
 
 TEST_F(DiscoveryModuleConnector, DISABLED_EndpointConflict)

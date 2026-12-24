@@ -6,12 +6,11 @@
 
 #include "module_connector.h"
 
-#include <nx/network/socket_global.h>
-#include <nx/utils/app_info.h>
-#include <nx/utils/log/log.h>
 #include <nx/network/address_resolver.h>
-#include <nx/network/url/url_builder.h>
 #include <nx/network/rest/result.h>
+#include <nx/network/socket_global.h>
+#include <nx/network/url/url_builder.h>
+#include <nx/utils/log/log.h>
 
 namespace nx {
 namespace vms {
@@ -232,6 +231,10 @@ static inline std::optional<nx::Buffer> takeJsonObject(nx::Buffer* buffer)
 
 void ModuleConnector::InformationReader::readUntilError()
 {
+    static constexpr size_t kMaxModuleInformationSize = 256 * 1024;
+    if (m_buffer.size() > kMaxModuleInformationSize)
+        return nx::swapAndCall(m_handler, std::nullopt, "Module information is too large");
+
     while (const auto object = takeJsonObject(&m_buffer))
     {
         static const auto kEmptyObject = QJson::serialize(QJsonObject());
@@ -269,8 +272,9 @@ void ModuleConnector::InformationReader::readUntilError()
         if (destructionWatcher.interrupted())
             return;
     }
-    static const int kMaxModuleInformationJsonSize(1024*4);
-    m_buffer.reserve(kMaxModuleInformationJsonSize);
+
+    static constexpr size_t kReadSize = 4 * 1024;
+    m_buffer.reserve(m_buffer.size() + kReadSize);
     m_socket->readSomeAsync(&m_buffer,
         [this](SystemError::ErrorCode code, size_t size)
         {
