@@ -449,7 +449,7 @@
     </message>
     <message>
       <source>Reset</source>
-      <translation type="unfinished">Reset</translation>
+      <translation>Reset</translation>
     </message>
     <message>
       <source>Reset All</source>
@@ -460,7 +460,7 @@
     <name>FeedSitesSelector</name>
     <message>
       <source>Sites</source>
-      <translation type="unfinished">Sites</translation>
+      <translation>Locaties</translation>
     </message>
     <message>
       <source>Any Site</source>
@@ -479,7 +479,7 @@
     <name>FeedStatusSelector</name>
     <message>
       <source>Status</source>
-      <translation type="unfinished">Status</translation>
+      <translation>Status</translation>
     </message>
     <message>
       <source>Any Status</source>
@@ -510,7 +510,7 @@
     </message>
     <message>
       <source>Settings</source>
-      <translation type="unfinished">Settings</translation>
+      <translation>Instellingen</translation>
     </message>
     <message>
       <source>No Notifications</source>
@@ -522,7 +522,7 @@
     </message>
     <message>
       <source>Nothing found</source>
-      <translation type="unfinished">Nothing found</translation>
+      <translation>Niets gevonden</translation>
     </message>
     <message>
       <source>Try changing the search parameters</source>

@@ -448,7 +448,7 @@
     </message>
     <message>
       <source>Reset</source>
-      <translation type="unfinished">Reset</translation>
+      <translation>รีเซ็ต</translation>
     </message>
     <message>
       <source>Reset All</source>
@@ -459,7 +459,7 @@
     <name>FeedSitesSelector</name>
     <message>
       <source>Sites</source>
-      <translation type="unfinished">Sites</translation>
+      <translation>ไซต์</translation>
     </message>
     <message>
       <source>Any Site</source>
@@ -477,7 +477,7 @@
     <name>FeedStatusSelector</name>
     <message>
       <source>Status</source>
-      <translation type="unfinished">Status</translation>
+      <translation>สถานะ</translation>
     </message>
     <message>
       <source>Any Status</source>
@@ -508,7 +508,7 @@
     </message>
     <message>
       <source>Settings</source>
-      <translation type="unfinished">Settings</translation>
+      <translation>การตั้งค่า</translation>
     </message>
     <message>
       <source>No Notifications</source>
@@ -520,11 +520,11 @@
     </message>
     <message>
       <source>Nothing found</source>
-      <translation type="unfinished">Nothing found</translation>
+      <translation>ไม่พบสิ่งใด</translation>
     </message>
     <message>
       <source>Try changing the search parameters</source>
-      <translation type="unfinished">Try changing the search parameters</translation>
+      <translation>ลองเปลี่ยนพารามิเตอร์การค้นหา</translation>
     </message>
     <message>
       <source>No New Notifications</source>

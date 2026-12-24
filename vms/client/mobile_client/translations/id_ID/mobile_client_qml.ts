@@ -444,22 +444,22 @@
     <name>FeedFilters</name>
     <message>
       <source>Filters</source>
-      <translation type="unfinished">Filters</translation>
+      <translation>Filter</translation>
     </message>
     <message>
       <source>Reset</source>
-      <translation type="unfinished">Reset</translation>
+      <translation>Reset</translation>
     </message>
     <message>
       <source>Reset All</source>
-      <translation type="unfinished">Reset All</translation>
+      <translation>Reset Semua</translation>
     </message>
   </context>
   <context>
     <name>FeedSitesSelector</name>
     <message>
       <source>Sites</source>
-      <translation type="unfinished">Sites</translation>
+      <translation>Site</translation>
     </message>
     <message>
       <source>Any Site</source>
@@ -477,7 +477,7 @@
     <name>FeedStatusSelector</name>
     <message>
       <source>Status</source>
-      <translation type="unfinished">Status</translation>
+      <translation>Status</translation>
     </message>
     <message>
       <source>Any Status</source>
@@ -508,7 +508,7 @@
     </message>
     <message>
       <source>Settings</source>
-      <translation type="unfinished">Settings</translation>
+      <translation>Pengaturan</translation>
     </message>
     <message>
       <source>No Notifications</source>
@@ -520,11 +520,11 @@
     </message>
     <message>
       <source>Nothing found</source>
-      <translation type="unfinished">Nothing found</translation>
+      <translation>Tidak ada yang ditemukan</translation>
     </message>
     <message>
       <source>Try changing the search parameters</source>
-      <translation type="unfinished">Try changing the search parameters</translation>
+      <translation>Coba ubah parameter pencarian</translation>
     </message>
     <message>
       <source>No New Notifications</source>

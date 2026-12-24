@@ -444,32 +444,32 @@
     <name>FeedFilters</name>
     <message>
       <source>Filters</source>
-      <translation type="unfinished">Filters</translation>
+      <translation>フィルター</translation>
     </message>
     <message>
       <source>Reset</source>
-      <translation type="unfinished">Reset</translation>
+      <translation>リセット</translation>
     </message>
     <message>
       <source>Reset All</source>
-      <translation type="unfinished">Reset All</translation>
+      <translation>すべてリセット</translation>
     </message>
   </context>
   <context>
     <name>FeedSitesSelector</name>
     <message>
       <source>Sites</source>
-      <translation type="unfinished">Sites</translation>
+      <translation>サイト</translation>
     </message>
     <message>
       <source>Any Site</source>
-      <translation type="unfinished">Any Site</translation>
+      <translation>すべてのサイト</translation>
     </message>
     <message numerus="yes">
       <source>%n sites</source>
       <comment>Number of selected sites</comment>
-      <translation type="unfinished">
-        <numerusform>%n sites</numerusform>
+      <translation>
+        <numerusform>%n サイト</numerusform>
       </translation>
     </message>
   </context>
@@ -477,11 +477,11 @@
     <name>FeedStatusSelector</name>
     <message>
       <source>Status</source>
-      <translation type="unfinished">Status</translation>
+      <translation>状態</translation>
     </message>
     <message>
       <source>Any Status</source>
-      <translation type="unfinished">Any Status</translation>
+      <translation>任意の状態</translation>
     </message>
     <message>
       <source>Unviewed</source>
@@ -508,7 +508,7 @@
     </message>
     <message>
       <source>Settings</source>
-      <translation type="unfinished">Settings</translation>
+      <translation>設定</translation>
     </message>
     <message>
       <source>No Notifications</source>
@@ -520,11 +520,11 @@
     </message>
     <message>
       <source>Nothing found</source>
-      <translation type="unfinished">Nothing found</translation>
+      <translation>見つかりません</translation>
     </message>
     <message>
       <source>Try changing the search parameters</source>
-      <translation type="unfinished">Try changing the search parameters</translation>
+      <translation>異なる検索条件でお試しください。</translation>
     </message>
     <message>
       <source>No New Notifications</source>

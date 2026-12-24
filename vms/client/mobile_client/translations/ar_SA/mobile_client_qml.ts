@@ -449,11 +449,11 @@
     <name>FeedFilters</name>
     <message>
       <source>Filters</source>
-      <translation type="unfinished">Filters</translation>
+      <translation>المرشحات</translation>
     </message>
     <message>
       <source>Reset</source>
-      <translation type="unfinished">Reset</translation>
+      <translation>Reset</translation>
     </message>
     <message>
       <source>Reset All</source>
@@ -464,7 +464,7 @@
     <name>FeedSitesSelector</name>
     <message>
       <source>Sites</source>
-      <translation type="unfinished">Sites</translation>
+      <translation>المواقع</translation>
     </message>
     <message>
       <source>Any Site</source>
@@ -487,7 +487,7 @@
     <name>FeedStatusSelector</name>
     <message>
       <source>Status</source>
-      <translation type="unfinished">Status</translation>
+      <translation>Status</translation>
     </message>
     <message>
       <source>Any Status</source>
@@ -518,7 +518,7 @@
     </message>
     <message>
       <source>Settings</source>
-      <translation type="unfinished">Settings</translation>
+      <translation>Settings</translation>
     </message>
     <message>
       <source>No Notifications</source>
@@ -530,11 +530,11 @@
     </message>
     <message>
       <source>Nothing found</source>
-      <translation type="unfinished">Nothing found</translation>
+      <translation>لم يتم العثور على شيء</translation>
     </message>
     <message>
       <source>Try changing the search parameters</source>
-      <translation type="unfinished">Try changing the search parameters</translation>
+      <translation>حاول تغيير معايير البحث</translation>
     </message>
     <message>
       <source>No New Notifications</source>
@@ -1058,7 +1058,7 @@
     </message>
     <message>
       <source>Save changes?</source>
-      <translation type="unfinished">Save changes?</translation>
+      <translation>حفظ التغييرات?</translation>
     </message>
     <message>
       <source>SELECTED %1/%2</source>

@@ -8799,7 +8799,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>Apply changes?</source>
-      <translation type="unfinished">Apply changes?</translation>
+      <translation>Aplicar alterações?</translation>
     </message>
     <message>
       <source>Discard</source>
@@ -9013,7 +9013,7 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message>
       <source>This ID is already in use. Use Generate button to find a free ID.</source>
-      <translation type="unfinished">This ID is already in use. Use Generate button to find a free ID.</translation>
+      <translation>Este ID já está em uso. Use o botão Gerar para encontrar um ID disponível.</translation>
     </message>
   </context>
   <context>
@@ -11861,7 +11861,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>Apply changes?</source>
-      <translation type="unfinished">Apply changes?</translation>
+      <translation>Aplicar alterações?</translation>
     </message>
     <message>
       <source>Discard</source>

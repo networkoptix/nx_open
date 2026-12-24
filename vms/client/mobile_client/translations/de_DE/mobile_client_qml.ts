@@ -445,33 +445,33 @@
     <name>FeedFilters</name>
     <message>
       <source>Filters</source>
-      <translation type="unfinished">Filters</translation>
+      <translation>Filter</translation>
     </message>
     <message>
       <source>Reset</source>
-      <translation type="unfinished">Reset</translation>
+      <translation>Zurücksetzen</translation>
     </message>
     <message>
       <source>Reset All</source>
-      <translation type="unfinished">Reset All</translation>
+      <translation>Alles zurücksetzen</translation>
     </message>
   </context>
   <context>
     <name>FeedSitesSelector</name>
     <message>
       <source>Sites</source>
-      <translation type="unfinished">Sites</translation>
+      <translation>Sites</translation>
     </message>
     <message>
       <source>Any Site</source>
-      <translation type="unfinished">Any Site</translation>
+      <translation>Jede Site</translation>
     </message>
     <message numerus="yes">
       <source>%n sites</source>
       <comment>Number of selected sites</comment>
-      <translation type="unfinished">
-        <numerusform>%n sites</numerusform>
-        <numerusform>%n sites</numerusform>
+      <translation>
+        <numerusform>%n Site</numerusform>
+        <numerusform>%n Sites</numerusform>
       </translation>
     </message>
   </context>
@@ -479,11 +479,11 @@
     <name>FeedStatusSelector</name>
     <message>
       <source>Status</source>
-      <translation type="unfinished">Status</translation>
+      <translation>Status</translation>
     </message>
     <message>
       <source>Any Status</source>
-      <translation type="unfinished">Any Status</translation>
+      <translation>Jeder Status</translation>
     </message>
     <message>
       <source>Unviewed</source>
@@ -510,7 +510,7 @@
     </message>
     <message>
       <source>Settings</source>
-      <translation type="unfinished">Settings</translation>
+      <translation>Einstellungen</translation>
     </message>
     <message>
       <source>No Notifications</source>
@@ -522,11 +522,11 @@
     </message>
     <message>
       <source>Nothing found</source>
-      <translation type="unfinished">Nothing found</translation>
+      <translation>Nichts gefunden</translation>
     </message>
     <message>
       <source>Try changing the search parameters</source>
-      <translation type="unfinished">Try changing the search parameters</translation>
+      <translation>Versuchen Sie, die Suchparameter zu ändern</translation>
     </message>
     <message>
       <source>No New Notifications</source>
