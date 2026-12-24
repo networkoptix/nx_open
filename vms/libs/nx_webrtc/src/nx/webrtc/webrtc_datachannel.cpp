@@ -468,8 +468,21 @@ bool DataChannel::handleRead()
             }
             if (m_discardingMessage)
             {
-                if (flags & MSG_EOR)
-                    m_discardingMessage = false;
+                if (!(flags & MSG_EOR))
+                    continue;
+
+                m_discardingMessage = false;
+                // The message may be a part of one sent with the deprecated PPIDs, which has to
+                // be dropped whole.
+                if (infoType == SCTP_RECVV_RCVINFO)
+                {
+                    if (!processReceivedData((int) info.rcv_sid,
+                            (PayloadId) ntohl(info.rcv_ppid),
+                            /*dropped*/ true))
+                    {
+                        return false;
+                    }
+                }
                 continue;
             }
 
@@ -739,17 +752,20 @@ bool DataChannel::handlePacket(const uint8_t* data, int size)
     return handleIo();
 }
 
-bool DataChannel::processReceivedData(int streamId, PayloadId payloadId)
+bool DataChannel::processReceivedData(int streamId, PayloadId payloadId, bool dropped)
 {
     // RFC 8831: The usage of the PPIDs "WebRTC String Partial" and "WebRTC Binary Partial" is
     // deprecated. They were used for a PPID-based fragmentation and reassembly of user messages
     // belonging to reliable and ordered data channels.
     // See https://www.rfc-editor.org/rfc/rfc8831.html#section-6.6.
     // We handle those PPIDs at reception for compatibility reasons but shall never send them.
+    using Kind = PartialMessages::Kind;
     switch (payloadId)
     {
         case control:
         {
+            if (dropped)
+                break;
             NX_VERBOSE(this, "Got control, type = %1", (int) m_lastMessage[0]);
             return processReceivedMessage(
                 {
@@ -760,83 +776,32 @@ bool DataChannel::processReceivedData(int streamId, PayloadId payloadId)
         }
 
         case stringPart: //< Deprecated.
-        {
-            m_partialString.insert(m_partialString.size(), m_lastMessage);
-            break;
-        }
-
         case string:
+        case binaryPart: //< Deprecated.
+        case binary:
         {
-            if (m_partialString.empty())
+            const bool isString = payloadId == stringPart || payloadId == string;
+            const auto kind = isString ? Kind::string : Kind::binary;
+            const bool last = payloadId == string || payloadId == binary;
+            if (dropped)
             {
-                return processReceivedMessage(
-                    {
-                        Message::Type::string,
-                        streamId,
-                        m_lastMessage
-                    });
+                m_partialMessages.drop(kind, streamId, last);
+                break;
             }
-            else
+            if (auto message = m_partialMessages.add(kind, streamId, m_lastMessage, last))
             {
-                std::string tempstr(m_partialString);
-                tempstr.insert(tempstr.size(), m_lastMessage);
-                m_partialString.clear();
-                return processReceivedMessage(
-                    {
-                        Message::Type::string,
-                        streamId,
-                        tempstr,
-                        true
-                    });
+                const auto type = isString ? Message::Type::string : Message::Type::binary;
+                return processReceivedMessage({type, streamId, *message});
             }
             break;
         }
 
         case stringEmpty:
-        {
-            // Don't report into the dataChannel level.
-            m_partialString.clear();
-            break;
-        }
-
-        case binaryPart: //< Deprecated.
-        {
-            m_partialBinary.insert(m_partialBinary.size(), m_lastMessage);
-            break;
-        }
-
-        case binary:
-        {
-            if (m_partialBinary.empty())
-            {
-                return processReceivedMessage(
-                    {
-                        Message::Type::binary,
-                        streamId,
-                        m_lastMessage,
-                        true
-                    });
-            }
-            else
-            {
-                std::string tempbin(m_partialBinary);
-                tempbin.insert(tempbin.size(), m_lastMessage);
-                m_partialBinary.clear();
-                return processReceivedMessage(
-                    {
-                        Message::Type::binary,
-                        streamId,
-                        tempbin,
-                        true
-                    });
-            }
-            break;
-        }
-
         case binaryEmpty:
         {
             // Don't report into the dataChannel level.
-            m_partialBinary.clear();
+            m_partialMessages.erase(
+                payloadId == stringEmpty ? Kind::string : Kind::binary, streamId);
             break;
         }
 
@@ -938,18 +903,14 @@ bool DataChannel::processNotification(const union sctp_notification* notificatio
             // See https://www.rfc-editor.org/rfc/rfc8831.html#section-6.7
             if (flags & SCTP_STREAM_RESET_INCOMING_SSN)
             {
-                const char dataChannelCloseMessage{(char) MessageType::close};
                 for (int i = 0; i < count; ++i)
                 {
-                    uint16_t streamId = resetEvent.strreset_stream_list[i];
                     // Pass reset as control with `close` message into dataChannel level.
-                    return processReceivedMessage(
-                        {
-                            Message::Type::control,
-                            streamId,
-                            std::string(&dataChannelCloseMessage, &dataChannelCloseMessage + 1),
-                            true
-                        });
+                    const Message closeMessage{Message::Type::control,
+                        resetEvent.strreset_stream_list[i],
+                        std::string(1, (char) MessageType::close)};
+                    if (!processReceivedMessage(closeMessage))
+                        return false;
                 }
             }
             break;
@@ -991,6 +952,9 @@ bool DataChannel::processReceivedMessage(const Message& message)
                     break;
                 case MessageType::close:
                     m_dataChannelOpened = false;
+                    // A message the channel was closed in the middle of would use the parts
+                    // budget up, and the next channel on the stream would get its parts.
+                    m_partialMessages.eraseStream(message.streamId);
                     break;
                 default:
                     break;

@@ -70,6 +70,8 @@ public:
     bool writePacket(const uint8_t* data, int size, Type type);
     bool flushQueues();
     bool test();
+    bool testTooLargeMessage();
+
 private:
     TestDataChannelStreamer m_streamerClient;
     TestDataChannelStreamer m_streamerServer;
@@ -162,8 +164,37 @@ bool TestDataChannel::test()
     return true;
 }
 
+// The peer may ignore the advertised max-message-size: such a message is dropped, and the next one
+// is received as is.
+bool TestDataChannel::testTooLargeMessage()
+{
+    if (!m_streamerClient.openDataChannel() || !flushQueues())
+        return false;
+
+    const std::string largest(kSctpMaxMessageSize, 'a');
+    if (!m_streamerClient.writeString(largest) || !flushQueues())
+        return false;
+    if (m_streamerServer.lastString() != largest)
+        return false;
+
+    if (!m_streamerClient.writeString(std::string(kSctpMaxMessageSize + 1, 'b')) || !flushQueues())
+        return false;
+    if (m_streamerServer.lastString() != largest)
+        return false;
+
+    if (!m_streamerClient.writeString("next") || !flushQueues())
+        return false;
+    return m_streamerServer.lastString() == "next";
+}
+
 TEST(WebRTC, DataChannel)
 {
     TestDataChannel test;
     ASSERT_TRUE(test.test());
+}
+
+TEST(WebRTC, DataChannelDropsTooLargeMessage)
+{
+    TestDataChannel test;
+    ASSERT_TRUE(test.testTooLargeMessage());
 }

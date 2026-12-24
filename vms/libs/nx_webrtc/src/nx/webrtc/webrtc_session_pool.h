@@ -8,13 +8,13 @@
 #include <unordered_map>
 
 #include <nx/network/socket.h>
+#include <nx/utils/move_only_func.h>
 #include <nx/utils/thread/mutex.h>
 #include <nx/utils/timer_manager.h>
-#include <nx/utils/move_only_func.h>
 #include <nx/vms/common/system_context_aware.h>
 
-#include "webrtc_turn_info_fetcher.h"
 #include "abstract_camera_data_provider.h"
+#include "webrtc_turn_info_fetcher.h"
 
 namespace nx::webrtc {
 
@@ -71,8 +71,8 @@ public:
     std::weak_ptr<Session> getSession(const std::string& id);
 
     /**
-     * @param session id
-     * Drop session at all, regardless of its status.
+     * Drops the Session `id`, regardless of its status. An id taken for a Session still being
+     * created is left alone.
      */
     void drop(const std::string& id);
 

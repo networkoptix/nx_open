@@ -3,9 +3,11 @@
 #pragma once
 
 #include <queue>
+#include <string>
 
 #include <usrsctp.h>
 
+#include "webrtc_partial_messages.h"
 #include "webrtc_utils.h"
 
 namespace nx::webrtc {
@@ -92,7 +94,8 @@ private:
     bool handleIo();
     bool handleRead();
     bool handleWrite();
-    bool processReceivedData(int sid, PayloadId ppid);
+    // `dropped` is set for a message handleRead() has dropped as too large.
+    bool processReceivedData(int sid, PayloadId ppid, bool dropped = false);
     bool processReceivedMessage(const Message& message);
     bool processNotification(const union sctp_notification* notify, int len);
     bool processOpenMessage(const Message& message);
@@ -117,8 +120,7 @@ private:
     std::string m_lastMessage;
     // Set while the rest of a message larger than kSctpMaxMessageSize is being skipped.
     bool m_discardingMessage = false;
-    std::string m_partialString;
-    std::string m_partialBinary;
+    PartialMessages m_partialMessages;
     std::string m_partialNotification;
     std::optional<uint16_t> m_negotiatedStreamCount;
     bool m_dataChannelOpened = false;

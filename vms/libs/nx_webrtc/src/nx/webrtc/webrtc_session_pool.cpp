@@ -231,7 +231,13 @@ void SessionPool::drop(const std::string& id)
         auto sessionIter = m_sessionById.find(id);
         if (sessionIter == m_sessionById.end())
             return; //< Already dropped by some way.
-        NX_CRITICAL(sessionIter->second);
+        if (!sessionIter->second)
+        {
+            // Taken by takeUfrag() for a Session being created, e.g. as a Device publishes again
+            // while the request before is dropping the Session of its previous publish.
+            NX_DEBUG(this, "Session %1 is not dropped: it is still being created", id);
+            return;
+        }
         toRemove = std::move(sessionIter->second);
         m_sessionById.erase(sessionIter);
         NX_DEBUG(this, "Dropped session %1", id);

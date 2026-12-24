@@ -2,94 +2,67 @@
 
 #pragma once
 
+#include <chrono>
 #include <deque>
 
 #include <core/resource/resource_media_layout_fwd.h>
 #include <nx/media/media_data_packet.h>
-#include <nx/utils/elapsed_timer.h>
-#include <nx/utils/lockable.h>
 #include <nx/utils/thread/mutex.h>
 
 namespace nx::webrtc {
 
-// Is a thread-safe class.
-class NX_WEBRTC_API Reader: public std::enable_shared_from_this<Reader>
+class Receiver;
+
+/**
+ * Hands the frames a publisher sends over to the live data provider of its Device, which is the
+ * only one to read them: what the viewers need, the last GOP included, is kept further on by the
+ * camera. The reading starts with a keyframe once the stream is opened, and starts over with the
+ * next one if the reading falls `maxSize` frames behind. Thread-safe.
+ */
+class NX_WEBRTC_API Reader
 {
 public:
     static constexpr size_t kMaxSize = 100;
 
-    // Not a thread-safe class, but provides an interface to a thread-safe Reader class.
-    class NX_WEBRTC_API Iterator
-    {
-    public:
-        friend class Reader;
-        enum State
-        {
-            ok, //< Success.
-            again, //< No frames at this moment.
-            gone, //< Iterator was invalidated.
-            dead, //< Reader object is destroyed.
-        };
-        struct Result
-        {
-            State state = State::ok;
-            QnAbstractMediaDataPtr media;
-        };
+    explicit Reader(size_t maxSize = kMaxSize);
+    ~Reader();
 
-    public:
-        // Wait.
-        Result next(std::chrono::milliseconds timeout = std::chrono::milliseconds::max());
-        // Don't wait.
-        Result tryNext();
-        // Drop from Reader, and notify if waiting on this iterator.
-        void drop();
+    // For the live data provider.
+    void open();
+    void close(); //< Also wakes next() up.
+    bool isOpened() const;
+    /** @return Null if no frame comes in `timeout`, or if closed, or with no publisher. */
+    QnAbstractMediaDataPtr next(std::chrono::milliseconds timeout);
 
-    private:
-        Iterator(std::weak_ptr<Reader>&& reader, int id);
+    // For the Receiver.
+    /**
+     * @return False if the frame is dropped as a keyframe is awaited, which the publisher is to be
+     *     asked for.
+     */
+    bool pushFrame(QnAbstractMediaDataPtr media);
+    /**
+     * Makes `receiver` the source of the frames. The Reader belongs to the Device, so the Receiver
+     * of its next publish may be attached while that of the previous one still is.
+     */
+    void attach(const Receiver* receiver);
+    /** Detaches `receiver`, unless another Receiver has been attached since. */
+    void detach(const Receiver* receiver);
+    bool isStarted() const; //< Whether a Receiver is attached.
 
-    private:
-        std::weak_ptr<Reader> m_reader;
-        int m_id = 0;
-    };
-
-public:
-    Reader(size_t maxSize = kMaxSize);
-    virtual ~Reader();
-    std::optional<Iterator> iter();
-    void pushFrame(QnAbstractMediaDataPtr media);
-    void onKeyframeNeeded(std::function<void()>&& callback);
-    void start();
-    void stop();
-    bool isStarted() const;
     AudioLayoutConstPtr audioLayout() const;
     void setAudioLayout(AudioLayoutConstPtr layout);
 
 private:
-    struct IteratorInfo
-    {
-        std::optional<size_t> position;
-        int id = 0;
-    };
+    void startOverUnsafe();
 
 private:
-    Iterator::Result next(int id, std::chrono::milliseconds timeout);
-    void drop(int id);
-    int emitIteratorId();
-    void emitKeyframeIfNeededUnsafe();
-
-private:
+    const size_t m_maxSize;
     mutable nx::Mutex m_mutex;
     nx::WaitCondition m_wait;
     std::deque<QnAbstractMediaDataPtr> m_queue;
-    size_t m_maxSize = 0;
-    int m_keyIndex = -1; //< Relative to queue start.
-    size_t m_counter = 0; //< Count of dropped items.
-    std::vector<IteratorInfo> m_iterators; //< TODO Only for a very limited count of iterators.
-    int m_idCounter = 0; //< Use for iterator id emission.
-    bool m_hasIdOverflow = false;
-    bool m_started = false;
-    nx::Lockable<std::function<void()>> m_emitKeyframeCallback;
-    nx::utils::ElapsedTimer m_emitKeyframeTimer;
+    bool m_opened = false;
+    bool m_waitingForKeyframe = true;
+    const Receiver* m_receiver = nullptr;
     AudioLayoutConstPtr m_audioLayout;
 };
 

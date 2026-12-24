@@ -2,13 +2,10 @@
 
 #include "webrtc_receiver.h"
 
-#include <rapidjson/document.h>
-#include <rapidjson/stringbuffer.h>
-#include <rapidjson/writer.h>
+#include <nx/utils/log/log.h>
 
 #include "webrtc_demuxer.h"
 #include "webrtc_session.h"
-#include "webrtc_session_pool.h"
 
 namespace nx::webrtc {
 
@@ -19,36 +16,46 @@ Receiver::Receiver(Session* session, std::shared_ptr<Reader> reader):
     NX_CRITICAL(m_reader, "A receiving session cannot exist without a Reader");
 }
 
-Receiver::~Receiver()
-{
-    NX_ASSERT(!m_reader->isStarted());
-}
-
 bool Receiver::start(Ice& ice, const Dtls& dtls)
 {
     m_ice = &ice;
-
     m_session->demuxer()->setSrtpEncryptionData(dtls.encryptionData());
-    m_reader->onKeyframeNeeded(
-        [this]()
-        {
-            NX_DEBUG(this, "Send RTCP FIR into source");
-            auto output = m_session->demuxer()->getRtcpFirPacket(
-                m_session->tracks()->videoTrack(nx::Uuid())->ssrc);
-            if (output.size() != 0)
-                m_ice->writePacket(output.data(), output.size(), /*foreground*/ false);
-        });
-
-    m_reader->start();
+    m_keyframeRequestTimer.invalidate();
+    m_reader->attach(this);
     return true;
 }
 
 void Receiver::stop()
 {
-    m_reader->stop();
+    // The Session is left to the pool, which drops it once its ICE has been released for the
+    // keep-alive timeout, as it does with a Streamer one. Dropping it here would drop whatever
+    // Session has the id by then: it is derived from that of the Device, and the next publish of
+    // the Device takes it. That one may also have attached its Receiver to the Reader by then,
+    // and stays attached.
+    m_reader->detach(this);
+    m_ice = nullptr;
+}
 
-    // Dangerous, object can be destroyed after this call.
-    m_session->sessionPool()->drop(m_session->id());
+void Receiver::requestKeyframe()
+{
+    // Repeated while no keyframe comes, as the request may be lost on its way.
+    static constexpr std::chrono::milliseconds kRequestInterval(200);
+    if (!m_keyframeRequestTimer.hasExpired(kRequestInterval))
+        return;
+    m_keyframeRequestTimer.restart();
+
+    // None if the publisher sends no video, e.g. its video m-line is inactive.
+    const Track* track = m_session->tracks()->videoTrack(nx::Uuid());
+    if (!track)
+    {
+        NX_VERBOSE(this, "No video track to request a keyframe for");
+        return;
+    }
+
+    NX_DEBUG(this, "Send RTCP FIR into source");
+    auto output = m_session->demuxer()->getRtcpFirPacket(track->ssrc);
+    if (output.size() != 0)
+        m_ice->writePacket(output.data(), output.size(), /*foreground*/ false);
 }
 
 bool Receiver::onSrtp(std::vector<uint8_t> buffer)
@@ -75,14 +82,18 @@ bool Receiver::onSrtp(std::vector<uint8_t> buffer)
             break;
         m_ice->writePacket(output.data(), output.size(), /*foreground*/ false);
     }
+    bool keyframeAwaited = false;
     while (true)
     {
         QnAbstractMediaDataPtr media = m_session->demuxer()->getNextFrame();
         if (!media)
             break;
         NX_VERBOSE(this, "New data from demuxer: %1", media);
-        m_reader->pushFrame(std::move(media));
+        if (!m_reader->pushFrame(std::move(media)))
+            keyframeAwaited = true;
     }
+    if (keyframeAwaited)
+        requestKeyframe();
     return true;
 }
 
@@ -94,12 +105,6 @@ void Receiver::onDataChannelString(const std::string& /*data*/, int /*streamId*/
 void Receiver::onDataChannelBinary(const std::string& /*data*/, int /*streamId*/)
 {
     // Nop.
-}
-
-Ice* Receiver::ice()
-{
-    NX_ASSERT(m_ice);
-    return m_ice;
 }
 
 } // namespace nx::webrtc

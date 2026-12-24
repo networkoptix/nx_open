@@ -2,6 +2,7 @@
 
 #include "webrtc_ice.h"
 
+#include "webrtc_receiver.h"
 #include "webrtc_session.h"
 #include "webrtc_session_pool.h"
 
@@ -422,6 +423,10 @@ void Ice::stopUnsafe()
     {
         if (session->consumer())
             session->consumer()->stopUnsafe();
+        // Only the Ice which has locked the Session gets here, and it is the one which has
+        // started the Receiver, if any.
+        if (auto receiver = session->receiver())
+            receiver->stop();
         session->unlock();
         m_session.reset();
     }
