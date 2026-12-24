@@ -61,6 +61,9 @@ void FfmpegAudioDecoderPrivate::initContext(
         frame->context->toAvCodecContext(codecContext);
         abstractContext = frame->context;
     }
+    // The output is played in the format of the codec parameters, while a decoder may have one of
+    // its own: libopus gives s16 unless it is asked for flt.
+    codecContext->request_sample_fmt = av_get_packed_sample_fmt(codecContext->sample_fmt);
     if (avcodec_open2(codecContext, codec, nullptr) < 0)
     {
         NX_WARNING(this, "Cannot open the decoder for codec %1", frame->compressionType);
