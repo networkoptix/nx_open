@@ -990,7 +990,7 @@
     </message>
     <message>
       <source>Save changes?</source>
-      <translation type="unfinished">Save changes?</translation>
+      <translation>حفظ التغييرات?</translation>
     </message>
     <message>
       <source>SELECTED %1/%2</source>
