@@ -80,10 +80,10 @@ QByteArray linuxCryptSha512( const QByteArray& password, const QByteArray& salt 
 
     const unsigned char firstByte = intermediate[0];
 
-    QByteArray p_bytes;
+    QCryptographicHash repeatedPasswordHash(QCryptographicHash::Sha512);
     for( int i = 0; i < password.size(); ++i )
-        p_bytes += password;
-    p_bytes = QCryptographicHash::hash( p_bytes, QCryptographicHash::Sha512 ).mid( 0, password.size() );
+        repeatedPasswordHash.addData(password);
+    const QByteArray p_bytes = repeatedPasswordHash.result().mid(0, password.size());
 
     QByteArray s_bytes;
     for( int i = 0; i < 16 + firstByte; ++i )
