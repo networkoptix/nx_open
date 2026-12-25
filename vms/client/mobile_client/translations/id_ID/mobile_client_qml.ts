@@ -463,13 +463,13 @@
     </message>
     <message>
       <source>Any Site</source>
-      <translation type="unfinished">Any Site</translation>
+      <translation>Site Apapun</translation>
     </message>
     <message numerus="yes">
       <source>%n sites</source>
       <comment>Number of selected sites</comment>
-      <translation type="unfinished">
-        <numerusform>%n sites</numerusform>
+      <translation>
+        <numerusform>%n site</numerusform>
       </translation>
     </message>
   </context>
@@ -481,7 +481,7 @@
     </message>
     <message>
       <source>Any Status</source>
-      <translation type="unfinished">Any Status</translation>
+      <translation>Status Apapun</translation>
     </message>
     <message>
       <source>Unviewed</source>
@@ -663,11 +663,11 @@
     </message>
     <message>
       <source>Fixed Playback Marker</source>
-      <translation type="unfinished">Fixed Playback Marker</translation>
+      <translation>Tetapkan Penanda Playback</translation>
     </message>
     <message>
       <source>Keep the marker in the center and scroll the timeline</source>
-      <translation type="unfinished">Keep the marker in the center and scroll the timeline</translation>
+      <translation>Pertahankan penanda di tengah dan gulir timeline</translation>
     </message>
     <message>
       <source>Tutorials</source>

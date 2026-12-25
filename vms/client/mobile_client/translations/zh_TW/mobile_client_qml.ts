@@ -463,13 +463,13 @@
     </message>
     <message>
       <source>Any Site</source>
-      <translation type="unfinished">Any Site</translation>
+      <translation>所有站點</translation>
     </message>
     <message numerus="yes">
       <source>%n sites</source>
       <comment>Number of selected sites</comment>
-      <translation type="unfinished">
-        <numerusform>%n sites</numerusform>
+      <translation>
+        <numerusform>%n 個站點</numerusform>
       </translation>
     </message>
   </context>
@@ -481,7 +481,7 @@
     </message>
     <message>
       <source>Any Status</source>
-      <translation type="unfinished">Any Status</translation>
+      <translation>任何狀態</translation>
     </message>
     <message>
       <source>Unviewed</source>
@@ -663,11 +663,11 @@
     </message>
     <message>
       <source>Fixed Playback Marker</source>
-      <translation type="unfinished">Fixed Playback Marker</translation>
+      <translation>固定播放標記</translation>
     </message>
     <message>
       <source>Keep the marker in the center and scroll the timeline</source>
-      <translation type="unfinished">Keep the marker in the center and scroll the timeline</translation>
+      <translation>將標記保持在中心並滾動時間軸</translation>
     </message>
     <message>
       <source>Tutorials</source>
