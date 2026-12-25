@@ -705,9 +705,12 @@ nx::reflect::DeserializationResult deserialize(
 struct SystemDataExList
 {
     std::vector<SystemDataEx> systems;
+
+    /** Set when some systems may be missing because a dependency (e.g., CPS) failed. */
+    std::optional<bool> incomplete;
 };
 
-NX_REFLECTION_INSTRUMENT(SystemDataExList, (systems))
+NX_REFLECTION_INSTRUMENT(SystemDataExList, (systems)(incomplete))
 
 //-------------------------------------------------------------------------------------------------
 
