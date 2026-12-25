@@ -619,11 +619,11 @@
     </message>
     <message>
       <source>Fixed Playback Marker</source>
-      <translation type="unfinished">Fixed Playback Marker</translation>
+      <translation>Tetapkan Penanda Playback</translation>
     </message>
     <message>
       <source>Keep the marker in the center and scroll the timeline</source>
-      <translation type="unfinished">Keep the marker in the center and scroll the timeline</translation>
+      <translation>Pertahankan penanda di tengah dan gulir timeline</translation>
     </message>
     <message>
       <source>Tutorials</source>
