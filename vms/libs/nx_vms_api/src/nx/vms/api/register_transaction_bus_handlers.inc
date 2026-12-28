@@ -24,6 +24,14 @@ void LocalConnectionFactory::registerTransactionBusHandlers(
      * %jsonrpc[unused]
      * %caption Transaction Bus (WebSocket)
      * %ingroup Utilities
+     * %param[opt]:{std::map<DataFilterSection, DataFilterScope>} dataFilter Sections of the
+     *     initial data to send to a Client on the connection start, with their scopes, as a JSON
+     *     object. Only the listed sections are sent, and the properties and the statuses only of
+     *     the Resources which are sent. If not specified, all sections are sent, except that a
+     *     mobile Client gets only the sections it needs. The transactions which follow the initial
+     *     data are not filtered. An invalid value, an unknown section or an unknown scope is
+     *     answered with 400 Bad Request.
+     *     %example {"devices":"all","users":"own"}
      * %return A ready-to-use WebSocket connection, read-only as of now.
      */
     httpConnectionListener->addHandler<nx::p2p::ConnectionProcessor>("HTTP",
@@ -50,6 +58,14 @@ void LocalConnectionFactory::registerTransactionBusHandlers(
      * %param[opt]:string filter Filter transactions by their types. It is possible to specify
      *     several types via `|` delimiter.
      *     %example setResourceStatus|saveUser
+     * %param[opt]:{std::map<DataFilterSection, DataFilterScope>} dataFilter Sections of the
+     *     initial data to send to a Client on the connection start, with their scopes, as a JSON
+     *     object. Only the listed sections are sent, and the properties and the statuses only of
+     *     the Resources which are sent. If not specified, all sections are sent, except that a
+     *     mobile Client gets only the sections it needs. The transactions which follow the initial
+     *     data are not filtered. An invalid value, an unknown section or an unknown scope is
+     *     answered with 400 Bad Request.
+     *     %example {"devices":"all","users":"own"}
      * %return A ready-to-use HTTP connection, read-only as of now.
      */
     httpConnectionListener->addHandler<nx::p2p::ConnectionProcessor>("HTTP",
