@@ -45,10 +45,12 @@ NX_REFLECTION_INSTRUMENT(AccountRegistrationData, AccountRegistrationData_Fields
 //-------------------------------------------------------------------------------------------------
 // class AccountData
 
+// clang-format off
 #define AccountData_Fields \
     (id)(email)(fullName)(firstName)(lastName)(customization)(statusCode)(registrationTime)\
     (activationTime)(httpDigestAuthEnabled)(account2faEnabled)(authSessionLifetime)\
-    (accountBelongsToOrganization)(securitySequence)(accountLocation)(locale)(mfaKeyGenerated)
+    (accountBelongsToOrganization)(securitySequence)(locale)(mfaKeyGenerated)
+// clang-format on
 
 NX_REFLECTION_INSTRUMENT(AccountData, AccountData_Fields)
 
