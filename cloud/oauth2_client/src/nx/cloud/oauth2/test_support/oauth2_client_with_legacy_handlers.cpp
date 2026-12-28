@@ -38,12 +38,12 @@ void Oauth2ClientWithLegacyHandlers::deleteToken(
         std::move(completionHandler));
 }
 
-void Oauth2ClientWithLegacyHandlers::issuePasswordResetCodeV1(
-    const db::api::IssuePasswordResetCodeRequest& request,
+void Oauth2ClientWithLegacyHandlers::issuePasswordResetCodeV2(
+    const api::IssuePasswordResetCodeRequestV2& request,
     nx::MoveOnlyFunc<void(db::api::ResultCode, db::api::IssueCodeResponse)> completionHandler)
 {
     base_type::template makeAsyncCall<IssueCodeResponse>(nx::network::http::Method::post,
-        api::kOauthPasswordResetCodePath,
+        api::kOauthPasswordResetCodeV2Path,
         {}, // query
         request,
         std::move(completionHandler));

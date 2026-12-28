@@ -44,11 +44,11 @@ void Oauth2Client::issueAuthorizationCode(
         std::move(handler));
 }
 
-void Oauth2Client::issuePasswordResetCode(const api::IssuePasswordResetCodeRequestV2& request,
+void Oauth2Client::issuePasswordResetCode(const db::api::IssuePasswordResetCodeRequest& request,
     nx::MoveOnlyFunc<void(db::api::ResultCode, db::api::IssueCodeResponse)> handler)
 {
     base_type::template makeAsyncCall<db::api::IssueCodeResponse>(nx::network::http::Method::post,
-        api::kOauthPasswordResetCodeV2Path,
+        api::kOauthPasswordResetCodePath,
         {}, // query
         request,
         std::move(handler));

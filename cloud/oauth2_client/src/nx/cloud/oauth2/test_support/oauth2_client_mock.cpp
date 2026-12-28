@@ -46,18 +46,19 @@ void Oauth2ClientMock::issueAuthorizationCode(
         path, request, std::move(completionHandler));
 }
 
-void Oauth2ClientMock::issuePasswordResetCode(const api::IssuePasswordResetCodeRequestV2& request,
+void Oauth2ClientMock::issuePasswordResetCode(
+    const db::api::IssuePasswordResetCodeRequest& request,
     nx::MoveOnlyFunc<void(db::api::ResultCode, db::api::IssueCodeResponse)> completionHandler)
 {
     Oauth2ClientMockManager::RequestPath path = {
-        api::kOauthPasswordResetCodeV2Path, nx::network::http::Method::post};
+        api::kOauthPasswordResetCodePath, nx::network::http::Method::post};
 
     // Unlike the other calls, a registered response wins over the dummy default: the invite and
     // password reset flows need a real token, an empty one is not usable as an activation code.
     if (m_dummyMode && !m_manager.hasRegisteredResponse(path))
         return completionHandler(db::api::ResultCode::ok, IssueCodeResponse{});
 
-    processRequest<api::IssuePasswordResetCodeRequestV2, IssueCodeResponse>(
+    processRequest<IssuePasswordResetCodeRequest, IssueCodeResponse>(
         path, request, std::move(completionHandler));
 }
 

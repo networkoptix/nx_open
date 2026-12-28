@@ -24,7 +24,8 @@ public:
     void deleteToken(
         const std::string& token, std::function<void(db::api::ResultCode)> completionHandler);
 
-    void issuePasswordResetCodeV1(const db::api::IssuePasswordResetCodeRequest& request,
+    // ANAS-307: cloud_db does not use v2 yet, so it is not in the public client.
+    void issuePasswordResetCodeV2(const api::IssuePasswordResetCodeRequestV2& request,
         nx::MoveOnlyFunc<void(db::api::ResultCode, db::api::IssueCodeResponse)> completionHandler);
 };
 
