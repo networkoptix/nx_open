@@ -10400,11 +10400,11 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Some servers have not completed the update process. Finish it anyway?</source>
-      <translation type="unfinished">Some servers have not completed the update process. Finish it anyway?</translation>
+      <translation>لم تُكمل بعض الخوادم عملية التحديث. هل تريد إكمالها على أي حال؟</translation>
     </message>
     <message>
       <source>Failed to download update packages to some components</source>
-      <translation type="unfinished">Failed to download update packages to some components</translation>
+      <translation>فشل تنزيل حزم التحديث لبعض المكونات</translation>
     </message>
     <message>
       <source>If the problem persists, please contact Customer Support.</source>
@@ -10424,7 +10424,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Update completed, but some components have failed an update</source>
-      <translation type="unfinished">Update completed, but some components have failed an update</translation>
+      <translation>اكتمل التحديث، ولكن بعض المكونات فشلت في التحديث.</translation>
     </message>
     <message>
       <source>Please update %1 manually using an installation package.</source>
@@ -10440,7 +10440,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>There was an error while installing updates:</source>
-      <translation type="unfinished">There was an error while installing updates:</translation>
+      <translation>حدث خطأ أثناء تثبيت التحديثات:</translation>
     </message>
     <message>
       <source>Downloading updates...</source>
@@ -10448,7 +10448,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Finish Update</source>
-      <translation type="unfinished">Finish Update</translation>
+      <translation>إنهاء التحديث</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -10456,23 +10456,23 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>The latest version is already installed</source>
-      <translation type="unfinished">The latest version is already installed</translation>
+      <translation>إنَّ أحدَثَ إصدارٍ مُثبَّتٌ بِالفِعل</translation>
     </message>
     <message>
       <source>This version is already installed</source>
-      <translation type="unfinished">This version is already installed</translation>
+      <translation>هذا الإصدار مثبت بالفعل</translation>
     </message>
     <message>
       <source>Install update</source>
-      <translation type="unfinished">Install update</translation>
+      <translation>تثبيت التحديث</translation>
     </message>
     <message>
       <source>Upload</source>
-      <translation type="unfinished">Upload</translation>
+      <translation>رفع</translation>
     </message>
     <message>
       <source>Upload &amp;&amp; Install</source>
-      <translation type="unfinished">Upload &amp;&amp; Install</translation>
+      <translation>تحميل &amp;&amp; تثبيت</translation>
     </message>
     <message>
       <source>Download</source>
@@ -10484,11 +10484,11 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Browse for Another File...</source>
-      <translation type="unfinished">Browse for Another File...</translation>
+      <translation>تصفح ملفًا آخر...</translation>
     </message>
     <message>
       <source>Select Another Build</source>
-      <translation type="unfinished">Select Another Build</translation>
+      <translation>اختر إصدارًا آخر</translation>
     </message>
     <message>
       <source>Update to Specific Build</source>
@@ -10496,7 +10496,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Downloading client package...</source>
-      <translation type="unfinished">Downloading client package...</translation>
+      <translation>جاري تحميل حزمة العميل...</translation>
     </message>
     <message>
       <source>Installing updates...</source>
@@ -10504,11 +10504,11 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Installing client updates...</source>
-      <translation type="unfinished">Installing client updates...</translation>
+      <translation>جارٍ تثبيت تحديثات العميل...</translation>
     </message>
     <message>
       <source>Starting update to ...</source>
-      <translation type="unfinished">Starting update to ...</translation>
+      <translation>بدء التحديث إلى ...</translation>
     </message>
     <message>
       <source>Updating to ...</source>
@@ -10516,15 +10516,15 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Ready to update to</source>
-      <translation type="unfinished">Ready to update to</translation>
+      <translation>جاهز للتحديث إلى</translation>
     </message>
     <message>
       <source>Some servers have no update packages available.</source>
-      <translation type="unfinished">Some servers have no update packages available.</translation>
+      <translation>بعض الخوادم لا تتوفر لها حزم تحديث.</translation>
     </message>
     <message>
       <source>Some servers have encountered an internal error.</source>
-      <translation type="unfinished">Some servers have encountered an internal error.</translation>
+      <translation>واجهت بعض الخوادم خطأ داخليا.</translation>
     </message>
     <message>
       <source>Please contact Customer Support.</source>
@@ -10532,7 +10532,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Some servers have gone offline. Please wait until they become online to continue.</source>
-      <translation type="unfinished">Some servers have gone offline. Please wait until they become online to continue.</translation>
+      <translation>بعض الخوادم غير متصلة. الرجاء الانتظار حتى تصبح  متصلة للمتابعة.</translation>
     </message>
     <message>
       <source>Continue in Background</source>
@@ -10552,7 +10552,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Update from mediaservers</source>
-      <translation type="unfinished">Update from mediaservers</translation>
+      <translation>تحديث من خوادم الوسائط</translation>
     </message>
     <message>
       <source>Unable to check updates on the Internet</source>
@@ -10564,46 +10564,46 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>There is not enough space on your computer to download the Client update. Please free up some space on your hard drive and try again.</source>
-      <translation type="unfinished">There is not enough space on your computer to download the Client update. Please free up some space on your hard drive and try again.</translation>
+      <translation>لا توجد مساحة كافية على جهاز الكمبيوتر الخاص بك لتنزيل تحديث العميل. الرجاء تحرير بعض المساحة على القرص الصلب الخاص بك وحاول مرة أخرى.</translation>
     </message>
     <message>
       <source>Uploading offline update packages to Servers...</source>
-      <translation type="unfinished">Uploading offline update packages to Servers...</translation>
+      <translation>تحميل حزم التحديث دون اتصال إلى الخوادم...</translation>
     </message>
     <message>
       <source>OS versions of some components are no longer supported. Please remove them from the Site or update their OS to a supported version.</source>
-      <translation type="unfinished">OS versions of some components are no longer supported. Please remove them from the Site or update their OS to a supported version.</translation>
+      <translation>لم تعد إصدارات نظام التشغيل لبعض المكونات مدعومة. يرجى إزالتها من الموقع أو تحديث نظام تشغيلها إلى إصدار مدعوم.</translation>
     </message>
     <message>
       <source>Incompatible %1 instance. To update disconnect Site from %1 first.</source>
       <comment>%1 here will be substituted with cloud name e.g. &apos;Nx Cloud&apos;.</comment>
-      <translation type="unfinished">Incompatible %1 instance. To update disconnect Site from %1 first.</translation>
+      <translation>نسخة %1 غير متوافقة. لتحديث الموقع، افصله أولاً عن %1.</translation>
     </message>
     <message>
       <source>Applying updates at the end of the week is not recommended</source>
-      <translation type="unfinished">Applying updates at the end of the week is not recommended</translation>
+      <translation>لا يُنصح بتطبيق التحديثات في نهاية الأسبوع</translation>
     </message>
     <message>
       <source>Site updated to</source>
-      <translation type="unfinished">Site updated to</translation>
+      <translation>تم تحديث الموقع إلى</translation>
     </message>
     <message>
       <source>Site update in process</source>
-      <translation type="unfinished">Site update in process</translation>
+      <translation>تحديث الموقع قيد التنفيذ</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::MultipleLayoutSelectionDialog</name>
     <message>
       <source>You do not have any layouts</source>
-      <translation type="unfinished">You do not have any layouts</translation>
+      <translation>ليس لديك أي تخطيطات</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::NewDeviceAdditionDialog</name>
     <message>
       <source>Possible formats:</source>
-      <translation type="unfinished">Possible formats:</translation>
+      <translation>التنسيقات الممكنة:</translation>
     </message>
     <message>
       <source>Server offline</source>
@@ -10695,49 +10695,49 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     <name>nx::vms::client::desktop::NoPermissionsOverlayWidget</name>
     <message>
       <source>You do not have permission to edit settings of this camera</source>
-      <translation type="unfinished">You do not have permission to edit settings of this camera</translation>
+      <translation>ليس لديك إذن لتعديل إعدادات هذه الكاميرا</translation>
     </message>
     <message>
       <source>You do not have permission to edit settings of some cameras</source>
-      <translation type="unfinished">You do not have permission to edit settings of some cameras</translation>
+      <translation>ليس لديك إذن لتعديل إعدادات بعض الكاميرات</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::NonEditableUsersAndGroups</name>
     <message>
       <source>You do not have permissions to modify this user</source>
-      <translation type="unfinished">You do not have permissions to modify this user</translation>
+      <translation>ليس لديك صلاحيات لتعديل هذا المستخدم</translation>
     </message>
     <message>
       <source>You cannot modify a user with a non-unique login</source>
-      <translation type="unfinished">You cannot modify a user with a non-unique login</translation>
+      <translation>لا يمكنك تعديل مستخدم لديه بيانات تسجيل دخول غير فريدة</translation>
     </message>
     <message>
       <source>You may not have permissions to modify certain members of this group, or it includes users with duplicate logins</source>
-      <translation type="unfinished">You may not have permissions to modify certain members of this group, or it includes users with duplicate logins</translation>
+      <translation>قد لا تملك صلاحيات تعديل بعض أعضاء هذه المجموعة، أو قد تتضمن مستخدمين لديهم حسابات دخول مكررة.</translation>
     </message>
     <message>
       <source>You do not have permissions to modify this group</source>
-      <translation type="unfinished">You do not have permissions to modify this group</translation>
+      <translation>ليس لديك صلاحيات لتعديل هذه المجموعة</translation>
     </message>
     <message>
       <source>LDAP Default group cannot be deleted as long as the site is connected to LDAP server</source>
-      <translation type="unfinished">LDAP Default group cannot be deleted as long as the site is connected to LDAP server</translation>
+      <translation>لا يمكن حذف مجموعة LDAP الافتراضية طالما أن الموقع متصل بخادم LDAP</translation>
     </message>
     <message>
       <source>User management for organization users is available only at the organization level, not the site level</source>
-      <translation type="unfinished">User management for organization users is available only at the organization level, not the site level</translation>
+      <translation>تتوفر إدارة المستخدمين لمستخدمي المؤسسة فقط على مستوى المؤسسة، وليس على مستوى الموقع.</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::NotificationActionExecutor</name>
     <message>
       <source>Unable to acknowledge event on removed camera.</source>
-      <translation type="unfinished">Unable to acknowledge event on removed camera.</translation>
+      <translation>تعذر تأكيد الحدث على الكاميرا التي تمت إزالتها.</translation>
     </message>
     <message>
       <source>Unable to acknowledge event on inaccessible camera.</source>
-      <translation type="unfinished">Unable to acknowledge event on inaccessible camera.</translation>
+      <translation>تعذر تأكيد الحدث على الكاميرا التي لا يمكن الوصول إليها.</translation>
     </message>
   </context>
   <context>
@@ -10751,13 +10751,13 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     <name>nx::vms::client::desktop::NotificationListWidget::Private</name>
     <message numerus="yes">
       <source>%n notifications</source>
-      <translation type="unfinished">
-        <numerusform>%n notifications</numerusform>
-        <numerusform>%n notifications</numerusform>
-        <numerusform>%n notifications</numerusform>
-        <numerusform>%n notifications</numerusform>
-        <numerusform>%n notifications</numerusform>
-        <numerusform>%n notifications</numerusform>
+      <translation>
+        <numerusform>%n إشعارات</numerusform>
+        <numerusform>%n إشعارات</numerusform>
+        <numerusform>%n إشعارات</numerusform>
+        <numerusform>%n إشعارات</numerusform>
+        <numerusform>%n إشعارات</numerusform>
+        <numerusform>%n إشعارات</numerusform>
       </translation>
     </message>
     <message>
@@ -10766,45 +10766,45 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Current Site</source>
-      <translation type="unfinished">Current Site</translation>
+      <translation>الموقع الحالي</translation>
     </message>
     <message>
       <source>Any Notification</source>
-      <translation type="unfinished">Any Notification</translation>
+      <translation>أي إشعار</translation>
     </message>
     <message>
       <source>Event Notifications</source>
-      <translation type="unfinished">Event Notifications</translation>
+      <translation>إشعارات الأحداث</translation>
     </message>
     <message>
       <source>Choose Types...</source>
-      <translation type="unfinished">Choose Types...</translation>
+      <translation>اختر الأنواع...</translation>
     </message>
     <message>
       <source>Any notification</source>
-      <translation type="unfinished">Any notification</translation>
+      <translation>أي إشعار</translation>
     </message>
     <message numerus="yes">
       <source>%n notification types</source>
-      <translation type="unfinished">
-        <numerusform>%n notification types</numerusform>
-        <numerusform>%n notification types</numerusform>
-        <numerusform>%n notification types</numerusform>
-        <numerusform>%n notification types</numerusform>
-        <numerusform>%n notification types</numerusform>
-        <numerusform>%n notification types</numerusform>
+      <translation>
+        <numerusform>أنواع الإشعارات %n</numerusform>
+        <numerusform>أنواع الإشعارات %n</numerusform>
+        <numerusform>أنواع الإشعارات %n</numerusform>
+        <numerusform>أنواع الإشعارات %n</numerusform>
+        <numerusform>أنواع الإشعارات %n</numerusform>
+        <numerusform>أنواع الإشعارات %n</numerusform>
       </translation>
     </message>
     <message>
       <source>Site Notifications</source>
-      <translation type="unfinished">Site Notifications</translation>
+      <translation>إشعارات الموقع</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::NotificationSettingsDialog</name>
     <message>
       <source>Select Notification Types</source>
-      <translation type="unfinished">Select Notification Types</translation>
+      <translation>حدد أنواع الإشعارات</translation>
     </message>
   </context>
   <context>
@@ -10819,7 +10819,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     <name>nx::vms::client::desktop::ObjectTrackingButton</name>
     <message>
       <source>Object tracking is ON</source>
-      <translation type="unfinished">Object tracking is ON</translation>
+      <translation>تم تشغيل تتبع الكائن</translation>
     </message>
   </context>
   <context>
@@ -10840,27 +10840,27 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     <name>nx::vms::client::desktop::PeerStateTracker</name>
     <message>
       <source>The server is taking too long to respond</source>
-      <translation type="unfinished">The server is taking too long to respond</translation>
+      <translation>الخادم يستغرق وقتا طويلا جدا للرد</translation>
     </message>
     <message>
       <source>No update task</source>
-      <translation type="unfinished">No update task</translation>
+      <translation>لا توجد مهمة تحديث</translation>
     </message>
     <message>
       <source>Ready to download update</source>
-      <translation type="unfinished">Ready to download update</translation>
+      <translation>جاهز لتنزيل التحديث</translation>
     </message>
     <message>
       <source>Downloading update</source>
-      <translation type="unfinished">Downloading update</translation>
+      <translation>جاري تنزيل التحديث</translation>
     </message>
     <message>
       <source>Ready to restart to the new version</source>
-      <translation type="unfinished">Ready to restart to the new version</translation>
+      <translation>جاهز لإعادة التشغيل إلى الإصدار الجديد</translation>
     </message>
     <message>
       <source>Installing update</source>
-      <translation type="unfinished">Installing update</translation>
+      <translation>تثبيت التحديث</translation>
     </message>
     <message>
       <source>Installed</source>
@@ -10868,7 +10868,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Waiting for peer data</source>
-      <translation type="unfinished">Waiting for peer data</translation>
+      <translation>في انتظار بيانات النظراء</translation>
     </message>
     <message>
       <source>There is not enough space to download update files.</source>
