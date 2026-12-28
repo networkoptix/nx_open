@@ -264,17 +264,38 @@ public:
             }
             case encryptedConnectionFailed:
             {
-                if (const QString url = errorParams.value(0); !url.isEmpty())
-                    errorMessageParts
-                        << tr("Cannot establish an encrypted connection to %1.").arg(url);
-                else
-                    errorMessageParts
-                        << tr("Cannot establish an encrypted connection to the device.");
-                if (const QString details = errorParams.value(1); !details.isEmpty())
+                const auto failure =
+                    nx::reflect::enumeration::fromStringStrict<
+                        CameraDiagnostics::EncryptedStreamFailure>(
+                        errorParams.value(0).toStdString())
+                        .value_or(CameraDiagnostics::EncryptedStreamFailure::connectionFailed);
+                const QString url = errorParams.value(1);
+                const QString details = errorParams.value(2);
+                const QString relaxPolicy = tr(
+                    "If unencrypted streams are acceptable for this "
+                    "Site, select \"Require encrypted device control, prefer encrypted "
+                    "streaming\" in Site Administration > Security.");
+                switch (failure)
+                {
+                    case CameraDiagnostics::EncryptedStreamFailure::notSupported:
+                        errorMessageParts
+                            << tr("The camera does not support encrypted video streaming.")
+                            << tr("Update the camera firmware.") << relaxPolicy;
+                        break;
+                    case CameraDiagnostics::EncryptedStreamFailure::noStreamUrl:
+                        errorMessageParts
+                            << tr("Cannot get the address of the encrypted stream from the camera.")
+                            << tr("Enable encrypted streaming on the camera web page.");
+                        break;
+                    case CameraDiagnostics::EncryptedStreamFailure::connectionFailed:
+                        errorMessageParts
+                            << tr("Cannot establish an encrypted connection to %1.").arg(url)
+                            << tr("Make sure the port is accessible (e.g. forwarded), or set "
+                                  "Secure Media Port in Camera Settings > Expert.");
+                        break;
+                }
+                if (!details.isEmpty())
                     errorMessageParts << tr("Details: \"%1\".").arg(details);
-                errorMessageParts << tr(
-                    "Make sure encrypted connections are enabled on the device, "
-                    "or allow insecure device connections in the Site settings.");
                 break;
             }
             default:
@@ -391,6 +412,15 @@ nx::media::StreamEvent Result::toMediaStreamEvent() const
         default:
             return nx::media::StreamEvent::noEvent;
     }
+}
+
+EncryptedConnectionFailedResult::EncryptedConnectionFailedResult(
+    EncryptedStreamFailure failure, const nx::Url& url, const QString& details):
+    Result(ErrorCode::encryptedConnectionFailed,
+        QString::fromStdString(nx::reflect::enumeration::toString(failure)),
+        urlToStr(url))
+{
+    errorParams << details;
 }
 
 QString Result::urlToStr(const nx::Url& value) const

@@ -87,7 +87,7 @@ enum Value
     pluginIsUnavailable,
     internalServerError,
     canNotDecryptMedia,
-    //! params: URL, details
+    //! params: EncryptedStreamFailure, URL, details
     encryptedConnectionFailed,
     unknown
 };
@@ -107,6 +107,8 @@ NX_VMS_COMMON_API QString toString(int val,
     const ErrorParams& errorParams = ErrorParams());
 
 } // namespace ErrorCode
+
+NX_REFLECTION_ENUM_CLASS(EncryptedStreamFailure, notSupported, noStreamUrl, connectionFailed)
 
 /*!
     It is strongly recommended to use inherited classes.
@@ -336,14 +338,11 @@ public:
     }
 };
 
-class EncryptedConnectionFailedResult: public Result
+class NX_VMS_COMMON_API EncryptedConnectionFailedResult: public Result
 {
 public:
-    /** @param url Empty if the Device provides no URL for a secure protocol. */
-    EncryptedConnectionFailedResult(const nx::Url& url, const QString& details):
-        Result(ErrorCode::encryptedConnectionFailed, urlToStr(url), details)
-    {
-    }
+    EncryptedConnectionFailedResult(
+        EncryptedStreamFailure failure, const nx::Url& url, const QString& details = QString());
 };
 
 class UnknownErrorResult: public Result
