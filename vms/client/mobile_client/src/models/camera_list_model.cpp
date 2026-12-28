@@ -84,22 +84,26 @@ QnCameraListModel::Private::Private(QnCameraListModel* q):
 
 void QnCameraListModel::Private::handleSystemContextAdded(mobile::SystemContext* systemContext)
 {
-    systemContextConnections[systemContext].reset(connect(systemContext->cameraThumbnailCache(),
-        &QnCameraThumbnailCache::thumbnailUpdated,
-        this,
-        [this, systemContext = QPointer<core::SystemContext>(systemContext)](
-            const nx::Uuid& resourceId)
-        {
-            if (!systemContext)
-                return;
+    // The contexts of the unit tests have no cache.
+    if (const auto thumbnailCache = systemContext->cameraThumbnailCache())
+    {
+        systemContextConnections[systemContext].reset(connect(thumbnailCache,
+            &QnCameraThumbnailCache::thumbnailUpdated,
+            this,
+            [this, systemContext = QPointer<core::SystemContext>(systemContext)](
+                const nx::Uuid& resourceId)
+            {
+                if (!systemContext)
+                    return;
 
-            const auto camera =
-                systemContext->resourcePool()->getResourceById<QnVirtualCameraResource>(
-                    resourceId);
+                const auto camera =
+                    systemContext->resourcePool()->getResourceById<QnVirtualCameraResource>(
+                        resourceId);
 
-            if (camera)
-                handleThumbnailUpdated(camera);
-        }));
+                if (camera)
+                    handleThumbnailUpdated(camera);
+            }));
+    }
 
     emit q->systemContextsSetChanged();
 }
@@ -213,6 +217,22 @@ void QnCameraListModel::setRawLayout(QnLayoutResource* value)
     d->model->setLayout(layout);
 
     emit layoutChanged();
+}
+
+core::SystemContext* QnCameraListModel::systemContext() const
+{
+    return d->model->systemContext();
+}
+
+void QnCameraListModel::setSystemContext(core::SystemContext* value)
+{
+    const auto systemContext = value ? value->as<mobile::SystemContext>() : nullptr;
+    if (!NX_ASSERT(systemContext || !value) || systemContext == d->model->systemContext())
+        return;
+
+    d->model->setSystemContext(systemContext);
+
+    emit systemContextChanged();
 }
 
 UuidList QnCameraListModel::filterIds() const

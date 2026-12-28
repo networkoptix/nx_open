@@ -313,6 +313,7 @@ void GroupGroupingEntity<GroupKey, Key>::updateItemGroup(const Key& itemKey)
 //-------------------------------------------------------------------------------------------------
 
 template class NX_VMS_CLIENT_CORE_API GroupGroupingEntity<QString, QnResourcePtr>;
+template class NX_VMS_CLIENT_CORE_API GroupGroupingEntity<QString, QString>;
 
 } // namespace entity_item_model
 } // namespace nx::vms::client::core

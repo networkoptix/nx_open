@@ -77,6 +77,8 @@ constexpr auto nxReflectVisitAllEnumItems(CoreItemDataRole*, Visitor&& visitor)
         IDR_CORE_ITEM(ResourceLogInfoRole),
         IDR_CORE_ITEM(ExtraInfoRole),
         IDR_CORE_ITEM(ForceExtraInfoRole),
+        IDR_CORE_ITEM(OrganizationFolderIdRole),
+        IDR_CORE_ITEM(SiteIdRole),
 
         IDR_CORE_ITEM(CoreItemDataRoleCount)
 

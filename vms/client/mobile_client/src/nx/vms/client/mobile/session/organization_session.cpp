@@ -16,6 +16,7 @@
 #include <nx/vms/client/mobile/application_context.h>
 
 #include "organization_access_watcher.h"
+#include "organization_structure_watcher.h"
 
 namespace nx::vms::client::mobile {
 
@@ -42,8 +43,17 @@ struct OrganizationSession::Private
     std::unique_ptr<core::EdgeDbDataProcessor> processor;
     std::unique_ptr<OrganizationAccessWatcher> accessWatcher;
 
+    /** Kept until the destruction: the Resource Tree may use it after the stop. */
+    std::unique_ptr<OrganizationStructureWatcher> structureWatcher;
+
     /** Between `start()` and `stop()`. */
     bool isRunning = false;
+
+    /** The first loading of the data is finished, successfully or not. */
+    bool isDataLoadingFinished = false;
+
+    /** See isLoaded(): the first loadings of the data and the structure are finished. */
+    bool isLoaded = false;
 
     // TODO: #esobolev Move the load retries to EdgeDbDataLoader, together with the retries of
     // the failed requests (MOBILE-3614).
@@ -105,14 +115,27 @@ struct OrganizationSession::Private
         loader = std::make_unique<core::EdgeDbDataLoader>(connection.get());
         processor = q->createDataProcessor(loader.get());
 
+        // The processor is connected first, so the resources are created by the time the data
+        // loading is reported as finished.
         QObject::connect(loader.get(),
             &core::EdgeDbDataLoader::ready,
             q,
-            [this]() { loadRetryDelay = firstLoadRetryDelay; });
+            [this]()
+            {
+                loadRetryDelay = firstLoadRetryDelay;
+                handleDataLoadingFinished();
+            });
         QObject::connect(loader.get(),
             &core::EdgeDbDataLoader::failed,
             q,
-            [this](const nx::network::rest::Result& error) { handleLoadingFailure(error); });
+            [this](const nx::network::rest::Result& error)
+            {
+                handleLoadingFailure(error);
+
+                // The loading state ends anyway: the loading is retried in the background, and
+                // the resources appear when it succeeds.
+                handleDataLoadingFinished();
+            });
 
         isRunning = true;
         load();
@@ -126,6 +149,34 @@ struct OrganizationSession::Private
                 NX_INFO(q, "Access to the Organization %1 is lost", organizationId);
                 emit q->accessLost();
             });
+
+        structureWatcher = q->createStructureWatcher();
+        QObject::connect(structureWatcher.get(),
+            &OrganizationStructureWatcher::loaded,
+            q,
+            [this]() { updateLoaded(); });
+    }
+
+    void handleDataLoadingFinished()
+    {
+        if (isDataLoadingFinished)
+            return;
+
+        isDataLoadingFinished = true;
+        updateLoaded();
+    }
+
+    void updateLoaded()
+    {
+        if (isLoaded || !isDataLoadingFinished || !structureWatcher
+            || !structureWatcher->isLoaded())
+        {
+            return;
+        }
+
+        NX_DEBUG(q, "Organization %1 is loaded", organizationId);
+        isLoaded = true;
+        emit q->loaded();
     }
 
     void load()
@@ -169,6 +220,9 @@ struct OrganizationSession::Private
         // Not destroyed: this may be called from a handler of its accessLost().
         if (accessWatcher)
             accessWatcher->stop();
+
+        if (structureWatcher)
+            structureWatcher->stop();
 
         if (loader)
             loader->stop();
@@ -232,6 +286,16 @@ void OrganizationSession::stop()
         d->cleanupTimer.start();
 }
 
+OrganizationStructureWatcher* OrganizationSession::structureWatcher() const
+{
+    return d->structureWatcher.get();
+}
+
+bool OrganizationSession::isLoaded() const
+{
+    return d->isLoaded;
+}
+
 std::unique_ptr<core::EdgeDbConnection> OrganizationSession::createConnection()
 {
     return std::make_unique<core::EdgeDbConnection>();
@@ -246,6 +310,11 @@ std::unique_ptr<core::EdgeDbDataProcessor> OrganizationSession::createDataProces
 std::unique_ptr<OrganizationAccessWatcher> OrganizationSession::createAccessWatcher()
 {
     return std::make_unique<OrganizationAccessWatcher>(d->organizationId);
+}
+
+std::unique_ptr<OrganizationStructureWatcher> OrganizationSession::createStructureWatcher()
+{
+    return std::make_unique<OrganizationStructureWatcher>(d->organizationId);
 }
 
 void OrganizationSession::setLoadRetryDelays(

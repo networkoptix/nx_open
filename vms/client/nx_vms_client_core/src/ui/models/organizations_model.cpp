@@ -16,6 +16,7 @@
 #include <nx/vms/client/core/access/organization_access.h>
 #include <nx/vms/client/core/common/models/linearization_list_model.h>
 #include <nx/vms/client/core/network/cloud_api.h>
+#include <nx/vms/client/core/network/cloud_requests/organization_structure.h>
 
 namespace nx::vms::client::core {
 
@@ -26,7 +27,6 @@ using namespace std::chrono;
 static constexpr auto kErrorRetryDelay = 5s;
 static constexpr auto kUpdateDelay = 100s;
 static constexpr size_t kMaxConcurrentRequests = 10;
-static constexpr int kMaximumPageSize = 1000;
 
 struct TreeNode
 {
@@ -1407,21 +1407,7 @@ void OrganizationsModel::Private::clearCloudData()
 
 coro::Task<bool> OrganizationsModel::Private::loadOrgAsync(struct Organization org)
 {
-    auto groupsPath = nx::format(
-        "/partners/api/v3/organizations/%1/groups_structure/",
-        org.id.toSimpleStdString()).toStdString();
-    auto systemsPath = nx::format(
-        "/partners/api/v3/organizations/%1/cloud_systems/user_systems/",
-        org.id.toSimpleStdString()).toStdString();
-
-    auto [groupStructure, systems] = co_await stdexec::when_all(
-        cloudGet<std::vector<GroupStructure>>(statusWatcher, groupsPath),
-        cloudGet<SystemList>(statusWatcher,
-            systemsPath,
-            nx::UrlQuery()
-                .addQueryItem("rootOnly", "false")
-                .addQueryItem("showAllStatuses", "true")
-                .addQueryItem("page_size", kMaximumPageSize)));
+    auto [groupStructure, systems] = co_await cloudGetOrganizationStructure(statusWatcher, org.id);
 
     if (groupStructure)
         setOrgStructure(org.id, *groupStructure);

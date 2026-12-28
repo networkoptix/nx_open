@@ -102,6 +102,8 @@ public:
 
     Filter analyticsFilter;
 
+    nx::utils::ScopedConnection remoteIdChangedConnection;
+
     explicit Private(ChunkProvider* q);
 
     // This is a workaround for our servers often having analytics chunks without analytics DB.
@@ -131,7 +133,7 @@ void ChunkProvider::Private::updateAnalyticsBottom()
         resource->systemContext()->as<core::SystemContext>();
 
     const auto api = systemContext->connectedServerApi();
-    if (!NX_ASSERT(api))
+    if (!api) //< The Site is not connected, e.g. it is offline or requires authorization.
         return;
 
     Filter filter;
@@ -376,11 +378,29 @@ void ChunkProvider::setRawResource(QnResource* value)
 
     QnResourcePtr resource = value ? value->toSharedPointer() : QnResourcePtr();
     d->resetAnalyticsBottom();
+    d->remoteIdChangedConnection.reset();
 
     for (const auto& [_, provider]: d->providers)
         provider->setResource(resource);
 
     d->updateAnalyticsBottom();
+
+    if (const auto systemContext = SystemContext::fromResource(resource))
+    {
+        // Nothing can be requested until the Site is connected.
+        d->remoteIdChangedConnection.reset(connect(systemContext,
+            &SystemContext::remoteIdChanged,
+            this,
+            [this](const nx::Uuid& id)
+            {
+                if (id.isNull()) //< The Site is disconnected.
+                    return;
+
+                update();
+                d->updateAnalyticsBottom();
+            }));
+    }
+
     emit resourceChanged();
 }
 

@@ -11,8 +11,10 @@
 #include <nx/vms/client/core/context_from_qml_handler.h>
 #include <nx/vms/client/mobile/window_context_aware.h>
 
-
 Q_MOC_INCLUDE("core/resource/layout_resource.h")
+Q_MOC_INCLUDE("nx/vms/client/core/system_context.h")
+
+namespace nx::vms::client::core { class SystemContext; }
 
 class QnResource;
 class QnLayoutResource;
@@ -33,6 +35,11 @@ class QnCameraListModel: public QSortFilterProxyModel,
         READ rawLayout
         WRITE setRawLayout
         NOTIFY layoutChanged)
+
+    /** The Site whose available cameras are listed without a layout; the current one if null. */
+    Q_PROPERTY(nx::vms::client::core::SystemContext* systemContext READ systemContext WRITE
+            setSystemContext NOTIFY systemContextChanged)
+
     Q_PROPERTY(int count
         READ count
         NOTIFY countChanged)
@@ -56,6 +63,9 @@ public:
     QnLayoutResource* rawLayout() const;
     void setRawLayout(QnLayoutResource* value);
 
+    nx::vms::client::core::SystemContext* systemContext() const;
+    void setSystemContext(nx::vms::client::core::SystemContext* value);
+
     UuidList filterIds() const;
     void setFilterIds(const UuidList& ids);
 
@@ -78,6 +88,7 @@ public slots:
 
 signals:
     void layoutChanged();
+    void systemContextChanged();
     void countChanged();
     void totalCountChanged();
     void filterIdsChanged();

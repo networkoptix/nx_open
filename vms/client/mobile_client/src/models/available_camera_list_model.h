@@ -29,6 +29,10 @@ public:
     QnLayoutResourcePtr layout() const;
     void setLayout(const QnLayoutResourcePtr& layout);
 
+    /** The Site whose available cameras are listed without a layout; the current one if null. */
+    nx::vms::client::mobile::SystemContext* systemContext() const;
+    void setSystemContext(nx::vms::client::mobile::SystemContext* systemContext);
+
     /** System contexts of the cameras currently present in the model. */
     QList<nx::vms::client::mobile::SystemContext*> systemContexts() const;
 

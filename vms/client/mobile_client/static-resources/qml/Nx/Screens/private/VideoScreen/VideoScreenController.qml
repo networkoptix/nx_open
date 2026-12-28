@@ -191,7 +191,8 @@ NxObject
         id: playbackInterruptor
 
         player: mediaPlayer
-        playable: windowContext.sessionManager.hasConnectedSession
+        playable: (windowContext.sessionManager.hasConnectedSession
+                || windowContext.organizationSessionManager.active)
             && !controller.forceVideoPause
             && !controller.forceVideoStop
         forceStopWhenNotPlayable: controller.forceVideoStop

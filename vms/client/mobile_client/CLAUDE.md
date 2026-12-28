@@ -17,13 +17,16 @@ All headers relative to `src/`.
 | AudioController | `nx/mobile_client/controllers/audio_controller.h` | Two-way audio per camera |
 | SessionManager | `nx/vms/client/mobile/session/session_manager.h` | Server connection sessions |
 | OrganizationSessionManager | `nx/vms/client/mobile/session/organization_session_manager.h` | Organization mode: log in / log out, owns the `OrganizationSession` of a log in |
+| OrganizationStructureWatcher | `nx/vms/client/mobile/session/organization_structure_watcher.h` | Folders of the organization and the folder path of each site, polled from the Cloud; owned by `OrganizationSession` (`organizationSessionManager.structureWatcher`) |
 | MediaDownloadBackend | `nx/vms/client/mobile/camera/media_download_backend.h` | Video export/download |
 | ShareBookmarkBackend | `nx/vms/client/mobile/camera/share_bookmark_backend.h` | Bookmark sharing |
 | PushNotificationProvider | `nx/vms/client/mobile/push_notification/push_notification_provider.h` | Push notification data |
 | PushNotificationManager | `nx/vms/client/mobile/push_notification/push_notification_manager.h` | Push notification subscriptions |
 | ObjectsLoader | `nx/vms/client/mobile/timeline/objects_loader.h` | Timeline objects (events, bookmarks, analytics) |
-| OrganizationTreeModel | `nx/vms/client/mobile/models/organization_tree_model.h` | Cloud org hierarchy |
+| OrganizationTreeModel | `nx/vms/client/mobile/models/organization_tree_model.h` | Organization resource tree: folders, sites, their resources |
 | ResourceTreeModel | `nx/vms/client/mobile/models/resource_tree_model.h` | Resource tree (cameras, devices) |
+| BaseResourceTreeModel | `nx/vms/client/mobile/models/base_resource_tree_model.h` | Base of the resource tree models, the type of `ResourceTreeItem.treeModel` |
+| TreeViewModelAdapter | `nx/vms/client/mobile/models/tree_view_model_adapter.h` | Model of `TreeView` in `ResourceTreeItem`: reports layout changes of several parents (moves between parents) as full ones, which QML TreeView mishandles |
 | QnCameraListModel | `models/camera_list_model.h` | Camera list with filtering |
 | VoiceSpectrumItem | `nx/client/mobile/two_way_audio/voice_spectrum_item.h` | Audio spectrum viz |
 
@@ -65,8 +68,13 @@ Also known as: Home Screen, Welcome Screen, Sites Tab, Server List
 Also known as: Org Mode, Organization View
 
 View screen of the organization mode (`windowContext.organizationSessionManager`), opened by logging in
-to an organization from the Sessions Screen. Screen switching and the access loss banner ->
+to an organization from the Sessions Screen. Derived from the Resources Screen: it differs by the
+tree in the Resources panel and has no Site session. Screen switching and the access loss banner ->
 `Ui/UiController.qml`.
+
+- Resources panel (splash on phone, left panel on tablet) -> `Mobile/Ui/ResourceTreeItem.qml` with
+  `OrganizationTreeModel`, tree built by
+  `src/nx/vms/client/mobile/resource_views/entity_resource_tree/organization_tree_entity_builder.h`
 
 ### Resources Screen -- `Screens/ResourcesScreen.qml`
 
@@ -117,7 +125,7 @@ Subpages under `private/SettingsScreen/`: InterfaceSettingsPage, PerformanceSett
 
 - Sheet (bottom/right) -> `Mobile/Controls/AdaptiveSheet.qml`
 - Spinner -> `Controls/CircleBusyIndicator.qml`
-- Skeleton loader -> `Items/Skeleton.qml`
+- Skeleton loader -> `Items/Skeleton.qml`, its shapes -> `Items/MaskItem.qml`
 - Popup -> `Mobile/Popups/PopupBase.qml`, `Mobile/Popups/StandardPopup.qml`
 
 ### Dialogs

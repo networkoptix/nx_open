@@ -50,6 +50,7 @@ void GroupDefiningDataChangeObserver<Key>::dataChanged(int first, int last,
 template class NX_VMS_CLIENT_CORE_API GroupDefiningDataChangeObserver<QnResourcePtr>;
 template class NX_VMS_CLIENT_CORE_API GroupDefiningDataChangeObserver<int>;
 template class NX_VMS_CLIENT_CORE_API GroupDefiningDataChangeObserver<nx::Uuid>;
+template class NX_VMS_CLIENT_CORE_API GroupDefiningDataChangeObserver<QString>;
 
 } // namespace entity_item_model
 } // namespace nx::vms::client::core

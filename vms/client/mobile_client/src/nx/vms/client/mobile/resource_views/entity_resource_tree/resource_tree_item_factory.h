@@ -7,6 +7,7 @@
 
 #include <core/resource/resource_fwd.h>
 #include <nx/vms/client/core/resource_views/entity_item_model/item/abstract_item.h>
+#include <nx/vms/client/core/resource_views/entity_item_model/item/generic_item/generic_item.h>
 #include <nx/vms/client/mobile/system_context_aware.h>
 
 namespace nx::vms::client::core::entity_resource_tree { class RecorderItemDataHelper; }
@@ -21,16 +22,31 @@ class ResourceTreeItemFactory:
     Q_OBJECT
     using base_type = QObject;
     using AbstractItemPtr = core::entity_item_model::AbstractItemPtr;
+    using DataProvider = core::entity_item_model::GenericItem::DataProvider;
+    using InvalidatorPtr = core::entity_item_model::InvalidatorPtr;
 
 public:
     ResourceTreeItemFactory(core::SystemContext* systemContext);
 
     // Resource Tree organization level items.
-    AbstractItemPtr createCloudSystemItem(const QString& systemId) const;
+
+    /**
+     * Site of the Organization, named as in the Cloud.
+     * @param folderIdProvider Provides the id of the Folder the Site is shown in, see
+     *     core::OrganizationFolderIdRole.
+     */
+    AbstractItemPtr createOrganizationSiteItem(const QString& siteId,
+        const DataProvider& folderIdProvider,
+        const InvalidatorPtr& folderIdInvalidator) const;
+
+    AbstractItemPtr createOrganizationFolderItem(const QString& folderId,
+        const DataProvider& nameProvider,
+        const InvalidatorPtr& nameInvalidator) const;
 
     // Resource Tree top level group items.
     AbstractItemPtr createLayoutsItem() const;
     AbstractItemPtr createCamerasItem() const;
+    AbstractItemPtr createOrganizationCamerasItem() const;
     AbstractItemPtr createAllDevicesItem() const;
 
     // Resource Tree resource based items.

@@ -16,6 +16,17 @@ namespace entity_resource_tree {
 
 using namespace nx::vms::client::core::entity_item_model;
 
+namespace {
+
+/** Null also when there are no cross-Site modules, e.g. in the unit tests. */
+CloudCrossSystemContext* cloudSystemContext(const QString& systemId)
+{
+    const auto manager = appContext()->cloudCrossSystemManager();
+    return manager ? manager->systemContext(systemId) : nullptr;
+}
+
+} // namespace
+
 GenericItem::DataProvider resourceNameProvider(const QnResourcePtr& resource)
 {
     return [resource] { return resource->getName(); };
@@ -166,21 +177,20 @@ InvalidatorPtr cloudLayoutGroupIdInvalidator(const QnLayoutResourcePtr& layout)
 
 GenericItem::DataProvider cloudSystemNameProvider(const QString& systemId)
 {
-    return
-        [systemId]
-        {
-            auto context = appContext()->cloudCrossSystemManager()->systemContext(systemId);
+    return [systemId]
+    {
+        auto context = cloudSystemContext(systemId);
 
-            if (context)
-                return context->systemDescription()->name();
+        if (context)
+            return context->systemDescription()->name();
 
-            return QString{};
-        };
+        return QString{};
+    };
 }
 
 InvalidatorPtr cloudSystemNameInvalidator(const QString& systemId)
 {
-    const auto context = appContext()->cloudCrossSystemManager()->systemContext(systemId);
+    const auto context = cloudSystemContext(systemId);
     auto result = std::make_shared<Invalidator>();
 
     if (!context)

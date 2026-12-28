@@ -10,11 +10,14 @@
 #include <nx/utils/impl_ptr.h>
 #include <nx/utils/uuid.h>
 
+Q_MOC_INCLUDE("nx/vms/client/mobile/session/organization_structure_watcher.h")
+
 namespace nx::vms::client::core { class AbstractCloudStatusWatcher; }
 
 namespace nx::vms::client::mobile {
 
 class OrganizationSession;
+class OrganizationStructureWatcher;
 
 /**
  * Organization mode of the client: the User is logged in to an Organization and works with the
@@ -32,6 +35,9 @@ class OrganizationSessionManager: public QObject
     Q_PROPERTY(bool active READ isActive NOTIFY organizationChanged)
     Q_PROPERTY(nx::Uuid organizationId READ organizationId NOTIFY organizationChanged)
     Q_PROPERTY(QString organizationName READ organizationName NOTIFY organizationChanged)
+    Q_PROPERTY(nx::vms::client::mobile::OrganizationStructureWatcher* structureWatcher READ
+            structureWatcher NOTIFY organizationChanged)
+    Q_PROPERTY(bool loaded READ isLoaded NOTIFY loadedChanged)
 
 public:
     /** Why the session has ended. */
@@ -64,6 +70,16 @@ public:
     QString organizationName() const;
 
     /**
+     * Watcher of the Folders and Sites of the Organization of the session, null if there is no
+     * session. Becomes null when the session ends, while the watcher lives on with the ended
+     * session, until the next log in or the destruction of the manager.
+     */
+    OrganizationStructureWatcher* structureWatcher() const;
+
+    /** Whether the session is loaded, see `OrganizationSession::isLoaded()`. */
+    bool isLoaded() const;
+
+    /**
      * Starts a session, which is active at once; the resources appear when the data is loaded.
      * The current session, if any, is ended first.
      * @param organizationName Name to show, the Organization data does not contain it.
@@ -80,6 +96,9 @@ signals:
 
     /** The session is ended, emitted after `organizationChanged()`. */
     void sessionEnded(nx::vms::client::mobile::OrganizationSessionManager::EndReason reason);
+
+    /** The session is loaded, or the loaded session is ended. */
+    void loadedChanged();
 
 protected:
     // For the tests, which have no Cloud.

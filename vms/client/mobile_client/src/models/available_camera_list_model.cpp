@@ -2,9 +2,12 @@
 
 #include "available_camera_list_model.h"
 
+#include <QtCore/QPointer>
+
 #include <core/resource/camera_resource.h>
 #include <core/resource/layout_resource.h>
 #include <core/resource_management/resource_pool.h>
+#include <nx/utils/scoped_connections.h>
 #include <nx/vms/client/core/application_context.h>
 #include <nx/vms/client/core/client_core_globals.h>
 #include <nx/vms/client/core/qml/qml_ownership.h>
@@ -38,13 +41,16 @@ class QnAvailableCameraListModelPrivate: public QObject
 public:
     QList<ResourceEntry> resources;
     QnLayoutResourcePtr layout;
+    QPointer<nx::vms::client::mobile::SystemContext> systemContext;
 
 public:
     QnAvailableCameraListModelPrivate(QnAvailableCameraListModel* parent);
 
     void setLayout(const QnLayoutResourcePtr& newLayout);
+    void setSystemContext(nx::vms::client::mobile::SystemContext* newSystemContext);
 
 private:
+    nx::vms::client::mobile::SystemContext* camerasSystemContext() const;
     void resetResources();
 
     void addCamera(const QnResourcePtr& resource, const nx::Uuid& sourceId, bool silent = false);
@@ -61,6 +67,13 @@ private:
 
 public:
     QnCounterHash<nx::vms::client::mobile::SystemContext*> systemContexts;
+
+private:
+    /** The Site the model is filled for, null once it is destroyed. */
+    QPointer<nx::vms::client::mobile::SystemContext> filledSystemContext;
+
+    /** To the watcher or the pool, which gives the cameras without a layout. */
+    nx::utils::ScopedConnections camerasSourceConnections;
 };
 
 QnAvailableCameraListModel::QnAvailableCameraListModel(QObject* parent) :
@@ -148,6 +161,19 @@ void QnAvailableCameraListModel::setLayout(const QnLayoutResourcePtr& layout)
     d->setLayout(layout);
 }
 
+nx::vms::client::mobile::SystemContext* QnAvailableCameraListModel::systemContext() const
+{
+    Q_D(const QnAvailableCameraListModel);
+    return d->systemContext;
+}
+
+void QnAvailableCameraListModel::setSystemContext(
+    nx::vms::client::mobile::SystemContext* systemContext)
+{
+    Q_D(QnAvailableCameraListModel);
+    d->setSystemContext(systemContext);
+}
+
 QList<nx::vms::client::mobile::SystemContext*> QnAvailableCameraListModel::systemContexts() const
 {
     Q_D(const QnAvailableCameraListModel);
@@ -184,13 +210,35 @@ void QnAvailableCameraListModelPrivate::setLayout(const QnLayoutResourcePtr& new
     resetResources();
 }
 
+void QnAvailableCameraListModelPrivate::setSystemContext(
+    nx::vms::client::mobile::SystemContext* newSystemContext)
+{
+    systemContext = newSystemContext;
+
+    // The cameras of a layout do not depend on the Site.
+    if (!layout && camerasSystemContext() != filledSystemContext)
+        resetResources();
+}
+
+nx::vms::client::mobile::SystemContext* QnAvailableCameraListModelPrivate::camerasSystemContext()
+    const
+{
+    return systemContext
+        ? systemContext.data()
+        : nx::vms::client::mobile::appContext()->currentSystemContext();
+}
+
 void QnAvailableCameraListModelPrivate::resetResources()
 {
-    const auto systemContext = nx::vms::client::mobile::appContext()->currentSystemContext();
-    if (!NX_ASSERT(systemContext))
+    const auto camerasContext = camerasSystemContext();
+    if (!NX_ASSERT(camerasContext))
         return;
 
-    const auto camerasWatcher = systemContext->availableCamerasWatcher();
+    filledSystemContext = camerasContext;
+
+    // A context without the watcher, like a cross-system one, has only available cameras in pool.
+    const auto camerasWatcher = camerasContext->availableCamerasWatcher();
+    const auto resourcePool = camerasContext->resourcePool();
 
     Q_Q(QnAvailableCameraListModel);
 
@@ -219,17 +267,18 @@ void QnAvailableCameraListModelPrivate::resetResources()
     }
     else
     {
-        const auto cameras = camerasWatcher->availableCameras();
+        const auto cameras =
+            camerasWatcher ? camerasWatcher->availableCameras() : resourcePool->getAllCameras();
         for (const auto& camera: cameras)
             addCamera(camera, nx::Uuid(), true);
     }
 
     q->endResetModel();
 
+    camerasSourceConnections.reset();
+
     if (layout)
     {
-        disconnect(camerasWatcher, nullptr, this, nullptr);
-
         connect(layout.get(), &QnLayoutResource::itemAdded,
             this, &QnAvailableCameraListModelPrivate::at_layout_itemAdded);
         connect(layout.get(), &QnLayoutResource::itemRemoved,
@@ -243,12 +292,30 @@ void QnAvailableCameraListModelPrivate::resetResources()
                 at_layout_itemAdded(layout, item);
             });
     }
+    else if (camerasWatcher)
+    {
+        camerasSourceConnections
+            << connect(camerasWatcher,
+                   &QnAvailableCamerasWatcher::cameraAdded,
+                   this,
+                   &QnAvailableCameraListModelPrivate::at_watcher_cameraAdded)
+            << connect(camerasWatcher,
+                   &QnAvailableCamerasWatcher::cameraRemoved,
+                   this,
+                   &QnAvailableCameraListModelPrivate::at_watcher_cameraRemoved);
+    }
     else
     {
-        connect(camerasWatcher, &QnAvailableCamerasWatcher::cameraAdded,
-                this, &QnAvailableCameraListModelPrivate::at_watcher_cameraAdded);
-        connect(camerasWatcher, &QnAvailableCamerasWatcher::cameraRemoved,
-                this, &QnAvailableCameraListModelPrivate::at_watcher_cameraRemoved);
+        // A camera removed from the pool gets Qn::removed, on which the handler made in
+        // addCamera() drops it.
+        camerasSourceConnections << connect(resourcePool,
+            &QnResourcePool::resourcesAdded,
+            this,
+            [this](const QnResourceList& addedResources)
+            {
+                for (const auto& camera: addedResources.filtered<QnVirtualCameraResource>())
+                    addCamera(camera, nx::Uuid());
+            });
     }
 }
 
@@ -299,8 +366,9 @@ void QnAvailableCameraListModelPrivate::addCamera(
             q->refreshResource(changedResource, ResourceStatusRole);
         });
 
-    // Cameras of a lost cross-system context are removed from its pool right before the context
-    // is destroyed, while layout items still reference them.
+    // Drops a camera removed from the pool: the only removal of the cameras taken from the pool,
+    // without the watcher. Also the cameras of a lost cross-system context are removed from its
+    // pool right before the context is destroyed, while layout items still reference them.
     connect(resource.get(),
         &QnResource::flagsChanged,
         this,

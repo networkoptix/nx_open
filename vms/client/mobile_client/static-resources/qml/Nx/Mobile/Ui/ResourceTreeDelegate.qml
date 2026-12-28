@@ -21,12 +21,16 @@ TreeViewDelegate
 
     property var highlightRegExp
 
+    // The resource shown by the screen, see `ResourceTreeItem.currentResource`.
+    property QtObject currentResource: null
+
     readonly property Resource resource: (model && model.resource) || null
 
     readonly property bool isCamera: resourceHelper.isCamera
     readonly property bool isLayout: resourceHelper.isLayout
     readonly property bool isAllDevices: model.nodeType === ResourceTree.NodeType.allDevices
     readonly property bool isFolder: model.nodeType === ResourceTree.NodeType.customResourceGroup
+        || model.nodeType === ResourceTree.NodeType.organizationFolder
     readonly property bool isMultisensorGroup: model.nodeType === ResourceTree.NodeType.recorder
 
     readonly property string iconSource:
@@ -44,10 +48,10 @@ TreeViewDelegate
             return false;
 
         if (resourceHelper.isLayout || resourceHelper.isCamera)
-            return windowContext.deprecatedUiController.resource === resource
+            return delegateItem.currentResource === resource
 
         if (model.nodeType === ResourceTree.NodeType.allDevices)
-            return windowContext.deprecatedUiController.resource === null
+            return delegateItem.currentResource === null
 
         return false
     }

@@ -337,8 +337,11 @@ ResourceIconCache::ResourceIconCache(QObject* parent):
     m_cache.insert(Camera | Incompatible, IconWithDescription(kCameraWarningIcon));
     m_cache.insert(VirtualCamera, IconWithDescription(kVirtualCamerasIcon));
     m_cache.insert(VirtualCamera | Offline, IconWithDescription(kVirtualCamerasOfflineIcon));
+    m_cache.insert(VirtualCamera | Unauthorized, IconWithDescription(kCameraUnauthorizedIcon));
     m_cache.insert(VirtualCamera | NotificationMode, IconWithDescription(kVirtualCamerasNotificationIcon));
     m_cache.insert(CrossSystemStatus | Unauthorized, IconWithDescription(kAlertYellowIcon));
+    // Camera of a Site which is being connected. The desktop client shows a loading indicator.
+    m_cache.insert(CrossSystemStatus | Control, IconWithDescription(kCameraOfflineIcon));
     m_cache.insert(IOModule, IconWithDescription(kIOIcon));
     m_cache.insert(IOModule | NotificationMode, IconWithDescription(kIONotificationIcon));
     m_cache.insert(IOModule | Offline, IconWithDescription(kIOOfflineIcon));

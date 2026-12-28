@@ -6,8 +6,7 @@
 #include <gtest/gtest.h>
 
 #include <nx/vms/client/mobile/session/organization_access_watcher.h>
-
-#include "test_organization_access.h"
+#include <nx/vms/client/mobile/test_support/test_organization_cloud.h>
 
 namespace nx::vms::client::mobile::test {
 

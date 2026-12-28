@@ -171,13 +171,6 @@ ListView
                 Layout.fillWidth: true
                 Layout.preferredHeight: 116
 
-                component MaskItem: Rectangle
-                {
-                    radius: 8
-                    color: "white"
-                    antialiasing: false
-                }
-
                 MaskItem
                 {
                     width: parent.width

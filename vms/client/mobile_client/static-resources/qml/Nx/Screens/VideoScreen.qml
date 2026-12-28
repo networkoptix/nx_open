@@ -39,7 +39,12 @@ Page
     property alias controller: controller
     property alias menu: menu
 
-    readonly property QnCameraListModel defaultCamerasModel: QnCameraListModel {}
+    // The cameras of the Site of the shown camera, which in the Organization mode is not the
+    // current one.
+    readonly property QnCameraListModel defaultCamerasModel: QnCameraListModel
+    {
+        systemContext: controller.systemContext
+    }
     property QnCameraListModel camerasModel: defaultCamerasModel
 
     property real targetTimestamp: -1

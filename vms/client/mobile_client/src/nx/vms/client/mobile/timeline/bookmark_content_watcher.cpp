@@ -8,6 +8,7 @@
 
 #include <camera/camera_bookmarks_manager.h>
 #include <core/resource/resource.h>
+#include <nx/utils/scoped_connections.h>
 #include <nx/vms/client/core/event_search/utils/bookmark_search_utils.h>
 #include <nx/vms/client/core/media/chunk_provider.h>
 #include <nx/vms/client/core/system_context.h>
@@ -22,15 +23,30 @@ struct BookmarkContentWatcher::Private
     const QString textFilter;
     const std::unique_ptr<QTimer> updateTimer{new QTimer{}};
     rest::Handle requestHandle{};
+    nx::utils::ScopedConnection remoteIdChangedConnection;
 
     void updateState()
     {
         q->setHasContent(std::nullopt);
         updateTimer->stop();
         requestHandle = {};
+        remoteIdChangedConnection.reset();
 
         if (!NX_ASSERT(resourceHolder) || !resourceHolder->resource())
             return;
+
+        if (const auto systemContext =
+                core::SystemContext::fromResource(resourceHolder->resource()))
+        {
+            remoteIdChangedConnection.reset(QObject::connect(systemContext,
+                &core::SystemContext::remoteIdChanged,
+                q,
+                [this](const nx::Uuid& id)
+                {
+                    if (!id.isNull()) //< The Site is connected.
+                        requestUpdate();
+                }));
+        }
 
         requestUpdate();
         updateTimer->start();
@@ -42,7 +58,7 @@ struct BookmarkContentWatcher::Private
             return;
 
         const auto systemContext = core::SystemContext::fromResource(resourceHolder->resource());
-        if (!systemContext || !NX_ASSERT(systemContext->connection()))
+        if (!systemContext || !systemContext->connection()) //< Requested once it is connected.
             return;
 
         QnCameraBookmarkSearchFilter filter;

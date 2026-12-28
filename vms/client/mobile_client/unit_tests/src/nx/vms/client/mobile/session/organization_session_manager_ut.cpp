@@ -18,7 +18,6 @@
 #include <QtCore/QPointer>
 
 #include <core/resource_management/resource_pool.h>
-#include <nx/network/http/auth_tools.h>
 #include <nx/network/http/http_types.h>
 #include <nx/network/socket_global.h>
 #include <nx/vms/client/core/cross_system/edge_db_data_loader.h>
@@ -28,9 +27,9 @@
 #include <nx/vms/client/mobile/session/organization_access_watcher.h>
 #include <nx/vms/client/mobile/session/organization_session.h>
 #include <nx/vms/client/mobile/session/organization_session_manager.h>
+#include <nx/vms/client/mobile/session/organization_structure_watcher.h>
 #include <nx/vms/client/mobile/test_support/test_context.h>
-
-#include "test_organization_access.h"
+#include <nx/vms/client/mobile/test_support/test_organization_cloud.h>
 
 namespace nx::vms::client::mobile::test {
 
@@ -46,6 +45,7 @@ const QString kSiteId = "1f6e2b9c-7d4a-4c3e-8b5a-9e0d1c2b3a4f";
 const QString kOtherSiteId = "2a7f3c0d-8e5b-4d4f-9c6b-0f1e2d3c4b5a";
 
 constexpr auto kAccessCheckPeriod = 10ms;
+constexpr auto kStructureUpdatePeriod = 10ms;
 
 /** The edgeDb data and its requests. Outlives the connections, which the sessions destroy. */
 struct FakeEdgeDb
@@ -156,33 +156,13 @@ private:
     rest::Handle m_lastHandle = 0;
 };
 
-/** The Cloud status, which is changed by a test. The User is logged in initially. */
-class TestCloudStatusWatcher: public core::AbstractCloudStatusWatcher
-{
-public:
-    virtual Status status() const override { return m_status; }
-    virtual QnCloudSystemList cloudSystems() const override { return {}; }
-    virtual nx::network::http::Credentials credentials() const override { return {}; }
-
-    void setStatus(Status value)
-    {
-        if (m_status == value)
-            return;
-
-        m_status = value;
-        emit statusChanged(value);
-    }
-
-private:
-    Status m_status = Online;
-};
-
 /** What the sessions work with instead of the Cloud. Outlives the sessions. */
 struct TestEnvironment
 {
     FakeEdgeDb edgeDb;
     TestCloudStatusWatcher cloudStatus;
     TestAccessRequests accessRequests;
+    TestStructureRequests structureRequests;
 
     /** Context of the Sites, which share it for simplicity. */
     core::SystemContext* siteContext = nullptr;
@@ -198,6 +178,9 @@ struct TestEnvironment
 
     /** The watcher of the current or the last session, null when it is destroyed. */
     QPointer<OrganizationAccessWatcher> accessWatcher;
+
+    /** The watcher of the current or the last session, null when it is destroyed. */
+    QPointer<OrganizationStructureWatcher> structureWatcher;
 };
 
 /** The session without the Cloud. */
@@ -239,6 +222,16 @@ protected:
         auto result = std::make_unique<TestOrganizationAccessWatcher>(
             organizationId(), &m_environment->accessRequests, kAccessCheckPeriod);
         m_environment->accessWatcher = result.get();
+        return result;
+    }
+
+    virtual std::unique_ptr<OrganizationStructureWatcher> createStructureWatcher() override
+    {
+        auto result = std::make_unique<TestOrganizationStructureWatcher>(organizationId(),
+            &m_environment->cloudStatus,
+            &m_environment->structureRequests,
+            kStructureUpdatePeriod);
+        m_environment->structureWatcher = result.get();
         return result;
     }
 
@@ -349,6 +342,29 @@ protected:
     bool waitForLoadings(int count) const
     {
         return waitFor([this, count]() { return edgeDb.loadingCount >= count; });
+    }
+
+    /** Answers the structure request which the log in makes. */
+    void givenStructureAnswered()
+    {
+        ASSERT_TRUE(waitFor([this]() { return environment.structureRequests.count > 0; }));
+        environment.structureRequests.reply(std::nullopt);
+    }
+
+    /** The session of the log in gets loaded. */
+    void givenLoaded()
+    {
+        givenStructureAnswered();
+        ASSERT_TRUE(waitFor([this]() { return manager.isLoaded(); }));
+        events.clear();
+    }
+
+    /** Counts the changes of the loaded state, and records them among the events. */
+    void watchLoaded()
+    {
+        QObject::connect(&manager,
+            &OrganizationSessionManager::loadedChanged,
+            [this]() { events.push_back(manager.isLoaded() ? "loaded" : "not loaded"); });
     }
 
 protected:
@@ -664,6 +680,134 @@ TEST_F(OrganizationSessionManagerTest, accessIsCheckedWhileSessionIsActive)
 
     EXPECT_TRUE(manager.isActive());
     EXPECT_TRUE(events.empty());
+}
+
+TEST_F(OrganizationSessionManagerTest, structureWatcherOfSessionIsProvided)
+{
+    EXPECT_FALSE(manager.structureWatcher());
+
+    givenLoggedIn();
+
+    ASSERT_TRUE(manager.structureWatcher());
+    EXPECT_EQ(manager.structureWatcher()->organizationId(), kOrganizationId);
+    EXPECT_TRUE(waitFor([this]() { return environment.structureRequests.count > 0; }));
+    EXPECT_EQ(environment.structureRequests.organizationIds.back(), kOrganizationId);
+}
+
+TEST_F(OrganizationSessionManagerTest, structureWatcherIsReleasedWhenSessionEnds)
+{
+    givenLoggedIn();
+    QPointer<OrganizationStructureWatcher> structureWatcher = manager.structureWatcher();
+    QObject::connect(&manager,
+        &OrganizationSessionManager::organizationChanged,
+        [this]() { events.push_back(manager.structureWatcher() ? "watcher" : "no watcher"); });
+
+    manager.logOut();
+
+    // Its users release it at once. It is kept while the resources are removed, as they may be
+    // still in use, and destroyed when the next session starts.
+    EXPECT_EQ(events, QStringList({"organization ", "no watcher", "ended LoggedOut"}));
+    ASSERT_TRUE(waitForCleanup());
+    EXPECT_TRUE(structureWatcher);
+
+    manager.logIn(kOtherOrganizationId, "Other organization");
+    EXPECT_FALSE(structureWatcher);
+}
+
+TEST_F(OrganizationSessionManagerTest, structureIsNotWatchedAfterLogOut)
+{
+    givenLoggedIn();
+    givenLoaded();
+    ASSERT_TRUE(waitFor([this]() { return environment.structureRequests.count > 1; }));
+
+    manager.logOut();
+    environment.structureRequests.reply(std::nullopt);
+    const int count = environment.structureRequests.count;
+    processEvents(/*duration*/ 5 * kStructureUpdatePeriod);
+
+    EXPECT_EQ(environment.structureRequests.count, count);
+}
+
+TEST_F(OrganizationSessionManagerTest, structureWatcherFollowsAnotherOrganization)
+{
+    givenLoggedIn();
+
+    manager.logIn(kOtherOrganizationId, "Other organization");
+
+    ASSERT_TRUE(manager.structureWatcher());
+    EXPECT_EQ(manager.structureWatcher()->organizationId(), kOtherOrganizationId);
+}
+
+TEST_F(OrganizationSessionManagerTest, sessionIsLoadedWithStructureAndData)
+{
+    const auto deviceId = givenDevice();
+    edgeDb.deferReplies = true;
+    watchLoaded();
+    givenLoggedIn();
+
+    // Checked when the loading is reported: a bit later the resources are there anyway.
+    QObject context;
+    std::optional<bool> hasResourceWhenLoaded;
+    QObject::connect(&manager,
+        &OrganizationSessionManager::loadedChanged,
+        &context,
+        [&]() { hasResourceWhenLoaded = hasResource(deviceId); });
+
+    givenStructureAnswered();
+    processEvents();
+    EXPECT_FALSE(manager.isLoaded());
+
+    edgeDb.replyAll();
+
+    // The resources are created by the time the session is loaded.
+    ASSERT_TRUE(waitFor([this]() { return manager.isLoaded(); }));
+    EXPECT_EQ(hasResourceWhenLoaded, true);
+    EXPECT_EQ(events, QStringList{"loaded"});
+}
+
+TEST_F(OrganizationSessionManagerTest, sessionIsNotLoadedUntilStructureIsAnswered)
+{
+    watchLoaded();
+    givenLoggedIn();
+
+    processEvents(/*duration*/ 5 * kStructureUpdatePeriod);
+
+    EXPECT_FALSE(manager.isLoaded());
+    EXPECT_TRUE(events.empty());
+}
+
+TEST_F(OrganizationSessionManagerTest, sessionIsLoadedWhenCloudIsOffline)
+{
+    environment.cloudStatus.setStatus(Status::Offline);
+    edgeDb.isAvailable = false;
+    givenLoggedIn();
+
+    // Nothing is received, and nothing is to be shown until the Cloud is online.
+    givenStructureAnswered();
+
+    EXPECT_TRUE(waitFor([this]() { return manager.isLoaded(); }));
+}
+
+TEST_F(OrganizationSessionManagerTest, endedSessionIsNotLoaded)
+{
+    watchLoaded();
+    givenLoggedIn();
+    givenLoaded();
+
+    manager.logOut();
+
+    EXPECT_FALSE(manager.isLoaded());
+    EXPECT_EQ(events, QStringList({"organization ", "not loaded", "ended LoggedOut"}));
+}
+
+TEST_F(OrganizationSessionManagerTest, newSessionIsNotLoaded)
+{
+    givenLoggedIn();
+    givenLoaded();
+
+    manager.logIn(kOtherOrganizationId, "Other organization");
+
+    EXPECT_FALSE(manager.isLoaded());
 }
 
 TEST_F(OrganizationSessionManagerTest, deniedAccessEndsSession)

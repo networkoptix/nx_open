@@ -29,13 +29,17 @@
 #include <nx/vms/client/mobile/event_search/models/parameters_visualization_model.h>
 #include <nx/vms/client/mobile/event_search/utils/common_object_search_setup.h>
 #include <nx/vms/client/mobile/maintenance/remote_log_manager.h>
+#include <nx/vms/client/mobile/models/base_resource_tree_model.h>
 #include <nx/vms/client/mobile/models/organization_tree_model.h>
+#include <nx/vms/client/mobile/models/resource_tree_model.h>
 #include <nx/vms/client/mobile/models/resource_tree_search_model.h>
+#include <nx/vms/client/mobile/models/tree_view_model_adapter.h>
 #include <nx/vms/client/mobile/push_notification/details/push_systems_selection_model.h>
 #include <nx/vms/client/mobile/push_notification/push_notification_manager.h>
 #include <nx/vms/client/mobile/push_notification/push_notification_model.h>
 #include <nx/vms/client/mobile/push_notification/push_notification_provider.h>
 #include <nx/vms/client/mobile/session/organization_session_manager.h>
+#include <nx/vms/client/mobile/session/organization_structure_watcher.h>
 #include <nx/vms/client/mobile/session/session_manager.h>
 #include <nx/vms/client/mobile/session/ui_messages.h>
 #include <nx/vms/client/mobile/timeline/object_data_adapter.h>
@@ -97,12 +101,14 @@ void registerQmlTypes()
     qmlRegisterUncreatableMetaObject(nx::vms::api::ptz::staticMetaObject, "nx.vms.api", 1, 0,
         "PtzAPI", "PtzAPI is a namespace");
 
+    BaseResourceTreeModel::registerQmlType();
     qmlRegisterType<nx::vms::client::mobile::ResourceTreeModel>(
         "nx.vms.client.mobile", 1, 0, "ResourceTreeModel");
     OrganizationTreeModel::registerQmlType();
 
     qmlRegisterType<nx::vms::client::mobile::ResourceTreeSearchModel>(
         "nx.vms.client.mobile", 1, 0, "ResourceTreeSearchModel");
+    TreeViewModelAdapter::registerQmlType();
 
     core::CloudUrlHelper::registerSingletonType(
         utils::SystemUri::ReferralSource::MobileClient,
@@ -116,6 +122,7 @@ void registerQmlTypes()
     NavigationBarUtils::registerQmlType();
     SessionManager::registerQmlType();
     OrganizationSessionManager::registerQmlType();
+    OrganizationStructureWatcher::registerQmlType();
     UiMessages::registerQmlType();
     RemoteLogManager::registerQmlType();
     CommonObjectSearchSetup::registerQmlType();

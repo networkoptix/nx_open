@@ -462,7 +462,7 @@ AdaptiveScreen
                 {
                     model: 8
 
-                    Rectangle
+                    MaskItem
                     {
                         Layout.fillWidth: true
                         // Keep in sync with EventSearchItem height: padding + 16:9 preview,
@@ -481,10 +481,6 @@ AdaptiveScreen
 
                             return previewWidth * 9 / 16 + padding * 2
                         }
-
-                        radius: 8
-                        color: "white"
-                        antialiasing: false
                     }
                 }
             }

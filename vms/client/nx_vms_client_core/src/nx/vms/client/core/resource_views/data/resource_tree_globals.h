@@ -41,7 +41,7 @@ NX_REFLECTION_ENUM_CLASS(NodeType,
     analyticsEngines, //< Root node for analytics engines.
     otherSystems, //< Root node for remote systems.
     localResources, //< Root node for local resources.
-    allDevices, //< 'All Devices' placeholder, displayed among layouts in the mobile client resource tree.
+    allDevices, //< 'All Devices' placeholder among layouts in the mobile client resource tree.
 
     // Repeating nodes.
 
@@ -57,6 +57,7 @@ NX_REFLECTION_ENUM_CLASS(NodeType,
     videoWallItem, //< Videowall item (screen). Has a guid and can have resource.
     videoWallMatrix, //< Videowall saved matrix. Has a guid.
 
+    organizationFolder, //< Organization Folder, contains Sites and other Folders.
     cloudSystem, //< Available cloud system.
     cloudSystemStatus, //< Cross-System Resources status preloader for the Cloud System.
     localSystem, //< Local system but the current.

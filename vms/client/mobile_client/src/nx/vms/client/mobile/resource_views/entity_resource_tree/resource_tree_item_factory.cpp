@@ -19,33 +19,61 @@ using namespace nx::vms::client::core::entity_resource_tree;
 using NodeType = nx::vms::client::core::ResourceTree::NodeType;
 using nx::vms::client::core::ResourceIconCache;
 
+namespace {
+
+/** The group of the Cameras of a Site, the name of which depends on the Resource Tree. */
+AbstractItemPtr camerasItem(const QString& name)
+{
+    return GenericItemBuilder()
+        .withRole(Qt::DisplayRole, name)
+        .withRole(core::NodeTypeRole, QVariant::fromValue(NodeType::camerasAndDevices))
+        .withRole(core::ResourceIconKeyRole, static_cast<int>(ResourceIconCache::Cameras))
+        .withFlags({Qt::ItemIsEnabled | Qt::ItemIsSelectable});
+}
+
+} // namespace
+
 ResourceTreeItemFactory::ResourceTreeItemFactory(core::SystemContext* systemContext):
     base_type(),
     SystemContextAware(systemContext)
 {
 }
 
-AbstractItemPtr ResourceTreeItemFactory::createCloudSystemItem(const QString& systemId) const
+AbstractItemPtr ResourceTreeItemFactory::createOrganizationSiteItem(const QString& siteId,
+    const DataProvider& folderIdProvider,
+    const InvalidatorPtr& folderIdInvalidator) const
 {
-    const auto nameProvider = cloudSystemNameProvider(systemId);
-    const auto nameInvalidator = cloudSystemNameInvalidator(systemId);
-    const auto iconProvider = cloudSystemIconProvider(systemId);
-    const auto iconInvalidator = cloudSystemIconInvalidator(systemId);
-    // TODO: #amalov Add additional roles if needed, see the desktop analog for the reference.
+    // The state of the Site is not shown.
+    return GenericItemBuilder()
+        .withRole(
+            Qt::DisplayRole, cloudSystemNameProvider(siteId), cloudSystemNameInvalidator(siteId))
+        .withRole(core::ResourceIconKeyRole, static_cast<int>(ResourceIconCache::OtherSystem))
+        .withRole(core::NodeTypeRole, QVariant::fromValue(NodeType::cloudSystem))
+        .withRole(core::SiteIdRole, siteId)
+        .withRole(core::OrganizationFolderIdRole, folderIdProvider, folderIdInvalidator)
+        .withFlags({Qt::ItemIsEnabled | Qt::ItemIsSelectable});
+}
 
+AbstractItemPtr ResourceTreeItemFactory::createOrganizationFolderItem(const QString& folderId,
+    const DataProvider& nameProvider,
+    const InvalidatorPtr& nameInvalidator) const
+{
     return GenericItemBuilder()
         .withRole(Qt::DisplayRole, nameProvider, nameInvalidator)
-        .withRole(core::ResourceIconKeyRole, iconProvider, iconInvalidator)
-        .withRole(core::NodeTypeRole, QVariant::fromValue(NodeType::cloudSystem));
+        .withRole(core::NodeTypeRole, QVariant::fromValue(NodeType::organizationFolder))
+        .withRole(core::OrganizationFolderIdRole, folderId)
+        .withFlags({Qt::ItemIsEnabled | Qt::ItemIsSelectable});
 }
 
 AbstractItemPtr ResourceTreeItemFactory::createCamerasItem() const
 {
-    return GenericItemBuilder()
-        .withRole(Qt::DisplayRole, tr("Cameras & Devices"))
-        .withRole(core::NodeTypeRole, QVariant::fromValue(NodeType::camerasAndDevices))
-        .withRole(core::ResourceIconKeyRole, static_cast<int>(ResourceIconCache::Cameras))
-        .withFlags({Qt::ItemIsEnabled | Qt::ItemIsSelectable});
+    return camerasItem(tr("Cameras & Devices"));
+}
+
+AbstractItemPtr ResourceTreeItemFactory::createOrganizationCamerasItem() const
+{
+    // TODO: #esobolev Revise the name when MOBILE-3531 settles it.
+    return camerasItem(tr("Cameras"));
 }
 
 AbstractItemPtr ResourceTreeItemFactory::createAllDevicesItem() const

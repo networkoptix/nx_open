@@ -20,9 +20,27 @@ Item
 {
     id: control
 
+    property BaseResourceTreeModel treeModel
+    property bool searchVisible: true
+
+    // The resource shown by the screen, it is highlighted in the tree.
+    property QtObject currentResource: null
+
+    // The tree is not loaded yet, a placeholder is shown instead of it.
+    property bool loading: false
+
+    // Placeholder of the loaded tree which is empty without a search; none if the text is empty.
+    property string emptyTreeImageSource: ""
+    property string emptyTreeText: ""
+    property string emptyTreeDescription: ""
+
+    // Depth to which the tree is expanded when it is shown first. The path to the current
+    // resource is expanded anyway.
+    property int defaultExpandDepth: 1
+
     property bool pendingDefaultExpand: true
     property bool isFiltering: false
-    readonly property bool isNothingFound: treeView.rows === 0
+    readonly property bool isTreeEmpty: treeView.rows === 0
 
     signal layoutSelected(var layoutResource)
     signal cameraSelected(var cameraResource)
@@ -34,6 +52,31 @@ Item
         if (control.visible)
             treeView.forceActiveFocus()
     }
+
+    // The view shows the tree model through the search and the view adapter models.
+
+    function toTreeModelIndex(viewIndex)
+    {
+        return searchModel.mapToSource(viewModel.mapToSource(viewIndex))
+    }
+
+    function toViewIndex(treeModelIndex)
+    {
+        return viewModel.mapFromSource(searchModel.mapFromSource(treeModelIndex))
+    }
+
+    function expandDefaultIfPending()
+    {
+        if (!control.pendingDefaultExpand || !control.treeModel)
+            return
+
+        treeView.expandDefault()
+        control.pendingDefaultExpand = false
+    }
+
+    // The model is created by the user of the item, so it may get its contents before the
+    // connection to it is made.
+    Component.onCompleted: control.expandDefaultIfPending()
 
     ColumnLayout
     {
@@ -49,6 +92,8 @@ Item
 
             Layout.fillWidth: true
             Layout.preferredHeight: 36
+
+            visible: control.searchVisible
 
             readonly property string text: searchEdit.displayText.trim()
 
@@ -82,20 +127,68 @@ Item
 
         Item
         {
-            id: nothingFoundPlaceholder
+            id: emptyTreePlaceholder
 
             Layout.fillWidth: true
             Layout.fillHeight: true
 
-            visible: isNothingFound
+            visible: isTreeEmpty && !control.loading
+                && (control.isFiltering || !!control.emptyTreeText)
 
             Placeholder
             {
+                id: emptyTreePlaceholderContent
+
                 anchors.verticalCenter: parent.verticalCenter
                 anchors.horizontalCenter: parent.horizontalCenter
-                Layout.alignment: Qt.AlignHCenter
-                imageSource: "image://skin/64x64/Outline/notfound.svg?primary=light10"
-                text: qsTr("Nothing Found")
+
+                // An empty tree without a search is not a result of a search.
+                imageSource: control.isFiltering
+                    ? "image://skin/64x64/Outline/notfound.svg?primary=light10"
+                    : control.emptyTreeImageSource
+                text: control.isFiltering ? qsTr("Nothing Found") : control.emptyTreeText
+                description: control.isFiltering ? "" : control.emptyTreeDescription
+            }
+        }
+
+        // The Skeleton animates even while hidden, so it is created only while it is shown.
+        Loader
+        {
+            id: loadingPlaceholder
+
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+
+            active: control.loading
+            visible: control.loading
+
+            sourceComponent: Skeleton
+            {
+                id: skeleton
+
+                Column
+                {
+                    id: loadingRows
+
+                    readonly property int kRowHeight: 40
+
+                    width: parent.width
+                    topPadding: scrollView.topPadding
+                    spacing: treeView.rowSpacing
+
+                    Repeater
+                    {
+                        // Fill the whole area, whatever its height is.
+                        model: Math.ceil(skeleton.height
+                            / (loadingRows.kRowHeight + loadingRows.spacing))
+
+                        delegate: MaskItem
+                        {
+                            width: loadingRows.width
+                            height: loadingRows.kRowHeight
+                        }
+                    }
+                }
             }
         }
 
@@ -108,7 +201,7 @@ Item
 
             topPadding: 8
 
-            visible: !isNothingFound
+            visible: !isTreeEmpty && !control.loading
 
             TreeView
             {
@@ -134,7 +227,7 @@ Item
                 width: parent.width
                 clip: true
                 rowSpacing: 4
-                model: searchModel
+                model: viewModel
 
                 columnWidthProvider: (column) =>
                     Math.max(implicitColumnWidth(column), maxDelegateWidth, width)
@@ -149,6 +242,8 @@ Item
                 delegate: ResourceTreeDelegate
                 {
                     id: delegateItem
+
+                    currentResource: control.currentResource
 
                     highlightRegExp:
                     {
@@ -169,7 +264,7 @@ Item
                                 && (delegateItem.isFolder || delegateItem.isMultisensorGroup))
                             {
                                 treeView.navigateToIndex = NxGlobals.toPersistent(
-                                    searchModel.mapToSource(treeView.index(row, 0)))
+                                    control.toTreeModelIndex(treeView.index(row, 0)))
                                 cancelSearch()
                             }
 
@@ -192,7 +287,7 @@ Item
                     for (let row = 0; row < rows; ++row)
                     {
                         storedExpandedState.push(NxGlobals.toPersistent(
-                            searchModel.mapToSource(treeView.index(row, 0))))
+                            control.toTreeModelIndex(treeView.index(row, 0))))
                     }
                 }
 
@@ -202,13 +297,12 @@ Item
                     {
                         collapseRecursively(-1) //< Collapse tree recursively.
                         storedExpandedState.forEach(index =>
-                            expandToIndex(searchModel.mapFromSource(NxGlobals.fromPersistent(index))))
+                            expandToIndex(control.toViewIndex(NxGlobals.fromPersistent(index))))
                         storedExpandedState.length = 0
                     }
                     if (navigateToIndex)
                     {
-                        const index = searchModel.mapFromSource(
-                            NxGlobals.fromPersistent(navigateToIndex))
+                        const index = control.toViewIndex(NxGlobals.fromPersistent(navigateToIndex))
 
                         expandToIndex(index)
                         const indexRow = rowAtIndex(index)
@@ -217,8 +311,8 @@ Item
 
                         forceLayout()
 
-                        const lastChildIndex = searchModel.index(
-                            searchModel.rowCount(index) - 1, 0, index)
+                        const lastChildIndex = viewModel.index(
+                            viewModel.rowCount(index) - 1, 0, index)
                         positionViewAtIndex(lastChildIndex, TreeView.Visible)
 
                         navigateToIndex = undefined
@@ -236,11 +330,12 @@ Item
                 function expandDefault()
                 {
                     collapseRecursively(-1) //< Collapse tree recursively.
-                    expandRecursively(-1, 1); //< Expand tree to depth 1.
-                    if (windowContext.deprecatedUiController.resource)
+                    if (control.defaultExpandDepth > 0)
+                        expandRecursively(-1, control.defaultExpandDepth)
+                    if (control.currentResource && control.treeModel)
                     {
-                        expandToIndex(searchModel.mapFromSource(
-                            treeModel.resourceIndex(windowContext.deprecatedUiController.resource)))
+                        expandToIndex(control.toViewIndex(
+                            control.treeModel.resourceIndex(control.currentResource)))
                     }
 
                     resetColumnWidths()
@@ -249,28 +344,30 @@ Item
         }
     }
 
-    ResourceTreeModel
+    Connections
     {
-        id: treeModel
+        target: control.treeModel
 
-        onRootEntityUpdated:
+        function onRootEntityUpdated()
         {
-            if (pendingDefaultExpand)
-            {
-                treeView.expandDefault()
-                pendingDefaultExpand = false
-            }
+            control.expandDefaultIfPending()
         }
 
-        onModelReset:
+        function onModelReset()
         {
-            pendingDefaultExpand = true
+            control.pendingDefaultExpand = true
         }
     }
 
     ResourceTreeSearchModel
     {
         id: searchModel
-        sourceModel: treeModel
+        sourceModel: control.treeModel
+    }
+
+    TreeViewModelAdapter
+    {
+        id: viewModel
+        sourceModel: searchModel
     }
 }

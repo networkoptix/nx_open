@@ -16,6 +16,9 @@ QtObject
     {
         property int currentScreen: Controller.UnknownScreen
 
+        // Null, since C++ does not take a mock object where it expects the real type.
+        property QtObject resource: null
+
         signal connectToServerScreenRequested(
             string host, string user, string password, string operationId)
         signal resourcesScreenRequested(var filterIds)
@@ -63,9 +66,14 @@ QtObject
             property bool hasActiveSession: false
             property bool hasReconnectingSession: false
             property bool hasSession: false
+            property bool hasConnectingSession: false
+            property bool hasAwaitingResourcesSession: false
+            property bool hasConnectedSession: false
             property bool isCloudSession: false
             property string systemName
 
+            signal sessionStartedSuccessfully()
+            signal sessionRestored()
             signal stopSessionByUserCalled()
 
             function stopSessionByUser()
@@ -80,6 +88,10 @@ QtObject
     {
         property bool active: false
         property string organizationName
+        property bool loaded: false
+
+        // Null, since C++ does not take a mock object where it expects the real type.
+        readonly property QtObject structureWatcher: null
 
         // Not emitted on the property changes, which a test does before emitting it.
         signal organizationChanged()
@@ -98,6 +110,11 @@ QtObject
         {
             property int androidKeyboardHeight: 0
             property int deviceStatusBarHeight: 0
+
+            function getMaxTextureSize()
+            {
+                return 4096
+            }
         }
 
         // Functions only report the call, for SignalSpy.
@@ -108,6 +125,7 @@ QtObject
             signal setScreenOrientationCalled(int orientation)
             signal releaseScreenOrientationCalled(int orientation)
             signal setGestureExclusionAreaCalled(int y, int height)
+            signal setKeepScreenOnCalled(bool keepScreenOn)
 
             function enterFullscreen()
             {
@@ -133,12 +151,18 @@ QtObject
             {
                 setGestureExclusionAreaCalled(y, height)
             }
+
+            function setKeepScreenOn(keepScreenOn)
+            {
+                setKeepScreenOnCalled(keepScreenOn)
+            }
         }
     }
 
     function reset()
     {
         deprecatedUiController.currentScreen = Controller.UnknownScreen
+        deprecatedUiController.resource = null
         mainSystemContext = defaults.mainSystemContext
         mainSystemContext.hasSearchObjectsPermission = false
         mainSystemContext.hasViewBookmarksPermission = false
@@ -146,10 +170,14 @@ QtObject
         mainSystemContext.userWatcher.userFullName = ""
         organizationSessionManager.active = false
         organizationSessionManager.organizationName = ""
+        organizationSessionManager.loaded = false
         sessionManager = defaults.sessionManager
         sessionManager.hasActiveSession = false
         sessionManager.hasReconnectingSession = false
         sessionManager.hasSession = false
+        sessionManager.hasConnectingSession = false
+        sessionManager.hasAwaitingResourcesSession = false
+        sessionManager.hasConnectedSession = false
         sessionManager.isCloudSession = false
         sessionManager.systemName = ""
         ui.measurements.androidKeyboardHeight = 0

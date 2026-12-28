@@ -69,6 +69,10 @@ struct OrganizationSessionManager::Private
             &OrganizationSession::accessLost,
             q,
             [this]() { finish(EndReason::AccessLost); });
+        QObject::connect(session.get(),
+            &OrganizationSession::loaded,
+            q,
+            &OrganizationSessionManager::loadedChanged);
         session->start();
     }
 
@@ -80,10 +84,15 @@ struct OrganizationSessionManager::Private
 
         NX_INFO(q, "Logging out of the Organization %1", session->organizationId());
 
+        const bool wasLoaded = session->isLoaded();
+
+        // The resources are removed later, so the users of the session release them in time.
         session->stop();
         endedSession = std::move(session);
 
         emit q->organizationChanged();
+        if (wasLoaded)
+            emit q->loadedChanged();
         emit q->sessionEnded(reason);
     }
 };
@@ -126,6 +135,16 @@ nx::Uuid OrganizationSessionManager::organizationId() const
 QString OrganizationSessionManager::organizationName() const
 {
     return d->session ? d->session->organizationName() : QString();
+}
+
+OrganizationStructureWatcher* OrganizationSessionManager::structureWatcher() const
+{
+    return d->session ? d->session->structureWatcher() : nullptr;
+}
+
+bool OrganizationSessionManager::isLoaded() const
+{
+    return d->session && d->session->isLoaded();
 }
 
 bool OrganizationSessionManager::logIn(nx::Uuid organizationId, const QString& organizationName)

@@ -86,6 +86,11 @@ enum CoreItemDataRole
     ResourceLogInfoRole,            /**< Role for extended string description of resource from resource tree. (QString) */
     ExtraInfoRole,                  /**< Role for extra resource information in the tree (QString). */
     ForceExtraInfoRole,             /**< Role for forcing extra resource information in the tree (bool). */
+    /** Id of the Organization Folder of the node (QString). */
+    OrganizationFolderIdRole,
+    // TODO: #esobolev Merge with Qn::CloudSystemIdRole of the desktop client.
+    /** Id of the Site of the node (QString). */
+    SiteIdRole,
 
     CoreItemDataRoleCount,
 };

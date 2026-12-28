@@ -32,6 +32,18 @@ AdaptiveScreen
 
     property alias filterIds: camerasGrid.filterIds
 
+    // The model of the resource tree, the one of the Site if not given.
+    property BaseResourceTreeModel resourceTreeModel: null
+
+    property alias resourceTree: resourceTreeSheet
+
+    // The title of the cameras grid without a layout, which shows all the devices of the Site.
+    property string camerasGridTitle: qsTr("All Devices")
+
+    // Whether the Site session is being connected or loaded: the screen shows the progress instead
+    // of its content.
+    property bool siteSessionLoading: !windowContext.sessionManager.hasActiveSession
+
     function openVideoScreen(resource, camerasModel)
     {
         camerasGrid.stopMediaPlayers()
@@ -318,6 +330,9 @@ AdaptiveScreen
     {
         id: resourceTreeSheet
 
+        treeModel: resourcesScreen.resourceTreeModel ?? siteResourceTreeModel.object
+        currentResource: windowContext.deprecatedUiController.resource
+
         onLayoutSelected: (layoutResource) =>
         {
             resourcesScreen.filterIds = []
@@ -344,6 +359,15 @@ AdaptiveScreen
             if (!visible)
                 cancelSearch()
         }
+    }
+
+    // The Site tree is built only when the screen is not given another tree.
+    Instantiator
+    {
+        id: siteResourceTreeModel
+
+        active: !resourcesScreen.resourceTreeModel
+        delegate: ResourceTreeModel {}
     }
 
     CamerasGrid
@@ -445,7 +469,8 @@ AdaptiveScreen
 
         onResourceChanged:
         {
-            if (resource && (resource.flags & ResourceFlag.cross_system))
+            // Only a layout has the method: the cameras of the Organization are cross-system too.
+            if (resourceHelper.isLayout && (resource.flags & ResourceFlag.cross_system))
                 resource.makeSystemConnectionsWithUserInteraction()
         }
     }
@@ -458,14 +483,14 @@ AdaptiveScreen
         {
             let title = ""
             if (resourcesScreen.contentItem === camerasGrid)
-                title = camerasGrid.layout?.name ?? qsTr("All Devices")
+                title = camerasGrid.layout?.name ?? resourcesScreen.camerasGridTitle
             else if (resourcesScreen.contentItem === videoScreenLoader.item)
                 title = videoScreenLoader.item?.title
 
             return title || windowContext.sessionManager.systemName
         }
 
-        when: windowContext.sessionManager.hasActiveSession
+        when: !resourcesScreen.siteSessionLoading
     }
 
     Item
@@ -480,7 +505,7 @@ AdaptiveScreen
             color: ColorTheme.colors.dark4
             Behavior on opacity { NumberAnimation { duration: 200 } }
             visible: opacity > 0
-            opacity: windowContext.sessionManager.hasActiveSession ? 0.0 : 1.0
+            opacity: resourcesScreen.siteSessionLoading ? 1.0 : 0.0
 
             Column
             {

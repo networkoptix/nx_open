@@ -8,6 +8,7 @@
 #include <nx/vms/client/core/application_context.h>
 #include <nx/vms/client/core/network/remote_connection_error.h>
 #include <nx/vms/client/core/settings/client_core_settings.h>
+#include <nx/vms/client/mobile/session/organization_session_manager.h>
 #include <nx/vms/client/mobile/session/session_manager.h>
 #include <nx/vms/client/mobile/session/ui_messages.h>
 #include <nx/vms/client/mobile/ui/cloud_action_handler.h>
@@ -115,9 +116,24 @@ QnMobileClientUiController::QnMobileClientUiController(
 {
     NX_DEBUG(this, "QnMobileClientUiController(): created mobile client UI controller");
 
-    connect(sessionManager(), &SessionManager::hasSessionChanged, this,
+    // The resource of the Organization mode is not shown after it.
+    connect(windowContext()->organizationSessionManager(),
+        &nx::vms::client::mobile::OrganizationSessionManager::sessionEnded,
+        this,
+        [this]() { setRawResource({}); });
+
+    connect(sessionManager(),
+        &SessionManager::hasSessionChanged,
+        this,
         [this]()
         {
+            // The resource of the Organization mode, which this session ends, is not shown by it.
+            if (sessionManager()->hasSession()
+                && windowContext()->organizationSessionManager()->isActive())
+            {
+                setRawResource({});
+            }
+
             const auto screen = currentScreen();
 
             NX_DEBUG(this, "initialize(): hasSessionChanged: screen is <%1>, has session is <%2>",

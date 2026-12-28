@@ -2,6 +2,7 @@
 
 import QtQuick
 
+/** A shape of the Skeleton, through which its animated background is shown. */
 Rectangle
 {
     radius: 8

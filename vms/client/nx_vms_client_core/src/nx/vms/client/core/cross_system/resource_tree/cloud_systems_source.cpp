@@ -22,36 +22,32 @@ QString connectedCloudSystemId()
     return appContext()->currentSystemContext()->globalSettings()->cloudSystemId();
 }
 
-QVector<QString> getOtherCloudSystemsIds(const QString& thisCloudSystemId)
+/**
+ * Whether the Site belongs to the source: either to the Organization, or, if the Organization
+ * is not specified, to the Sites other than the connected one.
+ */
+bool isAcceptable(
+    const QString& systemId, nx::Uuid organizationId, const QString& connectedSystemId)
 {
-    QVector<QString> result;
+    const auto systemContext = appContext()->cloudCrossSystemManager()->systemContext(systemId);
+    const auto systemDescription = systemContext->systemDescription();
 
-    const auto cloudSystemsManager = appContext()->cloudCrossSystemManager();
+    if (systemDescription->isPending())
+        return false;
 
-    for (const auto& systemId: cloudSystemsManager->cloudSystems())
-    {
-        const auto systemContext = cloudSystemsManager->systemContext(systemId);
-        const auto systemDescription = systemContext->systemDescription();
-
-        if (systemId != thisCloudSystemId && !systemDescription->isPending())
-            result.append(systemId);
-    }
-
-    return result;
+    return organizationId.isNull()
+        ? systemId != connectedSystemId
+        : systemDescription->organizationId() == organizationId;
 }
 
-QVector<QString> getOrganizationCloudSystemsIds(nx::Uuid organizationId)
+QVector<QString> getCloudSystemsIds(nx::Uuid organizationId)
 {
     QVector<QString> result;
 
-    const auto cloudSystemsManager = appContext()->cloudCrossSystemManager();
-
-    for (const auto& systemId: cloudSystemsManager->cloudSystems())
+    const auto connectedSystemId = connectedCloudSystemId();
+    for (const auto& systemId: appContext()->cloudCrossSystemManager()->cloudSystems())
     {
-        const auto systemContext = cloudSystemsManager->systemContext(systemId);
-        const auto systemDescription = systemContext->systemDescription();
-
-        if (systemDescription->organizationId() == organizationId && !systemDescription->isPending())
+        if (isAcceptable(systemId, organizationId, connectedSystemId))
             result.append(systemId);
     }
 
@@ -71,31 +67,28 @@ CloudSystemsSource::CloudSystemsSource(nx::Uuid organizationId):
             if (isUnitTestsEnvironment)
                 return;
 
-            m_connectionsGuard.add(QObject::connect(
-                cloudSystemsManager, &core::CloudCrossSystemManager::systemFound,
-                    [this, cloudSystemsManager](const QString& systemId)
+            m_connectionsGuard.add(QObject::connect(cloudSystemsManager,
+                &core::CloudCrossSystemManager::systemFound,
+                [this](const QString& systemId)
+                {
+                    if (isAcceptable(systemId, m_organizationId, connectedCloudSystemId()))
                     {
-                        const auto systemContext = cloudSystemsManager->systemContext(systemId);
-                        const auto systemDescription = systemContext->systemDescription();
+                        NX_VERBOSE(this, "New cloud system added: %1", systemId);
+                        (*addKeyHandler)(systemId);
+                    }
+                }));
 
-                        if (systemId != connectedCloudSystemId() && !systemDescription->isPending())
-                        {
-                            NX_VERBOSE(this, "New cloud system added: %1", systemId);
-                            (*addKeyHandler)(systemId);
-                        }
-                    }));
+            // The context of the Site is destroyed right after this signal, so the entities which
+            // use it are removed before.
+            m_connectionsGuard.add(QObject::connect(cloudSystemsManager,
+                &core::CloudCrossSystemManager::systemAboutToBeLost,
+                [this](const QString& systemId)
+                {
+                    NX_VERBOSE(this, "Cloud system lost: %1", systemId);
+                    (*removeKeyHandler)(systemId);
+                }));
 
-            m_connectionsGuard.add(QObject::connect(
-                cloudSystemsManager, &core::CloudCrossSystemManager::systemLost,
-                    [this](const QString& systemId)
-                    {
-                        NX_VERBOSE(this, "Cloud system lost: %1", systemId);
-                        (*removeKeyHandler)(systemId);
-                    }));
-
-            setKeysHandler(m_organizationId.isNull()
-                ? getOtherCloudSystemsIds(connectedCloudSystemId())
-                : getOrganizationCloudSystemsIds(m_organizationId));
+            setKeysHandler(getCloudSystemsIds(m_organizationId));
         };
 }
 
