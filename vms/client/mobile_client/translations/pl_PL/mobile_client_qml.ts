@@ -466,13 +466,13 @@
     </message>
     <message>
       <source>Any Site</source>
-      <translation type="unfinished">Any Site</translation>
+      <translation>Dowolna witryna</translation>
     </message>
     <message numerus="yes">
       <source>%n sites</source>
       <comment>Number of selected sites</comment>
       <translation type="unfinished">
-        <numerusform>%n sites</numerusform>
+        <numerusform>%n witryn</numerusform>
         <numerusform>%n sites</numerusform>
         <numerusform>%n sites</numerusform>
         <numerusform>%n sites</numerusform>
@@ -487,7 +487,7 @@
     </message>
     <message>
       <source>Any Status</source>
-      <translation type="unfinished">Any Status</translation>
+      <translation>Dowolny status</translation>
     </message>
     <message>
       <source>Unviewed</source>
@@ -893,6 +893,17 @@
     <message>
       <source>Cancel</source>
       <translation>Anuluj</translation>
+    </message>
+  </context>
+  <context>
+    <name>OrganizationScreen</name>
+    <message>
+      <source>No Sites</source>
+      <translation type="unfinished">No Sites</translation>
+    </message>
+    <message>
+      <source>Connect a site to the organization to access it here</source>
+      <translation type="unfinished">Connect a site to the organization to access it here</translation>
     </message>
   </context>
   <context>

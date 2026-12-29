@@ -288,6 +288,10 @@
       <translation>媒體串流已經建立並開啟但未收到任何媒體資料</translation>
     </message>
     <message>
+      <source>Make sure the port is accessible (e.g. forwarded), or set Secure Media Port in Camera Settings &gt; Expert.</source>
+      <translation type="unfinished">Make sure the port is accessible (e.g. forwarded), or set Secure Media Port in Camera Settings &gt; Expert.</translation>
+    </message>
+    <message>
       <source>Unknown error. Please contact support.</source>
       <translation>發生未知錯誤，請聯絡您的支援廠商。</translation>
     </message>
@@ -332,20 +336,32 @@
       <translation>作業系統發生I/O錯誤，錯誤訊息為: &quot;%1&quot;.</translation>
     </message>
     <message>
+      <source>If unencrypted streams are acceptable for this Site, select &quot;Require encrypted device control, prefer encrypted streaming&quot; in Site Administration &gt; Security.</source>
+      <translation type="unfinished">If unencrypted streams are acceptable for this Site, select &quot;Require encrypted device control, prefer encrypted streaming&quot; in Site Administration &gt; Security.</translation>
+    </message>
+    <message>
+      <source>The camera does not support encrypted video streaming.</source>
+      <translation type="unfinished">The camera does not support encrypted video streaming.</translation>
+    </message>
+    <message>
+      <source>Update the camera firmware.</source>
+      <translation type="unfinished">Update the camera firmware.</translation>
+    </message>
+    <message>
+      <source>Cannot get the address of the encrypted stream from the camera.</source>
+      <translation type="unfinished">Cannot get the address of the encrypted stream from the camera.</translation>
+    </message>
+    <message>
+      <source>Enable encrypted streaming on the camera web page.</source>
+      <translation type="unfinished">Enable encrypted streaming on the camera web page.</translation>
+    </message>
+    <message>
       <source>Cannot establish an encrypted connection to %1.</source>
       <translation>無法與 %1建立加密連線。</translation>
     </message>
     <message>
-      <source>Cannot establish an encrypted connection to the device.</source>
-      <translation>無法與裝置建立加密連線。</translation>
-    </message>
-    <message>
       <source>Details: &quot;%1&quot;.</source>
       <translation>詳情： &quot;%1&quot;。</translation>
-    </message>
-    <message>
-      <source>Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</source>
-      <translation>請確認裝置已啟用加密連線，或在站點設定中允許不安全的裝置連線。</translation>
     </message>
     <message>
       <source>Parameters:</source>

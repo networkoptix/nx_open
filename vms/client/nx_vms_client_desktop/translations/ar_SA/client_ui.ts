@@ -1866,7 +1866,7 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Site Notifications</source>
-      <translation type="unfinished">Site Notifications</translation>
+      <translation>إشعارات الموقع</translation>
     </message>
   </context>
   <context>

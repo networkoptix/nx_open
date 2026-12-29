@@ -113,6 +113,10 @@
   <context>
     <name>nx::vms::client::mobile::entity_resource_tree::ResourceTreeItemFactory</name>
     <message>
+      <source>Cameras</source>
+      <translation type="unfinished">Cameras</translation>
+    </message>
+    <message>
       <source>All Devices</source>
       <translation>Alle Geräte</translation>
     </message>

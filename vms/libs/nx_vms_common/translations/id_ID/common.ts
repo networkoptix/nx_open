@@ -288,6 +288,10 @@
       <translation>Stream media dibuka tetapi tidak ada data media yang diterima.</translation>
     </message>
     <message>
+      <source>Make sure the port is accessible (e.g. forwarded), or set Secure Media Port in Camera Settings &gt; Expert.</source>
+      <translation type="unfinished">Make sure the port is accessible (e.g. forwarded), or set Secure Media Port in Camera Settings &gt; Expert.</translation>
+    </message>
+    <message>
       <source>Unknown error. Please contact support.</source>
       <translation>Error yang tidak diketahui. Silakan hubungi support.</translation>
     </message>
@@ -332,20 +336,32 @@
       <translation>Terjadi error input/output. Pesan OS: &quot;%1&quot;.</translation>
     </message>
     <message>
+      <source>If unencrypted streams are acceptable for this Site, select &quot;Require encrypted device control, prefer encrypted streaming&quot; in Site Administration &gt; Security.</source>
+      <translation type="unfinished">If unencrypted streams are acceptable for this Site, select &quot;Require encrypted device control, prefer encrypted streaming&quot; in Site Administration &gt; Security.</translation>
+    </message>
+    <message>
+      <source>The camera does not support encrypted video streaming.</source>
+      <translation type="unfinished">The camera does not support encrypted video streaming.</translation>
+    </message>
+    <message>
+      <source>Update the camera firmware.</source>
+      <translation type="unfinished">Update the camera firmware.</translation>
+    </message>
+    <message>
+      <source>Cannot get the address of the encrypted stream from the camera.</source>
+      <translation type="unfinished">Cannot get the address of the encrypted stream from the camera.</translation>
+    </message>
+    <message>
+      <source>Enable encrypted streaming on the camera web page.</source>
+      <translation type="unfinished">Enable encrypted streaming on the camera web page.</translation>
+    </message>
+    <message>
       <source>Cannot establish an encrypted connection to %1.</source>
       <translation>Tidak dapat membuat koneksi terenkripsi ke %1.</translation>
     </message>
     <message>
-      <source>Cannot establish an encrypted connection to the device.</source>
-      <translation>Tidak dapat membuat koneksi terenkripsi ke perangkat.</translation>
-    </message>
-    <message>
       <source>Details: &quot;%1&quot;.</source>
       <translation>Detail: &quot;%1&quot;.</translation>
-    </message>
-    <message>
-      <source>Make sure encrypted connections are enabled on the device, or allow insecure device connections in the Site settings.</source>
-      <translation>Pastikan koneksi terenkripsi diaktifkan pada perangkat, atau izinkan koneksi perangkat yang tidak aman di pengaturan Site.</translation>
     </message>
     <message>
       <source>Parameters:</source>

@@ -894,6 +894,17 @@
     </message>
   </context>
   <context>
+    <name>OrganizationScreen</name>
+    <message>
+      <source>No Sites</source>
+      <translation type="unfinished">No Sites</translation>
+    </message>
+    <message>
+      <source>Connect a site to the organization to access it here</source>
+      <translation type="unfinished">Connect a site to the organization to access it here</translation>
+    </message>
+  </context>
+  <context>
     <name>PanelButtonTutorial</name>
     <message>
       <source>Floating Panel Button</source>
