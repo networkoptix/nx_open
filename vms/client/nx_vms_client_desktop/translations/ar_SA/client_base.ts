@@ -10711,31 +10711,31 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>There is not enough space to download update files.</source>
-      <translation type="unfinished">There is not enough space to download update files.</translation>
+      <translation>لا توجد مساحة كافية لتنزيل ملفات التحديث.</translation>
     </message>
     <message>
       <source>There is not enough space to extract update files.</source>
-      <translation type="unfinished">There is not enough space to extract update files.</translation>
+      <translation>لا توجد مساحة كافية لاستخراج ملفات التحديث.</translation>
     </message>
     <message>
       <source>Failed to download update packages.</source>
-      <translation type="unfinished">Failed to download update packages.</translation>
+      <translation>فشل تنزيل حزم التحديث.</translation>
     </message>
     <message>
       <source>Update contents are invalid.</source>
-      <translation type="unfinished">Update contents are invalid.</translation>
+      <translation>محتويات التحديث غير صالحة.</translation>
     </message>
     <message>
       <source>Update archive is corrupted.</source>
-      <translation type="unfinished">Update archive is corrupted.</translation>
+      <translation>تحديث أرشيف تالف.</translation>
     </message>
     <message>
       <source>Update files cannot be extracted.</source>
-      <translation type="unfinished">Update files cannot be extracted.</translation>
+      <translation>لا يمكن استخراج ملفات التحديث.</translation>
     </message>
     <message>
       <source>Internal downloader error.</source>
-      <translation type="unfinished">Internal downloader error.</translation>
+      <translation>خطأ داخلي في التنزيل.</translation>
     </message>
     <message>
       <source>Unknown error.</source>
@@ -10743,19 +10743,19 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Unexpected error code.</source>
-      <translation type="unfinished">Unexpected error code.</translation>
+      <translation>رمز خطأ غير متوقع.</translation>
     </message>
     <message>
       <source>Ready to install update</source>
-      <translation type="unfinished">Ready to install update</translation>
+      <translation>جاهز لتثبيت التحديث.</translation>
     </message>
     <message>
       <source>Update package is not found.</source>
-      <translation type="unfinished">Update package is not found.</translation>
+      <translation>لم يتم العثور على حزمة التحديث.</translation>
     </message>
     <message>
       <source>There is not enough space to install update.</source>
-      <translation type="unfinished">There is not enough space to install update.</translation>
+      <translation>لا توجد مساحة كافية لتثبيت التحديث.</translation>
     </message>
     <message>
       <source>Internal server error.</source>
@@ -10767,22 +10767,22 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Update installation failed.</source>
-      <translation type="unfinished">Update installation failed.</translation>
+      <translation>فشل تثبيت التحديث.</translation>
     </message>
     <message>
       <source>Update file verification failed.</source>
-      <translation type="unfinished">Update file verification failed.</translation>
+      <translation>فشل التحقق من ملف التحديث.</translation>
     </message>
     <message>
       <source>Verifying update</source>
-      <translation type="unfinished">Verifying update</translation>
+      <translation>جارٍ التحقق من التحديث</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::PlaybackPositionItem</name>
     <message>
       <source>video is paused</source>
-      <translation type="unfinished">video is paused</translation>
+      <translation>الفيديو متوقف مؤقتًا</translation>
     </message>
   </context>
   <context>
@@ -10830,12 +10830,12 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Unknown device</source>
-      <translation type="unfinished">Unknown device</translation>
+      <translation>جهاز غير معروف</translation>
     </message>
     <message>
       <source>Unknown device %1</source>
       <comment>In meaning &apos;Unknown device&apos;, %1 is system info</comment>
-      <translation type="unfinished">Unknown device %1</translation>
+      <translation>جهاز غير معروف %1</translation>
     </message>
   </context>
   <context>
@@ -10869,7 +10869,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Turn on webpage proxy on &lt;b&gt;General&lt;/b&gt; tab.</source>
-      <translation type="unfinished">Turn on webpage proxy on &lt;b&gt;General&lt;/b&gt; tab.</translation>
+      <translation>فعِّل توجيه صفحة الويب عبر الخادم الوكيل في علامة التبويب &lt;b&gt;عام&lt;/b&gt;.</translation>
     </message>
     <message>
       <source>Proxying all contents exposes any service or device on the server&apos;s network to the users of this webpage</source>
@@ -10877,27 +10877,27 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>The web page can interact with the Desktop Client and request access to the user session</source>
-      <translation type="unfinished">The web page can interact with the Desktop Client and request access to the user session</translation>
+      <translation>يمكن لصفحة الويب التفاعل مع برنامج سطح المكتب وطلب الوصول إلى جلسة المستخدم</translation>
     </message>
     <message>
       <source>An integration may interact with the Desktop Client and request access to the user session</source>
-      <translation type="unfinished">An integration may interact with the Desktop Client and request access to the user session</translation>
+      <translation>قد يتفاعل التكامل مع برنامج سطح المكتب ويطلب الوصول إلى جلسة المستخدم</translation>
     </message>
     <message>
       <source>Proxy this integration through the server</source>
-      <translation type="unfinished">Proxy this integration through the server</translation>
+      <translation>توجيه هذا التكامل عبر الخادم</translation>
     </message>
     <message>
       <source>Proxy this web page through the server</source>
-      <translation type="unfinished">Proxy this web page through the server</translation>
+      <translation>توجيه صفحة الويب هذه عبر الخادم</translation>
     </message>
     <message>
       <source>Allow opening this integration without SSL certificate checking</source>
-      <translation type="unfinished">Allow opening this integration without SSL certificate checking</translation>
+      <translation>السماح بفتح هذا التكامل دون التحقق من شهادة SSL</translation>
     </message>
     <message>
       <source>Allow opening this web page without SSL certificate checking</source>
-      <translation type="unfinished">Allow opening this web page without SSL certificate checking</translation>
+      <translation>السماح بفتح صفحة الويب هذه دون التحقق من شهادة SSL</translation>
     </message>
     <message>
       <source>New Web Page</source>
@@ -10909,11 +10909,11 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>New Proxied Web Page</source>
-      <translation type="unfinished">New Proxied Web Page</translation>
+      <translation>صفحة ويب وسيطة جديدة</translation>
     </message>
     <message>
       <source>Edit Proxied Web Page</source>
-      <translation type="unfinished">Edit Proxied Web Page</translation>
+      <translation>تعديل صفحة الويب الوسيطة</translation>
     </message>
     <message>
       <source>New Integration</source>
@@ -10921,19 +10921,19 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Edit Integration</source>
-      <translation type="unfinished">Edit Integration</translation>
+      <translation>تعديل التكامل</translation>
     </message>
     <message>
       <source>New Proxied Integration</source>
-      <translation type="unfinished">New Proxied Integration</translation>
+      <translation>تكامل جديد بالوكالة</translation>
     </message>
     <message>
       <source>Edit Proxied Integration</source>
-      <translation type="unfinished">Edit Proxied Integration</translation>
+      <translation>تعديل التكامل بالوكالة</translation>
     </message>
     <message>
       <source>To allow the use of a client API, create a web integration instead. %1</source>
-      <translation type="unfinished">To allow the use of a client API, create a web integration instead. %1</translation>
+      <translation>للسماح باستخدام واجهة برمجة تطبيقات العميل، أنشئ تكامل ويب بدلًا من ذلك. %1</translation>
     </message>
     <message>
       <source>Learn more...</source>
@@ -10941,31 +10941,31 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Auto-refresh integration</source>
-      <translation type="unfinished">Auto-refresh integration</translation>
+      <translation>تحديث التكامل تلقائيًا</translation>
     </message>
     <message>
       <source>Auto-refresh web page</source>
-      <translation type="unfinished">Auto-refresh web page</translation>
+      <translation>تحديث صفحة الويب تلقائيًا</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::RadassActionHandler</name>
     <message>
       <source>Set layout resolution to &quot;Auto&quot; to increase performance.</source>
-      <translation type="unfinished">Set layout resolution to &quot;Auto&quot; to increase performance.</translation>
+      <translation>تعيين دقة التخطيط إلى &quot;تلقائي&quot; لزيادة الأداء.</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::RapidReviewSettingsWidget</name>
     <message numerus="yes">
       <source>For exporting as Rapid Review video length should be at least %n seconds.</source>
-      <translation type="unfinished">
-        <numerusform>For exporting as Rapid Review video length should be at least %n seconds.</numerusform>
-        <numerusform>For exporting as Rapid Review video length should be at least %n seconds.</numerusform>
-        <numerusform>For exporting as Rapid Review video length should be at least %n seconds.</numerusform>
-        <numerusform>For exporting as Rapid Review video length should be at least %n seconds.</numerusform>
-        <numerusform>For exporting as Rapid Review video length should be at least %n seconds.</numerusform>
-        <numerusform>For exporting as Rapid Review video length should be at least %n seconds.</numerusform>
+      <translation>
+        <numerusform>للتصدير كمراجعة سريعة، يجب ألا تقل مدة الفيديو عن %n ثانية.</numerusform>
+        <numerusform>للتصدير كمراجعة سريعة، يجب ألا تقل مدة الفيديو عن %n ثانية.</numerusform>
+        <numerusform>للتصدير كمراجعة سريعة، يجب ألا تقل مدة الفيديو عن %n ثانية.</numerusform>
+        <numerusform>للتصدير كمراجعة سريعة، يجب ألا تقل مدة الفيديو عن %n ثانية.</numerusform>
+        <numerusform>للتصدير كمراجعة سريعة، يجب ألا تقل مدة الفيديو عن %n ثانية.</numerusform>
+        <numerusform>للتصدير كمراجعة سريعة، يجب ألا تقل مدة الفيديو عن %n ثانية.</numerusform>
       </translation>
     </message>
   </context>
@@ -11014,7 +11014,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     <message>
       <source>%1 video wall</source>
       <comment>%1 will be substituted with a video wall name</comment>
-      <translation type="unfinished">%1 video wall</translation>
+      <translation>حائط الفيديو %1</translation>
     </message>
     <message>
       <source>%1 group</source>
@@ -11024,25 +11024,25 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     <message numerus="yes">
       <source>%1 and %n more layouts</source>
       <comment>Numerus: %1 will be substituted with a layout name</comment>
-      <translation type="unfinished">
-        <numerusform>%1 and %n more layouts</numerusform>
-        <numerusform>%1 and %n more layouts</numerusform>
-        <numerusform>%1 and %n more layouts</numerusform>
-        <numerusform>%1 and %n more layouts</numerusform>
-        <numerusform>%1 and %n more layouts</numerusform>
-        <numerusform>%1 and %n more layouts</numerusform>
+      <translation>
+        <numerusform>%1 و%n تخطيطات أخرى</numerusform>
+        <numerusform>%1 و%n تخطيطات أخرى</numerusform>
+        <numerusform>%1 و%n تخطيطان آخران</numerusform>
+        <numerusform>%1 و%n تخطيطات أخرى</numerusform>
+        <numerusform>%1 و%n تخطيطات أخرى</numerusform>
+        <numerusform>%1 و%n تخطيطات أخرى</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>%1 and %n more video walls</source>
       <comment>Numerus: %1 will be substituted with a video wall name</comment>
-      <translation type="unfinished">
-        <numerusform>%1 and %n more video walls</numerusform>
-        <numerusform>%1 and %n more video walls</numerusform>
-        <numerusform>%1 and %n more video walls</numerusform>
-        <numerusform>%1 and %n more video walls</numerusform>
-        <numerusform>%1 and %n more video walls</numerusform>
-        <numerusform>%1 and %n more video walls</numerusform>
+      <translation>
+        <numerusform>%1 و%n جدران فيديو أخرى</numerusform>
+        <numerusform>%1 و%n جدران فيديو أخرى</numerusform>
+        <numerusform>%1 و%n جدران فيديو أخرى</numerusform>
+        <numerusform>%1 و%n جدران فيديو أخرى</numerusform>
+        <numerusform>%1 و%n جدران فيديو أخرى</numerusform>
+        <numerusform>%1 و%n جدران فيديو أخرى</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -11062,22 +11062,22 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     <name>nx::vms::client::desktop::ResourceGroupingActionHandler</name>
     <message>
       <source>Maximum level of nesting is reached</source>
-      <translation type="unfinished">Maximum level of nesting is reached</translation>
+      <translation>تم بلوغ الحد الأقصى لمستوى التداخل</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::ResourceTreeModelAdapter</name>
     <message>
       <source>add to current layout</source>
-      <translation type="unfinished">add to current layout</translation>
+      <translation>إضافة إلى التخطيط الحالي</translation>
     </message>
     <message>
       <source>open all at a new layout</source>
-      <translation type="unfinished">open all at a new layout</translation>
+      <translation>فتح الكل في تخطيط جديد</translation>
     </message>
     <message>
       <source>open all</source>
-      <translation type="unfinished">open all</translation>
+      <translation>فتح الكل</translation>
     </message>
     <message>
       <source>Health Monitor</source>
@@ -11088,7 +11088,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     <name>nx::vms::client::desktop::RestApiHelper</name>
     <message>
       <source>Password confirmation is required to apply changes</source>
-      <translation type="unfinished">Password confirmation is required to apply changes</translation>
+      <translation>يلزم تأكيد كلمة المرور لتطبيق التغييرات</translation>
     </message>
     <message>
       <source>Confirm</source>
@@ -11099,13 +11099,13 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     <name>nx::vms::client::desktop::RightPanelModelsAdapter</name>
     <message numerus="yes">
       <source>%n motion events</source>
-      <translation type="unfinished">
-        <numerusform>%n motion events</numerusform>
-        <numerusform>%n motion events</numerusform>
-        <numerusform>%n motion events</numerusform>
-        <numerusform>%n motion events</numerusform>
-        <numerusform>%n motion events</numerusform>
-        <numerusform>%n motion events</numerusform>
+      <translation>
+        <numerusform>%n أحداث حركة</numerusform>
+        <numerusform>%n أحداث حركة</numerusform>
+        <numerusform>%n أحداث حركة</numerusform>
+        <numerusform>%n أحداث حركة</numerusform>
+        <numerusform>%n أحداث حركة</numerusform>
+        <numerusform>%n أحداث حركة</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -11121,13 +11121,13 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message numerus="yes">
       <source>%n events</source>
-      <translation type="unfinished">
-        <numerusform>%n events</numerusform>
-        <numerusform>%n events</numerusform>
-        <numerusform>%n events</numerusform>
-        <numerusform>%n events</numerusform>
-        <numerusform>%n events</numerusform>
-        <numerusform>%n events</numerusform>
+      <translation>
+        <numerusform>%n أحداث</numerusform>
+        <numerusform>%n أحداث</numerusform>
+        <numerusform>%n أحداث</numerusform>
+        <numerusform>%n أحداث</numerusform>
+        <numerusform>%n أحداث</numerusform>
+        <numerusform>%n أحداث</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -11143,13 +11143,13 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message numerus="yes">
       <source>%n notifications</source>
-      <translation type="unfinished">
-        <numerusform>%n notifications</numerusform>
-        <numerusform>%n notifications</numerusform>
-        <numerusform>%n notifications</numerusform>
-        <numerusform>%n notifications</numerusform>
-        <numerusform>%n notifications</numerusform>
-        <numerusform>%n notifications</numerusform>
+      <translation>
+        <numerusform>%n إشعارات</numerusform>
+        <numerusform>%n إشعارات</numerusform>
+        <numerusform>%n إشعارات</numerusform>
+        <numerusform>%n إشعارات</numerusform>
+        <numerusform>%n إشعارات</numerusform>
+        <numerusform>%n إشعارات</numerusform>
       </translation>
     </message>
   </context>
@@ -11165,7 +11165,7 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     </message>
     <message>
       <source>Shut down</source>
-      <translation type="unfinished">Shut down</translation>
+      <translation>إيقاف التشغيل</translation>
     </message>
   </context>
   <context>
@@ -11179,33 +11179,32 @@ You can force motion detection, but it may lead to a substantial increase in CPU
     <name>nx::vms::client::desktop::ScheduleSettingsWidget</name>
     <message>
       <source>Quality setting determines the compression rate only, and does not affect resolution. Low, Medium, High and Best are preset bitrate values.</source>
-      <translation type="unfinished">Quality setting determines the compression rate only, and does not affect resolution. Low, Medium, High and Best are preset bitrate values.</translation>
+      <translation>يحدد إعداد الجودة معدل الضغط فقط ولا يؤثر في الدقة. القيم «منخفضة» و«متوسطة» و«عالية» و«الأفضل» هي قيم معدل بت محددة مسبقًا.</translation>
     </message>
     <message>
       <source>Less Settings</source>
-      <translation type="unfinished">Less Settings</translation>
+      <translation>إعدادات أقل</translation>
     </message>
     <message>
       <source>More Settings</source>
-      <translation type="unfinished">More Settings</translation>
+      <translation>المزيد من الإعدادات</translation>
     </message>
     <message>
       <source>Motion detection is disabled or not supported</source>
-      <translation type="unfinished">Motion detection is disabled or not supported</translation>
+      <translation>كشف الحركة معطّل أو غير مدعوم</translation>
     </message>
     <message>
       <source>Dual-streaming is disabled or not supported</source>
-      <translation type="unfinished">Dual-streaming is disabled or not supported</translation>
+      <translation>البث المزدوج معطّل أو غير مدعوم</translation>
     </message>
     <message>
       <source>Quality and FPS settings are disabled for some of the selected cameras.</source>
-      <translation type="unfinished">Quality and FPS settings are disabled for some of the selected cameras.</translation>
+      <translation>إعدادات الجودة وعدد الإطارات في الثانية معطّلة لبعض الكاميرات المحددة.</translation>
     </message>
     <message>
       <source>Quality and FPS settings are disabled because of the &quot;Keep camera stream and profile settings&quot; option on the &quot;Expert&quot; tab.
 You can still change quality and FPS directly on the camera.</source>
-      <translation type="unfinished">Quality and FPS settings are disabled because of the &quot;Keep camera stream and profile settings&quot; option on the &quot;Expert&quot; tab.
-You can still change quality and FPS directly on the camera.</translation>
+      <translation>إعدادات الجودة وعدد الإطارات في الثانية معطّلة بسبب خيار &quot;الحفاظ على دفق الكاميرا وإعدادات الملف الشخصي&quot; في علامة التبويب &quot;خبير&quot;. لا يزال بإمكانك تغيير الجودة وعدد الإطارات في الثانية مباشرةً من الكاميرا.</translation>
     </message>
     <message>
       <source>Motion, Objects</source>
@@ -11221,112 +11220,108 @@ You can still change quality and FPS directly on the camera.</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected devices</source>
-      <translation type="unfinished">Motion detection is disabled for some of the selected devices</translation>
+      <translation>كشف الحركة معطّل لبعض الأجهزة المحددة</translation>
     </message>
     <message>
       <source>Motion detection is disabled for this camera</source>
-      <translation type="unfinished">Motion detection is disabled for this camera</translation>
+      <translation>كشف الحركة معطّل لهذه الكاميرا</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected cameras</source>
-      <translation type="unfinished">Motion detection is disabled for some of the selected cameras</translation>
+      <translation>كشف الحركة معطّل لبعض الكاميرات المحددة</translation>
     </message>
     <message>
       <source>Some of the selected devices have only one stream. Recordings with and without motion will share the same resolution or quality.</source>
-      <translation type="unfinished">Some of the selected devices have only one stream. Recordings with and without motion will share the same resolution or quality.</translation>
+      <translation>تحتوي بعض الأجهزة المحددة على بث واحد فقط. ستكون التسجيلات مع الحركة وبدونها بنفس الدقة أو الجودة.</translation>
     </message>
     <message>
       <source>This camera has only one stream. Recordings with and without motion will share the same resolution or quality.</source>
-      <translation type="unfinished">This camera has only one stream. Recordings with and without motion will share the same resolution or quality.</translation>
+      <translation>تحتوي هذه الكاميرا على بث واحد فقط. ستكون التسجيلات مع الحركة وبدونها بنفس الدقة أو الجودة.</translation>
     </message>
     <message>
       <source>Some of the selected cameras have only one stream. Recordings with and without motion will share the same resolution or quality.</source>
-      <translation type="unfinished">Some of the selected cameras have only one stream. Recordings with and without motion will share the same resolution or quality.</translation>
+      <translation>تحتوي بعض الكاميرات المحددة على بث واحد فقط. ستكون التسجيلات مع الحركة وبدونها بنفس الدقة أو الجودة.</translation>
     </message>
     <message>
       <source>Object detection is disabled for some of the selected devices</source>
-      <translation type="unfinished">Object detection is disabled for some of the selected devices</translation>
+      <translation>اكتشاف الكائنات معطّل لبعض الأجهزة المحددة</translation>
     </message>
     <message>
       <source>Object detection is disabled for this camera</source>
-      <translation type="unfinished">Object detection is disabled for this camera</translation>
+      <translation>اكتشاف الكائنات معطّل لهذه الكاميرا</translation>
     </message>
     <message>
       <source>Object detection is disabled for some of the selected cameras</source>
-      <translation type="unfinished">Object detection is disabled for some of the selected cameras</translation>
+      <translation>اكتشاف الكائنات معطّل لبعض الكاميرات المحددة</translation>
     </message>
     <message>
       <source>Motion &amp; object detection is disabled for some of the selected devices</source>
-      <translation type="unfinished">Motion &amp; object detection is disabled for some of the selected devices</translation>
+      <translation>كشف الحركة والكائنات معطّل لبعض الأجهزة المحددة</translation>
     </message>
     <message>
       <source>Motion &amp; object detection is disabled for this camera</source>
-      <translation type="unfinished">Motion &amp; object detection is disabled for this camera</translation>
+      <translation>كشف الحركة والكائنات معطّل لهذه الكاميرا</translation>
     </message>
     <message>
       <source>Motion &amp; object detection is disabled for some of the selected cameras</source>
-      <translation type="unfinished">Motion &amp; object detection is disabled for some of the selected cameras</translation>
+      <translation>كشف الحركة والكائنات معطّل لبعض الكاميرات المحددة</translation>
     </message>
     <message>
       <source>Motion detection is disabled for this I/O module</source>
-      <translation type="unfinished">Motion detection is disabled for this I/O module</translation>
+      <translation>كشف الحركة معطّل لوحدة الإدخال/الإخراج هذه</translation>
     </message>
     <message>
       <source>Objects
  + Lo-Res</source>
-      <translation type="unfinished">Objects
- + Lo-Res</translation>
+      <translation>الأجسام + دقة منخفضة</translation>
     </message>
     <message>
       <source>Motion, Objects
  + Lo-Res</source>
-      <translation type="unfinished">Motion, Objects
- + Lo-Res</translation>
+      <translation>الحركة والأجسام + دقة منخفضة</translation>
     </message>
     <message>
       <source>Motion
  + Lo-Res</source>
-      <translation type="unfinished">Motion
- + Lo-Res</translation>
+      <translation>الحركة + دقة منخفضة</translation>
     </message>
     <message>
       <source>Motion detection is disabled for some of the selected I/O modules</source>
-      <translation type="unfinished">Motion detection is disabled for some of the selected I/O modules</translation>
+      <translation>كشف الحركة معطّل لبعض وحدات الإدخال/الإخراج المحددة</translation>
     </message>
     <message>
       <source>This I/O module has only one stream. Recordings with and without motion will share the same resolution or quality.</source>
-      <translation type="unfinished">This I/O module has only one stream. Recordings with and without motion will share the same resolution or quality.</translation>
+      <translation>تحتوي وحدة الإدخال/الإخراج هذه على بث واحد فقط. ستكون التسجيلات مع الحركة وبدونها بنفس الدقة أو الجودة.</translation>
     </message>
     <message>
       <source>Some of the selected I/O modules have only one stream. Recordings with and without motion will share the same resolution or quality.</source>
-      <translation type="unfinished">Some of the selected I/O modules have only one stream. Recordings with and without motion will share the same resolution or quality.</translation>
+      <translation>تحتوي بعض وحدات الإدخال/الإخراج المحددة على بث واحد فقط. ستكون التسجيلات مع الحركة وبدونها بنفس الدقة أو الجودة.</translation>
     </message>
     <message>
       <source>Object detection is disabled for this I/O module</source>
-      <translation type="unfinished">Object detection is disabled for this I/O module</translation>
+      <translation>اكتشاف الكائنات معطّل لوحدة الإدخال/الإخراج هذه</translation>
     </message>
     <message>
       <source>Object detection is disabled for some of the selected I/O modules</source>
-      <translation type="unfinished">Object detection is disabled for some of the selected I/O modules</translation>
+      <translation>اكتشاف الكائنات معطّل لبعض وحدات الإدخال/الإخراج المحددة</translation>
     </message>
     <message>
       <source>Motion &amp; object detection is disabled for this I/O module</source>
-      <translation type="unfinished">Motion &amp; object detection is disabled for this I/O module</translation>
+      <translation>كشف الحركة والكائنات معطّل لوحدة الإدخال/الإخراج هذه</translation>
     </message>
     <message>
       <source>Motion &amp; object detection is disabled for some of the selected I/O modules</source>
-      <translation type="unfinished">Motion &amp; object detection is disabled for some of the selected I/O modules</translation>
+      <translation>كشف الحركة والكائنات معطّل لبعض وحدات الإدخال/الإخراج المحددة</translation>
     </message>
     <message>
       <source>Quality and FPS settings are disabled because of the &quot;Allow optimize camera settings&quot; option in the &quot;Site Administration&quot; dialog.
 You can still change quality and FPS directly on the camera.</source>
-      <translation type="unfinished">Quality and FPS settings are disabled because of the &quot;Allow optimize camera settings&quot; option in the &quot;Site Administration&quot; dialog.
-You can still change quality and FPS directly on the camera.</translation>
+      <translation>إعدادات الجودة وعدد الإطارات في الثانية معطّلة بسبب خيار &quot;السماح بتحسين إعدادات الكاميرا&quot; في مربع الحوار &quot;إدارة الموقع&quot;. لا يزال بإمكانك تغيير الجودة وعدد الإطارات في الثانية مباشرةً من الكاميرا.</translation>
     </message>
     <message>
       <source>Mbps</source>
       <comment>Megabits per seconds</comment>
-      <translation type="unfinished">Mbps</translation>
+      <translation>ميجابت/ث</translation>
     </message>
   </context>
   <context>
@@ -11341,7 +11336,7 @@ You can still change quality and FPS directly on the camera.</translation>
     </message>
     <message>
       <source>Could not open file &quot;%1&quot;. Please check if the folder is accessible.</source>
-      <translation type="unfinished">Could not open file &quot;%1&quot;. Please check if the folder is accessible.</translation>
+      <translation>تعذّر فتح الملف &quot;%1&quot;. يرجى التحقق من إمكانية الوصول إلى المجلد.</translation>
     </message>
     <message>
       <source>Recorded Video</source>
@@ -11353,7 +11348,7 @@ You can still change quality and FPS directly on the camera.</translation>
     </message>
     <message>
       <source>AVI (Audio/Video Interleaved)</source>
-      <translation type="unfinished">AVI (Audio/Video Interleaved)</translation>
+      <translation>AVI (Audio/Video Interleaved)</translation>
     </message>
     <message>
       <source>Failed to start recording</source>
@@ -11375,11 +11370,11 @@ You can still change quality and FPS directly on the camera.</translation>
     </message>
     <message>
       <source>Archive encryption password</source>
-      <translation type="unfinished">Archive encryption password</translation>
+      <translation>كلمة مرور تشفير الأرشيف</translation>
     </message>
     <message>
       <source>Failed to set archive encryption password</source>
-      <translation type="unfinished">Failed to set archive encryption password</translation>
+      <translation>فشل تعيين كلمة مرور تشفير الأرشيف</translation>
     </message>
     <message>
       <source>Does not affect the connections established by server.</source>
@@ -11391,7 +11386,7 @@ You can still change quality and FPS directly on the camera.</translation>
     </message>
     <message>
       <source>Local and LDAP users will be automatically logged out if their session exceeds the specified duration.</source>
-      <translation type="unfinished">Local and LDAP users will be automatically logged out if their session exceeds the specified duration.</translation>
+      <translation>سيتم تسجيل خروج المستخدمين المحليين ومستخدمي LDAP تلقائيًا إذا تجاوزت جلستهم المدة المحددة.</translation>
     </message>
     <message>
       <source>Learn more.</source>
@@ -11400,23 +11395,23 @@ You can still change quality and FPS directly on the camera.</translation>
     <message numerus="yes">
       <source>%n out of %1 users are allowed to use digest authentication (not secure).</source>
       <comment>%n is digest user count, %1 is total user count</comment>
-      <translation type="unfinished">
-        <numerusform>%n out of %1 users are allowed to use digest authentication (not secure).</numerusform>
-        <numerusform>%n out of %1 users are allowed to use digest authentication (not secure).</numerusform>
-        <numerusform>%n out of %1 users are allowed to use digest authentication (not secure).</numerusform>
-        <numerusform>%n out of %1 users are allowed to use digest authentication (not secure).</numerusform>
-        <numerusform>%n out of %1 users are allowed to use digest authentication (not secure).</numerusform>
-        <numerusform>%n out of %1 users are allowed to use digest authentication (not secure).</numerusform>
+      <translation>
+        <numerusform>يُسمح لـ %n من أصل %1 من المستخدمين باستخدام مصادقة Digest (غير آمنة).</numerusform>
+        <numerusform>يُسمح لـ %n من أصل %1 من المستخدمين باستخدام مصادقة Digest (غير آمنة).</numerusform>
+        <numerusform>يُسمح لـ %n من أصل %1 من المستخدمين باستخدام مصادقة Digest (غير آمنة).</numerusform>
+        <numerusform>يُسمح لـ %n من أصل %1 من المستخدمين باستخدام مصادقة Digest (غير آمنة).</numerusform>
+        <numerusform>يُسمح لـ %n من أصل %1 من المستخدمين باستخدام مصادقة Digest (غير آمنة).</numerusform>
+        <numerusform>يُسمح لـ %n من أصل %1 من المستخدمين باستخدام مصادقة Digest (غير آمنة).</numerusform>
       </translation>
     </message>
     <message>
       <source>The recommended maximum user session lifetime is %1</source>
       <comment>%1 is the time span with time units</comment>
-      <translation type="unfinished">The recommended maximum user session lifetime is %1</translation>
+      <translation>الحد الأقصى الموصى به لمدة جلسة المستخدم هو %1</translation>
     </message>
     <message>
       <source>Watermarks will be displayed over live, archive and exported videos for non-power users only. You and other power users will not see them.</source>
-      <translation type="unfinished">Watermarks will be displayed over live, archive and exported videos for non-power users only. You and other power users will not see them.</translation>
+      <translation>ستظهر العلامات المائية على مقاطع الفيديو المباشرة والمؤرشفة والمُصدَّرة للمستخدمين غير المتقدمين فقط. لن تظهر لك ولا للمستخدمين المتقدمين الآخرين.</translation>
     </message>
     <message>
       <source>Encrypting video traffic may significantly increase CPU usage</source>
@@ -11424,29 +11419,28 @@ You can still change quality and FPS directly on the camera.</translation>
     </message>
     <message>
       <source>Connection with cameras that do not support HTTPS will be lost</source>
-      <translation type="unfinished">Connection with cameras that do not support HTTPS will be lost</translation>
+      <translation>سيُفقد الاتصال بالكاميرات التي لا تدعم HTTPS</translation>
     </message>
     <message>
       <source>Archive encryption increases CPU usage</source>
-      <translation type="unfinished">Archive encryption increases CPU usage</translation>
+      <translation>يزيد تشفير الأرشيف من استخدام وحدة المعالجة المركزية</translation>
     </message>
     <message>
       <source>Additional configuration might be required on the server machine.</source>
-      <translation type="unfinished">Additional configuration might be required on the server machine.</translation>
+      <translation>قد يلزم إجراء إعداد إضافي على جهاز الخادم.</translation>
     </message>
     <message>
       <source>The encryption password will be required to restore the archive.
 Caution: This password cannot be reset. If you lose it, the archive will be unrecoverable.</source>
-      <translation type="unfinished">The encryption password will be required to restore the archive.
-Caution: This password cannot be reset. If you lose it, the archive will be unrecoverable.</translation>
+      <translation>ستكون كلمة مرور التشفير مطلوبة لاستعادة الأرشيف. تنبيه: لا يمكن إعادة تعيين كلمة المرور هذه. إذا فقدتها، فلن تتمكن من استرداد الأرشيف.</translation>
     </message>
     <message>
       <source>Encrypts archive data to prevent it from being viewed outside of the site. You will not be required to enter the encryption password to view the video archive within this site.</source>
-      <translation type="unfinished">Encrypts archive data to prevent it from being viewed outside of the site. You will not be required to enter the encryption password to view the video archive within this site.</translation>
+      <translation>يشفّر بيانات الأرشيف لمنع عرضها خارج الموقع. لن يُطلب منك إدخال كلمة مرور التشفير لعرض أرشيف الفيديو داخل هذا الموقع.</translation>
     </message>
     <message>
       <source>Unlimited user session lifetime threatens overall Site security and may lead to performance degradation</source>
-      <translation type="unfinished">Unlimited user session lifetime threatens overall Site security and may lead to performance degradation</translation>
+      <translation>تهدد مدة الجلسة غير المحدودة للمستخدم أمان الموقع بالكامل وقد تؤدي إلى تراجع الأداء</translation>
     </message>
   </context>
   <context>
@@ -11457,48 +11451,48 @@ Caution: This password cannot be reset. If you lose it, the archive will be unre
     </message>
     <message numerus="yes">
       <source>%n objects selected</source>
-      <translation type="unfinished">
-        <numerusform>%n objects selected</numerusform>
-        <numerusform>%n objects selected</numerusform>
-        <numerusform>%n objects selected</numerusform>
-        <numerusform>%n objects selected</numerusform>
-        <numerusform>%n objects selected</numerusform>
-        <numerusform>%n objects selected</numerusform>
+      <translation>
+        <numerusform>تم تحديد %n كائنات</numerusform>
+        <numerusform>تم تحديد %n كائنات</numerusform>
+        <numerusform>تم تحديد %n كائنات</numerusform>
+        <numerusform>تم تحديد %n كائنات</numerusform>
+        <numerusform>تم تحديد %n كائنات</numerusform>
+        <numerusform>تم تحديد %n كائنات</numerusform>
       </translation>
     </message>
     <message>
       <source>All objects</source>
-      <translation type="unfinished">All objects</translation>
+      <translation>جميع الكائنات</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::ServerCertificateError</name>
     <message>
       <source>Failed to connect to server</source>
-      <translation type="unfinished">Failed to connect to server</translation>
+      <translation>فشل الاتصال بالخادم</translation>
     </message>
     <message>
       <source>View certificate</source>
-      <translation type="unfinished">View certificate</translation>
+      <translation>عرض الشهادة</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::ServerCertificateViewer</name>
     <message>
       <source>The certificate was presented by %1</source>
-      <translation type="unfinished">The certificate was presented by %1</translation>
+      <translation>قدّم %1 هذه الشهادة</translation>
     </message>
     <message>
       <source>This certificate does not match the certificate %1 is pinned to.</source>
-      <translation type="unfinished">This certificate does not match the certificate %1 is pinned to.</translation>
+      <translation>هذه الشهادة لا تطابق الشهادة المثبّتة لـ %1.</translation>
     </message>
     <message>
       <source>This is a custom certificate installed on %1</source>
-      <translation type="unfinished">This is a custom certificate installed on %1</translation>
+      <translation>هذه شهادة مخصصة تم تنصيبها على %1</translation>
     </message>
     <message>
       <source>Pin this certificate to %1?</source>
-      <translation type="unfinished">Pin this certificate to %1?</translation>
+      <translation>هل تريد تثبيت هذه الشهادة لـ %1؟</translation>
     </message>
     <message>
       <source>Pin</source>
@@ -11506,29 +11500,28 @@ Caution: This password cannot be reset. If you lose it, the archive will be unre
     </message>
     <message>
       <source>The certificate is auto-generated and pinned to %1</source>
-      <translation type="unfinished">The certificate is auto-generated and pinned to %1</translation>
+      <translation>تم إنشاء الشهادة تلقائيًا وتثبيتها لـ %1</translation>
     </message>
     <message>
       <source>Server ID: %1</source>
-      <translation type="unfinished">Server ID: %1</translation>
+      <translation>معرّف الخادم: %1</translation>
     </message>
     <message>
       <source>Someone may be impersonating %1 to steal your personal information.
 Do not pin this certificate if you did not modify %2 Server SSL certificate.</source>
-      <translation type="unfinished">Someone may be impersonating %1 to steal your personal information.
-Do not pin this certificate if you did not modify %2 Server SSL certificate.</translation>
+      <translation>قد ينتحل شخص ما هوية %1 لسرقة معلوماتك الشخصية. لا تثبّت هذه الشهادة إذا لم تكن قد عدّلت شهادة SSL لخادم %2.</translation>
     </message>
     <message>
       <source>Custom Certificate</source>
-      <translation type="unfinished">Custom Certificate</translation>
+      <translation>شهادة مخصصة</translation>
     </message>
     <message>
       <source>Auto-generated Certificate</source>
-      <translation type="unfinished">Auto-generated Certificate</translation>
+      <translation>شهادة منشأة تلقائيًا</translation>
     </message>
     <message>
       <source>Unknown Certificate</source>
-      <translation type="unfinished">Unknown Certificate</translation>
+      <translation>شهادة غير معروفة</translation>
     </message>
     <message>
       <source>OK</source>
@@ -11536,19 +11529,19 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>Contact a user with Administrators permissions to resolve this issue.</source>
-      <translation type="unfinished">Contact a user with Administrators permissions to resolve this issue.</translation>
+      <translation>اتصل بمستخدم لديه صلاحيات المسؤول لحل هذه المشكلة.</translation>
     </message>
     <message>
       <source>Not Part Of Certificate</source>
-      <translation type="unfinished">Not Part Of Certificate</translation>
+      <translation>ليس جزءًا من الشهادة</translation>
     </message>
     <message>
       <source>View pinned certificate</source>
-      <translation type="unfinished">View pinned certificate</translation>
+      <translation>عرض الشهادة المثبتة</translation>
     </message>
     <message>
       <source>Pin to this certificate</source>
-      <translation type="unfinished">Pin to this certificate</translation>
+      <translation>قم بتثبيت هذه الشهادة</translation>
     </message>
   </context>
   <context>
@@ -11563,22 +11556,22 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>I trust this server</source>
-      <translation type="unfinished">I trust this server</translation>
+      <translation>أثق بهذا الخادم</translation>
     </message>
     <message>
       <source>Certificate details</source>
-      <translation type="unfinished">Certificate details</translation>
+      <translation>تفاصيل الشهادة</translation>
     </message>
     <message numerus="yes">
       <source>I trust these servers</source>
       <comment>Numerus form depends on the number of certificates</comment>
-      <translation type="unfinished">
-        <numerusform>I trust these servers</numerusform>
-        <numerusform>I trust these servers</numerusform>
-        <numerusform>I trust these servers</numerusform>
-        <numerusform>I trust these servers</numerusform>
-        <numerusform>I trust these servers</numerusform>
-        <numerusform>I trust these servers</numerusform>
+      <translation>
+        <numerusform>أثق بهذه الخوادم</numerusform>
+        <numerusform>أثق بهذه الخوادم</numerusform>
+        <numerusform>أثق بهذه الخوادم</numerusform>
+        <numerusform>أثق بهذه الخوادم</numerusform>
+        <numerusform>أثق بهذه الخوادم</numerusform>
+        <numerusform>أثق بهذه الخوادم</numerusform>
       </translation>
     </message>
   </context>
@@ -11612,14 +11605,14 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>Select Server</source>
-      <translation type="unfinished">Select Server</translation>
+      <translation>اختر الخادم</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::ServerSettingsDialogStore</name>
     <message>
       <source>Library</source>
-      <translation type="unfinished">Library</translation>
+      <translation>المكتبة</translation>
     </message>
     <message>
       <source>Version</source>
@@ -11631,27 +11624,27 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>no error</source>
-      <translation type="unfinished">no error</translation>
+      <translation>لا يوجد خطأ</translation>
     </message>
     <message>
       <source>library file cannot be loaded</source>
-      <translation type="unfinished">library file cannot be loaded</translation>
+      <translation>لا يمكن تحميل ملف المكتبة</translation>
     </message>
     <message>
       <source>invalid or incompatible plugin library</source>
-      <translation type="unfinished">invalid or incompatible plugin library</translation>
+      <translation>مكتبة إضافات غير صالحة أو غير متوافقة</translation>
     </message>
     <message>
       <source>plugin library failed to initialize</source>
-      <translation type="unfinished">plugin library failed to initialize</translation>
+      <translation>فشلت مكتبة المكونات الإضافية في التهيئة</translation>
     </message>
     <message>
       <source>plugin returned bad manifest</source>
-      <translation type="unfinished">plugin returned bad manifest</translation>
+      <translation>البرنامج المساعد أعاد بيان سيء</translation>
     </message>
     <message>
       <source>plugin API version is no longer supported</source>
-      <translation type="unfinished">plugin API version is no longer supported</translation>
+      <translation>إصدار API المساعد لم يعد مدعوماً</translation>
     </message>
     <message>
       <source>unknown error</source>
@@ -11659,15 +11652,15 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>Not loaded</source>
-      <translation type="unfinished">Not loaded</translation>
+      <translation>لم يتم التحميل</translation>
     </message>
     <message>
       <source>Loaded</source>
-      <translation type="unfinished">Loaded</translation>
+      <translation>تم التحميل</translation>
     </message>
     <message>
       <source>plugin is in the black list</source>
-      <translation type="unfinished">plugin is in the black list</translation>
+      <translation>تم إدراج الملحق في القائمة السوداء</translation>
     </message>
     <message>
       <source>Status</source>
@@ -11675,7 +11668,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>plugin is optional and is not in the white list</source>
-      <translation type="unfinished">plugin is optional and is not in the white list</translation>
+      <translation>الاضافة\الملحق اختياري وليس في القائمة البيضاء</translation>
     </message>
     <message>
       <source>internal error</source>
@@ -11683,14 +11676,14 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>unknown status</source>
-      <translation type="unfinished">unknown status</translation>
+      <translation>حالة غير معروفة</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::ServerUpdateTool</name>
     <message>
       <source>No connection to the server.</source>
-      <translation type="unfinished">No connection to the server.</translation>
+      <translation>لا يوجد اتصال بالخادم.</translation>
     </message>
     <message>
       <source>Network error.</source>
@@ -11698,7 +11691,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>Server error.</source>
-      <translation type="unfinished">Server error.</translation>
+      <translation>خطأ في الخادم.</translation>
     </message>
   </context>
   <context>
@@ -11713,7 +11706,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>Store Update Files</source>
-      <translation type="unfinished">Store Update Files</translation>
+      <translation>ملفات تحديث المتجر</translation>
     </message>
     <message>
       <source>Client</source>
@@ -11721,11 +11714,11 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>Component</source>
-      <translation type="unfinished">Component</translation>
+      <translation>المُكوّن</translation>
     </message>
     <message>
       <source>Installed Version</source>
-      <translation type="unfinished">Installed Version</translation>
+      <translation>الإصدار المثبت</translation>
     </message>
   </context>
   <context>
@@ -11748,11 +11741,11 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>Invalid Link</source>
-      <translation type="unfinished">Invalid Link</translation>
+      <translation>رابط غير صالح</translation>
     </message>
     <message>
       <source>The provided link is not valid</source>
-      <translation type="unfinished">The provided link is not valid</translation>
+      <translation>الرابط المقدم غير صالح</translation>
     </message>
   </context>
   <context>
@@ -11785,7 +11778,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>Press Esc to stop the tour.</source>
-      <translation type="unfinished">Press Esc to stop the tour.</translation>
+      <translation>اضغط على زر Esc لإيقاف الجولة.</translation>
     </message>
   </context>
   <context>
@@ -11814,7 +11807,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message>
       <source>Bookmark it...</source>
-      <translation type="unfinished">Bookmark it...</translation>
+      <translation>إشارة مرجعية...</translation>
     </message>
   </context>
   <context>
@@ -11825,13 +11818,13 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     </message>
     <message numerus="yes">
       <source>%n motion events</source>
-      <translation type="unfinished">
-        <numerusform>%n motion events</numerusform>
-        <numerusform>%n motion events</numerusform>
-        <numerusform>%n motion events</numerusform>
-        <numerusform>%n motion events</numerusform>
-        <numerusform>%n motion events</numerusform>
-        <numerusform>%n motion events</numerusform>
+      <translation>
+        <numerusform>%n أحداث الحركة</numerusform>
+        <numerusform>%n أحداث الحركة</numerusform>
+        <numerusform>%n أحداث الحركة</numerusform>
+        <numerusform>%n أحداث الحركة</numerusform>
+        <numerusform>%n أحداث الحركة</numerusform>
+        <numerusform>%n أحداث الحركة</numerusform>
       </translation>
     </message>
     <message>
@@ -11851,15 +11844,15 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</tr
     <name>nx::vms::client::desktop::SystemHealthListModel::Private</name>
     <message>
       <source>Set Passwords</source>
-      <translation type="unfinished">Set Passwords</translation>
+      <translation>تعيين كلمات المرور</translation>
     </message>
     <message>
       <source>Replaced camera discovered</source>
-      <translation type="unfinished">Replaced camera discovered</translation>
+      <translation>تم اكتشاف الكاميرا المستبداله </translation>
     </message>
     <message>
       <source>Camera %1 has been replaced by %2.</source>
-      <translation type="unfinished">Camera %1 has been replaced by %2.</translation>
+      <translation>تم استبدال الكاميرا %1 بـ %2.</translation>
     </message>
     <message>
       <source>Click on the &quot;Undo Replace&quot; button to continue using two devices.</source>
