@@ -95,6 +95,9 @@ struct CredentialsDescriptor
 
     /**%apidoc MD5(HA1 ":" baseNonce). Present only if baseNonce was present in the request. */
     std::string intermediateResponse;
+
+    /**%apidoc Whether the credentials are a token rather than a password or a key. */
+    bool authenticatedByToken = false;
 };
 
 struct CredentialsDescriptorList

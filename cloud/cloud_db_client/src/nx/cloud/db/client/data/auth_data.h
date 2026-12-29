@@ -36,7 +36,8 @@ NX_REFLECTION_INSTRUMENT(UserAuthorizationList, UserAuthorizationList_Fields)
 
 NX_REFLECTION_INSTRUMENT_ENUM(ObjectType, none, account, system)
 
-#define CredentialsDescriptor_Fields (status)(objectType)(objectId)(intermediateResponse)
+#define CredentialsDescriptor_Fields \
+    (status)(objectType)(objectId) (intermediateResponse) (authenticatedByToken)
 
 NX_REFLECTION_INSTRUMENT(CredentialsDescriptor, CredentialsDescriptor_Fields)
 
