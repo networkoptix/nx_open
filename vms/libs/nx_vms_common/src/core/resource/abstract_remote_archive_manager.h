@@ -41,6 +41,9 @@ struct RemoteArchiveChunk
     int64_t durationMs = 0;
     OverlappedId overlappedId = 0; //< Is needed for some Device drivers.
 
+    // True once the provider has chosen a file origin, including a confirmed filename fallback.
+    bool hasResolvedFileTime = false;
+
     RemoteArchiveChunk() = default;
     RemoteArchiveChunk(
         QString id,
@@ -74,11 +77,24 @@ struct RemoteArchiveSynchronizationSettings
     std::optional<std::chrono::milliseconds> waitBeforeSync;
     std::optional<std::chrono::milliseconds> waitBetweenChunks;
     int syncCyclesNumber{1};
+    // With positive fileTimeTolerance, allow this long for new files to appear in the index.
+    std::chrono::milliseconds fileFinalizationDelay{0};
+    // File providers can refine the time bounds at download. Search this far outside the index.
+    std::chrono::milliseconds fileTimeTolerance{0};
 };
 
 using RemoteChunks = std::vector<RemoteArchiveChunk>;
+using RemoteChunkPeriods = std::vector<std::pair<QnTimePeriod, RemoteArchiveChunk>>;
 using OverlappedRemoteChunks = std::map<OverlappedId, RemoteChunks>;
 using OverlappedTimePeriods = std::map<OverlappedId, QnTimePeriodList>;
+
+struct RemoteArchiveListing
+{
+    OverlappedRemoteChunks chunks;
+
+    // A partial listing can supply recordings, but cannot establish that other footage is absent.
+    bool complete = true;
+};
 
 /**
  * Allows to control archive on remote device (e.g. on camera SD card).
@@ -92,15 +108,15 @@ public:
     /**
      * Lists all entries on remote device that satisfies the given conditions.
      *
-     * @param outArchiveEntries Vector of entries to be filled.
+     * @param outArchiveEntries Available recordings and whether the listing was complete.
      *
      * @param periodsOfInterest List of time periods for which the entries should be fetched.
      * If empty, all entries should be fetched.
      *
-     * @return True if list of entries has been successfully fetched from the remote device, false otherwise.
+     * @return True for a usable listing, including an empty or partial one. False requests a
+     * retry.
      */
-    virtual bool listAvailableArchiveEntries(
-        OverlappedRemoteChunks* outArchiveEntries,
+    virtual bool listAvailableArchiveEntries(RemoteArchiveListing* outArchiveEntries,
         const QnTimePeriodList& periodsOfInterest = {}) = 0;
 
     /**
@@ -108,6 +124,12 @@ public:
      * @return True if the whole entry has been successfully fetched to the buffer, false otherwise.
      */
     virtual bool fetchArchiveEntry(const QString& entryId, BufferType* outBuffer) = 0;
+
+    /** File providers may return more precise media bounds after reading the file. */
+    virtual bool fetchArchiveChunk(RemoteArchiveChunk& chunk, BufferType* outBuffer)
+    {
+        return fetchArchiveEntry(chunk.id, outBuffer);
+    }
 
     /*
      * @return Archive delegate. Delegate is used only if StreamChunkCapability is present.

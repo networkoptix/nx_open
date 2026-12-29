@@ -527,6 +527,19 @@ TEST( QnTimePeriodsListTest, excludingPeriods )
     ASSERT_EQ(resultList, sourceList);
 }
 
+// A write in the middle of a gap leaves both ends pending, including an open-ended tail.
+TEST(QnTimePeriodsListTest, excludingMiddlePreservesBothSides)
+{
+    for (const auto end: {qint64(90), QnTimePeriod::kMaxTimeValue})
+    {
+        QnTimePeriodList periods(QnTimePeriod::fromInterval(10, end));
+        periods.excludeTimePeriod(QnTimePeriod::fromInterval(30, 50));
+        EXPECT_EQ((QnTimePeriodList{
+                      QnTimePeriod::fromInterval(10, 30), QnTimePeriod::fromInterval(50, end)}),
+            periods);
+    }
+}
+
 TEST(QnTimePeriodsListTest, excludePeriodList)
 {
     QnTimePeriodList excludeList;

@@ -466,6 +466,14 @@ void QnTimePeriodList::excludeTimePeriod(const QnTimePeriod &period)
 
     while (it != end() && it->startTimeMs < endTimeMs)
     {
+        if (it->startTimeMs < period.startTimeMs && endTimeMs < it->endTimeMs())
+        {
+            const auto tail = it->truncatedFront(endTimeMs);
+            it->setEndTimeMs(period.startTimeMs);
+            insert(it + 1, tail);
+            return;
+        }
+
         bool contains = true;
 
         if (it->startTimeMs < period.startTimeMs)

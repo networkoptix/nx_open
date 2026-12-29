@@ -194,6 +194,9 @@ NX_VMS_COMMON_API extern const QString kOnvifFindEventsRequestSupportsTimeRangeP
 // Prefer native protocol for remote archive synchronization instead of Onvif Profile-G if available.
 NX_VMS_COMMON_API extern const QString kPreferNativeApiForRemoteArchiveSynchronization;
 
+// Lilin SD filenames include meaningful seconds and may need a correction for pre-recorded video.
+NX_VMS_COMMON_API extern const QString kLilinUseFilenameTime;
+
 // Force enable/disable check for compatible configurations in Onvif PTZ.
 NX_VMS_COMMON_API extern const QString kOnvifForcePtzGetCompatibleConfigurationsSupported;
 

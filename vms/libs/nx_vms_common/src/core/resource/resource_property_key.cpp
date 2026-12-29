@@ -142,6 +142,8 @@ const QString kOnvifFindEventsRequestSupportsTimeRangeParameters(
 const QString kPreferNativeApiForRemoteArchiveSynchronization(
     "preferNativeApiForRemoteArchiveSynchronization");
 
+const QString kLilinUseFilenameTime("lilinUseFilenameTime");
+
 const QString kOnvifForcePtzGetCompatibleConfigurationsSupported(
     "onvifForcePtzGetCompatibleConfigurationsSupported");
 
