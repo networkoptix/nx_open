@@ -11856,19 +11856,19 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message>
       <source>Click on the &quot;Undo Replace&quot; button to continue using two devices.</source>
-      <translation type="unfinished">Click on the &quot;Undo Replace&quot; button to continue using two devices.</translation>
+      <translation>انقر على زر &quot;تراجع استبدال&quot; لمواصلة استخدام جهازين.</translation>
     </message>
     <message>
       <source>Undo Replace</source>
-      <translation type="unfinished">Undo Replace</translation>
+      <translation>التراجع عن الاستبدال</translation>
     </message>
     <message>
       <source>Add more services or fix overuse by stopping using services for some devices.</source>
-      <translation type="unfinished">Add more services or fix overuse by stopping using services for some devices.</translation>
+      <translation>أضف المزيد من الخدمات أو قم بإصلاح الاستخدام المفرط عن طريق إيقاف استخدام الخدمات لبعض الأجهزة.</translation>
     </message>
     <message>
       <source>If no action is taken, required number of services will be released automatically on %1.</source>
-      <translation type="unfinished">If no action is taken, required number of services will be released automatically on %1.</translation>
+      <translation>في حال عدم اتخاذ أي إجراء، سيتم تحرير العدد المطلوب من الخدمات تلقائيًا على %1.</translation>
     </message>
     <message>
       <source>Some features may not be available.</source>
@@ -12752,13 +12752,13 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message numerus="yes">
       <source>%n events</source>
-      <translation type="unfinished">
-        <numerusform>%n events</numerusform>
-        <numerusform>%n events</numerusform>
-        <numerusform>%n events</numerusform>
-        <numerusform>%n events</numerusform>
-        <numerusform>%n events</numerusform>
-        <numerusform>%n events</numerusform>
+      <translation>
+        <numerusform>%n أحداث</numerusform>
+        <numerusform>%n أحداث</numerusform>
+        <numerusform>%n أحداث</numerusform>
+        <numerusform>%n أحداث</numerusform>
+        <numerusform>%n أحداث</numerusform>
+        <numerusform>%n أحداث</numerusform>
       </translation>
     </message>
   </context>
