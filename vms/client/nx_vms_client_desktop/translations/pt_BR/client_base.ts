@@ -5961,9 +5961,9 @@ Se você pretendia transferir dados analíticos para outro local de armazenament
     </message>
     <message numerus="yes">
       <source>%n Groups</source>
-      <translation type="unfinished">
-        <numerusform>%n Groups</numerusform>
-        <numerusform>%n Groups</numerusform>
+      <translation>
+        <numerusform>%n Grupos</numerusform>
+        <numerusform>%n Grupos</numerusform>
       </translation>
     </message>
     <message>
