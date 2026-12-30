@@ -893,11 +893,11 @@
     <name>OrganizationScreen</name>
     <message>
       <source>No Sites</source>
-      <translation type="unfinished">No Sites</translation>
+      <translation>Không có Chi nhánh</translation>
     </message>
     <message>
       <source>Connect a site to the organization to access it here</source>
-      <translation type="unfinished">Connect a site to the organization to access it here</translation>
+      <translation>Kết nối một Chi nhánh với tổ chức để truy cập tại đây</translation>
     </message>
   </context>
   <context>

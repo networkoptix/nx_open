@@ -893,11 +893,11 @@
     <name>OrganizationScreen</name>
     <message>
       <source>No Sites</source>
-      <translation type="unfinished">No Sites</translation>
+      <translation>沒有站點</translation>
     </message>
     <message>
       <source>Connect a site to the organization to access it here</source>
-      <translation type="unfinished">Connect a site to the organization to access it here</translation>
+      <translation>將站點連接到組織用戶以便在此處訪問</translation>
     </message>
   </context>
   <context>

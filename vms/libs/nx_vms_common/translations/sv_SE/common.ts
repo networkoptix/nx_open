@@ -299,7 +299,7 @@
     </message>
     <message>
       <source>Make sure the port is accessible (e.g. forwarded), or set Secure Media Port in Camera Settings &gt; Expert.</source>
-      <translation type="unfinished">Make sure the port is accessible (e.g. forwarded), or set Secure Media Port in Camera Settings &gt; Expert.</translation>
+      <translation>Se till att porten är tillgänglig (t.ex. vidarebefordrad), eller ställ in Säker medieport i kamerainställningar &gt; Expert.</translation>
     </message>
     <message>
       <source>Unknown error. Please contact support.</source>
@@ -347,23 +347,23 @@
     </message>
     <message>
       <source>If unencrypted streams are acceptable for this Site, select &quot;Require encrypted device control, prefer encrypted streaming&quot; in Site Administration &gt; Security.</source>
-      <translation type="unfinished">If unencrypted streams are acceptable for this Site, select &quot;Require encrypted device control, prefer encrypted streaming&quot; in Site Administration &gt; Security.</translation>
+      <translation>Om okrypterade strömmar är acceptabla för den här webbplatsen, välj &quot;Kräv krypterad enhetskontroll, föredra krypterad strömning&quot; i Webbplatsadministration &gt; Säkerhet.</translation>
     </message>
     <message>
       <source>The camera does not support encrypted video streaming.</source>
-      <translation type="unfinished">The camera does not support encrypted video streaming.</translation>
+      <translation>Kameran stöder inte krypterad videoströmning.</translation>
     </message>
     <message>
       <source>Update the camera firmware.</source>
-      <translation type="unfinished">Update the camera firmware.</translation>
+      <translation>Uppdatera kamerans firmware.</translation>
     </message>
     <message>
       <source>Cannot get the address of the encrypted stream from the camera.</source>
-      <translation type="unfinished">Cannot get the address of the encrypted stream from the camera.</translation>
+      <translation>Det går inte att hämta adressen till den krypterade strömmen från kameran.</translation>
     </message>
     <message>
       <source>Enable encrypted streaming on the camera web page.</source>
-      <translation type="unfinished">Enable encrypted streaming on the camera web page.</translation>
+      <translation>Aktivera krypterad strömning på kamerans webbsida.</translation>
     </message>
     <message>
       <source>Cannot establish an encrypted connection to %1.</source>

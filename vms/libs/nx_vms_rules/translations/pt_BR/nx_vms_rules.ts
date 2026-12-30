@@ -198,7 +198,7 @@
     </message>
     <message>
       <source>Some users do not have access to the selected layout</source>
-      <translation type="unfinished">Some users do not have access to the selected layout</translation>
+      <translation>Alguns usuários não têm acesso ao mosaico selecionado</translation>
     </message>
     <message>
       <source>For</source>

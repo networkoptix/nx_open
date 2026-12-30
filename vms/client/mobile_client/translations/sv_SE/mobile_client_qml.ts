@@ -895,11 +895,11 @@
     <name>OrganizationScreen</name>
     <message>
       <source>No Sites</source>
-      <translation type="unfinished">No Sites</translation>
+      <translation>Inga sajter</translation>
     </message>
     <message>
       <source>Connect a site to the organization to access it here</source>
-      <translation type="unfinished">Connect a site to the organization to access it here</translation>
+      <translation>Anslut en webbplats till organisationen för att komma åt den här</translation>
     </message>
   </context>
   <context>

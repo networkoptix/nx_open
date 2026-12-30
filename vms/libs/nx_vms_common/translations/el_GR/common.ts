@@ -299,7 +299,7 @@
     </message>
     <message>
       <source>Make sure the port is accessible (e.g. forwarded), or set Secure Media Port in Camera Settings &gt; Expert.</source>
-      <translation type="unfinished">Make sure the port is accessible (e.g. forwarded), or set Secure Media Port in Camera Settings &gt; Expert.</translation>
+      <translation>Βεβαιωθείτε ότι η θύρα είναι προσβάσιμη (π.χ. προωθημένη) ή ορίστε την επιλογή Ασφαλής θύρα πολυμέσων στις Ρυθμίσεις κάμερας &gt; Ειδικά.</translation>
     </message>
     <message>
       <source>Unknown error. Please contact support.</source>
@@ -347,23 +347,23 @@
     </message>
     <message>
       <source>If unencrypted streams are acceptable for this Site, select &quot;Require encrypted device control, prefer encrypted streaming&quot; in Site Administration &gt; Security.</source>
-      <translation type="unfinished">If unencrypted streams are acceptable for this Site, select &quot;Require encrypted device control, prefer encrypted streaming&quot; in Site Administration &gt; Security.</translation>
+      <translation>Εάν οι μη κρυπτογραφημένες ροές είναι αποδεκτές για αυτή την τοποθεσία, επιλέξτε &quot;Απαίτηση ελέγχου κρυπτογραφημένης συσκευής, προτίμηση κρυπτογραφημένης ροής&quot; στη Διαχείριση Τοποθεσίας &gt; Ασφάλεια.</translation>
     </message>
     <message>
       <source>The camera does not support encrypted video streaming.</source>
-      <translation type="unfinished">The camera does not support encrypted video streaming.</translation>
+      <translation>Η κάμερα δεν υποστηρίζει κρυπτογραφημένη ροή βίντεο.</translation>
     </message>
     <message>
       <source>Update the camera firmware.</source>
-      <translation type="unfinished">Update the camera firmware.</translation>
+      <translation>Ενημερώστε το υλικολογισμικό της κάμερας.</translation>
     </message>
     <message>
       <source>Cannot get the address of the encrypted stream from the camera.</source>
-      <translation type="unfinished">Cannot get the address of the encrypted stream from the camera.</translation>
+      <translation>Δεν είναι δυνατή η λήψη της διεύθυνσης της κρυπτογραφημένης ροής από την κάμερα.</translation>
     </message>
     <message>
       <source>Enable encrypted streaming on the camera web page.</source>
-      <translation type="unfinished">Enable encrypted streaming on the camera web page.</translation>
+      <translation>Ενεργοποιήστε την κρυπτογραφημένη ροή στην ιστοσελίδα της κάμερας.</translation>
     </message>
     <message>
       <source>Cannot establish an encrypted connection to %1.</source>

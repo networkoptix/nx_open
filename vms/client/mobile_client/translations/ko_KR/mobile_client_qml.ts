@@ -893,11 +893,11 @@
     <name>OrganizationScreen</name>
     <message>
       <source>No Sites</source>
-      <translation type="unfinished">No Sites</translation>
+      <translation>사이트 없음</translation>
     </message>
     <message>
       <source>Connect a site to the organization to access it here</source>
-      <translation type="unfinished">Connect a site to the organization to access it here</translation>
+      <translation>조직에 사이트를 연결하여 여기에서 액세스하세요</translation>
     </message>
   </context>
   <context>

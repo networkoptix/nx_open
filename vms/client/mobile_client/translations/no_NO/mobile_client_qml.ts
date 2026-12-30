@@ -895,7 +895,7 @@
     <name>OrganizationScreen</name>
     <message>
       <source>No Sites</source>
-      <translation type="unfinished">No Sites</translation>
+      <translation>Ingen systemer</translation>
     </message>
     <message>
       <source>Connect a site to the organization to access it here</source>

@@ -899,7 +899,7 @@
     <name>OrganizationScreen</name>
     <message>
       <source>No Sites</source>
-      <translation type="unfinished">No Sites</translation>
+      <translation>Нет сайтов</translation>
     </message>
     <message>
       <source>Connect a site to the organization to access it here</source>

@@ -271,7 +271,7 @@
     </message>
     <message>
       <source>Mbps</source>
-      <translation type="unfinished">Mbps</translation>
+      <translation>ميجابت/ث</translation>
     </message>
   </context>
   <context>
