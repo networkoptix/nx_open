@@ -41,13 +41,13 @@
   <String Id="SuccessInstallHeader">Zainstalowano pomyślnie</String>
   <String Id="SuccessLaunchButton">Uruchom</String>
   <String Id="SuccessRestartText">Przed rozpoczęciem korzystania z oprogramowania należy ponownie uruchomić komputer</String>
-  <String Id="SuccessRestartButton">Uruchom ponownie</String>
+  <String Id="SuccessRestartButton">Restart</String>
   <String Id="SuccessCloseButton">Zamknij</String>
   <String Id="FailureHeader">Konfiguracja nie powiodła się</String>
   <String Id="FailureHyperlinkLogText">Co najmniej jeden błąd spowodował przerwanie instalacji. Rozwiąż problemy i spróbuj ponownie. Więcej informacji: </String>
   <String Id="FailureHyperlinkLogTextLink">plik dziennika</String>
   <String Id="FailureRestartText">Należy ponownie uruchomić komputer, aby wycofać zmiany</String>
-  <String Id="FailureRestartButton">Uruchom ponownie</String>
+  <String Id="FailureRestartButton">Restart</String>
   <String Id="FailureCloseButton">Zamknij</String>
   <String Id="WillInstall">[WixBundleName] zostanie zainstalowane w urządzeniu</String>
   <String Id="FilesInUseHeader">Pliki w użyciu</String>

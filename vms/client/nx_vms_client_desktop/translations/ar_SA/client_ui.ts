@@ -29,11 +29,11 @@
     </message>
     <message>
       <source>Open source libraries</source>
-      <translation type="unfinished">Open source libraries</translation>
+      <translation>المكتبات مفتوحة المصدر</translation>
     </message>
     <message>
       <source>Site Servers</source>
-      <translation type="unfinished">Site Servers</translation>
+      <translation>خوادم الموقع</translation>
     </message>
   </context>
   <context>
@@ -95,15 +95,15 @@
     </message>
     <message>
       <source>Limit Frame Rate to save CPU</source>
-      <translation type="unfinished">Limit Frame Rate to save CPU</translation>
+      <translation>تقييد معدل الإطار لحفظ المعالج</translation>
     </message>
     <message>
       <source>Use Hardware Video Decoding</source>
-      <translation type="unfinished">Use Hardware Video Decoding</translation>
+      <translation>استخدام فك ترميز الفيديو بواسطة الأجهزة </translation>
     </message>
     <message>
       <source>Server certificate validation</source>
-      <translation type="unfinished">Server certificate validation</translation>
+      <translation>التحقق من صحة شهادة الخادم</translation>
     </message>
     <message>
       <source>Logs Management</source>
@@ -123,27 +123,27 @@
     </message>
     <message>
       <source>Done</source>
-      <translation>تم</translation>
+      <translation>تمّ</translation>
     </message>
     <message>
       <source>Open Files Folder</source>
-      <translation type="unfinished">Open Files Folder</translation>
+      <translation>فتح مجلد الملفات</translation>
     </message>
     <message>
       <source>with</source>
-      <translation type="unfinished">with</translation>
+      <translation>مع</translation>
     </message>
     <message>
       <source>Simultaneous Streams</source>
-      <translation type="unfinished">Simultaneous Streams</translation>
+      <translation>البثوث المتزامنة</translation>
     </message>
     <message>
       <source>Disable multi-threaded decoding if unchecked, enable auto selection if checked.</source>
-      <translation type="unfinished">Disable multi-threaded decoding if unchecked, enable auto selection if checked.</translation>
+      <translation>تعطيل فك الترميز المتعدد المسارات إذا لم يتم تحديده، تمكين التحديد التلقائي إذا تم تحديده.</translation>
     </message>
     <message>
       <source>Allow Multi-Threaded Decoding</source>
-      <translation type="unfinished">Allow Multi-Threaded Decoding</translation>
+      <translation>السماح بفك الترميز المتعدد المسارات</translation>
     </message>
   </context>
   <context>
@@ -154,15 +154,15 @@
     </message>
     <message>
       <source>Keep Archive For...</source>
-      <translation type="unfinished">Keep Archive For...</translation>
+      <translation>الاحتفاظ بالأرشيف لـ...</translation>
     </message>
     <message>
       <source>Max</source>
-      <translation type="unfinished">Max</translation>
+      <translation>الحد الأقصى</translation>
     </message>
     <message>
       <source>Min</source>
-      <translation>دقيقة</translation>
+      <translation>الحد الأدنى</translation>
     </message>
   </context>
   <context>
@@ -236,18 +236,18 @@
     </message>
     <message>
       <source>Site actions</source>
-      <translation type="unfinished">Site actions</translation>
+      <translation>إجراءات الموقع</translation>
     </message>
   </context>
   <context>
     <name>BackupBandwidthSettingsWidget</name>
     <message>
       <source>No Limit</source>
-      <translation type="unfinished">No Limit</translation>
+      <translation>لا حدود</translation>
     </message>
     <message>
       <source>Fixed</source>
-      <translation type="unfinished">Fixed</translation>
+      <translation>ثابت</translation>
     </message>
     <message>
       <source>Scheduled</source>
@@ -255,34 +255,34 @@
     </message>
     <message>
       <source>Fix bandwidth to</source>
-      <translation type="unfinished">Fix bandwidth to</translation>
+      <translation>قم بضبط عرض النطاق الترددي لـ</translation>
     </message>
     <message>
       <source>Unlimited</source>
-      <translation type="unfinished">Unlimited</translation>
+      <translation>غير محدود</translation>
     </message>
     <message>
       <source>Limited to</source>
-      <translation type="unfinished">Limited to</translation>
+      <translation>محدود لـ</translation>
     </message>
     <message>
       <source>No backup</source>
-      <translation type="unfinished">No backup</translation>
+      <translation>لا يوجد نسخة احتياطية</translation>
     </message>
     <message>
       <source>Mbps</source>
-      <translation>ميجابت/ث</translation>
+      <translation>ميجابت في الثانية</translation>
     </message>
   </context>
   <context>
     <name>BackupStatusWidget</name>
     <message>
       <source>Backup is not configured yet.</source>
-      <translation type="unfinished">Backup is not configured yet.</translation>
+      <translation>لم يتم إعداد النسخ الاحتياطي بعد.</translation>
     </message>
     <message>
       <source>To start backup enable it for some cameras and apply settings.</source>
-      <translation type="unfinished">To start backup enable it for some cameras and apply settings.</translation>
+      <translation>لبدء النسخ الاحتياطي، قم بتمكينه لبعض الكاميرات وقم بتطبيق الإعدادات.</translation>
     </message>
     <message>
       <source>Refresh</source>
@@ -290,15 +290,15 @@
     </message>
     <message>
       <source>Skip Current Queue</source>
-      <translation type="unfinished">Skip Current Queue</translation>
+      <translation>تخطي قائمة الانتظار الحالية</translation>
     </message>
     <message>
       <source>All files are successfully backed up! New files will be backed up automatically</source>
-      <translation type="unfinished">All files are successfully backed up! New files will be backed up automatically</translation>
+      <translation>تم النسخ الاحتياطي بنجاح لجميع الملفات! سيتم النسخ الاحتياطي تلقائياً للملفات الجديدة</translation>
     </message>
     <message>
       <source>Backup is stopped due to storage issue. Backup will resume automatically after storage issue is resolved</source>
-      <translation type="unfinished">Backup is stopped due to storage issue. Backup will resume automatically after storage issue is resolved</translation>
+      <translation>تم إيقاف النسخ الاحتياطي بسبب مشكلة التخزين. سيتم استئناف النسخ الاحتياطي تلقائياً بعد حل مشكلة التخزين</translation>
     </message>
   </context>
   <context>
@@ -452,63 +452,63 @@
     </message>
     <message>
       <source>Stream Settings</source>
-      <translation type="unfinished">Stream Settings</translation>
+      <translation>إعدادات البث</translation>
     </message>
     <message>
       <source>Use Media2 to fetch profiles</source>
-      <translation type="unfinished">Use Media2 to fetch profiles</translation>
+      <translation>استخدام الوسائط 2 لجلب الحساب التعريفي</translation>
     </message>
     <message>
       <source>Use different values for pan and tilt</source>
-      <translation type="unfinished">Use different values for pan and tilt</translation>
+      <translation>استخدم قيمًا مختلفة للتحريك الأفقي والرأسي.</translation>
     </message>
     <message>
       <source>Tilt</source>
-      <translation type="unfinished">Tilt</translation>
+      <translation>إمالة</translation>
     </message>
     <message>
       <source>Media Port</source>
-      <translation type="unfinished">Media Port</translation>
+      <translation>منفذ الوسائط</translation>
     </message>
     <message>
       <source>PTZ Speed</source>
-      <translation type="unfinished">PTZ Speed</translation>
+      <translation>سرعة PTZ</translation>
     </message>
     <message>
       <source>RTP Transport</source>
-      <translation type="unfinished">RTP Transport</translation>
+      <translation>نقل RTP</translation>
     </message>
     <message>
       <source>Use camera native presets</source>
-      <translation type="unfinished">Use camera native presets</translation>
+      <translation>استخدم الإعدادات المسبقة الأصلية للكاميرا</translation>
     </message>
     <message>
       <source>Time Settings</source>
-      <translation type="unfinished">Time Settings</translation>
+      <translation>إعدادات الوقت</translation>
     </message>
     <message>
       <source>Keep camera time settings</source>
-      <translation type="unfinished">Keep camera time settings</translation>
+      <translation>احتفظ بإعدادات وقت الكاميرا</translation>
     </message>
     <message>
       <source>ONVIF Settings</source>
-      <translation type="unfinished">ONVIF Settings</translation>
+      <translation>إعدادات ONVIF</translation>
     </message>
     <message>
       <source>Do not record primary stream</source>
-      <translation type="unfinished">Do not record primary stream</translation>
+      <translation>لا تسجل البث الرئيسي</translation>
     </message>
     <message>
       <source>Do not record secondary stream</source>
-      <translation type="unfinished">Do not record secondary stream</translation>
+      <translation>لا تسجل البث الثانوي</translation>
     </message>
     <message>
       <source>Secondary Stream Profile</source>
-      <translation type="unfinished">Secondary Stream Profile</translation>
+      <translation>ملف تعريف البث الثانوي</translation>
     </message>
     <message>
       <source>Primary Stream Profile</source>
-      <translation type="unfinished">Primary Stream Profile</translation>
+      <translation>ملف تعريف البث الرئيسي</translation>
     </message>
     <message>
       <source>Web Page</source>
@@ -516,7 +516,7 @@
     </message>
     <message>
       <source>Web Page Port</source>
-      <translation type="unfinished">Web Page Port</translation>
+      <translation>منفذ صفحة الويب</translation>
     </message>
     <message>
       <source>Do not send Stop PTZ command</source>
@@ -524,30 +524,30 @@
     </message>
     <message>
       <source>Do not record audio</source>
-      <translation type="unfinished">Do not record audio</translation>
+      <translation>عدم تسجيل الصوت</translation>
     </message>
     <message>
       <source>Import from Device</source>
-      <translation type="unfinished">Import from Device</translation>
+      <translation>استيراد من الجهاز</translation>
     </message>
     <message>
       <source>Import video automatically</source>
-      <translation type="unfinished">Import video automatically</translation>
+      <translation>استيراد الفيديو تلقائيًا</translation>
     </message>
     <message>
       <source>Use site presets</source>
-      <translation type="unfinished">Use site presets</translation>
+      <translation>استخدم الإعدادات المسبقة للموقع</translation>
     </message>
     <message>
       <source>Native camera presets will not be available.</source>
-      <translation type="unfinished">Native camera presets will not be available.</translation>
+      <translation>لن تتوفر الإعدادات الأصلية المسبقة للكاميرا</translation>
     </message>
   </context>
   <context>
     <name>CameraHotspotsSettingsWidget</name>
     <message>
       <source>Hotspots</source>
-      <translation>النقاط الفعّالة</translation>
+      <translation>النقاط الساخنة</translation>
     </message>
     <message>
       <source>Add</source>
@@ -614,7 +614,7 @@
     </message>
     <message>
       <source>Restreaming Link</source>
-      <translation type="unfinished">Restreaming Link</translation>
+      <translation>رابط إعادة البث</translation>
     </message>
   </context>
   <context>
@@ -655,7 +655,7 @@
     <name>CameraReplacementDialog</name>
     <message>
       <source>Camera Replacement</source>
-      <translation type="unfinished">Camera Replacement</translation>
+      <translation>استبدال الكاميرا</translation>
     </message>
     <message>
       <source>Name</source>
@@ -675,7 +675,7 @@
     </message>
     <message>
       <source>New Device</source>
-      <translation type="unfinished">New Device</translation>
+      <translation>جهاز جديد</translation>
     </message>
   </context>
   <context>
@@ -698,7 +698,7 @@
     </message>
     <message>
       <source>Motion &amp;&amp; Objects Recording</source>
-      <translation type="unfinished">Motion &amp;&amp; Objects Recording</translation>
+      <translation>تسجيل الحركة والأجسام</translation>
     </message>
   </context>
   <context>
@@ -736,7 +736,7 @@
     </message>
     <message>
       <source>Enable 2-way audio</source>
-      <translation type="unfinished">Enable 2-way audio</translation>
+      <translation>تفعيل الصوت ثنائي الاتجاه</translation>
     </message>
   </context>
   <context>
@@ -750,7 +750,7 @@
     <name>CertificateSelectionDialog</name>
     <message>
       <source>Web site requires a certificate</source>
-      <translation type="unfinished">Web site requires a certificate</translation>
+      <translation>يتطلب الموقع الإلكتروني شهادة</translation>
     </message>
   </context>
   <context>
@@ -768,7 +768,7 @@
     </message>
     <message>
       <source>This site is connected to</source>
-      <translation type="unfinished">This site is connected to</translation>
+      <translation>هذا الموقع متصل بـ</translation>
     </message>
   </context>
   <context>
@@ -797,11 +797,11 @@
     </message>
     <message>
       <source>This action can be set only for instant events</source>
-      <translation type="unfinished">This action can be set only for instant events</translation>
+      <translation>يمكن تعيين هذا الإجراء فقط للأحداث الفورية</translation>
     </message>
     <message>
       <source>Select another event or action</source>
-      <translation type="unfinished">Select another event or action</translation>
+      <translation>اختر حدثًا أو إجراءً آخر</translation>
     </message>
   </context>
   <context>
@@ -827,11 +827,11 @@
     </message>
     <message>
       <source>Open Folder</source>
-      <translation type="unfinished">Open Folder</translation>
+      <translation>أفتح مجلداً</translation>
     </message>
     <message>
       <source>Create a backup of Site management data, or restore Site management data from an existing backup</source>
-      <translation type="unfinished">Create a backup of Site management data, or restore Site management data from an existing backup</translation>
+      <translation>أنشئ نسخة احتياطية من بيانات إدارة الموقع، أو استعد بيانات إدارة الموقع من نسخة احتياطية موجودة.</translation>
     </message>
   </context>
   <context>
@@ -905,11 +905,11 @@
     <name>EncryptedArchivePasswordDialog</name>
     <message>
       <source>Encrypted archive</source>
-      <translation type="unfinished">Encrypted archive</translation>
+      <translation>أرشيف مشفر</translation>
     </message>
     <message>
       <source>Enter your encryption password to view the archive</source>
-      <translation type="unfinished">Enter your encryption password to view the archive</translation>
+      <translation>أدخل كلمة مرور التشفير لعرض الأرشيف</translation>
     </message>
     <message>
       <source>Password</source>
@@ -962,7 +962,7 @@
     </message>
     <message>
       <source>Make read-only</source>
-      <translation type="unfinished">Make read-only</translation>
+      <translation>اجعلها للقراءة فقط</translation>
     </message>
   </context>
   <context>
@@ -973,22 +973,22 @@
     </message>
     <message>
       <source>Apply Filters</source>
-      <translation type="unfinished">Apply Filters</translation>
+      <translation>تطبيق المرشحات</translation>
     </message>
     <message>
       <source>Rotation, Dewarping, Image Enhancement etc.</source>
-      <translation type="unfinished">Rotation, Dewarping, Image Enhancement etc.</translation>
+      <translation>التدوير، وإزالة التشوه، وتحسين الصورة، إلخ.</translation>
     </message>
     <message>
       <source>Applying filters and adding overlays require transcoding which will increase CPU usage and may take significant time.</source>
-      <translation type="unfinished">Applying filters and adding overlays require transcoding which will increase CPU usage and may take significant time.</translation>
+      <translation>يتطلب تطبيق المرشحات وإضافة تراكب الترميز الذي سيزيد من استخدام وحدة المعالجة المركزية وقد يستغرق وقتا كبيرا.</translation>
     </message>
   </context>
   <context>
     <name>ExportPasswordWidget</name>
     <message>
       <source>Protect with password</source>
-      <translation type="unfinished">Protect with password</translation>
+      <translation>حماية بكلمة مرور</translation>
     </message>
     <message>
       <source>Password</source>
@@ -1003,7 +1003,7 @@
     </message>
     <message>
       <source>Single Camera</source>
-      <translation type="unfinished">Single Camera</translation>
+      <translation>كاميرا واحدة</translation>
     </message>
     <message>
       <source>Export Settings</source>
@@ -1011,7 +1011,7 @@
     </message>
     <message>
       <source>Multi Video</source>
-      <translation type="unfinished">Multi Video</translation>
+      <translation>فيديو متعدد</translation>
     </message>
   </context>
   <context>
@@ -1025,7 +1025,7 @@
     <name>FailoverPriorityPickerWidget</name>
     <message>
       <source>Set priority:</source>
-      <translation type="unfinished">Set priority:</translation>
+      <translation>تحديد الأولوية:</translation>
     </message>
     <message>
       <source>Low</source>
@@ -1041,11 +1041,11 @@
     </message>
     <message>
       <source>Select some devices to setup failover priority</source>
-      <translation type="unfinished">Select some devices to setup failover priority</translation>
+      <translation>حدد بعض الأجهزة لإعداد أولوية تجاوز الفشل</translation>
     </message>
     <message>
       <source>No Failover</source>
-      <translation>عدم التحويل عند التعطل</translation>
+      <translation>لا يوجد نظام تجاوز الفشل</translation>
     </message>
   </context>
   <context>
@@ -1056,7 +1056,7 @@
     </message>
     <message>
       <source>Server Location ID:</source>
-      <translation type="unfinished">Server Location ID:</translation>
+      <translation>معرّف موقع الخادم:</translation>
     </message>
     <message>
       <source>Failover Priority...</source>
@@ -1125,27 +1125,27 @@
     </message>
     <message>
       <source>Startup</source>
-      <translation type="unfinished">Startup</translation>
+      <translation>بدء التشغيل</translation>
     </message>
     <message>
       <source>Automatically restore saved windows configuration</source>
-      <translation type="unfinished">Automatically restore saved windows configuration</translation>
+      <translation>استعادة اعدادات النوافذ المحفوظة تلقائياً</translation>
     </message>
     <message>
       <source>Play audio from all cameras on layout</source>
-      <translation type="unfinished">Play audio from all cameras on layout</translation>
+      <translation>تشغيل الصوت من جميع الكاميرات على المخطط</translation>
     </message>
     <message>
       <source>Mute audio when the mic is active</source>
-      <translation type="unfinished">Mute audio when the mic is active</translation>
+      <translation>كتم الصوت عندما يكون الميكروفون نشط</translation>
     </message>
     <message>
       <source>Allow the computer to enter sleep mode on idle</source>
-      <translation type="unfinished">Allow the computer to enter sleep mode on idle</translation>
+      <translation>اسمح للكمبيوتر بالدخول في وضع السكون عند عدم الاستخدام</translation>
     </message>
     <message>
       <source>Connect to the previous site on startup</source>
-      <translation type="unfinished">Connect to the previous site on startup</translation>
+      <translation>الاتصال بالموقع السابق عند بدء التشغيل</translation>
     </message>
   </context>
   <context>
@@ -1163,7 +1163,7 @@
     </message>
     <message>
       <source>Aspect ratio</source>
-      <translation type="unfinished">Aspect ratio</translation>
+      <translation>نسبة العرض إلى الارتفاع</translation>
     </message>
     <message>
       <source>Default rotation</source>
@@ -1224,7 +1224,7 @@
     </message>
     <message>
       <source>Export date</source>
-      <translation type="unfinished">Export date</translation>
+      <translation>تاريخ التصدير</translation>
     </message>
     <message>
       <source>Font Size</source>
@@ -1324,11 +1324,11 @@
     </message>
     <message>
       <source>Shared layouts</source>
-      <translation type="unfinished">Shared layouts</translation>
+      <translation>التخطيطات المشتركة</translation>
     </message>
     <message>
       <source>User&apos;s local layouts</source>
-      <translation type="unfinished">User&apos;s local layouts</translation>
+      <translation>تخطيطات المستخدم المحلية</translation>
     </message>
   </context>
   <context>
@@ -1419,19 +1419,19 @@
     </message>
     <message>
       <source>Logging Level</source>
-      <translation type="unfinished">Logging Level</translation>
+      <translation>مستوى التسجيل</translation>
     </message>
     <message>
       <source>Split File by Size</source>
-      <translation type="unfinished">Split File by Size</translation>
+      <translation>تقسيم الملف حسب الحجم</translation>
     </message>
     <message>
       <source>Split File by Time</source>
-      <translation type="unfinished">Split File by Time</translation>
+      <translation>تقسيم الملف حسب الوقت</translation>
     </message>
     <message>
       <source>Limit Max Volume</source>
-      <translation type="unfinished">Limit Max Volume</translation>
+      <translation>تحديد الحد الأقصى للحجم</translation>
     </message>
   </context>
   <context>
@@ -1458,15 +1458,15 @@
     </message>
     <message>
       <source>Use Credentials</source>
-      <translation type="unfinished">Use Credentials</translation>
+      <translation>استخدام بيانات الاعتماد</translation>
     </message>
     <message>
       <source>Use Link</source>
-      <translation type="unfinished">Use Link</translation>
+      <translation>استخدام الرابط</translation>
     </message>
     <message>
       <source>Link</source>
-      <translation type="unfinished">Link</translation>
+      <translation>الرابط</translation>
     </message>
   </context>
   <context>
@@ -1497,7 +1497,7 @@
     </message>
     <message>
       <source>Open files folder</source>
-      <translation type="unfinished">Open files folder</translation>
+      <translation>فتح مجلد الملفات</translation>
     </message>
     <message>
       <source>Download Full Report</source>
@@ -1548,19 +1548,19 @@
     </message>
     <message>
       <source>IP addresses for cameras, and servers, groups for users, etc.</source>
-      <translation type="unfinished">IP addresses for cameras, and servers, groups for users, etc.</translation>
+      <translation>عناوين IP للكاميرات والخوادم، والمجموعات للمستخدمين، وما إلى ذلك.</translation>
     </message>
     <message>
       <source>Show aim overlay for PTZ cameras</source>
-      <translation type="unfinished">Show aim overlay for PTZ cameras</translation>
+      <translation>إظهار علامة التصويب لكاميرات PTZ</translation>
     </message>
     <message>
       <source>Show timestamp on LIVE</source>
-      <translation type="unfinished">Show timestamp on LIVE</translation>
+      <translation>إظهار الطابع الزمني على البث المباشر</translation>
     </message>
     <message>
       <source>Custom Background Image</source>
-      <translation type="unfinished">Custom Background Image</translation>
+      <translation>صورة خلفية مخصصة</translation>
     </message>
   </context>
   <context>
@@ -1634,11 +1634,11 @@
     </message>
     <message>
       <source>Get Update File</source>
-      <translation type="unfinished">Get Update File</translation>
+      <translation>الحصول على ملف التحديث</translation>
     </message>
     <message>
       <source>Check Again</source>
-      <translation type="unfinished">Check Again</translation>
+      <translation>التحقق مرة أخرى</translation>
     </message>
     <message>
       <source>Try Again</source>
@@ -1668,7 +1668,7 @@
     </message>
     <message>
       <source>Address or Subnet Mask</source>
-      <translation type="unfinished">Address or Subnet Mask</translation>
+      <translation>العنوان أو قناع الشبكة الفرعية</translation>
     </message>
     <message>
       <source>Port</source>
@@ -1696,7 +1696,7 @@
     </message>
     <message>
       <source>Find Devices</source>
-      <translation type="unfinished">Find Devices</translation>
+      <translation>البحث عن الأجهزة</translation>
     </message>
     <message>
       <source>Enter address, subnet range or subnet mask, login and password
@@ -1713,7 +1713,7 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>To server</source>
-      <translation type="unfinished">To server</translation>
+      <translation>إلى الخادم</translation>
     </message>
   </context>
   <context>
@@ -1727,7 +1727,7 @@ and click on the &quot;Search&quot; button</translation>
     <name>OutgoingMailSettingsWidget</name>
     <message>
       <source>Connection Settings</source>
-      <translation type="unfinished">Connection Settings</translation>
+      <translation>إعدادات الاتصال</translation>
     </message>
     <message>
       <source>Password</source>
@@ -1735,15 +1735,15 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Server Address</source>
-      <translation type="unfinished">Server Address</translation>
+      <translation>عنوان الخادم</translation>
     </message>
     <message>
       <source>Security Protocol</source>
-      <translation type="unfinished">Security Protocol</translation>
+      <translation>بروتوكول الأمان</translation>
     </message>
     <message>
       <source>Email Settings</source>
-      <translation type="unfinished">Email Settings</translation>
+      <translation>إعدادات البريد الإلكتروني</translation>
     </message>
     <message>
       <source>Support Signature</source>
@@ -1755,11 +1755,11 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Mail from</source>
-      <translation type="unfinished">Mail from</translation>
+      <translation>المُرسِل</translation>
     </message>
     <message>
       <source>Signature</source>
-      <translation type="unfinished">Signature</translation>
+      <translation>التوقيع</translation>
     </message>
   </context>
   <context>
@@ -1774,7 +1774,7 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Sign in to web page</source>
-      <translation type="unfinished">Sign in to web page</translation>
+      <translation>تسجيل الدخول إلى صفحة الويب</translation>
     </message>
   </context>
   <context>
@@ -1876,7 +1876,7 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Restart to the updated version when ready</source>
-      <translation type="unfinished">Restart to the updated version when ready</translation>
+      <translation>إعادة التشغيل إلى الإصدار المحدَّث عندما يكون جاهزًا</translation>
     </message>
   </context>
   <context>
@@ -1925,7 +1925,7 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Removing this connection option could lead to Site malfunction.</source>
-      <translation type="unfinished">Removing this connection option could lead to Site malfunction.</translation>
+      <translation>قد تؤدي إزالة خيار الاتصال هذا إلى خلل في الموقع.</translation>
     </message>
   </context>
   <context>
@@ -1951,7 +1951,7 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Enable timeline on video wall</source>
-      <translation type="unfinished">Enable timeline on video wall</translation>
+      <translation>تمكين الجدول الزمني على جدار الفيديو</translation>
     </message>
   </context>
   <context>
@@ -1962,11 +1962,11 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Initial video length</source>
-      <translation type="unfinished">Initial video length</translation>
+      <translation>مدة الفيديو الأصلي</translation>
     </message>
     <message>
       <source>Exported video length</source>
-      <translation type="unfinished">Exported video length</translation>
+      <translation>مدة الفيديو المُصدَّر</translation>
     </message>
     <message>
       <source>Speed</source>
@@ -1974,7 +1974,7 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Frames interval</source>
-      <translation type="unfinished">Frames interval</translation>
+      <translation>الفاصل الزمني بين الإطارات</translation>
     </message>
     <message>
       <source>Reset Speed</source>
@@ -1993,7 +1993,7 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Server name</source>
-      <translation type="unfinished">Server name</translation>
+      <translation>اسم الخادم</translation>
     </message>
   </context>
   <context>
@@ -2080,27 +2080,27 @@ and click on the &quot;Search&quot; button</translation>
     <name>SaasInfoWidget</name>
     <message>
       <source>No services found</source>
-      <translation type="unfinished">No services found</translation>
+      <translation>لم يُعثر على خدمات</translation>
     </message>
     <message>
       <source>Contact your Channel Partner to add services</source>
-      <translation type="unfinished">Contact your Channel Partner to add services</translation>
+      <translation>اتصل بشريك القناة لإضافة خدمات</translation>
     </message>
     <message>
       <source>Channel Partner Contact</source>
-      <translation type="unfinished">Channel Partner Contact</translation>
+      <translation>جهة اتصال شريك القناة</translation>
     </message>
     <message>
       <source>Services state</source>
-      <translation type="unfinished">Services state</translation>
+      <translation>حالة الخدمات</translation>
     </message>
     <message>
       <source>Organization&apos;s limits violation</source>
-      <translation type="unfinished">Organization&apos;s limits violation</translation>
+      <translation>تجاوز حدود المؤسسة</translation>
     </message>
     <message>
       <source>Service Allocation</source>
-      <translation type="unfinished">Service Allocation</translation>
+      <translation>تخصيص الخدمات</translation>
     </message>
   </context>
   <context>
@@ -2147,7 +2147,7 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Motion &amp;&amp; Objects</source>
-      <translation type="unfinished">Motion &amp;&amp; Objects</translation>
+      <translation>الحركة &amp;&amp; الكائنات</translation>
     </message>
   </context>
   <context>
@@ -2174,19 +2174,19 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Data protection</source>
-      <translation type="unfinished">Data protection</translation>
+      <translation>حماية البيانات</translation>
     </message>
     <message>
       <source>Use only HTTPS to connect to cameras</source>
-      <translation type="unfinished">Use only HTTPS to connect to cameras</translation>
+      <translation>استخدام HTTPS فقط للاتصال بالكاميرات</translation>
     </message>
     <message>
       <source>User Activity</source>
-      <translation type="unfinished">User Activity</translation>
+      <translation>نشاط المستخدم</translation>
     </message>
     <message>
       <source>Archive encryption</source>
-      <translation type="unfinished">Archive encryption</translation>
+      <translation>تشفير الأرشيف</translation>
     </message>
     <message>
       <source>Change Password...</source>
@@ -2202,15 +2202,15 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Manage Users</source>
-      <translation type="unfinished">Manage Users</translation>
+      <translation>إدارة المستخدمين</translation>
     </message>
     <message>
       <source>Display servers in tree for non-power users</source>
-      <translation type="unfinished">Display servers in tree for non-power users</translation>
+      <translation>عرض الخوادم في الشجرة للمستخدمين غير المتقدمين</translation>
     </message>
     <message>
       <source>Video Redaction</source>
-      <translation type="unfinished">Video Redaction</translation>
+      <translation>حجب محتوى الفيديو</translation>
     </message>
     <message>
       <source>Configure...</source>
@@ -2218,19 +2218,19 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Blur</source>
-      <translation type="unfinished">Blur</translation>
+      <translation>تمويه</translation>
     </message>
     <message>
       <source>Exclude Cameras</source>
-      <translation type="unfinished">Exclude Cameras</translation>
+      <translation>استثناء الكاميرات</translation>
     </message>
     <message>
       <source>Apply session duration to Cloud users</source>
-      <translation type="unfinished">Apply session duration to Cloud users</translation>
+      <translation>تطبيق مدة الجلسة على مستخدمي السحابة</translation>
     </message>
     <message>
       <source>Remote Access Tool</source>
-      <translation type="unfinished">Remote Access Tool</translation>
+      <translation>أداة الوصول عن بُعد</translation>
     </message>
     <message>
       <source>Administrators</source>
@@ -2249,7 +2249,7 @@ and click on the &quot;Search&quot; button</translation>
     <name>ServerCertificateViewer</name>
     <message>
       <source>Server certificate</source>
-      <translation type="unfinished">Server certificate</translation>
+      <translation>شهادة الخادم</translation>
     </message>
     <message>
       <source>General</source>
@@ -2257,11 +2257,11 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Issued by</source>
-      <translation type="unfinished">Issued by</translation>
+      <translation>صادرة عن</translation>
     </message>
     <message>
       <source>Self-signed root certificate</source>
-      <translation type="unfinished">Self-signed root certificate</translation>
+      <translation>شهادة جذر موقَّعة ذاتيًا</translation>
     </message>
     <message>
       <source>Expires</source>
@@ -2269,11 +2269,11 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Certificate is expired</source>
-      <translation type="unfinished">Certificate is expired</translation>
+      <translation>انتهت صلاحية الشهادة</translation>
     </message>
     <message>
       <source>Fingerprints</source>
-      <translation type="unfinished">Fingerprints</translation>
+      <translation>البصمات الرقمية</translation>
     </message>
     <message>
       <source>Details</source>
@@ -2307,11 +2307,11 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Autodetect built-in and USB webcams</source>
-      <translation type="unfinished">Autodetect built-in and USB webcams</translation>
+      <translation>الكشف التلقائي عن كاميرات الويب المدمجة وكاميرات USB</translation>
     </message>
     <message>
       <source>Remote Access</source>
-      <translation type="unfinished">Remote Access</translation>
+      <translation>الوصول عن بُعد</translation>
     </message>
     <message>
       <source>Enable hardware decoding</source>
@@ -2508,7 +2508,7 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Del</source>
-      <translation type="unfinished">Del</translation>
+      <translation>Del</translation>
     </message>
   </context>
   <context>
@@ -2523,7 +2523,7 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Del</source>
-      <translation type="unfinished">Del</translation>
+      <translation>Del</translation>
     </message>
   </context>
   <context>
@@ -2560,7 +2560,7 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Ignore timezone in uploaded files</source>
-      <translation type="unfinished">Ignore timezone in uploaded files</translation>
+      <translation>تجاهل المنطقة الزمنية في الملفات المُحمَّلة</translation>
     </message>
   </context>
   <context>
@@ -2598,19 +2598,19 @@ and click on the &quot;Search&quot; button</translation>
     </message>
     <message>
       <source>Allow using Client API</source>
-      <translation type="unfinished">Allow using Client API</translation>
+      <translation>السماح باستخدام واجهة برمجة تطبيقات العميل (API)</translation>
     </message>
     <message>
       <source>Proxy all requested contents</source>
-      <translation type="unfinished">Proxy all requested contents</translation>
+      <translation>تمرير جميع المحتويات المطلوبة عبر الوكيل</translation>
     </message>
     <message>
       <source>Every</source>
-      <translation type="unfinished">Every</translation>
+      <translation>كل</translation>
     </message>
     <message>
       <source>Force open in a dedicated window</source>
-      <translation type="unfinished">Force open in a dedicated window</translation>
+      <translation>فرض الفتح في نافذة مخصصة</translation>
     </message>
   </context>
   <context>
