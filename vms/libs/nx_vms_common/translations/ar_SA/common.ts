@@ -1046,11 +1046,11 @@
       <source>%n NVR Licenses</source>
       <translation>
         <numerusform> %n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
-        <numerusform> %n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
-        <numerusform> %n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
-        <numerusform> %n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
-        <numerusform> %n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
-        <numerusform> %n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
+        <numerusform>%n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
+        <numerusform>%n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
+        <numerusform>%n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
+        <numerusform>%n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
+        <numerusform>%n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
       </translation>
     </message>
     <message numerus="yes">

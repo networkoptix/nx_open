@@ -3479,11 +3479,11 @@ Klucz licencyjny: %2</translation>
     </message>
     <message>
       <source>Restart Now</source>
-      <translation>Uruchom ponownie teraz</translation>
+      <translation>Restartuj teraz</translation>
     </message>
     <message>
       <source>Restart Later</source>
-      <translation>Uruchom ponownie później</translation>
+      <translation>Restartuj później</translation>
     </message>
     <message>
       <source>Some changes will take effect only after %1 restart</source>

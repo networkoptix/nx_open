@@ -11854,19 +11854,19 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message>
       <source>Some features may not be available.</source>
-      <translation type="unfinished">Some features may not be available.</translation>
+      <translation>قد لا تتوفر بعض الميزات.</translation>
     </message>
     <message>
       <source>The Site exceeds its Organization&apos;s limits and may become non-functional soon. Please adjust your usage to avoid service disruption.</source>
-      <translation type="unfinished">The Site exceeds its Organization&apos;s limits and may become non-functional soon. Please adjust your usage to avoid service disruption.</translation>
+      <translation>تجاوز الموقع حدود مؤسسته وقد يتوقف عن العمل قريبًا. يُرجى تعديل استخدامك لتجنب انقطاع الخدمة.</translation>
     </message>
     <message>
       <source>Open Settings</source>
-      <translation type="unfinished">Open Settings</translation>
+      <translation>فتح الإعدادات</translation>
     </message>
     <message>
       <source>Open Services</source>
-      <translation type="unfinished">Open Services</translation>
+      <translation>فتح الخدمات</translation>
     </message>
     <message numerus="yes">
       <source>Recording on %n channels was stopped due to service overuse.</source>
@@ -11923,19 +11923,19 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     <message>
       <source>Your access to the Site expires %1</source>
       <comment>%1 is a date</comment>
-      <translation type="unfinished">Your access to the Site expires %1</translation>
+      <translation>ينتهي وصولك إلى الموقع %1</translation>
     </message>
     <message>
       <source>Your access to the Site expires in %1</source>
       <comment>%1 is a duration</comment>
-      <translation type="unfinished">Your access to the Site expires in %1</translation>
+      <translation>صلاحية وصولك إلى الموقع تنتهي في %1</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::TileInteractionHandler</name>
     <message>
       <source>No available archive</source>
-      <translation type="unfinished">No available archive</translation>
+      <translation>لا يوجد أرشيف متاح</translation>
     </message>
     <message>
       <source>Failed to execute plugin action</source>
@@ -11983,18 +11983,18 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message>
       <source>This action is not supported for notifications from other Sites</source>
-      <translation type="unfinished">This action is not supported for notifications from other Sites</translation>
+      <translation>هذا الإجراء غير معتمد للإشعارات من المواقع الأخرى</translation>
     </message>
     <message numerus="yes">
       <source>Double click to add cameras to the current layout or ctrl+click to open in a new tab</source>
       <comment>Numerus form depends on the number of cameras</comment>
-      <translation type="unfinished">
-        <numerusform>Double click to add cameras to the current layout or ctrl+click to open in a new tab</numerusform>
-        <numerusform>Double click to add cameras to the current layout or ctrl+click to open in a new tab</numerusform>
-        <numerusform>Double click to add cameras to the current layout or ctrl+click to open in a new tab</numerusform>
-        <numerusform>Double click to add cameras to the current layout or ctrl+click to open in a new tab</numerusform>
-        <numerusform>Double click to add cameras to the current layout or ctrl+click to open in a new tab</numerusform>
-        <numerusform>Double click to add cameras to the current layout or ctrl+click to open in a new tab</numerusform>
+      <translation>
+        <numerusform>انقر نقرًا مزدوجًا لإضافة كاميرات إلى التخطيط الحالي، أو اضغط على مفتاح Ctrl وانقر لفتحها في علامة تبويب جديدة.</numerusform>
+        <numerusform>انقر نقرًا مزدوجًا لإضافة كاميرات إلى التخطيط الحالي، أو اضغط على مفتاح Ctrl وانقر لفتحها في علامة تبويب جديدة.</numerusform>
+        <numerusform>انقر نقرًا مزدوجًا لإضافة كاميرات إلى التخطيط الحالي، أو اضغط على مفتاح Ctrl وانقر لفتحها في علامة تبويب جديدة.</numerusform>
+        <numerusform>انقر نقرًا مزدوجًا لإضافة كاميرات إلى التخطيط الحالي، أو اضغط على مفتاح Ctrl وانقر لفتحها في علامة تبويب جديدة.</numerusform>
+        <numerusform>انقر نقرًا مزدوجًا لإضافة كاميرات إلى التخطيط الحالي، أو اضغط على مفتاح Ctrl وانقر لفتحها في علامة تبويب جديدة.</numerusform>
+        <numerusform>انقر نقرًا مزدوجًا لإضافة كاميرات إلى التخطيط الحالي، أو اضغط على مفتاح Ctrl وانقر لفتحها في علامة تبويب جديدة.</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -12018,7 +12018,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message>
       <source>Time Zone</source>
-      <translation type="unfinished">Time Zone</translation>
+      <translation>منطقة زمنية</translation>
     </message>
     <message>
       <source>Date</source>
@@ -12026,7 +12026,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message>
       <source>Server OS Time</source>
-      <translation type="unfinished">Server OS Time</translation>
+      <translation>توقيت نظام تشغيل الخادم</translation>
     </message>
     <message>
       <source>VMS Time</source>
@@ -12037,31 +12037,31 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     <name>nx::vms::client::desktop::TimeSynchronizationWidget</name>
     <message>
       <source>Time, common and synchronized between all servers. Can be different with OS time on any particular server.</source>
-      <translation type="unfinished">Time, common and synchronized between all servers. Can be different with OS time on any particular server.</translation>
+      <translation>وقت مشترك ومتزامن بين جميع الخوادم. قد يختلف عن وقت نظام التشغيل على أي خادم بعينه.</translation>
     </message>
     <message>
       <source>Synchronized with the Internet</source>
-      <translation type="unfinished">Synchronized with the Internet</translation>
+      <translation>متزامن مع الإنترنت</translation>
     </message>
     <message>
       <source>Synchronized with the local time at the selected server</source>
-      <translation type="unfinished">Synchronized with the local time at the selected server</translation>
+      <translation>متزامن مع الوقت المحلي على الخادم المحدد</translation>
     </message>
     <message>
       <source>Not synchronized. Each server uses its own local time.</source>
-      <translation type="unfinished">Not synchronized. Each server uses its own local time.</translation>
+      <translation>غير متزامن. يستخدم كل خادم وقته المحلي.</translation>
     </message>
     <message>
       <source>Equal to the server local time</source>
-      <translation type="unfinished">Equal to the server local time</translation>
+      <translation>مساوٍ للوقت المحلي للخادم</translation>
     </message>
     <message>
       <source>No Internet connection. Time is not being synchronized.</source>
-      <translation type="unfinished">No Internet connection. Time is not being synchronized.</translation>
+      <translation>لا يوجد اتصال بالإنترنت. لا تتم مزامنة الوقت.</translation>
     </message>
     <message>
       <source>Time Server is offline. Time is not being synchronized.</source>
-      <translation type="unfinished">Time Server is offline. Time is not being synchronized.</translation>
+      <translation>خادم الوقت غير متصل. لا تتم مزامنة الوقت.</translation>
     </message>
   </context>
   <context>
@@ -12094,50 +12094,50 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     <name>nx::vms::client::desktop::UploadWorker</name>
     <message>
       <source>Could not open file &quot;%1&quot;</source>
-      <translation type="unfinished">Could not open file &quot;%1&quot;</translation>
+      <translation>تعذر فتح الملف &quot;%1&quot;</translation>
     </message>
     <message>
       <source>Could not calculate md5 for file &quot;%1&quot;</source>
-      <translation type="unfinished">Could not calculate md5 for file &quot;%1&quot;</translation>
+      <translation>تعذر حساب md5 للملف &quot;%1&quot;</translation>
     </message>
     <message>
       <source>Could not create upload on the server side: %1</source>
-      <translation type="unfinished">Could not create upload on the server side: %1</translation>
+      <translation>تعذر إنشاء عملية التحميل على الخادم: %1</translation>
     </message>
     <message>
       <source>Could not upload file chunk to the server</source>
-      <translation type="unfinished">Could not upload file chunk to the server</translation>
+      <translation>تعذر تحميل جزء من الملف إلى الخادم</translation>
     </message>
     <message>
       <source>Could not check uploaded file on the server</source>
-      <translation type="unfinished">Could not check uploaded file on the server</translation>
+      <translation>تعذر التحقق من الملف المحمّل على الخادم</translation>
     </message>
     <message>
       <source>File was corrupted while being uploaded to the server</source>
-      <translation type="unfinished">File was corrupted while being uploaded to the server</translation>
+      <translation>تعرّض الملف للتلف أثناء تحميله إلى الخادم</translation>
     </message>
     <message>
       <source>Remote file &quot;%1&quot; is corrupted</source>
-      <translation type="unfinished">Remote file &quot;%1&quot; is corrupted</translation>
+      <translation>الملف البعيد &quot;%1&quot; تالف</translation>
     </message>
     <message>
       <source>Server already has this file &quot;%1&quot;</source>
-      <translation type="unfinished">Server already has this file &quot;%1&quot;</translation>
+      <translation>هذا الملف &quot;%1&quot; موجود بالفعل على الخادم</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::UserGroupListModel</name>
     <message>
       <source>LDAP group</source>
-      <translation type="unfinished">LDAP group</translation>
+      <translation>مجموعة LDAP</translation>
     </message>
     <message>
       <source>Built-in group</source>
-      <translation type="unfinished">Built-in group</translation>
+      <translation>مجموعة مضمّنة</translation>
     </message>
     <message>
       <source>Custom group</source>
-      <translation type="unfinished">Custom group</translation>
+      <translation>مجموعة مخصصة</translation>
     </message>
     <message>
       <source>Name</source>
@@ -12149,11 +12149,11 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message>
       <source>Group is not found in the LDAP database.</source>
-      <translation type="unfinished">Group is not found in the LDAP database.</translation>
+      <translation>لم يُعثر على المجموعة في قاعدة بيانات LDAP.</translation>
     </message>
     <message>
       <source>Group has another group as both its parent, and as a child member, or is a part of such circular reference chain. This can lead to an incorrect calculation of permissions.</source>
-      <translation type="unfinished">Group has another group as both its parent, and as a child member, or is a part of such circular reference chain. This can lead to an incorrect calculation of permissions.</translation>
+      <translation>توجد مجموعة أخرى هي في الوقت نفسه مجموعة رئيسية لهذه المجموعة وعضو فرعي فيها، أو أن هذه المجموعة جزء من سلسلة مراجع دائرية كهذه. قد يؤدي ذلك إلى حساب الصلاحيات بشكل غير صحيح.</translation>
     </message>
     <message>
       <source>Groups</source>
@@ -12165,22 +12165,22 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message>
       <source>There are multiple groups with this name. To maintain a clear and organized structure, we suggest providing unique names for each group.</source>
-      <translation type="unfinished">There are multiple groups with this name. To maintain a clear and organized structure, we suggest providing unique names for each group.</translation>
+      <translation>توجد مجموعات متعددة بهذا الاسم. وللحفاظ على بنية واضحة ومنظمة، نقترح تعيين اسم فريد لكل مجموعة.</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::UserGroupRequestChain</name>
     <message>
       <source>Invalid JSON</source>
-      <translation type="unfinished">Invalid JSON</translation>
+      <translation>JSON غير صالح</translation>
     </message>
     <message>
       <source>Invalid request</source>
-      <translation type="unfinished">Invalid request</translation>
+      <translation>طلب غير صالح</translation>
     </message>
     <message>
       <source>Method not found</source>
-      <translation type="unfinished">Method not found</translation>
+      <translation>لم يُعثر على الطربقة</translation>
     </message>
     <message>
       <source>Invalid parameters</source>
@@ -12192,39 +12192,39 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message>
       <source>Connection failure</source>
-      <translation type="unfinished">Connection failure</translation>
+      <translation>فشل الاتصال</translation>
     </message>
     <message>
       <source>Invalid encoding</source>
-      <translation type="unfinished">Invalid encoding</translation>
+      <translation>ترميز غير صالح</translation>
     </message>
     <message>
       <source>Invalid encoding charset</source>
-      <translation type="unfinished">Invalid encoding charset</translation>
+      <translation>مجموعة أحرف الترميز غير صالحة</translation>
     </message>
     <message>
       <source>Application Error</source>
-      <translation type="unfinished">Application Error</translation>
+      <translation>خطأ في التطبيق</translation>
     </message>
     <message>
       <source>Transport Error</source>
-      <translation type="unfinished">Transport Error</translation>
+      <translation>خطأ في النقل</translation>
     </message>
     <message>
       <source>Server error code %1</source>
-      <translation type="unfinished">Server error code %1</translation>
+      <translation>رمز خطأ الخادم %1</translation>
     </message>
     <message>
       <source>Reserved error code %1</source>
-      <translation type="unfinished">Reserved error code %1</translation>
+      <translation>رمز خطأ محجوز %1</translation>
     </message>
     <message>
       <source>Unknown error code %1</source>
-      <translation type="unfinished">Unknown error code %1</translation>
+      <translation>رمز خطأ غير معروف %1</translation>
     </message>
     <message>
       <source>Site Error</source>
-      <translation type="unfinished">Site Error</translation>
+      <translation>خطأ في الموقع</translation>
     </message>
   </context>
   <context>
@@ -12236,7 +12236,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     <message>
       <source>%1 user</source>
       <comment>%1 is the short cloud name (like Cloud)</comment>
-      <translation type="unfinished">%1 user</translation>
+      <translation>مستخدم %1</translation>
     </message>
     <message>
       <source>LDAP user</source>
@@ -12260,15 +12260,15 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message>
       <source>LDAP server is offline. Users are not able to log in.</source>
-      <translation type="unfinished">LDAP server is offline. Users are not able to log in.</translation>
+      <translation>خادم LDAP غير متصل. لا يمكن للمستخدمين تسجيل الدخول.</translation>
     </message>
     <message>
       <source>User is not found in the LDAP database.</source>
-      <translation type="unfinished">User is not found in the LDAP database.</translation>
+      <translation>لم يُعثر على المستخدم في قاعدة بيانات LDAP.</translation>
     </message>
     <message>
       <source>Temporary user</source>
-      <translation type="unfinished">Temporary user</translation>
+      <translation>مستخدم مؤقت</translation>
     </message>
     <message>
       <source>Full Name</source>
@@ -12276,15 +12276,15 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message>
       <source>There is another user with this login. To avoid issues it is required for all users to have a unique login.</source>
-      <translation type="unfinished">There is another user with this login. To avoid issues it is required for all users to have a unique login.</translation>
+      <translation>يوجد مستخدم آخر باسم تسجيل الدخول هذا. لتجنب المشكلات، يجب أن يكون لكل مستخدم اسم تسجيل دخول فريد.</translation>
     </message>
     <message>
       <source>Organization user</source>
-      <translation type="unfinished">Organization user</translation>
+      <translation>مستخدم المؤسسة</translation>
     </message>
     <message>
       <source>Channel Partner user</source>
-      <translation type="unfinished">Channel Partner user</translation>
+      <translation>مستخدم شريك القناة</translation>
     </message>
   </context>
   <context>
@@ -12311,11 +12311,11 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     <message>
       <source>%1 user with specified email already exists.</source>
       <comment>%1 is the short cloud name (like Cloud)</comment>
-      <translation type="unfinished">%1 user with specified email already exists.</translation>
+      <translation>يوجد بالفعل مستخدم %1 بالبريد الإلكتروني المحدد.</translation>
     </message>
     <message>
       <source>Save user</source>
-      <translation type="unfinished">Save user</translation>
+      <translation>حفظ المستخدم</translation>
     </message>
     <message>
       <source>Enter your account password</source>
@@ -12339,7 +12339,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message>
       <source>Copy Access Link</source>
-      <translation type="unfinished">Copy Access Link</translation>
+      <translation>نسخ رابط الوصول</translation>
     </message>
     <message>
       <source>Invalid current password</source>
@@ -12355,7 +12355,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message>
       <source>Only letters, numbers and symbols %1 are allowed</source>
-      <translation type="unfinished">Only letters, numbers and symbols %1 are allowed</translation>
+      <translation>يُسمح فقط بالأحرف والأرقام والرموز %1</translation>
     </message>
     <message>
       <source>User with specified login already exists</source>
@@ -12363,7 +12363,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message>
       <source>Are you sure you want to terminate access link?</source>
-      <translation type="unfinished">Are you sure you want to terminate access link?</translation>
+      <translation>هل تريد بالتأكيد إنهاء رابط الوصول؟</translation>
     </message>
     <message>
       <source>Terminate</source>
@@ -12371,11 +12371,11 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message>
       <source>Terminate access link</source>
-      <translation type="unfinished">Terminate access link</translation>
+      <translation>إنهاء رابط الوصول</translation>
     </message>
     <message>
       <source>Create access link</source>
-      <translation type="unfinished">Create access link</translation>
+      <translation>إنشاء رابط الوصول</translation>
     </message>
     <message>
       <source>Create</source>
@@ -12387,15 +12387,15 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message>
       <source>Access link has been successfully created!</source>
-      <translation type="unfinished">Access link has been successfully created!</translation>
+      <translation>تم إنشاء رابط الوصول بنجاح!</translation>
     </message>
     <message>
       <source>Granting broad permissions to the temporary user is not recommended. Some actions may not work.</source>
-      <translation type="unfinished">Granting broad permissions to the temporary user is not recommended. Some actions may not work.</translation>
+      <translation>لا يُوصى بمنح صلاحيات واسعة للمستخدم المؤقت. قد لا تعمل بعض الإجراءات.</translation>
     </message>
     <message>
       <source>Granting broad permissions to the temporary user is not recommended.</source>
-      <translation type="unfinished">Granting broad permissions to the temporary user is not recommended.</translation>
+      <translation>لا يُوصى بمنح صلاحيات واسعة للمستخدم المؤقت.</translation>
     </message>
     <message>
       <source>and</source>
@@ -12408,7 +12408,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message>
       <source>User %1 has been successfully created!</source>
-      <translation type="unfinished">User %1 has been successfully created!</translation>
+      <translation>تم إنشاء المستخدم %1 بنجاح!</translation>
     </message>
     <message>
       <source>Obtaining Link...</source>
@@ -12426,11 +12426,11 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message>
       <source>Copy the Access Link and share it with intended user</source>
-      <translation type="unfinished">Copy the Access Link and share it with intended user</translation>
+      <translation>انسخ رابط الوصول وشاركه مع المستخدم المقصود</translation>
     </message>
     <message>
       <source>This will instantly remove an access to the site for this user</source>
-      <translation type="unfinished">This will instantly remove an access to the site for this user</translation>
+      <translation>سيؤدي هذا إلى إزالة وصول هذا المستخدم إلى الموقع فورًا</translation>
     </message>
     <message>
       <source>The user with the specified email already has Administrator access via the Channel Partner</source>
@@ -12441,7 +12441,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     <name>nx::vms::client::desktop::VersionSelectionDialog</name>
     <message>
       <source>Select Version</source>
-      <translation type="unfinished">Select Version</translation>
+      <translation>تحديد الإصدار</translation>
     </message>
     <message>
       <source>Version</source>
@@ -12449,7 +12449,7 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message>
       <source>Invalid version.</source>
-      <translation type="unfinished">Invalid version.</translation>
+      <translation>إصدار غير صالح.</translation>
     </message>
     <message>
       <source>Password</source>
@@ -12464,15 +12464,15 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     <name>nx::vms::client::desktop::VirtualCameraActionHandler</name>
     <message>
       <source>Failed to add virtual camera</source>
-      <translation type="unfinished">Failed to add virtual camera</translation>
+      <translation>فشل في إضافة الكاميرا الافتراضية</translation>
     </message>
     <message>
       <source>Open Virtual Camera Recordings...</source>
-      <translation type="unfinished">Open Virtual Camera Recordings...</translation>
+      <translation>فتح تسجيلات الكاميرا الافتراضية...</translation>
     </message>
     <message>
       <source>No video files found in selected folder</source>
-      <translation type="unfinished">No video files found in selected folder</translation>
+      <translation>لم يتم العثور على ملفات فيديو في المجلد المحدد</translation>
     </message>
     <message>
       <source>Stop uploading?</source>
@@ -12480,201 +12480,201 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     </message>
     <message>
       <source>Already uploaded files will be kept.</source>
-      <translation type="unfinished">Already uploaded files will be kept.</translation>
+      <translation>سيتم الاحتفاظ بالملفات التي تم تحميلها بالفعل.</translation>
     </message>
     <message>
       <source>Use .MKV, .AVI, .MP4 or other video files.</source>
-      <translation type="unfinished">Use .MKV, .AVI, .MP4 or other video files.</translation>
+      <translation>استخدم ملفات .MKV أو .AVI أو .MP4 أو ملفات فيديو أخرى.</translation>
     </message>
     <message>
       <source>Only video files with correct timestamp are supported.</source>
-      <translation type="unfinished">Only video files with correct timestamp are supported.</translation>
+      <translation>لا يتم دعم سوى ملفات الفيديو ذات الطابع الزمني الصحيح.</translation>
     </message>
     <message numerus="yes">
       <source>Selected file was recorded on %1, but only files that were recorded in the last %n days can be uploaded. You can change this in camera archive settings.</source>
-      <translation type="unfinished">
-        <numerusform>Selected file was recorded on %1, but only files that were recorded in the last %n days can be uploaded. You can change this in camera archive settings.</numerusform>
-        <numerusform>Selected file was recorded on %1, but only files that were recorded in the last %n days can be uploaded. You can change this in camera archive settings.</numerusform>
-        <numerusform>Selected file was recorded on %1, but only files that were recorded in the last %n days can be uploaded. You can change this in camera archive settings.</numerusform>
-        <numerusform>Selected file was recorded on %1, but only files that were recorded in the last %n days can be uploaded. You can change this in camera archive settings.</numerusform>
-        <numerusform>Selected file was recorded on %1, but only files that were recorded in the last %n days can be uploaded. You can change this in camera archive settings.</numerusform>
-        <numerusform>Selected file was recorded on %1, but only files that were recorded in the last %n days can be uploaded. You can change this in camera archive settings.</numerusform>
+      <translation>
+        <numerusform>تم تسجيل الملفات المحددة في %1، ولكن لا يمكن تحميل سوى الملفات المسجّلة خلال آخر %n أيام. يمكنك تغيير ذلك في إعدادات أرشيف الكاميرا.</numerusform>
+        <numerusform>تم تسجيل الملفات المحددة في %1، ولكن لا يمكن تحميل سوى الملفات المسجّلة خلال آخر %n أيام. يمكنك تغيير ذلك في إعدادات أرشيف الكاميرا.</numerusform>
+        <numerusform>تم تسجيل الملفات المحددة في %1، ولكن لا يمكن تحميل سوى الملفات المسجّلة خلال آخر %n أيام. يمكنك تغيير ذلك في إعدادات أرشيف الكاميرا.</numerusform>
+        <numerusform>تم تسجيل الملفات المحددة في %1، ولكن لا يمكن تحميل سوى الملفات المسجّلة خلال آخر %n أيام. يمكنك تغيير ذلك في إعدادات أرشيف الكاميرا.</numerusform>
+        <numerusform>تم تسجيل الملفات المحددة في %1، ولكن لا يمكن تحميل سوى الملفات المسجّلة خلال آخر %n أيام. يمكنك تغيير ذلك في إعدادات أرشيف الكاميرا.</numerusform>
+        <numerusform>تم تسجيل الملفات المحددة في %1، ولكن لا يمكن تحميل سوى الملفات المسجّلة خلال آخر %n أيام. يمكنك تغيير ذلك في إعدادات أرشيف الكاميرا.</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Selected files were recorded between %1 and %2, but only files that were recorded in the last %n days can be uploaded. You can change this in camera archive settings.</source>
-      <translation type="unfinished">
-        <numerusform>Selected files were recorded between %1 and %2, but only files that were recorded in the last %n days can be uploaded. You can change this in camera archive settings.</numerusform>
-        <numerusform>Selected files were recorded between %1 and %2, but only files that were recorded in the last %n days can be uploaded. You can change this in camera archive settings.</numerusform>
-        <numerusform>Selected files were recorded between %1 and %2, but only files that were recorded in the last %n days can be uploaded. You can change this in camera archive settings.</numerusform>
-        <numerusform>Selected files were recorded between %1 and %2, but only files that were recorded in the last %n days can be uploaded. You can change this in camera archive settings.</numerusform>
-        <numerusform>Selected files were recorded between %1 and %2, but only files that were recorded in the last %n days can be uploaded. You can change this in camera archive settings.</numerusform>
-        <numerusform>Selected files were recorded between %1 and %2, but only files that were recorded in the last %n days can be uploaded. You can change this in camera archive settings.</numerusform>
+      <translation>
+        <numerusform>تم تسجيل الملفات المحددة بين %1 و%2، ولكن لا يمكن تحميل سوى الملفات المسجّلة خلال آخر %n أيام. يمكنك تغيير ذلك في إعدادات أرشيف الكاميرا.</numerusform>
+        <numerusform>تم تسجيل الملفات المحددة بين %1 و%2، ولكن لا يمكن تحميل سوى الملفات المسجّلة خلال آخر %n أيام. يمكنك تغيير ذلك في إعدادات أرشيف الكاميرا.</numerusform>
+        <numerusform>تم تسجيل الملفات المحددة بين %1 و%2، ولكن لا يمكن تحميل سوى الملفات المسجّلة خلال آخر %n أيام. يمكنك تغيير ذلك في إعدادات أرشيف الكاميرا.</numerusform>
+        <numerusform>تم تسجيل الملفات المحددة بين %1 و%2، ولكن لا يمكن تحميل سوى الملفات المسجّلة خلال آخر %n أيام. يمكنك تغيير ذلك في إعدادات أرشيف الكاميرا.</numerusform>
+        <numerusform>تم تسجيل الملفات المحددة بين %1 و%2، ولكن لا يمكن تحميل سوى الملفات المسجّلة خلال آخر %n أيام. يمكنك تغيير ذلك في إعدادات أرشيف الكاميرا.</numerusform>
+        <numerusform>تم تسجيل الملفات المحددة بين %1 و%2، ولكن لا يمكن تحميل سوى الملفات المسجّلة خلال آخر %n أيام. يمكنك تغيير ذلك في إعدادات أرشيف الكاميرا.</numerusform>
       </translation>
     </message>
     <message>
       <source>Not enough space on server storage</source>
-      <translation type="unfinished">Not enough space on server storage</translation>
+      <translation>لا توجد مساحة كافية في وحدة تخزين الخادم</translation>
     </message>
     <message>
       <source>Selected files will not be uploaded</source>
-      <translation type="unfinished">Selected files will not be uploaded</translation>
+      <translation>لن يتم تحميل الملفات المحددة</translation>
     </message>
     <message>
       <source>Some files will not be uploaded</source>
-      <translation type="unfinished">Some files will not be uploaded</translation>
+      <translation>لن يتم تحميل بعض الملفات</translation>
     </message>
     <message>
       <source>No new files to upload in selected folder</source>
-      <translation type="unfinished">No new files to upload in selected folder</translation>
+      <translation>لا توجد ملفات جديدة لتحميلها في المجلد المحدد</translation>
     </message>
     <message>
       <source>To prevent this you can add additional storage. You can also control which footage will be deleted first by changing archive keep time in camera settings.</source>
-      <translation type="unfinished">To prevent this you can add additional storage. You can also control which footage will be deleted first by changing archive keep time in camera settings.</translation>
+      <translation>لمنع ذلك، يمكنك إضافة وحدة تخزين إضافية. يمكنك أيضًا التحكم في اللقطات التي سيتم حذفها أولًا بتغيير مدة الاحتفاظ بالأرشيف في إعدادات الكاميرا.</translation>
     </message>
     <message>
       <source>Upload anyway?</source>
-      <translation type="unfinished">Upload anyway?</translation>
+      <translation>هل تريد التحميل على أي حال؟</translation>
     </message>
     <message>
       <source>Could not start upload as user &quot;%1&quot; is currently uploading footage to this camera.</source>
-      <translation type="unfinished">Could not start upload as user &quot;%1&quot; is currently uploading footage to this camera.</translation>
+      <translation>تعذر بدء التحميل لأن المستخدم &quot;%1&quot; يقوم حاليًا بتحميل لقطات إلى هذه الكاميرا.</translation>
     </message>
     <message>
       <source>Could not start upload as another user is currently uploading footage to this camera.</source>
-      <translation type="unfinished">Could not start upload as another user is currently uploading footage to this camera.</translation>
+      <translation>تعذر بدء التحميل لأن مستخدمًا آخر يقوم حاليًا بتحميل لقطات إلى هذه الكاميرا.</translation>
     </message>
     <message>
       <source>Could not finish upload to %1</source>
-      <translation type="unfinished">Could not finish upload to %1</translation>
+      <translation>تعذر إكمال التحميل إلى %1</translation>
     </message>
     <message>
       <source>Make sure there is enough space on server storage.</source>
-      <translation type="unfinished">Make sure there is enough space on server storage.</translation>
+      <translation>تأكد من وجود مساحة كافية في وحدة تخزين الخادم.</translation>
     </message>
     <message>
       <source>Uploading footage</source>
-      <translation type="unfinished">Uploading footage</translation>
+      <translation>جارٍ تحميل اللقطات</translation>
     </message>
     <message>
       <source>%1 has unsupported format.</source>
       <comment>Filename will be substituted</comment>
-      <translation type="unfinished">%1 has unsupported format.</translation>
+      <translation>تنسيق %1 غير مدعوم.</translation>
     </message>
     <message>
       <source>%1 does not have timestamp.</source>
       <comment>Filename will be substituted</comment>
-      <translation type="unfinished">%1 does not have timestamp.</translation>
+      <translation>لا يحتوي %1 على طابع زمني.</translation>
     </message>
     <message>
       <source>%1 is older than allowed in camera archive settings.</source>
       <comment>Filename will be substituted</comment>
-      <translation type="unfinished">%1 is older than allowed in camera archive settings.</translation>
+      <translation>%1 أقدم مما تسمح به إعدادات أرشيف الكاميرا.</translation>
     </message>
     <message>
       <source>%1 covers period for which video has already been uploaded.</source>
       <comment>Filename will be substituted</comment>
-      <translation type="unfinished">%1 covers period for which video has already been uploaded.</translation>
+      <translation>يغطي %1 فترة تم تحميل فيديو لها بالفعل.</translation>
     </message>
     <message>
       <source>%1 covers period for which video is being uploaded.</source>
       <comment>Filename will be substituted</comment>
-      <translation type="unfinished">%1 covers period for which video is being uploaded.</translation>
+      <translation>يغطي %1 فترة يجري تحميل فيديو لها حاليًا.</translation>
     </message>
     <message numerus="yes">
       <source>Selected file formats are not supported</source>
       <comment>Numerus form depends on the number of files</comment>
-      <translation type="unfinished">
-        <numerusform>Selected file formats are not supported</numerusform>
-        <numerusform>Selected file formats are not supported</numerusform>
-        <numerusform>Selected file formats are not supported</numerusform>
-        <numerusform>Selected file formats are not supported</numerusform>
-        <numerusform>Selected file formats are not supported</numerusform>
-        <numerusform>Selected file formats are not supported</numerusform>
+      <translation>
+        <numerusform>تنسيقات الملفات المحددة غير مدعومة</numerusform>
+        <numerusform>تنسيقات الملفات المحددة غير مدعومة</numerusform>
+        <numerusform>تنسيقات الملفات المحددة غير مدعومة</numerusform>
+        <numerusform>تنسيقات الملفات المحددة غير مدعومة</numerusform>
+        <numerusform>تنسيقات الملفات المحددة غير مدعومة</numerusform>
+        <numerusform>تنسيقات الملفات المحددة غير مدعومة</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Selected files do not have timestamps</source>
       <comment>Numerus form depends on the number of files</comment>
-      <translation type="unfinished">
-        <numerusform>Selected files do not have timestamps</numerusform>
-        <numerusform>Selected files do not have timestamps</numerusform>
-        <numerusform>Selected files do not have timestamps</numerusform>
-        <numerusform>Selected files do not have timestamps</numerusform>
-        <numerusform>Selected files do not have timestamps</numerusform>
-        <numerusform>Selected files do not have timestamps</numerusform>
+      <translation>
+        <numerusform>لا تحتوي الملفات المحددة على طوابع زمنية</numerusform>
+        <numerusform>لا تحتوي الملفات المحددة على طوابع زمنية</numerusform>
+        <numerusform>لا تحتوي الملفات المحددة على طوابع زمنية</numerusform>
+        <numerusform>لا تحتوي الملفات المحددة على طوابع زمنية</numerusform>
+        <numerusform>لا تحتوي الملفات المحددة على طوابع زمنية</numerusform>
+        <numerusform>لا تحتوي الملفات المحددة على طوابع زمنية</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Selected files are too old</source>
       <comment>Numerus form depends on the number of files</comment>
-      <translation type="unfinished">
-        <numerusform>Selected files are too old</numerusform>
-        <numerusform>Selected files are too old</numerusform>
-        <numerusform>Selected files are too old</numerusform>
-        <numerusform>Selected files are too old</numerusform>
-        <numerusform>Selected files are too old</numerusform>
-        <numerusform>Selected files are too old</numerusform>
+      <translation>
+        <numerusform>الملفات المحددة قديمة جدًا</numerusform>
+        <numerusform>الملفات المحددة قديمة جدًا</numerusform>
+        <numerusform>الملفات المحددة قديمة جدًا</numerusform>
+        <numerusform>الملفات المحددة قديمة جدًا</numerusform>
+        <numerusform>الملفات المحددة قديمة جدًا</numerusform>
+        <numerusform>الملفات المحددة قديمة جدًا</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Selected files cover periods for which videos are already being uploaded</source>
       <comment>Numerus form depends on the number of files</comment>
-      <translation type="unfinished">
-        <numerusform>Selected files cover periods for which videos are already being uploaded</numerusform>
-        <numerusform>Selected files cover periods for which videos are already being uploaded</numerusform>
-        <numerusform>Selected files cover periods for which videos are already being uploaded</numerusform>
-        <numerusform>Selected files cover periods for which videos are already being uploaded</numerusform>
-        <numerusform>Selected files cover periods for which videos are already being uploaded</numerusform>
-        <numerusform>Selected files cover periods for which videos are already being uploaded</numerusform>
+      <translation>
+        <numerusform>تغطي الملفات المحددة فترات يجري تحميل مقاطع فيديو لها حاليًا</numerusform>
+        <numerusform>تغطي الملفات المحددة فترات يجري تحميل مقاطع فيديو لها حاليًا</numerusform>
+        <numerusform>تغطي الملفات المحددة فترات يجري تحميل مقاطع فيديو لها حاليًا</numerusform>
+        <numerusform>تغطي الملفات المحددة فترات يجري تحميل مقاطع فيديو لها حاليًا</numerusform>
+        <numerusform>تغطي الملفات المحددة فترات يجري تحميل مقاطع فيديو لها حاليًا</numerusform>
+        <numerusform>تغطي الملفات المحددة فترات يجري تحميل مقاطع فيديو لها حاليًا</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>You can upload these files to a different instance of a Virtual Camera.</source>
       <comment>Numerus form depends on the number of files</comment>
-      <translation type="unfinished">
-        <numerusform>You can upload these files to a different instance of a Virtual Camera.</numerusform>
-        <numerusform>You can upload these files to a different instance of a Virtual Camera.</numerusform>
-        <numerusform>You can upload these files to a different instance of a Virtual Camera.</numerusform>
-        <numerusform>You can upload these files to a different instance of a Virtual Camera.</numerusform>
-        <numerusform>You can upload these files to a different instance of a Virtual Camera.</numerusform>
-        <numerusform>You can upload these files to a different instance of a Virtual Camera.</numerusform>
+      <translation>
+        <numerusform>يمكنك تحميل هذه الملفات إلى كاميرا افتراضية أخرى.</numerusform>
+        <numerusform>يمكنك تحميل هذه الملفات إلى كاميرا افتراضية أخرى.</numerusform>
+        <numerusform>يمكنك تحميل هذه الملفات إلى كاميرا افتراضية أخرى.</numerusform>
+        <numerusform>يمكنك تحميل هذه الملفات إلى كاميرا افتراضية أخرى.</numerusform>
+        <numerusform>يمكنك تحميل هذه الملفات إلى كاميرا افتراضية أخرى.</numerusform>
+        <numerusform>يمكنك تحميل هذه الملفات إلى كاميرا افتراضية أخرى.</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Selected files cover periods for which videos have already been uploaded</source>
       <comment>Numerus form depends on the number of files</comment>
-      <translation type="unfinished">
-        <numerusform>Selected files cover periods for which videos have already been uploaded</numerusform>
-        <numerusform>Selected files cover periods for which videos have already been uploaded</numerusform>
-        <numerusform>Selected files cover periods for which videos have already been uploaded</numerusform>
-        <numerusform>Selected files cover periods for which videos have already been uploaded</numerusform>
-        <numerusform>Selected files cover periods for which videos have already been uploaded</numerusform>
-        <numerusform>Selected files cover periods for which videos have already been uploaded</numerusform>
+      <translation>
+        <numerusform>تغطي الملفات المحددة فترات تم تحميل مقاطع فيديو لها بالفعل</numerusform>
+        <numerusform>تغطي الملفات المحددة فترات تم تحميل مقاطع فيديو لها بالفعل</numerusform>
+        <numerusform>تغطي الملفات المحددة فترات تم تحميل مقاطع فيديو لها بالفعل</numerusform>
+        <numerusform>تغطي الملفات المحددة فترات تم تحميل مقاطع فيديو لها بالفعل</numerusform>
+        <numerusform>تغطي الملفات المحددة فترات تم تحميل مقاطع فيديو لها بالفعل</numerusform>
+        <numerusform>تغطي الملفات المحددة فترات تم تحميل مقاطع فيديو لها بالفعل</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Some footage may be deleted after uploading these files</source>
       <comment>Numerus form depends on the amount of files uploaded</comment>
-      <translation type="unfinished">
-        <numerusform>Some footage may be deleted after uploading these files</numerusform>
-        <numerusform>Some footage may be deleted after uploading these files</numerusform>
-        <numerusform>Some footage may be deleted after uploading these files</numerusform>
-        <numerusform>Some footage may be deleted after uploading these files</numerusform>
-        <numerusform>Some footage may be deleted after uploading these files</numerusform>
-        <numerusform>Some footage may be deleted after uploading these files</numerusform>
+      <translation>
+        <numerusform>قد يتم حذف بعض اللقطات بعد تحميل هذه الملفات</numerusform>
+        <numerusform>قد يتم حذف بعض اللقطات بعد تحميل هذه الملفات</numerusform>
+        <numerusform>قد يتم حذف بعض اللقطات بعد تحميل هذه الملفات</numerusform>
+        <numerusform>قد يتم حذف بعض اللقطات بعد تحميل هذه الملفات</numerusform>
+        <numerusform>قد يتم حذف بعض اللقطات بعد تحميل هذه الملفات</numerusform>
+        <numerusform>قد يتم حذف بعض اللقطات بعد تحميل هذه الملفات</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>There is not much free space left on server storage. Some old footage may be deleted to free up space. Note that if selected files happen to be the oldest on the server, they will be deleted right after being uploaded.</source>
       <comment>Numerus form depends on the amount of files uploaded</comment>
-      <translation type="unfinished">
-        <numerusform>There is not much free space left on server storage. Some old footage may be deleted to free up space. Note that if selected files happen to be the oldest on the server, they will be deleted right after being uploaded.</numerusform>
-        <numerusform>There is not much free space left on server storage. Some old footage may be deleted to free up space. Note that if selected files happen to be the oldest on the server, they will be deleted right after being uploaded.</numerusform>
-        <numerusform>There is not much free space left on server storage. Some old footage may be deleted to free up space. Note that if selected files happen to be the oldest on the server, they will be deleted right after being uploaded.</numerusform>
-        <numerusform>There is not much free space left on server storage. Some old footage may be deleted to free up space. Note that if selected files happen to be the oldest on the server, they will be deleted right after being uploaded.</numerusform>
-        <numerusform>There is not much free space left on server storage. Some old footage may be deleted to free up space. Note that if selected files happen to be the oldest on the server, they will be deleted right after being uploaded.</numerusform>
-        <numerusform>There is not much free space left on server storage. Some old footage may be deleted to free up space. Note that if selected files happen to be the oldest on the server, they will be deleted right after being uploaded.</numerusform>
+      <translation>
+        <numerusform>لم يتبقَّ سوى مساحة قليلة في وحدة تخزين الخادم. قد يتم حذف بعض اللقطات القديمة لتوفير مساحة. لاحظ أنه إذا كانت الملفات المحددة هي الأقدم على الخادم، فسيتم حذفها فور تحميلها.</numerusform>
+        <numerusform>لم يتبقَّ سوى مساحة قليلة في وحدة تخزين الخادم. قد يتم حذف بعض اللقطات القديمة لتوفير مساحة. لاحظ أنه إذا كانت الملفات المحددة هي الأقدم على الخادم، فسيتم حذفها فور تحميلها.</numerusform>
+        <numerusform>لم يتبقَّ سوى مساحة قليلة في وحدة تخزين الخادم. قد يتم حذف بعض اللقطات القديمة لتوفير مساحة. لاحظ أنه إذا كانت الملفات المحددة هي الأقدم على الخادم، فسيتم حذفها فور تحميلها.</numerusform>
+        <numerusform>لم يتبقَّ سوى مساحة قليلة في وحدة تخزين الخادم. قد يتم حذف بعض اللقطات القديمة لتوفير مساحة. لاحظ أنه إذا كانت الملفات المحددة هي الأقدم على الخادم، فسيتم حذفها فور تحميلها.</numerusform>
+        <numerusform>لم يتبقَّ سوى مساحة قليلة في وحدة تخزين الخادم. قد يتم حذف بعض اللقطات القديمة لتوفير مساحة. لاحظ أنه إذا كانت الملفات المحددة هي الأقدم على الخادم، فسيتم حذفها فور تحميلها.</numerusform>
+        <numerusform>لم يتبقَّ سوى مساحة قليلة في وحدة تخزين الخادم. قد يتم حذف بعض اللقطات القديمة لتوفير مساحة. لاحظ أنه إذا كانت الملفات المحددة هي الأقدم على الخادم، فسيتم حذفها فور تحميلها.</numerusform>
       </translation>
     </message>
   </context>
@@ -12682,22 +12682,22 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     <name>nx::vms::client::desktop::VirtualCameraMotionWidget</name>
     <message>
       <source>Motion is being detected only during video uploading.</source>
-      <translation type="unfinished">Motion is being detected only during video uploading.</translation>
+      <translation>يتم كشف الحركة أثناء تحميل الفيديو فقط.</translation>
     </message>
     <message>
       <source>Enabling or disabling this setting does not change anything in the existing archive.</source>
-      <translation type="unfinished">Enabling or disabling this setting does not change anything in the existing archive.</translation>
+      <translation>لا يؤدي تفعيل هذا الإعداد أو تعطيله إلى تغيير أي شيء في الأرشيف الموجود.</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::VirtualCameraUploadWidget</name>
     <message>
       <source>Another user is currently uploading footage to this camera.</source>
-      <translation type="unfinished">Another user is currently uploading footage to this camera.</translation>
+      <translation>يقوم مستخدم آخر حاليًا بتحميل لقطات إلى هذه الكاميرا.</translation>
     </message>
     <message>
       <source>User %1 is currently uploading footage to this camera.</source>
-      <translation type="unfinished">User %1 is currently uploading footage to this camera.</translation>
+      <translation>يقوم المستخدم %1 حاليًا بتحميل لقطات إلى هذه الكاميرا.</translation>
     </message>
     <message>
       <source>(%1 of %2)</source>
@@ -12707,19 +12707,19 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     <message>
       <source>Finalizing %1...</source>
       <comment>Filename will be substituted</comment>
-      <translation type="unfinished">Finalizing %1...</translation>
+      <translation>جارٍ إنهاء %1...</translation>
     </message>
     <message>
       <source>Uploading %1...</source>
       <comment>Filename will be substituted</comment>
-      <translation type="unfinished">Uploading %1...</translation>
+      <translation>جارٍ تحميل %1...</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::VirtualCameraWorker</name>
     <message>
       <source>Failed to send request to the server.</source>
-      <translation type="unfinished">Failed to send request to the server.</translation>
+      <translation>فشل في إرسال الطلب إلى الخادم.</translation>
     </message>
   </context>
   <context>
@@ -12748,11 +12748,11 @@ Do not pin this certificate if you did not modify %2 Server SSL certificate.</so
     <name>nx::vms::client::desktop::WebPageCertificateDialog</name>
     <message>
       <source>Open this integration?</source>
-      <translation type="unfinished">Open this integration?</translation>
+      <translation>هل تريد فتح هذا التكامل؟</translation>
     </message>
     <message>
       <source>Open this web page?</source>
-      <translation type="unfinished">Open this web page?</translation>
+      <translation>هل تريد فتح صفحة الويب هذه؟</translation>
     </message>
     <message>
       <source>Integration</source>
@@ -12805,37 +12805,37 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Unavailable in dedicated window mode</source>
-      <translation type="unfinished">Unavailable in dedicated window mode</translation>
+      <translation>غير متاح في وضع النافذة المستقلة</translation>
     </message>
     <message>
       <source>Move this window to the Layout to use this functionality</source>
-      <translation type="unfinished">Move this window to the Layout to use this functionality</translation>
+      <translation>انقل هذه النافذة إلى التخطيط لاستخدام هذه الوظيفة</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::WeekTimeScheduleDialog</name>
     <message>
       <source>Empty schedule is not allowed</source>
-      <translation type="unfinished">Empty schedule is not allowed</translation>
+      <translation>لا يُسمح بجدول فارغ</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::WelcomeScreen</name>
     <message>
       <source>Are you sure you want to hide this tile?</source>
-      <translation type="unfinished">Are you sure you want to hide this tile?</translation>
+      <translation>هل تريد بالتأكيد إخفاء هذه البطاقة؟</translation>
     </message>
     <message>
       <source>You will be able to access the %1 login menu at any time by clicking the cloud icon on the navigation panel.</source>
-      <translation type="unfinished">You will be able to access the %1 login menu at any time by clicking the cloud icon on the navigation panel.</translation>
+      <translation>ستتمكن من الوصول إلى قائمة تسجيل الدخول إلى %1 في أي وقت بالنقر على رمز السحابة في لوحة التنقل.</translation>
     </message>
     <message>
       <source>Hide</source>
-      <translation type="unfinished">Hide</translation>
+      <translation>إخفاء</translation>
     </message>
     <message>
       <source>Unable to connect to the site because it has become offline</source>
-      <translation type="unfinished">Unable to connect to the site because it has become offline</translation>
+      <translation>تعذر الاتصال بالموقع لأنه أصبح غير متصل</translation>
     </message>
   </context>
   <context>
@@ -12850,11 +12850,11 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Selected period cannot be exported for the current camera.</source>
-      <translation type="unfinished">Selected period cannot be exported for the current camera.</translation>
+      <translation>لا يمكن تصدير الفترة المحددة للكاميرا الحالية.</translation>
     </message>
     <message>
       <source>Several bookmarks can be exported as layout only.</source>
-      <translation type="unfinished">Several bookmarks can be exported as layout only.</translation>
+      <translation>لا يمكن تصدير عدة إشارات مرجعية إلا كتخطيط.</translation>
     </message>
     <message>
       <source>Local files not allowed for Multi-Video export</source>
@@ -12866,19 +12866,19 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Starting export...</source>
-      <translation type="unfinished">Starting export...</translation>
+      <translation>جارٍ بدء التصدير...</translation>
     </message>
     <message>
       <source>Saving failed</source>
-      <translation type="unfinished">Saving failed</translation>
+      <translation>فشل الحفظ</translation>
     </message>
     <message>
       <source>Starting saving...</source>
-      <translation type="unfinished">Starting saving...</translation>
+      <translation>جارٍ بدء الحفظ...</translation>
     </message>
     <message>
       <source>We are preparing files for the export process. Please wait for a few seconds.</source>
-      <translation type="unfinished">We are preparing files for the export process. Please wait for a few seconds.</translation>
+      <translation>نقوم بتجهيز الملفات لعملية التصدير. يُرجى الانتظار بضع ثوانٍ.</translation>
     </message>
     <message numerus="yes">
       <source>%n bookmarks</source>
@@ -12912,11 +12912,11 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>%1 Version is available</source>
-      <translation type="unfinished">%1 Version is available</translation>
+      <translation>الإصدار %1 متاح</translation>
     </message>
     <message>
       <source>Skip Version</source>
-      <translation type="unfinished">Skip Version</translation>
+      <translation>تخطي الإصدار</translation>
     </message>
   </context>
   <context>
@@ -12942,7 +12942,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     <name>nx::vms::client::desktop::backup_settings_view::BackupSettingsViewStrings</name>
     <message>
       <source>All archive</source>
-      <translation type="unfinished">All archive</translation>
+      <translation>كل الأرشيف</translation>
     </message>
     <message>
       <source>Motion</source>
@@ -12958,7 +12958,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>High-Res</source>
-      <translation type="unfinished">High-Res</translation>
+      <translation>عالية الدقة</translation>
     </message>
     <message>
       <source>Low-Res</source>
@@ -12966,7 +12966,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>All streams</source>
-      <translation type="unfinished">All streams</translation>
+      <translation>جميع التدفقات</translation>
     </message>
   </context>
   <context>
@@ -13069,7 +13069,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>In progress... (%1 left)</source>
-      <translation type="unfinished">In progress... (%1 left)</translation>
+      <translation>قيد التنفيذ... (المتبقي %1)</translation>
     </message>
     <message>
       <source>Disabled</source>
@@ -13085,7 +13085,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Imported up to</source>
-      <translation type="unfinished">Imported up to</translation>
+      <translation>تم الاستيراد حتى</translation>
     </message>
     <message>
       <source>Status</source>
@@ -13097,28 +13097,28 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>In progress...</source>
-      <translation type="unfinished">In progress...</translation>
+      <translation>قيد التنفيذ...</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::integrations::OverlappedIdDialogModel</name>
     <message>
       <source>Latest</source>
-      <translation type="unfinished">Latest</translation>
+      <translation>الأحدث</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::integrations::OverlappedIdIntegration</name>
     <message>
       <source>Overlapped ID...</source>
-      <translation type="unfinished">Overlapped ID...</translation>
+      <translation>المعرّف المتداخل...</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::joystick::JoystickButtonActionChoiceModel</name>
     <message>
       <source>No Action</source>
-      <translation type="unfinished">No Action</translation>
+      <translation>بلا إجراء</translation>
     </message>
     <message>
       <source>Focus Near</source>
@@ -13130,11 +13130,11 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Autofocus</source>
-      <translation type="unfinished">Autofocus</translation>
+      <translation>التركيز التلقائي</translation>
     </message>
     <message>
       <source>Go to PTZ Position</source>
-      <translation type="unfinished">Go to PTZ Position</translation>
+      <translation>الانتقال إلى موضع PTZ</translation>
     </message>
     <message>
       <source>Set to Fullscreen</source>
@@ -13142,11 +13142,11 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Next Camera on Layout</source>
-      <translation type="unfinished">Next Camera on Layout</translation>
+      <translation>الكاميرا التالية في التخطيط</translation>
     </message>
     <message>
       <source>Previous Camera on Layout</source>
-      <translation type="unfinished">Previous Camera on Layout</translation>
+      <translation>الكاميرا السابقة في التخطيط</translation>
     </message>
     <message>
       <source>Open Layout</source>
@@ -13154,7 +13154,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Modifier</source>
-      <translation type="unfinished">Modifier</translation>
+      <translation>زر التبديل</translation>
     </message>
     <message>
       <source>Multiple</source>
@@ -13165,11 +13165,11 @@ We recommend you not to open this web page. If you understand the risks, you can
     <name>nx::vms::client::desktop::joystick::JoystickButtonSettingsModel</name>
     <message>
       <source>Select Layout...</source>
-      <translation type="unfinished">Select Layout...</translation>
+      <translation>تحديد التخطيط...</translation>
     </message>
     <message>
       <source>Button</source>
-      <translation type="unfinished">Button</translation>
+      <translation>زر</translation>
     </message>
     <message>
       <source>Selected Layout</source>
@@ -13195,42 +13195,42 @@ We recommend you not to open this web page. If you understand the risks, you can
     <name>nx::vms::client::desktop::jsapi::detail::TabApiBackend</name>
     <message>
       <source>Cannot specify a media parameters for the resource without media stream.</source>
-      <translation type="unfinished">Cannot specify a media parameters for the resource without media stream.</translation>
+      <translation>لا يمكن تحديد معلمات الوسائط لمورد ليس له تدفق وسائط.</translation>
     </message>
     <message>
       <source>Cannot add the resource to the layout</source>
-      <translation type="unfinished">Cannot add the resource to the layout</translation>
+      <translation>لا يمكن إضافة المورد إلى التخطيط</translation>
     </message>
     <message>
       <source>Cannot find an item with the specified ID</source>
-      <translation type="unfinished">Cannot find an item with the specified ID</translation>
+      <translation>لا يمكن العثور على عنصر بالمعرّف المحدد</translation>
     </message>
     <message>
       <source>Cannot find a resource with the specified ID.</source>
-      <translation type="unfinished">Cannot find a resource with the specified ID.</translation>
+      <translation>لا يمكن العثور على مورد بالمعرّف المحدد.</translation>
     </message>
     <message>
       <source>Cannot find a widget corresponding to the specified item</source>
-      <translation type="unfinished">Cannot find a widget corresponding to the specified item</translation>
+      <translation>لا يمكن العثور على أداة مطابقة للعنصر المحدد</translation>
     </message>
     <message>
       <source>Cannot maximize the item</source>
-      <translation type="unfinished">Cannot maximize the item</translation>
+      <translation>لا يمكن تكبير العنصر</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::menu::ChunksFilterActionFactory</name>
     <message>
       <source>No filter</source>
-      <translation type="unfinished">No filter</translation>
+      <translation>بدون تصفية</translation>
     </message>
     <message>
       <source>Main storage only</source>
-      <translation type="unfinished">Main storage only</translation>
+      <translation>وحدة التخزين الرئيسية فقط</translation>
     </message>
     <message>
       <source>Backup storage only</source>
-      <translation type="unfinished">Backup storage only</translation>
+      <translation>وحدة تخزين النسخ الاحتياطي فقط</translation>
     </message>
   </context>
   <context>
@@ -13277,7 +13277,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Regions of Interest</source>
-      <translation type="unfinished">Regions of Interest</translation>
+      <translation>مناطق الاهتمام</translation>
     </message>
     <message>
       <source>Hotspots</source>
@@ -13285,7 +13285,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Toolbar</source>
-      <translation type="unfinished">Toolbar</translation>
+      <translation>شريط الأدوات</translation>
     </message>
   </context>
   <context>
@@ -13322,33 +13322,33 @@ We recommend you not to open this web page. If you understand the risks, you can
     <name>nx::vms::client::desktop::rules::AnalyticsEventTypePicker</name>
     <message>
       <source>Analytics events can be set up on a certain cameras.</source>
-      <translation type="unfinished">Analytics events can be set up on a certain cameras.</translation>
+      <translation>يمكن إعداد أحداث التحليلات على كاميرات معينة.</translation>
     </message>
     <message>
       <source>Choose cameras using the button above to see the list of supported events.</source>
-      <translation type="unfinished">Choose cameras using the button above to see the list of supported events.</translation>
+      <translation>اختر الكاميرات باستخدام الزر أعلاه لعرض قائمة الأحداث المدعومة.</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::rules::AnalyticsObjectAttributesPicker</name>
     <message>
       <source>Event will trigger only if there are matches any of attributes.</source>
-      <translation type="unfinished">Event will trigger only if there are matches any of attributes.</translation>
+      <translation>لن يتم تشغيل الحدث إلا إذا تطابقت أي من السمات.</translation>
     </message>
     <message>
       <source>You can see the names of the attributes and their values on the Objects tab.</source>
-      <translation type="unfinished">You can see the names of the attributes and their values on the Objects tab.</translation>
+      <translation>يمكنك الاطلاع على أسماء السمات وقيمها في علامة تبويب الكائنات.</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::rules::AnalyticsObjectTypePicker</name>
     <message>
       <source>Analytics object detection can be set up on a certain cameras.</source>
-      <translation type="unfinished">Analytics object detection can be set up on a certain cameras.</translation>
+      <translation>يمكن إعداد كشف الكائنات بالتحليلات على كاميرات معينة.</translation>
     </message>
     <message>
       <source>Choose cameras using the button above to see the list of supported events.</source>
-      <translation type="unfinished">Choose cameras using the button above to see the list of supported events.</translation>
+      <translation>اختر الكاميرات باستخدام الزر أعلاه لعرض قائمة الأحداث المدعومة.</translation>
     </message>
   </context>
   <context>
@@ -13363,19 +13363,19 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>WHEN</source>
-      <translation type="unfinished">WHEN</translation>
+      <translation>عند</translation>
     </message>
     <message>
       <source>EVENT</source>
-      <translation type="unfinished">EVENT</translation>
+      <translation>الحدث</translation>
     </message>
     <message>
       <source>DO</source>
-      <translation type="unfinished">DO</translation>
+      <translation>تنفيذ</translation>
     </message>
     <message>
       <source>ACTION</source>
-      <translation type="unfinished">ACTION</translation>
+      <translation>الإجراء</translation>
     </message>
     <message>
       <source>Enabled</source>
@@ -13383,11 +13383,11 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Add Title or Comment</source>
-      <translation type="unfinished">Add Title or Comment</translation>
+      <translation>إضافة عنوان أو تعليق</translation>
     </message>
     <message>
       <source>The rule is not valid and may not work</source>
-      <translation type="unfinished">The rule is not valid and may not work</translation>
+      <translation>القاعدة غير صالحة وقد لا تعمل</translation>
     </message>
   </context>
   <context>
@@ -13406,25 +13406,25 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Token</source>
-      <translation type="unfinished">Token</translation>
+      <translation>الرمز المميز</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::rules::HttpHeadersPickerWidget</name>
     <message>
       <source>No custom headers</source>
-      <translation type="unfinished">No custom headers</translation>
+      <translation>لا توجد رؤوس مخصصة</translation>
     </message>
     <message numerus="yes">
       <source>%n custom headers</source>
       <comment>%n is a number of custom headers</comment>
-      <translation type="unfinished">
-        <numerusform>%n custom headers</numerusform>
-        <numerusform>%n custom headers</numerusform>
-        <numerusform>%n custom headers</numerusform>
-        <numerusform>%n custom headers</numerusform>
-        <numerusform>%n custom headers</numerusform>
-        <numerusform>%n custom headers</numerusform>
+      <translation>
+        <numerusform>%n رؤوس مخصصة</numerusform>
+        <numerusform>%n رؤوس مخصصة</numerusform>
+        <numerusform>%n رؤوس مخصصة</numerusform>
+        <numerusform>%n رؤوس مخصصة</numerusform>
+        <numerusform>%n رؤوس مخصصة</numerusform>
+        <numerusform>%n رؤوس مخصصة</numerusform>
       </translation>
     </message>
   </context>
@@ -13458,7 +13458,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     <name>nx::vms::client::desktop::rules::ObjectLookupPicker</name>
     <message>
       <source>Has attributes</source>
-      <translation type="unfinished">Has attributes</translation>
+      <translation>يحتوي على سمات</translation>
     </message>
     <message>
       <source>Attributes</source>
@@ -13469,7 +13469,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     <name>nx::vms::client::desktop::rules::OptionalDurationPicker</name>
     <message>
       <source>Once in</source>
-      <translation type="unfinished">Once in</translation>
+      <translation>مرة كل</translation>
     </message>
     <message>
       <source>For</source>
@@ -13496,11 +13496,11 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Comment</source>
-      <translation type="unfinished">Comment</translation>
+      <translation>تعليق</translation>
     </message>
     <message>
       <source>No source</source>
-      <translation type="unfinished">No source</translation>
+      <translation>لا يوجد مصدر</translation>
     </message>
     <message>
       <source>All Servers</source>
@@ -13523,7 +13523,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>No target</source>
-      <translation type="unfinished">No target</translation>
+      <translation>لا يوجد هدف</translation>
     </message>
     <message numerus="yes">
       <source>%n layouts</source>
@@ -13542,7 +13542,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Source Server and %1</source>
-      <translation type="unfinished">Source Server and %1</translation>
+      <translation>الخادم المصدر و%1</translation>
     </message>
     <message>
       <source>Any Device</source>
@@ -13562,7 +13562,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Select at least one User</source>
-      <translation type="unfinished">Select at least one User</translation>
+      <translation>حدد مستخدمًا واحدًا على الأقل</translation>
     </message>
     <message>
       <source>Site</source>
@@ -13585,44 +13585,44 @@ We recommend you not to open this web page. If you understand the risks, you can
     <name>nx::vms::client::desktop::rules::SingleTargetLayoutPicker</name>
     <message>
       <source>Looking for a local layout? Select only one user from the &quot;Show to&quot; list to display their local layouts as an option here.</source>
-      <translation type="unfinished">Looking for a local layout? Select only one user from the &quot;Show to&quot; list to display their local layouts as an option here.</translation>
+      <translation>هل تبحث عن تخطيط محلي؟ حدد مستخدمًا واحدًا فقط من قائمة &quot;العرض إلى&quot; لإظهار تخطيطاته المحلية كخيار هنا.</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::rules::SoundPicker</name>
     <message>
       <source>Manage</source>
-      <translation type="unfinished">Manage</translation>
+      <translation>إدارة</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::rules::StatePicker</name>
     <message>
       <source>When event occurs</source>
-      <translation type="unfinished">When event occurs</translation>
+      <translation>عند ظهور الحدث</translation>
     </message>
     <message>
       <source>When event starts</source>
-      <translation type="unfinished">When event starts</translation>
+      <translation>عند بدء الحدث</translation>
     </message>
     <message>
       <source>When event stops</source>
-      <translation type="unfinished">When event stops</translation>
+      <translation>عند توقف الحدث</translation>
     </message>
     <message>
       <source>Select state</source>
-      <translation type="unfinished">Select state</translation>
+      <translation>حدد الحالة</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::rules::TextLookupPicker</name>
     <message>
       <source>Contains keywords</source>
-      <translation type="unfinished">Contains keywords</translation>
+      <translation>يحتوي على كلمات أساسية</translation>
     </message>
     <message>
       <source>Contains list entries</source>
-      <translation type="unfinished">Contains list entries</translation>
+      <translation>يحتوي على إدخالات من القائمة</translation>
     </message>
     <message>
       <source>Keywords separated by space</source>
@@ -13634,56 +13634,56 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Not contains keywords</source>
-      <translation type="unfinished">Not contains keywords</translation>
+      <translation>لا يحتوي على كلمات أساسية</translation>
     </message>
     <message>
       <source>Not contains list entries</source>
-      <translation type="unfinished">Not contains list entries</translation>
+      <translation>لا يحتوي على إدخالات من القائمة</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::rules::VmsRulesActionHandler</name>
     <message>
       <source>Lookup lists network request failed</source>
-      <translation type="unfinished">Lookup lists network request failed</translation>
+      <translation>فشل طلب الشبكة لقوائم البحث</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::rules::VmsRulesDialog</name>
     <message>
       <source>Delete rule error: %1</source>
-      <translation type="unfinished">Delete rule error: %1</translation>
+      <translation>خطأ في حذف القاعدة: %1</translation>
     </message>
     <message>
       <source>Save rule error: %1</source>
-      <translation type="unfinished">Save rule error: %1</translation>
+      <translation>خطأ في حفظ القاعدة: %1</translation>
     </message>
     <message>
       <source>Reset rules error: %1</source>
-      <translation type="unfinished">Reset rules error: %1</translation>
+      <translation>خطأ في إعادة تعيين القواعد: %1</translation>
     </message>
     <message numerus="yes">
       <source>Some of the rules were not enabled</source>
       <comment>Numerus form depends on the invalid rule count</comment>
-      <translation type="unfinished">
-        <numerusform>Some of the rules were not enabled</numerusform>
-        <numerusform>Some of the rules were not enabled</numerusform>
-        <numerusform>Some of the rules were not enabled</numerusform>
-        <numerusform>Some of the rules were not enabled</numerusform>
-        <numerusform>Some of the rules were not enabled</numerusform>
-        <numerusform>Some of the rules were not enabled</numerusform>
+      <translation>
+        <numerusform>لم يتم تفعيل بعض القواعد</numerusform>
+        <numerusform>لم يتم تفعيل بعض القواعد</numerusform>
+        <numerusform>لم يتم تفعيل بعض القواعد</numerusform>
+        <numerusform>لم يتم تفعيل بعض القواعد</numerusform>
+        <numerusform>لم يتم تفعيل بعض القواعد</numerusform>
+        <numerusform>لم يتم تفعيل بعض القواعد</numerusform>
       </translation>
     </message>
     <message numerus="yes">
       <source>Some of the selected rules can not be enabled as they have wrong parameters. Fix them and enable the rule again.</source>
       <comment>Numerus form depends on the invalid rule count</comment>
-      <translation type="unfinished">
-        <numerusform>Some of the selected rules can not be enabled as they have wrong parameters. Fix them and enable the rule again.</numerusform>
-        <numerusform>Some of the selected rules can not be enabled as they have wrong parameters. Fix them and enable the rule again.</numerusform>
-        <numerusform>Some of the selected rules can not be enabled as they have wrong parameters. Fix them and enable the rule again.</numerusform>
-        <numerusform>Some of the selected rules can not be enabled as they have wrong parameters. Fix them and enable the rule again.</numerusform>
-        <numerusform>Some of the selected rules can not be enabled as they have wrong parameters. Fix them and enable the rule again.</numerusform>
-        <numerusform>Some of the selected rules can not be enabled as they have wrong parameters. Fix them and enable the rule again.</numerusform>
+      <translation>
+        <numerusform>لا يمكن تفعيل بعض القواعد المحددة لأن معلماتها غير صحيحة. قم بتصحيحها ثم فعّل القاعدة مرة أخرى.</numerusform>
+        <numerusform>لا يمكن تفعيل بعض القواعد المحددة لأن معلماتها غير صحيحة. قم بتصحيحها ثم فعّل القاعدة مرة أخرى.</numerusform>
+        <numerusform>لا يمكن تفعيل بعض القواعد المحددة لأن معلماتها غير صحيحة. قم بتصحيحها ثم فعّل القاعدة مرة أخرى.</numerusform>
+        <numerusform>لا يمكن تفعيل بعض القواعد المحددة لأن معلماتها غير صحيحة. قم بتصحيحها ثم فعّل القاعدة مرة أخرى.</numerusform>
+        <numerusform>لا يمكن تفعيل بعض القواعد المحددة لأن معلماتها غير صحيحة. قم بتصحيحها ثم فعّل القاعدة مرة أخرى.</numerusform>
+        <numerusform>لا يمكن تفعيل بعض القواعد المحددة لأن معلماتها غير صحيحة. قم بتصحيحها ثم فعّل القاعدة مرة أخرى.</numerusform>
       </translation>
     </message>
   </context>
@@ -13710,38 +13710,38 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Used</source>
-      <translation type="unfinished">Used</translation>
+      <translation>قيد الاستخدام</translation>
     </message>
     <message>
       <source>The number of devices using this service exceeds the available capacity. Add more services or disable the services on some devices.</source>
-      <translation type="unfinished">The number of devices using this service exceeds the available capacity. Add more services or disable the services on some devices.</translation>
+      <translation>عدد الأجهزة التي تستخدم هذه الخدمة يتجاوز السعة المتاحة. أضف المزيد من الخدمات أو عطّل الخدمات على بعض الأجهزة.</translation>
     </message>
     <message>
       <source>On %1, the system will automatically disable the service on some devices.</source>
       <comment>%1 will be substituted with date and time</comment>
-      <translation type="unfinished">On %1, the system will automatically disable the service on some devices.</translation>
+      <translation>في %1، سيقوم النظام تلقائيًا بتعطيل الخدمة على بعض الأجهزة.</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::saas::TierUsageModel</name>
     <message>
       <source>Limitation</source>
-      <translation type="unfinished">Limitation</translation>
+      <translation>القيد</translation>
     </message>
     <message>
       <source>Allowed</source>
-      <translation type="unfinished">Allowed</translation>
+      <translation>المسموح</translation>
     </message>
     <message>
       <source>Current</source>
-      <translation type="unfinished">Current</translation>
+      <translation>الحالي</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::ui::PluginDiagnosticEventModel</name>
     <message>
       <source>Any Plugin</source>
-      <translation type="unfinished">Any Plugin</translation>
+      <translation>أي برنامج إضافي</translation>
     </message>
   </context>
   <context>
@@ -13808,17 +13808,17 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Please complete the following for license deactivation</source>
-      <translation type="unfinished">Please complete the following for license deactivation</translation>
+      <translation>يُرجى إكمال ما يلي لإلغاء تنشيط الترخيص</translation>
     </message>
     <message numerus="yes">
       <source>Note that each license key may be deactivated a maximum of %n times.</source>
-      <translation type="unfinished">
-        <numerusform>Note that each license key may be deactivated a maximum of %n times.</numerusform>
-        <numerusform>Note that each license key may be deactivated a maximum of %n times.</numerusform>
-        <numerusform>Note that each license key may be deactivated a maximum of %n times.</numerusform>
-        <numerusform>Note that each license key may be deactivated a maximum of %n times.</numerusform>
-        <numerusform>Note that each license key may be deactivated a maximum of %n times.</numerusform>
-        <numerusform>Note that each license key may be deactivated a maximum of %n times.</numerusform>
+      <translation>
+        <numerusform>لاحظ أنه يمكن إلغاء تنشيط كل مفتاح ترخيص %n مرات كحد أقصى.</numerusform>
+        <numerusform>لاحظ أنه يمكن إلغاء تنشيط كل مفتاح ترخيص %n مرات كحد أقصى.</numerusform>
+        <numerusform>لاحظ أنه يمكن إلغاء تنشيط كل مفتاح ترخيص %n مرات كحد أقصى.</numerusform>
+        <numerusform>لاحظ أنه يمكن إلغاء تنشيط كل مفتاح ترخيص %n مرات كحد أقصى.</numerusform>
+        <numerusform>لاحظ أنه يمكن إلغاء تنشيط كل مفتاح ترخيص %n مرات كحد أقصى.</numerusform>
+        <numerusform>لاحظ أنه يمكن إلغاء تنشيط كل مفتاح ترخيص %n مرات كحد أقصى.</numerusform>
       </translation>
     </message>
   </context>
@@ -13840,11 +13840,11 @@ We recommend you not to open this web page. If you understand the risks, you can
     <name>nx::vms::client::desktop::ui::workbench::ActionHandler</name>
     <message>
       <source>Layout is full</source>
-      <translation type="unfinished">Layout is full</translation>
+      <translation>التخطيط ممتلئ</translation>
     </message>
     <message>
       <source>Failed to change password</source>
-      <translation type="unfinished">Failed to change password</translation>
+      <translation>فشل في تغيير كلمة المرور</translation>
     </message>
     <message numerus="yes">
       <source>Failed to move %n devices</source>
@@ -13930,7 +13930,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>All Supported</source>
-      <translation type="unfinished">All Supported</translation>
+      <translation>جميع الأنواع المدعومة</translation>
     </message>
     <message>
       <source>Too short period selected</source>
@@ -13981,7 +13981,7 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Please upgrade to a next available patch or release version once available.</source>
-      <translation type="unfinished">Please upgrade to a next available patch or release version once available.</translation>
+      <translation>يُرجى الترقية إلى التصحيح أو الإصدار التالي فور توفره.</translation>
     </message>
     <message>
       <source>Failed to open server web page</source>
@@ -13990,22 +13990,22 @@ We recommend you not to open this web page. If you understand the risks, you can
     <message numerus="yes">
       <source>Failed to change password on %n cameras of %1</source>
       <comment>Total number of cameras will be substituted as %1</comment>
-      <translation type="unfinished">
-        <numerusform>Failed to change password on %n cameras of %1</numerusform>
-        <numerusform>Failed to change password on %n cameras of %1</numerusform>
-        <numerusform>Failed to change password on %n cameras of %1</numerusform>
-        <numerusform>Failed to change password on %n cameras of %1</numerusform>
-        <numerusform>Failed to change password on %n cameras of %1</numerusform>
-        <numerusform>Failed to change password on %n cameras of %1</numerusform>
+      <translation>
+        <numerusform>فشل في تغيير كلمة المرور على %n كاميرات من أصل %1</numerusform>
+        <numerusform>فشل في تغيير كلمة المرور على %n كاميرات من أصل %1</numerusform>
+        <numerusform>فشل في تغيير كلمة المرور على %n كاميرات من أصل %1</numerusform>
+        <numerusform>فشل في تغيير كلمة المرور على %n كاميرات من أصل %1</numerusform>
+        <numerusform>فشل في تغيير كلمة المرور على %n كاميرات من أصل %1</numerusform>
+        <numerusform>فشل في تغيير كلمة المرور على %n كاميرات من أصل %1</numerusform>
       </translation>
     </message>
     <message>
       <source>This build is for testing purposes only.</source>
-      <translation type="unfinished">This build is for testing purposes only.</translation>
+      <translation>هذه النسخة مخصصة لأغراض الاختبار فقط.</translation>
     </message>
     <message>
       <source>Open Server Settings</source>
-      <translation type="unfinished">Open Server Settings</translation>
+      <translation>فتح إعدادات الخادم</translation>
     </message>
     <message>
       <source>OK</source>
@@ -14013,45 +14013,45 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>Confirm storage location for the analytics data on &quot;%1&quot;</source>
-      <translation type="unfinished">Confirm storage location for the analytics data on &quot;%1&quot;</translation>
+      <translation>تأكيد موقع تخزين بيانات التحليلات على &quot;%1&quot;</translation>
     </message>
     <message>
       <source>the largest available partition</source>
-      <translation type="unfinished">the largest available partition</translation>
+      <translation>أكبر قسم متاح</translation>
     </message>
     <message>
       <source>Window configuration saved</source>
-      <translation type="unfinished">Window configuration saved</translation>
+      <translation>تم حفظ إعدادات النافذة</translation>
     </message>
     <message>
       <source>This build is for demo purposes only.</source>
-      <translation type="unfinished">This build is for demo purposes only.</translation>
+      <translation>هذه النسخة مخصصة لأغراض العرض التوضيحي فقط.</translation>
     </message>
     <message>
       <source>It cannot be upgraded to subsequent builds as they become available.</source>
-      <translation type="unfinished">It cannot be upgraded to subsequent builds as they become available.</translation>
+      <translation>لا يمكن ترقيتها إلى النسخ اللاحقة عند توفرها.</translation>
     </message>
     <message>
       <source>To upgrade, please uninstall %1 before installing an updated build (all data will be lost).</source>
       <comment>%1 is the product name</comment>
-      <translation type="unfinished">To upgrade, please uninstall %1 before installing an updated build (all data will be lost).</translation>
+      <translation>للترقية، يُرجى إلغاء تثبيت %1 قبل تثبيت نسخة محدّثة (ستُفقد جميع البيانات).</translation>
     </message>
     <message>
       <source>%1 Beta</source>
       <comment>%1 is the cloud name (like Nx Cloud)</comment>
-      <translation type="unfinished">%1 Beta</translation>
+      <translation>الإصدار التجريبي من %1</translation>
     </message>
     <message>
       <source>Undo replacement completed successfully!</source>
-      <translation type="unfinished">Undo replacement completed successfully!</translation>
+      <translation>تم التراجع عن الاستبدال بنجاح!</translation>
     </message>
     <message>
       <source>Some settings may not be transferred from the replaced camera due to compatibility issues.</source>
-      <translation type="unfinished">Some settings may not be transferred from the replaced camera due to compatibility issues.</translation>
+      <translation>قد لا يتم نقل بعض الإعدادات من الكاميرا المستبدلة بسبب مشكلات في التوافق.</translation>
     </message>
     <message>
       <source>Confirm undo replacement?</source>
-      <translation type="unfinished">Confirm undo replacement?</translation>
+      <translation>هل تريد تأكيد التراجع عن الاستبدال؟</translation>
     </message>
     <message>
       <source>Select Folder...</source>
@@ -14059,36 +14059,36 @@ We recommend you not to open this web page. If you understand the risks, you can
     </message>
     <message>
       <source>There are no suitable cameras for replacement on the Server &quot;%1&quot;</source>
-      <translation type="unfinished">There are no suitable cameras for replacement on the Server &quot;%1&quot;</translation>
+      <translation>لا توجد كاميرات مناسبة للاستبدال على الخادم &quot;%1&quot;</translation>
     </message>
     <message>
       <source>Not enough access rights</source>
-      <translation type="unfinished">Not enough access rights</translation>
+      <translation>صلاحيات الوصول غير كافية</translation>
     </message>
     <message>
       <source>You do not have permissions to open this camera on the layout</source>
-      <translation type="unfinished">You do not have permissions to open this camera on the layout</translation>
+      <translation>ليس لديك صلاحيات لفتح هذه الكاميرا على التخطيط</translation>
     </message>
     <message>
       <source>You do not have permissions to open some of selected cameras on the layout</source>
-      <translation type="unfinished">You do not have permissions to open some of selected cameras on the layout</translation>
+      <translation>ليس لديك صلاحيات لفتح بعض الكاميرات المحددة على التخطيط</translation>
     </message>
     <message>
       <source>The analytics database should only be stored on a local drive and can take up large amounts of space.
 Once a location to store analytics data is selected, it cannot be easily changed without losing existing data. We recommend to choose the location carefully and to avoid using the system partition as it may cause severe malfunction.
 By default analytics data will be stored on %1.
 You can select another storage location in the &quot;Storage Management&quot; tab of the Server Settings dialog.</source>
-      <translation type="unfinished">The analytics database should only be stored on a local drive and can take up large amounts of space.
-Once a location to store analytics data is selected, it cannot be easily changed without losing existing data. We recommend to choose the location carefully and to avoid using the system partition as it may cause severe malfunction.
-By default analytics data will be stored on %1.
-You can select another storage location in the &quot;Storage Management&quot; tab of the Server Settings dialog.</translation>
+      <translation>يجب تخزين قاعدة بيانات التحليلات على محرك أقراص محلي فقط، وقد تشغل مساحات تخزين كبيرة.
+بعد اختيار موقع لتخزين بيانات التحليلات، لا يمكن تغييره بسهولة دون فقدان البيانات الموجودة. نوصي باختيار الموقع بعناية وتجنب استخدام قسم النظام لأنه قد يتسبب في خلل جسيم.
+ستُخزَّن بيانات التحليلات افتراضيًا على %1.
+يمكنك اختيار موقع تخزين آخر من علامة التبويب &quot;ادارة التخزين&quot; في مربع حوار إعدادات الخادم.</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::utils::WebDownloader</name>
     <message>
       <source>Save File As...</source>
-      <translation type="unfinished">Save File As...</translation>
+      <translation>حفظ الملف باسم...</translation>
     </message>
     <message>
       <source>Failed to overwrite file</source>
@@ -14096,15 +14096,15 @@ You can select another storage location in the &quot;Storage Management&quot; ta
     </message>
     <message>
       <source>Failed to save file</source>
-      <translation type="unfinished">Failed to save file</translation>
+      <translation>فشل في حفظ الملف</translation>
     </message>
     <message>
       <source>%1 folder is blocked for writing.</source>
-      <translation type="unfinished">%1 folder is blocked for writing.</translation>
+      <translation>الكتابة في المجلد %1 محظورة.</translation>
     </message>
     <message>
       <source>Downloading file...</source>
-      <translation type="unfinished">Downloading file...</translation>
+      <translation>جارٍ تنزيل الملف...</translation>
     </message>
     <message>
       <source>Open Containing Folder</source>
@@ -14112,22 +14112,22 @@ You can select another storage location in the &quot;Storage Management&quot; ta
     </message>
     <message>
       <source>Stop file downloading?</source>
-      <translation type="unfinished">Stop file downloading?</translation>
+      <translation>هل تريد إيقاف تنزيل الملف؟</translation>
     </message>
     <message>
       <source>File downloaded</source>
-      <translation type="unfinished">File downloaded</translation>
+      <translation>تم تنزيل الملف</translation>
     </message>
     <message>
       <source>File downloading failed</source>
-      <translation type="unfinished">File downloading failed</translation>
+      <translation>فشل تنزيل الملف</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::desktop::workbench::timeline::ControlWidget</name>
     <message>
       <source>NVR cameras do not support not-synchronized playback</source>
-      <translation type="unfinished">NVR cameras do not support not-synchronized playback</translation>
+      <translation>كاميرات NVR لا تدعم التشغيل غير المتزامن</translation>
     </message>
   </context>
   <context>
@@ -14166,7 +14166,7 @@ You can select another storage location in the &quot;Storage Management&quot; ta
     </message>
     <message>
       <source>Rewind is not available for VMAX</source>
-      <translation type="unfinished">Rewind is not available for VMAX</translation>
+      <translation>الترجيع غير متاح لـ VMAX</translation>
     </message>
   </context>
   <context>
@@ -14191,51 +14191,51 @@ You can select another storage location in the &quot;Storage Management&quot; ta
     <name>nx::vms::update::desktop::ClientUpdateManager</name>
     <message>
       <source>Restart Client</source>
-      <translation type="unfinished">Restart Client</translation>
+      <translation>إعادة تشغيل العميل</translation>
     </message>
     <message>
       <source>Updates Settings</source>
-      <translation type="unfinished">Updates Settings</translation>
+      <translation>إعدادات التحديثات</translation>
     </message>
     <message>
       <source>Client update is installed</source>
-      <translation type="unfinished">Client update is installed</translation>
+      <translation>تم تثبيت تحديث العميل</translation>
     </message>
     <message>
       <source>Client is updated to version %1. Restart %2 to finish update.</source>
       <comment>%1 is a version like &apos;4.3.0&apos;, %2 is a VMS name like &apos;Nx Witness&apos;</comment>
-      <translation type="unfinished">Client is updated to version %1. Restart %2 to finish update.</translation>
+      <translation>تم تحديث العميل إلى الإصدار %1. أعد تشغيل %2 لإنهاء التحديث.</translation>
     </message>
     <message>
       <source>New client-only updates will be installed automatically. You can change this in the settings.</source>
-      <translation type="unfinished">New client-only updates will be installed automatically. You can change this in the settings.</translation>
+      <translation>سيتم تثبيت التحديثات الجديدة الخاصة بالعميل فقط تلقائيًا. يمكنك تغيير ذلك من الإعدادات.</translation>
     </message>
     <message>
       <source>Cannot check for update.</source>
-      <translation type="unfinished">Cannot check for update.</translation>
+      <translation>لا يمكن التحقق من وجود تحديث.</translation>
     </message>
     <message>
       <source>Client update package is broken.</source>
-      <translation type="unfinished">Client update package is broken.</translation>
+      <translation>حزمة تحديث العميل تالفة.</translation>
     </message>
     <message>
       <source>Client update package is missing for current platform.</source>
-      <translation type="unfinished">Client update package is missing for current platform.</translation>
+      <translation>حزمة تحديث العميل غير متوفرة للنظام الأساسي الحالي.</translation>
     </message>
     <message>
       <source>Cannot check Client update availability. Check your internet connection and try again.</source>
-      <translation type="unfinished">Cannot check Client update availability. Check your internet connection and try again.</translation>
+      <translation>لا يمكن التحقق من توفر تحديث العميل. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.</translation>
     </message>
     <message>
       <source>Client auto-updates</source>
-      <translation type="unfinished">Client auto-updates</translation>
+      <translation>التحديثات التلقائية للعميل</translation>
     </message>
   </context>
   <context>
     <name>runApplication</name>
     <message>
       <source>Would you like to try switching to DirectX?</source>
-      <translation type="unfinished">Would you like to try switching to DirectX?</translation>
+      <translation>هل تريد تجربة التبديل إلى DirectX؟</translation>
     </message>
   </context>
 </TS>
