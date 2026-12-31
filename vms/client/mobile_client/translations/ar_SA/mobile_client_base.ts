@@ -5,33 +5,33 @@
     <name>AnalyticsDataHelper</name>
     <message>
       <source>Objects (%1)</source>
-      <translation type="unfinished">Objects (%1)</translation>
+      <translation>الكائنات (%1)</translation>
     </message>
     <message>
       <source>Objects (&gt;%1)</source>
-      <translation type="unfinished">Objects (&gt;%1)</translation>
+      <translation>الكائنات (&gt;%1)</translation>
     </message>
   </context>
   <context>
     <name>BookmarkDataHelper</name>
     <message>
       <source>Bookmarks (%1)</source>
-      <translation type="unfinished">Bookmarks (%1)</translation>
+      <translation>الإشارات المرجعية (%1)</translation>
     </message>
     <message>
       <source>Bookmarks (&gt;%1)</source>
-      <translation type="unfinished">Bookmarks (&gt;%1)</translation>
+      <translation>الإشارات المرجعية (&gt;%1)</translation>
     </message>
   </context>
   <context>
     <name>MotionDataHelper</name>
     <message>
       <source>Motion (&gt;%1)</source>
-      <translation type="unfinished">Motion (&gt;%1)</translation>
+      <translation>الحركة (&gt;%1)</translation>
     </message>
     <message>
       <source>Motion (%1)</source>
-      <translation type="unfinished">Motion (%1)</translation>
+      <translation>الحركة (%1)</translation>
     </message>
   </context>
   <context>
@@ -39,18 +39,18 @@
     <message numerus="yes">
       <source>%n Object Attributes</source>
       <comment>%n is number of attributes</comment>
-      <translation type="unfinished">
-        <numerusform>%n Object Attributes</numerusform>
-        <numerusform>%n Object Attributes</numerusform>
-        <numerusform>%n Object Attributes</numerusform>
-        <numerusform>%n Object Attributes</numerusform>
-        <numerusform>%n Object Attributes</numerusform>
-        <numerusform>%n Object Attributes</numerusform>
+      <translation>
+        <numerusform>%n سمات كائن</numerusform>
+        <numerusform>%n سمات كائن</numerusform>
+        <numerusform>%n سمات كائن</numerusform>
+        <numerusform>%n سمات كائن</numerusform>
+        <numerusform>%n سمات كائن</numerusform>
+        <numerusform>%n سمات كائن</numerusform>
       </translation>
     </message>
     <message>
       <source>Shared Only</source>
-      <translation type="unfinished">Shared Only</translation>
+      <translation>المشتركة فقط</translation>
     </message>
   </context>
   <context>
@@ -64,38 +64,38 @@
     <name>QnMobileClientUiController</name>
     <message>
       <source>Cannot connect to the Server</source>
-      <translation type="unfinished">Cannot connect to the Server</translation>
+      <translation>لا يمكن الاتصال بالخادم</translation>
     </message>
     <message>
       <source>Cannot connect to the Site &quot;%1&quot;</source>
       <comment>%1 is a site name</comment>
-      <translation type="unfinished">Cannot connect to the Site &quot;%1&quot;</translation>
+      <translation>لا يمكن الاتصال بالموقع &quot;%1&quot;</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::mobile::MediaDownloadBackend</name>
     <message>
       <source>Can&apos;t download video</source>
-      <translation type="unfinished">Can&apos;t download video</translation>
+      <translation>لا &apos; يمكن تنزيل الفيديو</translation>
     </message>
     <message>
       <source>Please check a network connection.</source>
-      <translation type="unfinished">Please check a network connection.</translation>
+      <translation>يرجى التحقق من الاتصال بالشبكة.</translation>
     </message>
   </context>
   <context>
     <name>nx::vms::client::mobile::PushNotificationManager</name>
     <message>
       <source>Cannot enable push notifications</source>
-      <translation type="unfinished">Cannot enable push notifications</translation>
+      <translation>لا يمكن تفعيل الإشعارات الفورية</translation>
     </message>
     <message>
       <source>Please check your internet connection</source>
-      <translation type="unfinished">Please check your internet connection</translation>
+      <translation>يرجى التحقق من اتصالك بالإنترنت</translation>
     </message>
     <message>
       <source>Cannot change notifications settings</source>
-      <translation type="unfinished">Cannot change notifications settings</translation>
+      <translation>لا يمكن تغيير إعدادات الإشعارات</translation>
     </message>
   </context>
   <context>
@@ -103,7 +103,7 @@
     <message>
       <source>%1 ago</source>
       <comment>notification time, like &apos;1 min ago&apos;</comment>
-      <translation type="unfinished">%1 ago</translation>
+      <translation>منذ %1</translation>
     </message>
   </context>
   <context>
@@ -151,7 +151,7 @@
     <name>nx::vms::client::mobile::timeline::MotionDataHelper</name>
     <message>
       <source>Motion detected</source>
-      <translation type="unfinished">Motion detected</translation>
+      <translation>تم اكتشاف حركة</translation>
     </message>
   </context>
 </TS>

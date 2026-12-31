@@ -289,7 +289,7 @@
     </message>
     <message>
       <source>Make sure the port is accessible (e.g. forwarded), or set Secure Media Port in Camera Settings &gt; Expert.</source>
-      <translation type="unfinished">Make sure the port is accessible (e.g. forwarded), or set Secure Media Port in Camera Settings &gt; Expert.</translation>
+      <translation>確保連接埠可存取（例如已轉送），或在 攝影機設定 &gt; 專家 中設定安全媒體埠。</translation>
     </message>
     <message>
       <source>Unknown error. Please contact support.</source>
@@ -337,23 +337,23 @@
     </message>
     <message>
       <source>If unencrypted streams are acceptable for this Site, select &quot;Require encrypted device control, prefer encrypted streaming&quot; in Site Administration &gt; Security.</source>
-      <translation type="unfinished">If unencrypted streams are acceptable for this Site, select &quot;Require encrypted device control, prefer encrypted streaming&quot; in Site Administration &gt; Security.</translation>
+      <translation>若本站點接受未加密的串流媒體，請在 站點管理 &gt; 安全性 中選擇「需要加密裝置控制，優先選擇加密串流」。</translation>
     </message>
     <message>
       <source>The camera does not support encrypted video streaming.</source>
-      <translation type="unfinished">The camera does not support encrypted video streaming.</translation>
+      <translation>該攝影機不支援加密影像串流。</translation>
     </message>
     <message>
       <source>Update the camera firmware.</source>
-      <translation type="unfinished">Update the camera firmware.</translation>
+      <translation>更新攝影機韌體。</translation>
     </message>
     <message>
       <source>Cannot get the address of the encrypted stream from the camera.</source>
-      <translation type="unfinished">Cannot get the address of the encrypted stream from the camera.</translation>
+      <translation>無法取得攝影機加密串流的位址。</translation>
     </message>
     <message>
       <source>Enable encrypted streaming on the camera web page.</source>
-      <translation type="unfinished">Enable encrypted streaming on the camera web page.</translation>
+      <translation>在攝影機網頁上啟用加密串流功能。</translation>
     </message>
     <message>
       <source>Cannot establish an encrypted connection to %1.</source>

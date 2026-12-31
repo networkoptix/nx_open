@@ -339,7 +339,7 @@
     </message>
     <message>
       <source>Make sure the port is accessible (e.g. forwarded), or set Secure Media Port in Camera Settings &gt; Expert.</source>
-      <translation type="unfinished">Make sure the port is accessible (e.g. forwarded), or set Secure Media Port in Camera Settings &gt; Expert.</translation>
+      <translation>تأكد من إمكانية الوصول إلى المنفذ (مثلاً بإعادة توجيهه)، أو عيّن منفذ الوسائط الآمن في إعدادات الكاميرا &gt; خبير.</translation>
     </message>
     <message>
       <source>Unknown error. Please contact support.</source>
@@ -387,23 +387,23 @@
     </message>
     <message>
       <source>If unencrypted streams are acceptable for this Site, select &quot;Require encrypted device control, prefer encrypted streaming&quot; in Site Administration &gt; Security.</source>
-      <translation type="unfinished">If unencrypted streams are acceptable for this Site, select &quot;Require encrypted device control, prefer encrypted streaming&quot; in Site Administration &gt; Security.</translation>
+      <translation>إذا كان البث غير المشفر مقبولاً لهذا الموقع، فحدد &quot;طلب التحكم المشفر في الجهاز، وتفضيل البث المشفر&quot; في إدارة الموقع &gt; الأمان.</translation>
     </message>
     <message>
       <source>The camera does not support encrypted video streaming.</source>
-      <translation type="unfinished">The camera does not support encrypted video streaming.</translation>
+      <translation>الكاميرا لا تدعم بث الفيديو المشفر.</translation>
     </message>
     <message>
       <source>Update the camera firmware.</source>
-      <translation type="unfinished">Update the camera firmware.</translation>
+      <translation>قم بتحديث البرنامج الثابت للكاميرا.</translation>
     </message>
     <message>
       <source>Cannot get the address of the encrypted stream from the camera.</source>
-      <translation type="unfinished">Cannot get the address of the encrypted stream from the camera.</translation>
+      <translation>لا يمكن الحصول على عنوان البث المشفر من الكاميرا.</translation>
     </message>
     <message>
       <source>Enable encrypted streaming on the camera web page.</source>
-      <translation type="unfinished">Enable encrypted streaming on the camera web page.</translation>
+      <translation>قم بتفعيل البث المشفر على صفحة الويب الخاصة بالكاميرا.</translation>
     </message>
     <message>
       <source>Cannot establish an encrypted connection to %1.</source>
@@ -1071,11 +1071,11 @@
       <source>%n NVR Licenses</source>
       <translation>
         <numerusform> %n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
-        <numerusform> %n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
-        <numerusform> %n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
-        <numerusform> %n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
-        <numerusform> %n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
-        <numerusform> %n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
+        <numerusform>%n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
+        <numerusform>%n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
+        <numerusform>%n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
+        <numerusform>%n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
+        <numerusform>%n تراخيص مسجلات الفيديو الشبكية (NVR)</numerusform>
       </translation>
     </message>
     <message numerus="yes">
