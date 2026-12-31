@@ -5,7 +5,7 @@
     <name>ActionSheet</name>
     <message>
       <source>Actions</source>
-      <translation type="unfinished">Actions</translation>
+      <translation>الإجراءات</translation>
     </message>
     <message>
       <source>Disabled by schedule</source>
@@ -17,7 +17,7 @@
     </message>
     <message>
       <source>Press and hold</source>
-      <translation type="unfinished">Press and hold</translation>
+      <translation>اضغط مع الاستمرار</translation>
     </message>
     <message>
       <source>Error</source>
@@ -28,7 +28,7 @@
     <name>AnalyticSelectors</name>
     <message>
       <source>ADVANCED SEARCH</source>
-      <translation type="unfinished">ADVANCED SEARCH</translation>
+      <translation>بحث متقدم</translation>
     </message>
   </context>
   <context>
@@ -46,7 +46,7 @@
     <name>ArchivePlaceholder</name>
     <message>
       <source>Not Available</source>
-      <translation type="unfinished">Not Available</translation>
+      <translation>غير متاح</translation>
     </message>
     <message>
       <source>No Archive</source>
@@ -54,15 +54,15 @@
     </message>
     <message>
       <source>You do not have permission to view the archive</source>
-      <translation type="unfinished">You do not have permission to view the archive</translation>
+      <translation>ليس لديك إذن لعرض الأرشيف</translation>
     </message>
     <message>
       <source>You do not have any recorded video in the archive</source>
-      <translation type="unfinished">You do not have any recorded video in the archive</translation>
+      <translation>ليس لديك أي فيديو مسجل في الأرشيف</translation>
     </message>
     <message>
       <source>Timeline is loading...</source>
-      <translation type="unfinished">Timeline is loading...</translation>
+      <translation>جارٍ تحميل المخطط الزمني...</translation>
     </message>
   </context>
   <context>
@@ -84,27 +84,27 @@
     </message>
     <message>
       <source>Video Download</source>
-      <translation type="unfinished">Video Download</translation>
+      <translation>تنزيل الفيديو</translation>
     </message>
     <message>
       <source>Download video to this device</source>
-      <translation type="unfinished">Download video to this device</translation>
+      <translation>تنزيل الفيديو على هذا الجهاز</translation>
     </message>
     <message>
       <source>Optimize Network</source>
-      <translation type="unfinished">Optimize Network</translation>
+      <translation>تحسين الشبكة</translation>
     </message>
     <message>
       <source>Apply network optimization methods</source>
-      <translation type="unfinished">Apply network optimization methods</translation>
+      <translation>تطبيق أساليب تحسين الشبكة</translation>
     </message>
     <message>
       <source>Parallel Decoding</source>
-      <translation type="unfinished">Parallel Decoding</translation>
+      <translation>فك الترميز المتوازي</translation>
     </message>
     <message>
       <source>Use multiple decoders to improve performance</source>
-      <translation type="unfinished">Use multiple decoders to improve performance</translation>
+      <translation>استخدام عدة وحدات لفك الترميز لتحسين الأداء</translation>
     </message>
   </context>
   <context>
@@ -142,15 +142,15 @@
     <name>CameraSwitcherTutorial</name>
     <message>
       <source>Swipe Between Resources</source>
-      <translation type="unfinished">Swipe Between Resources</translation>
+      <translation>السحب للتنقل بين الموارد</translation>
     </message>
     <message>
       <source>Switch between cameras on a layout</source>
-      <translation type="unfinished">Switch between cameras on a layout</translation>
+      <translation>التبديل بين الكاميرات في التخطيط</translation>
     </message>
     <message>
       <source>Swipe right to switch to next Camera</source>
-      <translation type="unfinished">Swipe right to switch to next Camera</translation>
+      <translation>اسحب إلى اليمين للتبديل إلى الكاميرا التالية</translation>
     </message>
   </context>
   <context>
@@ -165,7 +165,7 @@
     <message>
       <source>Log in to the site in %1</source>
       <comment>%1 is the desktop client name (like &apos;Nx Witness Client&apos;)</comment>
-      <translation type="unfinished">Log in to the site in %1</translation>
+      <translation>تسجيل الدخول إلى الموقع في %1</translation>
     </message>
     <message>
       <source>Follow the steps of wizard</source>
@@ -178,21 +178,21 @@
     <message>
       <source>If the site is &lt;font color=&apos;%2&apos;&gt;not connected&lt;/a&gt; to %1</source>
       <comment>%1 is the cloud name (like &apos;Nx Cloud&apos;)</comment>
-      <translation type="unfinished">If the site is &lt;font color=&apos;%2&apos;&gt;not connected&lt;/a&gt; to %1</translation>
+      <translation>إذا كان الموقع &lt;font color=&apos;%2&apos;&gt;غير متصل&lt;/a&gt; بـ %1</translation>
     </message>
     <message>
       <source>How to Connect?</source>
-      <translation type="unfinished">How to Connect?</translation>
+      <translation>كيف يتم الاتصال؟</translation>
     </message>
     <message>
       <source>Click &quot;Connect Site to %1&quot; in the %1 tab in Site Administration</source>
       <comment>%1 is the cloud name (like &apos;Nx Cloud&apos;)</comment>
-      <translation type="unfinished">Click &quot;Connect Site to %1&quot; in the %1 tab in Site Administration</translation>
+      <translation>انقر على &quot;توصيل الموقع بـ %1&quot; في علامة التبويب %1 في إدارة الموقع</translation>
     </message>
     <message>
       <source>If the site is &lt;font color=&apos;%2&apos;&gt;connected&lt;/a&gt; to %1</source>
       <comment>%1 is the cloud name (like &apos;Nx Cloud&apos;)</comment>
-      <translation type="unfinished">If the site is &lt;font color=&apos;%2&apos;&gt;connected&lt;/a&gt; to %1</translation>
+      <translation>إذا كان الموقع &lt;font color=&apos;%2&apos;&gt;متصلاً&lt;/a&gt; بـ %1</translation>
     </message>
     <message>
       <source>Connect to %1 by site owner’s account</source>
@@ -201,7 +201,7 @@
     </message>
     <message>
       <source>Open Site Settings page and click &quot;change&quot; link next to the owner&apos;s name</source>
-      <translation type="unfinished">Open Site Settings page and click &quot;change&quot; link next to the owner&apos;s name</translation>
+      <translation>افتح صفحة إعدادات الموقع وانقر على رابط &quot;تغيير&quot; بجوار اسم المالك</translation>
     </message>
   </context>
   <context>
@@ -240,11 +240,11 @@
     </message>
     <message>
       <source>Login field cannot be empty</source>
-      <translation type="unfinished">Login field cannot be empty</translation>
+      <translation>لا يمكن ترك حقل اسم المستخدم فارغًا</translation>
     </message>
     <message>
       <source>Password field cannot be empty</source>
-      <translation type="unfinished">Password field cannot be empty</translation>
+      <translation>لا يمكن ترك حقل كلمة المرور فارغًا</translation>
     </message>
   </context>
   <context>
@@ -255,7 +255,7 @@
     </message>
     <message>
       <source>Search by %1</source>
-      <translation type="unfinished">Search by %1</translation>
+      <translation>البحث حسب %1</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -270,15 +270,15 @@
     </message>
     <message>
       <source>Copy Client ID</source>
-      <translation type="unfinished">Copy Client ID</translation>
+      <translation>نسخ معرّف العميل</translation>
     </message>
     <message>
       <source>Copy log ID</source>
-      <translation type="unfinished">Copy log ID</translation>
+      <translation>نسخ معرّف السجل</translation>
     </message>
     <message>
       <source>Force Crash</source>
-      <translation type="unfinished">Force Crash</translation>
+      <translation>فرض التعطل</translation>
     </message>
     <message>
       <source>Log Level</source>
@@ -332,7 +332,7 @@
     <message>
       <source>Enter your %1 account password to connect to the Site</source>
       <comment>%1 is the short cloud name (like &apos;Cloud&apos;)</comment>
-      <translation type="unfinished">Enter your %1 account password to connect to the Site</translation>
+      <translation>أدخل كلمة مرور حساب %1 للاتصال بالموقع</translation>
     </message>
   </context>
   <context>
@@ -347,18 +347,18 @@
     <message numerus="yes">
       <source>%n minutes</source>
       <comment>Number of minutes</comment>
-      <translation type="unfinished">
-        <numerusform>%n minutes</numerusform>
-        <numerusform>%n minutes</numerusform>
-        <numerusform>%n minutes</numerusform>
-        <numerusform>%n minutes</numerusform>
-        <numerusform>%n minutes</numerusform>
-        <numerusform>%n minutes</numerusform>
+      <translation>
+        <numerusform>%n دقائق</numerusform>
+        <numerusform>%n دقائق</numerusform>
+        <numerusform>%n دقائق</numerusform>
+        <numerusform>%n دقائق</numerusform>
+        <numerusform>%n دقائق</numerusform>
+        <numerusform>%n دقائق</numerusform>
       </translation>
     </message>
     <message>
       <source>Download next</source>
-      <translation type="unfinished">Download next</translation>
+      <translation>تنزيل التالي</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -369,7 +369,7 @@
     <name>EventSearchMenu</name>
     <message>
       <source>Looking for</source>
-      <translation type="unfinished">Looking for</translation>
+      <translation>البحث عن</translation>
     </message>
     <message>
       <source>Bookmarks</source>
@@ -404,7 +404,7 @@
     </message>
     <message>
       <source>Try changing the filters to display the results</source>
-      <translation type="unfinished">Try changing the filters to display the results</translation>
+      <translation>حاول تغيير عوامل التصفية لعرض النتائج</translation>
     </message>
     <message>
       <source>Filters</source>
@@ -416,7 +416,7 @@
     </message>
     <message>
       <source>Reset All</source>
-      <translation type="unfinished">Reset All</translation>
+      <translation>إعادة تعيين الكل</translation>
     </message>
     <message>
       <source>Reset</source>
@@ -434,15 +434,15 @@
     <name>Feed</name>
     <message>
       <source>Notifications Off</source>
-      <translation type="unfinished">Notifications Off</translation>
+      <translation>الإشعارات متوقفة</translation>
     </message>
     <message>
       <source>Notifications are currently disabled for this app. To enable notifications use your phone&apos;s settings</source>
-      <translation type="unfinished">Notifications are currently disabled for this app. To enable notifications use your phone&apos;s settings</translation>
+      <translation>الإشعارات معطّلة حاليًا لهذا التطبيق. لتفعيل الإشعارات، استخدم &apos; إعدادات هاتفك</translation>
     </message>
     <message>
       <source>You disabled push notifications for this site. To enable them, go to the Settings page.</source>
-      <translation type="unfinished">You disabled push notifications for this site. To enable them, go to the Settings page.</translation>
+      <translation>لقد عطّلت الإشعارات الفورية لهذا الموقع. لتفعيلها، انتقل إلى صفحة الإعدادات.</translation>
     </message>
     <message>
       <source>Settings</source>
@@ -450,11 +450,11 @@
     </message>
     <message>
       <source>No Notifications</source>
-      <translation type="unfinished">No Notifications</translation>
+      <translation>لا توجد إشعارات</translation>
     </message>
     <message>
       <source>No push notifications were found.</source>
-      <translation type="unfinished">No push notifications were found.</translation>
+      <translation>لم يتم العثور على إشعارات فورية.</translation>
     </message>
     <message>
       <source>Nothing found</source>
@@ -466,23 +466,23 @@
     </message>
     <message>
       <source>No New Notifications</source>
-      <translation type="unfinished">No New Notifications</translation>
+      <translation>لا توجد إشعارات جديدة</translation>
     </message>
     <message>
       <source>No new push notifications were found, but you can view your full notification history.</source>
-      <translation type="unfinished">No new push notifications were found, but you can view your full notification history.</translation>
+      <translation>لم يتم العثور على إشعارات فورية جديدة، ولكن يمكنك عرض سجل الإشعارات بالكامل.</translation>
     </message>
     <message>
       <source>View All</source>
-      <translation type="unfinished">View All</translation>
+      <translation>عرض الكل</translation>
     </message>
     <message>
       <source>Unviewed</source>
-      <translation type="unfinished">Unviewed</translation>
+      <translation>غير المعروضة</translation>
     </message>
     <message>
       <source>Viewed</source>
-      <translation type="unfinished">Viewed</translation>
+      <translation>المعروضة</translation>
     </message>
     <message>
       <source>All</source>
@@ -490,14 +490,14 @@
     </message>
     <message>
       <source>Feed</source>
-      <translation type="unfinished">Feed</translation>
+      <translation>الموجز</translation>
     </message>
   </context>
   <context>
     <name>FeedScreen</name>
     <message>
       <source>Unviewed</source>
-      <translation type="unfinished">Unviewed</translation>
+      <translation>غير المعروضة</translation>
     </message>
     <message>
       <source>All</source>
@@ -505,25 +505,25 @@
     </message>
     <message>
       <source>Period</source>
-      <translation type="unfinished">Period</translation>
+      <translation>الفترة</translation>
     </message>
   </context>
   <context>
     <name>FiltersItem</name>
     <message>
       <source>Search Filters</source>
-      <translation type="unfinished">Search Filters</translation>
+      <translation>عوامل تصفية البحث</translation>
     </message>
     <message>
       <source>Shared Only</source>
-      <translation type="unfinished">Shared Only</translation>
+      <translation>المشتركة فقط</translation>
     </message>
   </context>
   <context>
     <name>FullscreenControlsOverlay</name>
     <message>
       <source>You are in Live Mode</source>
-      <translation type="unfinished">You are in Live Mode</translation>
+      <translation>أنت في وضع البث المباشر</translation>
     </message>
   </context>
   <context>
@@ -556,7 +556,7 @@
     </message>
     <message>
       <source>Do not show this window again</source>
-      <translation type="unfinished">Do not show this window again</translation>
+      <translation>عدم إظهار هذه النافذة مرة أخرى</translation>
     </message>
   </context>
   <context>
@@ -600,11 +600,11 @@
     </message>
     <message>
       <source>Live Previews</source>
-      <translation type="unfinished">Live Previews</translation>
+      <translation>المعاينات المباشرة</translation>
     </message>
     <message>
       <source>Show previews in the cameras list</source>
-      <translation type="unfinished">Show previews in the cameras list</translation>
+      <translation>إظهار المعاينات في قائمة الكاميرات</translation>
     </message>
     <message>
       <source>Server Time</source>
@@ -612,31 +612,31 @@
     </message>
     <message>
       <source>Allows to show server time for the camera</source>
-      <translation type="unfinished">Allows to show server time for the camera</translation>
+      <translation>يتيح إظهار وقت الخادم للكاميرا</translation>
     </message>
     <message>
       <source>Mirror Timeline</source>
-      <translation type="unfinished">Mirror Timeline</translation>
+      <translation>عكس المخطط الزمني</translation>
     </message>
     <message>
       <source>Flip the timeline for left-handed use. Applies to phone-sized screens only</source>
-      <translation type="unfinished">Flip the timeline for left-handed use. Applies to phone-sized screens only</translation>
+      <translation>اعكس المخطط الزمني للاستخدام باليد اليسرى. ينطبق على الشاشات بحجم الهاتف فقط</translation>
     </message>
     <message>
       <source>Fixed Playback Marker</source>
-      <translation type="unfinished">Fixed Playback Marker</translation>
+      <translation>مؤشر التشغيل الثابت</translation>
     </message>
     <message>
       <source>Keep the marker in the center and scroll the timeline</source>
-      <translation type="unfinished">Keep the marker in the center and scroll the timeline</translation>
+      <translation>إبقاء المؤشر في المنتصف وتمرير المخطط الزمني</translation>
     </message>
     <message>
       <source>Tutorials</source>
-      <translation type="unfinished">Tutorials</translation>
+      <translation>الدروس التعليمية</translation>
     </message>
     <message>
       <source>See the interface walkthrough</source>
-      <translation type="unfinished">See the interface walkthrough</translation>
+      <translation>عرض جولة تعريفية بالواجهة</translation>
     </message>
   </context>
   <context>
@@ -662,7 +662,7 @@
     </message>
     <message>
       <source>Open external link in browser?</source>
-      <translation type="unfinished">Open external link in browser?</translation>
+      <translation>هل تريد فتح الرابط الخارجي في المتصفح؟</translation>
     </message>
   </context>
   <context>
@@ -697,14 +697,14 @@
     <message>
       <source>Disconnect %1 from %2?</source>
       <comment>%1 is a user, %2 is a system</comment>
-      <translation type="unfinished">Disconnect %1 from %2?</translation>
+      <translation>هل تريد قطع اتصال %1 بـ %2؟</translation>
     </message>
   </context>
   <context>
     <name>MenuScreen</name>
     <message>
       <source>App Settings</source>
-      <translation type="unfinished">App Settings</translation>
+      <translation>إعدادات التطبيق</translation>
     </message>
     <message>
       <source>Disconnect</source>
@@ -717,7 +717,7 @@
     </message>
     <message>
       <source>Add Server</source>
-      <translation type="unfinished">Add Server</translation>
+      <translation>إضافة خادم</translation>
     </message>
   </context>
   <context>
@@ -764,7 +764,7 @@
     </message>
     <message>
       <source>Select what to share</source>
-      <translation type="unfinished">Select what to share</translation>
+      <translation>حدد ما تريد مشاركته</translation>
     </message>
     <message>
       <source>Download</source>
@@ -772,11 +772,11 @@
     </message>
     <message>
       <source>Select what to download</source>
-      <translation type="unfinished">Select what to download</translation>
+      <translation>حدد ما تريد تنزيله</translation>
     </message>
     <message>
       <source>Edit sharing</source>
-      <translation type="unfinished">Edit sharing</translation>
+      <translation>تعديل المشاركة</translation>
     </message>
   </context>
   <context>
@@ -790,15 +790,15 @@
     <name>ObjectTypesTutorial</name>
     <message>
       <source>View Mode</source>
-      <translation type="unfinished">View Mode</translation>
+      <translation>وضع العرض</translation>
     </message>
     <message>
       <source>Switch the Timeline between Motion, Objects, and Bookmarks</source>
-      <translation type="unfinished">Switch the Timeline between Motion, Objects, and Bookmarks</translation>
+      <translation>بدّل المخطط الزمني بين الحركة والكائنات والإشارات المرجعية</translation>
     </message>
     <message>
       <source>Tap to choose desired data type</source>
-      <translation type="unfinished">Tap to choose desired data type</translation>
+      <translation>اضغط لاختيار نوع البيانات المطلوب</translation>
     </message>
   </context>
   <context>
@@ -835,15 +835,15 @@
     <name>PanelButtonTutorial</name>
     <message>
       <source>Floating Panel Button</source>
-      <translation type="unfinished">Floating Panel Button</translation>
+      <translation>زر اللوحة العائم</translation>
     </message>
     <message>
       <source>Reopen a collapsed panel</source>
-      <translation type="unfinished">Reopen a collapsed panel</translation>
+      <translation>إعادة فتح اللوحة المطوية</translation>
     </message>
     <message>
       <source>Tap the floating button to open the panel</source>
-      <translation type="unfinished">Tap the floating button to open the panel</translation>
+      <translation>اضغط على الزر العائم لفتح اللوحة</translation>
     </message>
   </context>
   <context>
@@ -854,7 +854,7 @@
     </message>
     <message>
       <source>Password field cannot be empty</source>
-      <translation type="unfinished">Password field cannot be empty</translation>
+      <translation>لا يمكن ترك حقل كلمة المرور فارغًا</translation>
     </message>
   </context>
   <context>
@@ -865,45 +865,45 @@
     </message>
     <message>
       <source>Hardware Acceleration</source>
-      <translation type="unfinished">Hardware Acceleration</translation>
+      <translation>تسريع الأجهزة</translation>
     </message>
     <message>
       <source>Can improve performance and battery life</source>
-      <translation type="unfinished">Can improve performance and battery life</translation>
+      <translation>يمكن أن يحسّن الأداء وعمر البطارية</translation>
     </message>
   </context>
   <context>
     <name>Placeholder</name>
     <message>
       <source>No Bookmarks</source>
-      <translation type="unfinished">No Bookmarks</translation>
+      <translation>لا توجد إشارات مرجعية</translation>
     </message>
     <message>
       <source>No Objects</source>
-      <translation type="unfinished">No Objects</translation>
+      <translation>لا توجد كائنات</translation>
     </message>
     <message>
       <source>No Motion</source>
-      <translation type="unfinished">No Motion</translation>
+      <translation>لا توجد حركة</translation>
     </message>
     <message>
       <source>No bookmarks have been created on this timeline</source>
-      <translation type="unfinished">No bookmarks have been created on this timeline</translation>
+      <translation>لم يتم إنشاء أي إشارات مرجعية على هذا المخطط الزمني</translation>
     </message>
     <message>
       <source>No objects have been detected on this timeline</source>
-      <translation type="unfinished">No objects have been detected on this timeline</translation>
+      <translation>لم يتم اكتشاف أي كائنات على هذا المخطط الزمني</translation>
     </message>
     <message>
       <source>No motion has been detected on this timeline</source>
-      <translation type="unfinished">No motion has been detected on this timeline</translation>
+      <translation>لم يتم اكتشاف أي حركة على هذا المخطط الزمني</translation>
     </message>
   </context>
   <context>
     <name>PluginSelector</name>
     <message>
       <source>Plugin</source>
-      <translation type="unfinished">Plugin</translation>
+      <translation>المكوّن الإضافي</translation>
     </message>
   </context>
   <context>
@@ -939,7 +939,7 @@
     </message>
     <message>
       <source>Cancel Re-Centering</source>
-      <translation type="unfinished">Cancel Re-Centering</translation>
+      <translation>إلغاء إعادة التوسيط</translation>
     </message>
     <message>
       <source>PTZ Presets</source>
@@ -966,11 +966,11 @@
     </message>
     <message>
       <source>Log in to the cloud to receive notifications</source>
-      <translation type="unfinished">Log in to the cloud to receive notifications</translation>
+      <translation>سجّل الدخول إلى السحابة لتلقي الإشعارات</translation>
     </message>
     <message>
       <source>Notifications are turned off in the device settings</source>
-      <translation type="unfinished">Notifications are turned off in the device settings</translation>
+      <translation>الإشعارات متوقفة في إعدادات الجهاز</translation>
     </message>
     <message>
       <source>All Sites</source>
@@ -978,7 +978,7 @@
     </message>
     <message>
       <source>Selected Sites</source>
-      <translation type="unfinished">Selected Sites</translation>
+      <translation>المواقع المحددة</translation>
     </message>
     <message>
       <source>Yes</source>
@@ -994,11 +994,11 @@
     </message>
     <message>
       <source>SELECTED %1/%2</source>
-      <translation type="unfinished">SELECTED %1/%2</translation>
+      <translation>المحدد %1/%2</translation>
     </message>
     <message>
       <source>Please select at least one site</source>
-      <translation type="unfinished">Please select at least one site</translation>
+      <translation>يرجى تحديد موقع واحد على الأقل</translation>
     </message>
   </context>
   <context>
@@ -1025,11 +1025,11 @@
     </message>
     <message>
       <source>Transcoding is disabled by the Server.</source>
-      <translation type="unfinished">Transcoding is disabled by the Server.</translation>
+      <translation>تم تعطيل تحويل الترميز من قِبل الخادم.</translation>
     </message>
     <message>
       <source>Transcoding is not supported for Servers with version lower than 3.0.</source>
-      <translation type="unfinished">Transcoding is not supported for Servers with version lower than 3.0.</translation>
+      <translation>تحويل الترميز غير مدعوم للخوادم ذات الإصدار الأقدم من 3.0.</translation>
     </message>
   </context>
   <context>
@@ -1073,7 +1073,7 @@
     </message>
     <message>
       <source>Stop Connecting</source>
-      <translation type="unfinished">Stop Connecting</translation>
+      <translation>إيقاف الاتصال</translation>
     </message>
     <message>
       <source>Resources</source>
@@ -1081,27 +1081,27 @@
     </message>
     <message>
       <source>Hide Camera Names</source>
-      <translation type="unfinished">Hide Camera Names</translation>
+      <translation>إخفاء أسماء الكاميرات</translation>
     </message>
     <message>
       <source>Show Camera Names</source>
-      <translation type="unfinished">Show Camera Names</translation>
+      <translation>إظهار أسماء الكاميرات</translation>
     </message>
     <message>
       <source>Timeline</source>
-      <translation type="unfinished">Timeline</translation>
+      <translation>المخطط الزمني</translation>
     </message>
     <message>
       <source>No Devices</source>
-      <translation type="unfinished">No Devices</translation>
+      <translation>لا توجد أجهزة</translation>
     </message>
     <message>
       <source>No devices were found on this layout</source>
-      <translation type="unfinished">No devices were found on this layout</translation>
+      <translation>لم يتم العثور على أجهزة في هذا التخطيط</translation>
     </message>
     <message>
       <source>No devices were found on this site. Add devices with the desktop client, or request access to existing devices</source>
-      <translation type="unfinished">No devices were found on this site. Add devices with the desktop client, or request access to existing devices</translation>
+      <translation>لم يتم العثور على أجهزة في هذا الموقع. أضف أجهزة باستخدام برنامج سطح المكتب، أو اطلب الوصول إلى الأجهزة الموجودة</translation>
     </message>
     <message>
       <source>All Devices</source>
@@ -1112,7 +1112,7 @@
     <name>RestartRequiredPopup</name>
     <message>
       <source>Please restart the app to apply changes</source>
-      <translation type="unfinished">Please restart the app to apply changes</translation>
+      <translation>يرجى إعادة تشغيل التطبيق لتطبيق التغييرات</translation>
     </message>
   </context>
   <context>
@@ -1141,15 +1141,15 @@
     </message>
     <message>
       <source>Save Passwords</source>
-      <translation type="unfinished">Save Passwords</translation>
+      <translation>حفظ كلمات المرور</translation>
     </message>
     <message>
       <source>Automatically log in to servers</source>
-      <translation type="unfinished">Automatically log in to servers</translation>
+      <translation>تسجيل الدخول إلى الخوادم تلقائيًا</translation>
     </message>
     <message>
       <source>How to handle saved passwords?</source>
-      <translation type="unfinished">How to handle saved passwords?</translation>
+      <translation>كيف يتم التعامل مع كلمات المرور المحفوظة؟</translation>
     </message>
     <message>
       <source>Keep</source>
@@ -1161,7 +1161,7 @@
     </message>
     <message>
       <source>Server Certificate Check</source>
-      <translation type="unfinished">Server Certificate Check</translation>
+      <translation>التحقق من شهادة الخادم</translation>
     </message>
     <message>
       <source>Recommended</source>
@@ -1169,7 +1169,7 @@
     </message>
     <message>
       <source>Your confirmation will be requested to pin self-signed certificates</source>
-      <translation type="unfinished">Your confirmation will be requested to pin self-signed certificates</translation>
+      <translation>سيُطلب تأكيدك لتثبيت الشهادات الموقّعة ذاتيًا</translation>
     </message>
     <message>
       <source>Strict</source>
@@ -1177,7 +1177,7 @@
     </message>
     <message>
       <source>Connect only servers with public certificates</source>
-      <translation type="unfinished">Connect only servers with public certificates</translation>
+      <translation>الاتصال فقط بالخوادم ذات الشهادات العامة</translation>
     </message>
   </context>
   <context>
@@ -1200,7 +1200,7 @@
     </message>
     <message>
       <source>Host: Port</source>
-      <translation type="unfinished">Host: Port</translation>
+      <translation>المضيف: المنفذ</translation>
     </message>
   </context>
   <context>
@@ -1255,7 +1255,7 @@
     </message>
     <message>
       <source>How to connect?</source>
-      <translation type="unfinished">How to connect?</translation>
+      <translation>كيف يتم الاتصال؟</translation>
     </message>
     <message>
       <source>Folder is empty</source>
@@ -1263,31 +1263,31 @@
     </message>
     <message>
       <source>Access to Resources Denied</source>
-      <translation type="unfinished">Access to Resources Denied</translation>
+      <translation>تم رفض الوصول إلى الموارد</translation>
     </message>
     <message>
       <source>Create an organization in the Cloud Portal to access it here</source>
-      <translation type="unfinished">Create an organization in the Cloud Portal to access it here</translation>
+      <translation>أنشئ مؤسسة في بوابة السحابة للوصول إليها هنا</translation>
     </message>
     <message>
       <source>The resources in this organization are not available to your permission group</source>
-      <translation type="unfinished">The resources in this organization are not available to your permission group</translation>
+      <translation>الموارد في هذه المؤسسة غير متاحة لمجموعة الأذونات الخاصة بك</translation>
     </message>
     <message>
       <source>Connect a site to the organization to access it here</source>
-      <translation type="unfinished">Connect a site to the organization to access it here</translation>
+      <translation>قم بتوصيل موقع بالمؤسسة للوصول إليه هنا</translation>
     </message>
     <message>
       <source>No accessible sites were found. Log in into the cloud account or connect to a local server</source>
-      <translation type="unfinished">No accessible sites were found. Log in into the cloud account or connect to a local server</translation>
+      <translation>لم يتم العثور على مواقع يمكن الوصول إليها. سجّل الدخول إلى حساب السحابة أو اتصل بخادم محلي</translation>
     </message>
     <message>
       <source>No accessible sites were found. Request access to existing sites or connect to a local server</source>
-      <translation type="unfinished">No accessible sites were found. Request access to existing sites or connect to a local server</translation>
+      <translation>لم يتم العثور على مواقع يمكن الوصول إليها. اطلب الوصول إلى المواقع الموجودة أو اتصل بخادم محلي</translation>
     </message>
     <message>
       <source>Welcome, %1!</source>
-      <translation type="unfinished">Welcome, %1!</translation>
+      <translation>مرحبًا، %1!</translation>
     </message>
     <message>
       <source>Resources</source>
@@ -1313,7 +1313,7 @@
     </message>
     <message>
       <source>Sharing opens the new bookmark dialog to generate a playback link after setting the sharing options</source>
-      <translation type="unfinished">Sharing opens the new bookmark dialog to generate a playback link after setting the sharing options</translation>
+      <translation>تفتح المشاركة مربع حوار الإشارة المرجعية الجديدة لإنشاء رابط تشغيل بعد ضبط خيارات المشاركة</translation>
     </message>
     <message>
       <source>Bookmark created</source>
@@ -1321,14 +1321,14 @@
     </message>
     <message>
       <source>Cannot share bookmark</source>
-      <translation type="unfinished">Cannot share bookmark</translation>
+      <translation>تتعذر مشاركة الإشارة المرجعية</translation>
     </message>
   </context>
   <context>
     <name>ShareBookmarkSheet</name>
     <message>
       <source>New Bookmark</source>
-      <translation type="unfinished">New Bookmark</translation>
+      <translation>إشارة مرجعية جديدة</translation>
     </message>
     <message>
       <source>Name</source>
@@ -1348,11 +1348,11 @@
     </message>
     <message>
       <source>Create &amp; Share</source>
-      <translation type="unfinished">Create &amp; Share</translation>
+      <translation>إنشاء ومشاركة</translation>
     </message>
     <message>
       <source>Save &amp; Share</source>
-      <translation type="unfinished">Save &amp; Share</translation>
+      <translation>حفظ ومشاركة</translation>
     </message>
     <message>
       <source>Expires in an hour</source>
@@ -1372,7 +1372,7 @@
     </message>
     <message>
       <source>Shared link options</source>
-      <translation type="unfinished">Shared link options</translation>
+      <translation>خيارات الرابط المشترك</translation>
     </message>
     <message>
       <source>Sharing</source>
@@ -1380,15 +1380,15 @@
     </message>
     <message>
       <source>Share Link</source>
-      <translation type="unfinished">Share Link</translation>
+      <translation>مشاركة الرابط</translation>
     </message>
     <message>
       <source>Select Expiration</source>
-      <translation type="unfinished">Select Expiration</translation>
+      <translation>تحديد انتهاء الصلاحية</translation>
     </message>
     <message>
       <source>Expiration</source>
-      <translation type="unfinished">Expiration</translation>
+      <translation>انتهاء الصلاحية</translation>
     </message>
   </context>
   <context>
@@ -1419,15 +1419,15 @@
     </message>
     <message>
       <source>Login field cannot be empty</source>
-      <translation type="unfinished">Login field cannot be empty</translation>
+      <translation>لا يمكن ترك حقل اسم المستخدم فارغًا</translation>
     </message>
     <message>
       <source>Password field cannot be empty</source>
-      <translation type="unfinished">Password field cannot be empty</translation>
+      <translation>لا يمكن ترك حقل كلمة المرور فارغًا</translation>
     </message>
     <message>
       <source>Host:Port</source>
-      <translation type="unfinished">Host:Port</translation>
+      <translation>المضيف:المنفذ</translation>
     </message>
   </context>
   <context>
@@ -1450,7 +1450,7 @@
     </message>
     <message>
       <source>Log In to Cloud</source>
-      <translation type="unfinished">Log In to Cloud</translation>
+      <translation>تسجيل الدخول إلى السحابة</translation>
     </message>
   </context>
   <context>
@@ -1469,7 +1469,7 @@
     </message>
     <message>
       <source>NEW</source>
-      <translation type="unfinished">NEW</translation>
+      <translation>جديد</translation>
     </message>
     <message>
       <source>SUSPENDED</source>
@@ -1481,44 +1481,44 @@
     </message>
     <message>
       <source>PENDING</source>
-      <translation type="unfinished">PENDING</translation>
+      <translation>قيد الانتظار</translation>
     </message>
   </context>
   <context>
     <name>SitePlaceholderScreen</name>
     <message>
       <source>Access to Resources Denied</source>
-      <translation type="unfinished">Access to Resources Denied</translation>
+      <translation>تم رفض الوصول إلى الموارد</translation>
     </message>
     <message>
       <source>Sites in the Suspended or Shutdown state are not available</source>
-      <translation type="unfinished">Sites in the Suspended or Shutdown state are not available</translation>
+      <translation>المواقع المعلّقة أو المتوقفة عن العمل غير متاحة</translation>
     </message>
   </context>
   <context>
     <name>SoftTriggersTutorial</name>
     <message>
       <source>Soft Triggers</source>
-      <translation type="unfinished">Soft Triggers</translation>
+      <translation>المشغلات البرمجية</translation>
     </message>
     <message>
       <source>Open Soft Trigger camera actions</source>
-      <translation type="unfinished">Open Soft Trigger camera actions</translation>
+      <translation>فتح إجراءات المشغلات البرمجية للكاميرا</translation>
     </message>
     <message>
       <source>Tap to invoke soft triggers panel</source>
-      <translation type="unfinished">Tap to invoke soft triggers panel</translation>
+      <translation>اضغط لعرض لوحة المشغلات البرمجية</translation>
     </message>
   </context>
   <context>
     <name>SslCertificateDialogBase</name>
     <message>
       <source>Common name</source>
-      <translation type="unfinished">Common name</translation>
+      <translation>الاسم الشائع</translation>
     </message>
     <message>
       <source>Issued by</source>
-      <translation type="unfinished">Issued by</translation>
+      <translation>جهة الإصدار</translation>
     </message>
     <message>
       <source>Expires</source>
@@ -1526,7 +1526,7 @@
     </message>
     <message>
       <source>Fingerprints</source>
-      <translation type="unfinished">Fingerprints</translation>
+      <translation>البصمات الرقمية</translation>
     </message>
   </context>
   <context>
@@ -1550,44 +1550,44 @@
     <message>
       <source>Open %1</source>
       <comment>%1 is the short cloud name (like &apos;Cloud&apos;)</comment>
-      <translation type="unfinished">Open %1</translation>
+      <translation>فتح %1</translation>
     </message>
   </context>
   <context>
     <name>TimeSelector</name>
     <message>
       <source>Period</source>
-      <translation type="unfinished">Period</translation>
+      <translation>الفترة</translation>
     </message>
   </context>
   <context>
     <name>TimelinePreviewTutorial</name>
     <message>
       <source>Timeline Cards and Player</source>
-      <translation type="unfinished">Timeline Cards and Player</translation>
+      <translation>بطاقات المخطط الزمني ومشغّل الفيديو</translation>
     </message>
     <message>
       <source>View event details with a long tap</source>
-      <translation type="unfinished">View event details with a long tap</translation>
+      <translation>عرض تفاصيل الحدث بالضغط المطوّل</translation>
     </message>
     <message>
       <source>Long tap to invoke preview with more details</source>
-      <translation type="unfinished">Long tap to invoke preview with more details</translation>
+      <translation>اضغط مطوّلًا لعرض معاينة بمزيد من التفاصيل</translation>
     </message>
   </context>
   <context>
     <name>TimelineZoomTutorial</name>
     <message>
       <source>Zoom Timeline In/Out</source>
-      <translation type="unfinished">Zoom Timeline In/Out</translation>
+      <translation>تكبير/تصغير المخطط الزمني</translation>
     </message>
     <message>
       <source>Pinch or spread to zoom the Timeline</source>
-      <translation type="unfinished">Pinch or spread to zoom the Timeline</translation>
+      <translation>قرّب إصبعيك أو باعد بينهما لتصغير المخطط الزمني أو تكبيره</translation>
     </message>
     <message>
       <source>Pinch to Zoom Out and Spread to Zoom In</source>
-      <translation type="unfinished">Pinch to Zoom Out and Spread to Zoom In</translation>
+      <translation>قرّب إصبعيك للتصغير وباعد بينهما للتكبير</translation>
     </message>
   </context>
   <context>
@@ -1598,14 +1598,14 @@
     </message>
     <message>
       <source>Ok, I got it</source>
-      <translation type="unfinished">Ok, I got it</translation>
+      <translation>حسنًا، فهمت</translation>
     </message>
   </context>
   <context>
     <name>TutorialsSettingsPage</name>
     <message>
       <source>Tutorials</source>
-      <translation type="unfinished">Tutorials</translation>
+      <translation>الدروس التعليمية</translation>
     </message>
   </context>
   <context>
@@ -1616,18 +1616,18 @@
     </message>
     <message>
       <source>Open account settings</source>
-      <translation type="unfinished">Open account settings</translation>
+      <translation>فتح إعدادات الحساب</translation>
     </message>
   </context>
   <context>
     <name>UiContainer</name>
     <message>
       <source>Screen size is too small</source>
-      <translation type="unfinished">Screen size is too small</translation>
+      <translation>حجم الشاشة صغير جدًا</translation>
     </message>
     <message>
       <source>There isn&apos;t enough screen space. Resize the window or use a larger screen.</source>
-      <translation type="unfinished">There isn&apos;t enough screen space. Resize the window or use a larger screen.</translation>
+      <translation>لا &apos; توجد مساحة كافية على الشاشة. غيّر حجم النافذة أو استخدم شاشة أكبر.</translation>
     </message>
   </context>
   <context>
@@ -1684,11 +1684,11 @@
     </message>
     <message>
       <source>Archive encrypted</source>
-      <translation type="unfinished">Archive encrypted</translation>
+      <translation>الأرشيف مشفّر</translation>
     </message>
     <message>
       <source>Information required</source>
-      <translation type="unfinished">Information required</translation>
+      <translation>معلومات مطلوبة</translation>
     </message>
     <message>
       <source>Log In</source>
@@ -1700,7 +1700,7 @@
     </message>
     <message>
       <source>2FA disabled</source>
-      <translation type="unfinished">2FA disabled</translation>
+      <translation>المصادقة الثنائية معطّلة</translation>
     </message>
     <message>
       <source>Unauthorized</source>
@@ -1708,7 +1708,7 @@
     </message>
     <message>
       <source>Unsupported</source>
-      <translation type="unfinished">Unsupported</translation>
+      <translation>غير مدعوم</translation>
     </message>
     <message>
       <source>No data</source>
@@ -1743,27 +1743,27 @@
     </message>
     <message>
       <source>PTZ Mode</source>
-      <translation type="unfinished">PTZ Mode</translation>
+      <translation>وضع PTZ</translation>
     </message>
     <message>
       <source>Export...</source>
-      <translation type="unfinished">Export...</translation>
+      <translation>تصدير...</translation>
     </message>
     <message>
       <source>Live mode only</source>
-      <translation type="unfinished">Live mode only</translation>
+      <translation>وضع البث المباشر فقط</translation>
     </message>
     <message>
       <source>Archive mode only</source>
-      <translation type="unfinished">Archive mode only</translation>
+      <translation>وضع الأرشيف فقط</translation>
     </message>
     <message>
       <source>Camera Info</source>
-      <translation type="unfinished">Camera Info</translation>
+      <translation>معلومات الكاميرا</translation>
     </message>
     <message>
       <source>Go to Live to activate soft triggers</source>
-      <translation type="unfinished">Go to Live to activate soft triggers</translation>
+      <translation>انتقل إلى البث المباشر لتفعيل المشغلات البرمجية</translation>
     </message>
     <message>
       <source>Motion</source>
@@ -1771,11 +1771,11 @@
     </message>
     <message>
       <source>Calendar</source>
-      <translation type="unfinished">Calendar</translation>
+      <translation>التقويم</translation>
     </message>
     <message>
       <source>Actions</source>
-      <translation type="unfinished">Actions</translation>
+      <translation>الإجراءات</translation>
     </message>
   </context>
   <context>
@@ -1787,11 +1787,11 @@
     </message>
     <message>
       <source>Connection lost. Reconnecting...</source>
-      <translation type="unfinished">Connection lost. Reconnecting...</translation>
+      <translation>انقطع الاتصال. جارٍ إعادة الاتصال...</translation>
     </message>
     <message>
       <source>Back to Welcome Screen</source>
-      <translation type="unfinished">Back to Welcome Screen</translation>
+      <translation>العودة إلى شاشة الترحيب</translation>
     </message>
     <message>
       <source>Log out</source>
@@ -1799,7 +1799,7 @@
     </message>
     <message>
       <source>Press back again to exit</source>
-      <translation type="unfinished">Press back again to exit</translation>
+      <translation>اضغط على زر الرجوع مرة أخرى للخروج</translation>
     </message>
   </context>
 </TS>

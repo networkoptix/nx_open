@@ -331,7 +331,7 @@
     </message>
     <message>
       <source>Any Period</source>
-      <translation type="unfinished">Any Period</translation>
+      <translation>أي فترة</translation>
     </message>
     <message>
       <source>Any</source>
